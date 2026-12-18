@@ -166,7 +166,8 @@
   .nv-tab:hover {
     color: var(--nv-color-fg);
   }
-  .nv-tab[aria-selected='true'] {
+  /* aria-pressed はタブではない切り替え（表示形式・テーマなど）用 */
+  .nv-tab:is([aria-selected='true'], [aria-pressed='true']) {
     background: var(--nv-color-surface);
     color: var(--nv-color-fg);
     box-shadow: 0 1px 2px rgb(11 15 23 / 0.08), 0 0 0 1px var(--nv-color-border);
@@ -176,6 +177,6 @@
     outline-offset: 1px;
   }
   @media (forced-colors: active) {
-    .nv-tab[aria-selected='true'] { border: 2px solid Highlight; }
+    .nv-tab:is([aria-selected='true'], [aria-pressed='true']) { border: 2px solid Highlight; }
   }
 }

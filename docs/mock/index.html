@@ -822,7 +822,8 @@
   .nv-tab:hover {
     color: var(--nv-color-fg);
   }
-  .nv-tab[aria-selected='true'] {
+  /* aria-pressed はタブではない切り替え（表示形式・テーマなど）用 */
+  .nv-tab:is([aria-selected='true'], [aria-pressed='true']) {
     background: var(--nv-color-surface);
     color: var(--nv-color-fg);
     box-shadow: 0 1px 2px rgb(11 15 23 / 0.08), 0 0 0 1px var(--nv-color-border);
@@ -832,7 +833,7 @@
     outline-offset: 1px;
   }
   @media (forced-colors: active) {
-    .nv-tab[aria-selected='true'] { border: 2px solid Highlight; }
+    .nv-tab:is([aria-selected='true'], [aria-pressed='true']) { border: 2px solid Highlight; }
   }
 }
 
@@ -1000,7 +1001,7 @@ h2{font-size:clamp(26px,3.2vw,36px);line-height:1.3;font-weight:700}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--nv-color-border-strong);opacity:.5}
 .sample{font-size:13px;color:var(--nv-color-fg-muted);margin-top:20px}
 @media (max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.stage .login{margin-right:0}}
-@media (max-width:640px){.nv-navbar__links{display:none}.nv-navbar>.nv-button{margin-left:auto}}
+@media (max-width:640px){.nv-navbar__links{display:none}.theme-switch{margin-left:auto}}
 
 /* 色 */
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
@@ -1064,7 +1065,10 @@ footer p{margin:0;font-size:13px;opacity:.85}
         <li><a class="nv-navbar__link" href="#examples">使用例</a></li>
         <li><a class="nv-navbar__link" href="#a11y">アクセシビリティ</a></li>
       </ul>
-      <a class="nv-button nv-button--sm" href="#components">部品を見る</a>
+      <div class="nv-tabs theme-switch" role="group" aria-label="テーマ">
+        <button class="nv-tab" type="button" data-set-theme="light" aria-pressed="false">ライト</button>
+        <button class="nv-tab" type="button" data-set-theme="dark" aria-pressed="false">ダーク</button>
+      </div>
     </nav>
 
     <div class="hero-grid" id="top">
@@ -1412,6 +1416,13 @@ footer p{margin:0;font-size:13px;opacity:.85}
       });
     });
   }
+  const themeBtns = [...document.querySelectorAll('[data-set-theme]')];
+  const current = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const syncTheme = () => themeBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.setTheme === current()));
+  themeBtns.forEach(b => b.addEventListener('click', () => { document.documentElement.dataset.theme = b.dataset.setTheme; syncTheme(); }));
+  new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
+  syncTheme();
   const dlg = document.getElementById('dlg');
   document.getElementById('open-dialog').addEventListener('click', () => dlg.showModal());
 }
