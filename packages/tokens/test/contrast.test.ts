@@ -47,6 +47,13 @@ const pairsFor = (t: ThemeName): Pair[] => [
   // 塗りのボタンは面に対しても形が分かる
   ['primary', 'surface', UI],
   ['primary', 'canvas', UI],
+  // 選んだ選択カード（primary-subtle の面）: 枠と中の文字
+  ['primary', 'primary-subtle', UI],
+  ['fg', 'primary-subtle', TEXT],
+  ['fg-muted', 'primary-subtle', TEXT],
+  // スイッチ: オフの地（border-strong）とオンの地（primary）の上の白いつまみ
+  ['surface', 'border-strong', UI],
+  ['primary-fg', 'primary', UI],
 ];
 
 for (const theme of ['light', 'dark'] as const) {

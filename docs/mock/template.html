@@ -21,8 +21,8 @@ img{max-width:100%}
 h1,h2,h3,h4,p{margin:0}
 .wrap{max-width:1200px;margin-inline:auto;padding-inline:max(16px,4vw)}
 section.band{padding-block:clamp(48px,7vw,96px)}
-h2{font-size:clamp(26px,3.2vw,38px);line-height:1.25;font-weight:800;letter-spacing:-.01em}
-.lead{color:var(--nv-color-fg-muted);max-width:64ch;margin-top:12px}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.3}
+.lead{color:var(--nv-color-fg-muted);max-width:40em;margin-top:14px;line-height:1.8}
 .sec-head{margin-bottom:32px}
 .logo{display:block;height:20px;aspect-ratio:918/162;fill:currentColor;flex:none}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -33,7 +33,7 @@ h2{font-size:clamp(26px,3.2vw,38px);line-height:1.25;font-weight:800;letter-spac
 /* ヒーロー */
 .hero{padding-top:12px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(32px,6vw,80px) clamp(24px,4vw,48px)}
-.hero h1{font-size:clamp(34px,5.2vw,60px);line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.hero h1{font-size:clamp(34px,5.2vw,60px);line-height:1.2}
 .hero .lead{font-size:18px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .art{position:relative;aspect-ratio:5/4}
@@ -121,7 +121,7 @@ footer{padding-block:32px 48px;font-size:13px;color:var(--nv-color-fg-muted)}
 
     <div class="hero-grid" id="top">
       <div>
-        <h1>Novalumo<br>デザインシステム</h1>
+        <h1 class="nv-heading">Novalumo<br>デザインシステム</h1>
         <p class="lead">ロゴの「o」の正円をしるしにした、色面と丸でつくる部品のひとそろい。CSS だけでも、Astro・Vue・React・Svelte からでも同じ見た目になります。</p>
         <div class="hero-actions">
           <a class="nv-button nv-button--lg" href="#components">部品を見る<span class="nv-arrow"><svg aria-hidden="true"><use href="#arr"/></svg></span></a>
@@ -143,7 +143,7 @@ footer{padding-block:32px 48px;font-size:13px;color:var(--nv-color-fg-muted)}
 <section class="band" id="components">
   <div class="wrap">
     <div class="sec-head">
-      <h2>部品</h2>
+      <h2 class="nv-heading">部品</h2>
       <p class="lead">ひとつの役割にひとつの部品。分類は「点とことば」のタグ、告知は 1 行の帯、操作の結果はアラートと、役割を分けて重ねないようにしています。</p>
     </div>
     <div class="gallery">
@@ -280,7 +280,7 @@ footer{padding-block:32px 48px;font-size:13px;color:var(--nv-color-fg-muted)}
 <section class="band" id="combos" style="background:var(--nv-color-surface-muted)">
   <div class="wrap">
     <div class="sec-head">
-      <h2>組み合わせ</h2>
+      <h2 class="nv-heading">組み合わせ</h2>
       <p class="lead">部品を実際の画面に組んだ例です。色面で区切るので、枠線や影を足さなくてもまとまります。</p>
     </div>
     <div class="combo">
@@ -370,7 +370,7 @@ footer{padding-block:32px 48px;font-size:13px;color:var(--nv-color-fg-muted)}
           </div>
         </div>
         <div class="nv-card nv-card--ink cta">
-          <h3>まずは、気軽にご相談ください</h3>
+          <h3 class="nv-heading">まずは、気軽にご相談ください</h3>
           <p class="nv-card__text">内容が固まっていなくても大丈夫です。</p>
           <a class="nv-button nv-button--lg" href="#combos">相談する<span class="nv-arrow"><svg aria-hidden="true"><use href="#arr"/></svg></span></a>
         </div>
@@ -383,7 +383,7 @@ footer{padding-block:32px 48px;font-size:13px;color:var(--nv-color-fg-muted)}
 <section class="band" id="colors">
   <div class="wrap">
     <div class="sec-head">
-      <h2>色とコントラスト（WCAG 2.2 AA）</h2>
+      <h2 class="nv-heading">色とコントラスト（WCAG 2.2 AA）</h2>
       <p class="lead">色面の上でも文字は 4.5:1 以上、部品の輪郭とフォーカスは 3:1 以上です。下の比は、いま表示中のテーマでの実測値で、同じ内容をテストでも毎回検証しています。</p>
     </div>
     <div class="swatches" id="swatches"></div>

@@ -17,7 +17,8 @@
     justify-content: center;
     gap: var(--nv-space-2);
     min-height: var(--_h);
-    padding: 0 var(--_px);
+    /* 文字の見た目の中心を箱の中心に合わせる（欧文フォントの上下の余白の差を埋める） */
+    padding: calc(var(--nv-text-shift, 0.08em) * 2) var(--_px) 0;
     border: 1.5px solid var(--_border);
     border-radius: var(--nv-radius-full);
     background: var(--_bg);
@@ -54,6 +55,10 @@
     width: 1.15em;
     height: 1.15em;
     flex: none;
+  }
+  /* 文字のために足した上の余白を、アイコンと矢印では打ち消す */
+  .nv-button > :where(svg, .nv-arrow) {
+    margin-block-start: calc(var(--nv-text-shift, 0.08em) * -2);
   }
 
   /* 末尾の丸い矢印。ボタンの右の余白を詰めて、円がボタンの端に収まるようにする */

@@ -18,6 +18,7 @@
   .nv-dialog__title {
     margin: 0 0 var(--nv-space-2);
     font-size: var(--nv-text-xl);
+    line-height: var(--nv-text-xl-lh);
     font-weight: var(--nv-font-weight-extrabold);
   }
   .nv-dialog__actions {
@@ -34,10 +35,11 @@
     align-items: center;
     gap: var(--nv-space-3);
     max-width: 420px;
-    padding: var(--nv-space-2) var(--nv-space-5) var(--nv-space-2) var(--nv-space-2);
+    padding: calc(var(--nv-space-2) + var(--nv-text-shift, 0.08em) * 2) var(--nv-space-5) var(--nv-space-2) var(--nv-space-2);
     border-radius: var(--nv-radius-full);
     color: var(--nv-color-fg);
     font-size: var(--nv-text-sm);
+    line-height: 1.5;
     font-weight: var(--nv-font-weight-semibold);
   }
   .nv-toast > svg {
@@ -45,6 +47,7 @@
     flex: none;
     width: 32px;
     height: 32px;
+    margin-block-start: calc(var(--nv-text-shift, 0.08em) * -2);
     padding: 8px;
     border-radius: 50%;
     background: var(--nv-color-surface-inverse);
@@ -62,7 +65,8 @@
     align-items: center;
     gap: var(--nv-space-2);
     min-height: var(--nv-control-md);
-    padding: 0 var(--nv-space-4);
+    padding: calc(var(--nv-text-shift, 0.08em) * 2) var(--nv-space-4) 0;
+    line-height: 1.2;
     border: 0;
     border-radius: var(--nv-radius-full);
     background: transparent;

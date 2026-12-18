@@ -78,6 +78,7 @@
     align-items: center;
     gap: var(--nv-space-1) var(--nv-space-3);
     font-size: var(--nv-text-xs);
+    line-height: 1.6;
     color: var(--nv-color-fg-muted);
     font-variant-numeric: tabular-nums;
   }
@@ -93,13 +94,18 @@
     color: var(--nv-color-fg);
     white-space: nowrap;
   }
+  /* 点は文字の見た目の中心に合わせる */
+  .nv-tag > .nv-dot {
+    translate: 0 calc(var(--nv-text-shift, 0.08em) * -1);
+  }
   /* 数や短い状態を示す小さな塗り（「3」「NEW」など）。分類には使わない */
   .nv-count {
     display: inline-grid;
     place-items: center;
+    box-sizing: border-box;
     min-width: 22px;
     height: 22px;
-    padding: 0 7px;
+    padding: calc(var(--nv-text-shift, 0.08em) * 2) 7px 0;
     border-radius: var(--nv-radius-full);
     background: var(--nv-color-surface-inverse);
     color: var(--nv-color-fg-inverse);
@@ -121,7 +127,7 @@
     align-items: center;
     gap: var(--nv-space-3);
     min-height: 44px;
-    padding: var(--nv-space-2) var(--nv-space-5);
+    padding: calc(var(--nv-space-2) + var(--nv-text-shift, 0.08em) * 2) var(--nv-space-5) var(--nv-space-2);
     border-radius: var(--nv-radius-full);
     background: var(--nv-color-tint-peach);
     color: var(--nv-color-fg);
@@ -131,6 +137,9 @@
   }
   .nv-notice > :nth-child(2) {
     flex: 1;
+  }
+  .nv-notice > .nv-dot {
+    margin-block-start: calc(var(--nv-text-shift, 0.08em) * -2);
   }
   .nv-notice__more {
     flex: none;
@@ -174,7 +183,7 @@
   }
   .nv-alert__title {
     margin: 0;
-    padding-top: 4px;
+    padding-top: 5px;
     font-weight: var(--nv-font-weight-bold);
   }
   .nv-alert--success { --_bg: var(--nv-color-success-subtle); --_fg: var(--nv-color-success-fg); --_accent: var(--nv-color-success); }
@@ -186,11 +195,14 @@
 
   .nv-avatar {
     --_size: 40px;
+    box-sizing: border-box;
     display: inline-grid;
     place-items: center;
     flex: none;
     width: var(--_size);
     height: var(--_size);
+    padding-top: calc(var(--nv-text-shift, 0.08em) * 2);
+    line-height: 1;
     border-radius: 50%;
     overflow: hidden;
     background: var(--nv-brand-gradient);
@@ -200,6 +212,9 @@
   }
   .nv-avatar--ink { background: var(--nv-color-surface-inverse); color: var(--nv-color-fg-inverse); }
   .nv-avatar--peach { background: var(--nv-color-tint-peach); color: var(--nv-color-fg); }
+  .nv-avatar:has(> img) {
+    padding-top: 0;
+  }
   .nv-avatar img {
     width: 100%;
     height: 100%;
@@ -234,6 +249,7 @@
   }
   .nv-stat__label {
     font-size: var(--nv-text-sm);
+    line-height: 1.5;
     color: var(--nv-color-fg-muted);
   }
 
@@ -250,7 +266,10 @@
     background:
       radial-gradient(closest-side, var(--_hole, var(--nv-color-surface)) 78%, transparent 80%),
       conic-gradient(var(--nv-color-surface-inverse) calc(var(--value) * 1%), color-mix(in srgb, var(--nv-color-fg) 14%, transparent) 0);
+    box-sizing: border-box;
+    padding-top: calc(var(--nv-text-shift, 0.08em) * 2);
     font-size: var(--nv-text-sm);
+    line-height: 1;
     font-weight: var(--nv-font-weight-extrabold);
     font-variant-numeric: tabular-nums;
   }

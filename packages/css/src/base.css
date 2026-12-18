@@ -13,6 +13,12 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     font-feature-settings: 'palt' 0;
+    font-kerning: normal;
+    /* 和文の行頭・行末の禁則を厳しめに。長い URL などは折り返す */
+    line-break: strict;
+    overflow-wrap: anywhere;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
   }
 
   /*
@@ -54,8 +60,26 @@
   .nv-heading {
     font-family: var(--nv-font-display);
     font-weight: var(--nv-font-weight-extrabold);
-    letter-spacing: -0.01em;
     line-height: 1.3;
+  }
+
+  /*
+   * 見出しと短い題の組み方。文節の途中で折り返さない（対応ブラウザのみ）。
+   * 行の長さもそろえて、最後の行に 1〜2 文字だけ残らないようにする
+   */
+  .nv-heading,
+  .nv-card__title,
+  .nv-list__title,
+  .nv-dialog__title,
+  .nv-alert__title,
+  .nv-accordion > summary {
+    word-break: auto-phrase;
+    text-wrap: balance;
+  }
+  /* 約物の詰めは大きな見出しだけ（小さな題では「・」や「？」が詰まりすぎる） */
+  .nv-heading {
+    font-feature-settings: 'palt' 1;
+    letter-spacing: 0.01em;
   }
 
   .nv-gradient-text {
