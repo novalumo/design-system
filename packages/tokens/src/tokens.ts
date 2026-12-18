@@ -11,20 +11,35 @@
 export const palette = {
   white: '#ffffff',
   black: '#000000',
-  /** 少しだけ青みのあるニュートラル */
-  gray: {
-    25: '#fafbfc',
-    50: '#f4f6f9',
-    100: '#eceff4',
-    200: '#dde2ea',
-    300: '#c4cbd6',
-    400: '#98a2b3',
-    500: '#5d677d',
-    600: '#4c566a',
-    700: '#363f50',
-    800: '#232a37',
-    900: '#151a24',
-    950: '#0b0f17',
+  /** ライトテーマのニュートラル。少しだけ黄みを含ませて、白ベースでも温かく見せる */
+  sand: {
+    25: '#fdfcfa',
+    50: '#faf8f5',
+    100: '#f4f1ec',
+    200: '#e9e4dc',
+    300: '#d6cfc4',
+    400: '#aea597',
+    500: '#776e61',
+    600: '#5c5449',
+    700: '#433d35',
+    800: '#2e2a24',
+    900: '#1f1c18',
+    950: '#13110e',
+  },
+  /** ダークテーマのニュートラル。青みを強めてクールに見せる */
+  slate: {
+    25: '#f8fafd',
+    50: '#f1f5fb',
+    100: '#e6ecf5',
+    200: '#d3dcea',
+    300: '#b6c3d8',
+    400: '#8a9ab5',
+    500: '#5f6f8c',
+    600: '#46546f',
+    700: '#2e3a52',
+    800: '#1c2639',
+    900: '#121a2b',
+    950: '#0a1020',
   },
   /** ブランドの青（#009efd）を軸にした主色 */
   blue: {
@@ -102,17 +117,17 @@ export type ThemeName = 'light' | 'dark';
  */
 export const semantic = {
   light: {
-    canvas: p.gray[50],
+    canvas: p.white,
     surface: p.white,
-    'surface-muted': p.gray[100],
-    'surface-strong': p.gray[200],
-    'surface-inverse': p.gray[900],
-    fg: p.gray[900],
-    'fg-muted': p.gray[600],
-    'fg-subtle': p.gray[500],
+    'surface-muted': p.sand[50],
+    'surface-strong': p.sand[100],
+    'surface-inverse': p.sand[900],
+    fg: p.sand[900],
+    'fg-muted': p.sand[600],
+    'fg-subtle': p.sand[500],
     'fg-inverse': p.white,
-    border: p.gray[200],
-    'border-strong': p.gray[500],
+    border: p.sand[200],
+    'border-strong': p.sand[500],
     primary: p.blue[600],
     'primary-hover': p.blue[700],
     'primary-fg': p.white,
@@ -135,21 +150,21 @@ export const semantic = {
     'info-fg': p.blue[700],
   },
   dark: {
-    canvas: p.gray[950],
-    surface: p.gray[900],
-    'surface-muted': p.gray[800],
-    'surface-strong': p.gray[700],
-    'surface-inverse': p.gray[50],
-    fg: p.gray[50],
-    'fg-muted': p.gray[300],
-    'fg-subtle': p.gray[400],
-    'fg-inverse': p.gray[950],
-    border: p.gray[800],
-    'border-strong': p.gray[400],
+    canvas: p.slate[950],
+    surface: p.slate[900],
+    'surface-muted': p.slate[800],
+    'surface-strong': p.slate[700],
+    'surface-inverse': p.slate[50],
+    fg: p.slate[50],
+    'fg-muted': p.slate[300],
+    'fg-subtle': p.slate[400],
+    'fg-inverse': p.slate[950],
+    border: p.slate[800],
+    'border-strong': p.slate[400],
     primary: p.blue[400],
     'primary-hover': p.blue[300],
-    'primary-fg': p.gray[950],
-    'primary-subtle': '#0c2440',
+    'primary-fg': p.slate[950],
+    'primary-subtle': '#0d2547',
     'primary-subtle-fg': p.blue[200],
     link: p.blue[300],
     focus: p.blue[300],
@@ -164,7 +179,7 @@ export const semantic = {
     'danger-subtle': '#3a0d0d',
     'danger-fg': p.red[300],
     info: p.blue[400],
-    'info-subtle': '#0c2440',
+    'info-subtle': '#0d2547',
     'info-fg': p.blue[200],
   },
 } as const satisfies Record<ThemeName, Record<string, string>>;
@@ -177,8 +192,8 @@ export type SemanticColor = keyof (typeof semantic)['light'];
  * prefers-reduced-transparency と backdrop-filter 非対応のブラウザでは不透明（solid）になる。
  */
 export const glass = {
-  light: { tint: [255, 255, 255], alpha: 0.82, solid: p.white, border: 'rgb(255 255 255 / 0.65)', hairline: 'rgb(21 26 36 / 0.08)' },
-  dark: { tint: [21, 26, 36], alpha: 0.78, solid: p.gray[900], border: 'rgb(255 255 255 / 0.10)', hairline: 'rgb(0 0 0 / 0.4)' },
+  light: { tint: [255, 255, 255], alpha: 0.82, solid: p.white, border: 'rgb(255 255 255 / 0.7)', hairline: 'rgb(46 42 36 / 0.08)' },
+  dark: { tint: [18, 26, 43], alpha: 0.78, solid: p.slate[900], border: 'rgb(182 195 216 / 0.14)', hairline: 'rgb(0 0 0 / 0.45)' },
   blur: '20px',
   saturate: '180%',
 } as const;
@@ -220,7 +235,10 @@ export const controlSize = {
 } as const;
 
 export const font = {
+  /** 本文。欧文 Figtree・和文 Noto Sans JP（novalumo.com・アカウントと同じ） */
   sans: "'Figtree', 'Noto Sans JP', system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif",
+  /** 見出し。ロゴの角丸ゴシックに合わせた丸ゴシック。本文には使わない */
+  display: "'Zen Maru Gothic', 'Figtree', 'Noto Sans JP', 'Hiragino Maru Gothic ProN', sans-serif",
   mono: "'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace",
 } as const;
 
@@ -249,8 +267,8 @@ export const fontSize = {
 /** フラットが基本。影は浮いている面（メニュー・ダイアログ・トースト）にだけ使う */
 export const shadow = {
   none: 'none',
-  float: '0 1px 2px rgb(11 15 23 / 0.06), 0 8px 24px rgb(11 15 23 / 0.08)',
-  overlay: '0 2px 6px rgb(11 15 23 / 0.08), 0 24px 64px rgb(11 15 23 / 0.16)',
+  float: '0 1px 2px rgb(46 36 24 / 0.05), 0 8px 24px rgb(46 36 24 / 0.07)',
+  overlay: '0 2px 6px rgb(46 36 24 / 0.08), 0 24px 64px rgb(46 36 24 / 0.14)',
 } as const;
 
 export const motion = {

@@ -19,7 +19,7 @@ const spaceKey = (k: string) => k.replace('.', '_');
 const paletteVars: [string, string][] = [
   ['--nv-white', palette.white],
   ['--nv-black', palette.black],
-  ...(['gray', 'blue', 'mint', 'red', 'amber'] as const).flatMap((name) =>
+  ...(['sand', 'slate', 'blue', 'mint', 'red', 'amber'] as const).flatMap((name) =>
     Object.entries(palette[name]).map(([step, v]): [string, string] => [`--nv-${name}-${step}`, v]),
   ),
 ];
@@ -47,6 +47,7 @@ const staticVars: [string, string][] = [
   ...Object.entries(space).map(([k, v]): [string, string] => [`--nv-space-${spaceKey(k)}`, v]),
   ...Object.entries(controlSize).map(([k, v]): [string, string] => [`--nv-control-${k}`, v]),
   ['--nv-font-sans', font.sans],
+  ['--nv-font-display', font.display],
   ['--nv-font-mono', font.mono],
   ...Object.entries(fontWeight).map(([k, v]): [string, string] => [`--nv-font-weight-${k}`, v]),
   ...Object.entries(fontSize).flatMap(([k, [size, lh]]): [string, string][] => [
@@ -94,11 +95,12 @@ const tw: [string, string][] = [
   ['--color-brand-to', 'var(--nv-brand-to)'],
   ['--color-brand-ink', 'var(--nv-brand-ink)'],
   ['--color-glass', 'var(--nv-glass-bg)'],
-  ...(['gray', 'blue', 'mint', 'red', 'amber'] as const).flatMap((name) =>
+  ...(['sand', 'slate', 'blue', 'mint', 'red', 'amber'] as const).flatMap((name) =>
     Object.keys(palette[name]).map((step): [string, string] => [`--color-${name}-${step}`, `var(--nv-${name}-${step})`]),
   ),
   ...Object.keys(radius).map((k): [string, string] => [`--radius-${k}`, `var(--nv-radius-${k})`]),
   ['--font-sans', 'var(--nv-font-sans)'],
+  ['--font-display', 'var(--nv-font-display)'],
   ['--font-mono', 'var(--nv-font-mono)'],
   ...Object.keys(fontSize).flatMap((k): [string, string][] => [
     [`--text-${k}`, `var(--nv-text-${k})`],

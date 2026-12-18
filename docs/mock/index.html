@@ -7,25 +7,37 @@
 <meta name="claude:search" content="Novalumo のデザインシステムのモック。ブランドのミントと青のグラデーションの上に、すりガラスのナビ・ログインカード・通知を重ねた見本と、色トークンのコントラスト比、ボタンや入力欄などの部品、コーポレートサイト・ブログ・アカウント画面での使用例を並べたページ。UI キット、コンポーネントカタログ、スタイルガイドにあたる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
 <style>
 /* 生成ファイル。packages/tokens/src/tokens.ts を編集して `pnpm build` すること */
 
 :root {
   --nv-white: #ffffff;
   --nv-black: #000000;
-  --nv-gray-25: #fafbfc;
-  --nv-gray-50: #f4f6f9;
-  --nv-gray-100: #eceff4;
-  --nv-gray-200: #dde2ea;
-  --nv-gray-300: #c4cbd6;
-  --nv-gray-400: #98a2b3;
-  --nv-gray-500: #5d677d;
-  --nv-gray-600: #4c566a;
-  --nv-gray-700: #363f50;
-  --nv-gray-800: #232a37;
-  --nv-gray-900: #151a24;
-  --nv-gray-950: #0b0f17;
+  --nv-sand-25: #fdfcfa;
+  --nv-sand-50: #faf8f5;
+  --nv-sand-100: #f4f1ec;
+  --nv-sand-200: #e9e4dc;
+  --nv-sand-300: #d6cfc4;
+  --nv-sand-400: #aea597;
+  --nv-sand-500: #776e61;
+  --nv-sand-600: #5c5449;
+  --nv-sand-700: #433d35;
+  --nv-sand-800: #2e2a24;
+  --nv-sand-900: #1f1c18;
+  --nv-sand-950: #13110e;
+  --nv-slate-25: #f8fafd;
+  --nv-slate-50: #f1f5fb;
+  --nv-slate-100: #e6ecf5;
+  --nv-slate-200: #d3dcea;
+  --nv-slate-300: #b6c3d8;
+  --nv-slate-400: #8a9ab5;
+  --nv-slate-500: #5f6f8c;
+  --nv-slate-600: #46546f;
+  --nv-slate-700: #2e3a52;
+  --nv-slate-800: #1c2639;
+  --nv-slate-900: #121a2b;
+  --nv-slate-950: #0a1020;
   --nv-blue-50: #eef7ff;
   --nv-blue-100: #d9edff;
   --nv-blue-200: #b3dcff;
@@ -101,6 +113,7 @@
   --nv-control-md: 40px;
   --nv-control-lg: 48px;
   --nv-font-sans: 'Figtree', 'Noto Sans JP', system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+  --nv-font-display: 'Zen Maru Gothic', 'Figtree', 'Noto Sans JP', 'Hiragino Maru Gothic ProN', sans-serif;
   --nv-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --nv-font-weight-regular: 400;
   --nv-font-weight-medium: 500;
@@ -128,8 +141,8 @@
   --nv-text-6xl: 60px;
   --nv-text-6xl-lh: 1.08;
   --nv-shadow-none: none;
-  --nv-shadow-float: 0 1px 2px rgb(11 15 23 / 0.06), 0 8px 24px rgb(11 15 23 / 0.08);
-  --nv-shadow-overlay: 0 2px 6px rgb(11 15 23 / 0.08), 0 24px 64px rgb(11 15 23 / 0.16);
+  --nv-shadow-float: 0 1px 2px rgb(46 36 24 / 0.05), 0 8px 24px rgb(46 36 24 / 0.07);
+  --nv-shadow-overlay: 0 2px 6px rgb(46 36 24 / 0.08), 0 24px 64px rgb(46 36 24 / 0.14);
   --nv-duration-fast: 120ms;
   --nv-duration-base: 200ms;
   --nv-duration-slow: 320ms;
@@ -139,17 +152,17 @@
 /* ライト（既定） */
 :root,
 [data-theme='light'] {
-  --nv-color-canvas: #f4f6f9;
+  --nv-color-canvas: #ffffff;
   --nv-color-surface: #ffffff;
-  --nv-color-surface-muted: #eceff4;
-  --nv-color-surface-strong: #dde2ea;
-  --nv-color-surface-inverse: #151a24;
-  --nv-color-fg: #151a24;
-  --nv-color-fg-muted: #4c566a;
-  --nv-color-fg-subtle: #5d677d;
+  --nv-color-surface-muted: #faf8f5;
+  --nv-color-surface-strong: #f4f1ec;
+  --nv-color-surface-inverse: #1f1c18;
+  --nv-color-fg: #1f1c18;
+  --nv-color-fg-muted: #5c5449;
+  --nv-color-fg-subtle: #776e61;
   --nv-color-fg-inverse: #ffffff;
-  --nv-color-border: #dde2ea;
-  --nv-color-border-strong: #5d677d;
+  --nv-color-border: #e9e4dc;
+  --nv-color-border-strong: #776e61;
   --nv-color-primary: #0068c9;
   --nv-color-primary-hover: #0054a6;
   --nv-color-primary-fg: #ffffff;
@@ -172,28 +185,28 @@
   --nv-color-info-fg: #0054a6;
   --nv-glass-bg: rgb(255 255 255 / 0.82);
   --nv-glass-solid: #ffffff;
-  --nv-glass-border: rgb(255 255 255 / 0.65);
-  --nv-glass-hairline: rgb(21 26 36 / 0.08);
+  --nv-glass-border: rgb(255 255 255 / 0.7);
+  --nv-glass-hairline: rgb(46 42 36 / 0.08);
   color-scheme: light;
 }
 
 /* ダーク: data-theme="dark" を指定したとき */
 [data-theme='dark'] {
-  --nv-color-canvas: #0b0f17;
-  --nv-color-surface: #151a24;
-  --nv-color-surface-muted: #232a37;
-  --nv-color-surface-strong: #363f50;
-  --nv-color-surface-inverse: #f4f6f9;
-  --nv-color-fg: #f4f6f9;
-  --nv-color-fg-muted: #c4cbd6;
-  --nv-color-fg-subtle: #98a2b3;
-  --nv-color-fg-inverse: #0b0f17;
-  --nv-color-border: #232a37;
-  --nv-color-border-strong: #98a2b3;
+  --nv-color-canvas: #0a1020;
+  --nv-color-surface: #121a2b;
+  --nv-color-surface-muted: #1c2639;
+  --nv-color-surface-strong: #2e3a52;
+  --nv-color-surface-inverse: #f1f5fb;
+  --nv-color-fg: #f1f5fb;
+  --nv-color-fg-muted: #b6c3d8;
+  --nv-color-fg-subtle: #8a9ab5;
+  --nv-color-fg-inverse: #0a1020;
+  --nv-color-border: #1c2639;
+  --nv-color-border-strong: #8a9ab5;
   --nv-color-primary: #3eaaff;
   --nv-color-primary-hover: #7cc4ff;
-  --nv-color-primary-fg: #0b0f17;
-  --nv-color-primary-subtle: #0c2440;
+  --nv-color-primary-fg: #0a1020;
+  --nv-color-primary-subtle: #0d2547;
   --nv-color-primary-subtle-fg: #b3dcff;
   --nv-color-link: #7cc4ff;
   --nv-color-focus: #7cc4ff;
@@ -208,33 +221,33 @@
   --nv-color-danger-subtle: #3a0d0d;
   --nv-color-danger-fg: #fca5a5;
   --nv-color-info: #3eaaff;
-  --nv-color-info-subtle: #0c2440;
+  --nv-color-info-subtle: #0d2547;
   --nv-color-info-fg: #b3dcff;
-  --nv-glass-bg: rgb(21 26 36 / 0.78);
-  --nv-glass-solid: #151a24;
-  --nv-glass-border: rgb(255 255 255 / 0.10);
-  --nv-glass-hairline: rgb(0 0 0 / 0.4);
+  --nv-glass-bg: rgb(18 26 43 / 0.78);
+  --nv-glass-solid: #121a2b;
+  --nv-glass-border: rgb(182 195 216 / 0.14);
+  --nv-glass-hairline: rgb(0 0 0 / 0.45);
   color-scheme: dark;
 }
 
 /* ダーク: data-theme を指定しておらず、OS がダークのとき */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --nv-color-canvas: #0b0f17;
-    --nv-color-surface: #151a24;
-    --nv-color-surface-muted: #232a37;
-    --nv-color-surface-strong: #363f50;
-    --nv-color-surface-inverse: #f4f6f9;
-    --nv-color-fg: #f4f6f9;
-    --nv-color-fg-muted: #c4cbd6;
-    --nv-color-fg-subtle: #98a2b3;
-    --nv-color-fg-inverse: #0b0f17;
-    --nv-color-border: #232a37;
-    --nv-color-border-strong: #98a2b3;
+    --nv-color-canvas: #0a1020;
+    --nv-color-surface: #121a2b;
+    --nv-color-surface-muted: #1c2639;
+    --nv-color-surface-strong: #2e3a52;
+    --nv-color-surface-inverse: #f1f5fb;
+    --nv-color-fg: #f1f5fb;
+    --nv-color-fg-muted: #b6c3d8;
+    --nv-color-fg-subtle: #8a9ab5;
+    --nv-color-fg-inverse: #0a1020;
+    --nv-color-border: #1c2639;
+    --nv-color-border-strong: #8a9ab5;
     --nv-color-primary: #3eaaff;
     --nv-color-primary-hover: #7cc4ff;
-    --nv-color-primary-fg: #0b0f17;
-    --nv-color-primary-subtle: #0c2440;
+    --nv-color-primary-fg: #0a1020;
+    --nv-color-primary-subtle: #0d2547;
     --nv-color-primary-subtle-fg: #b3dcff;
     --nv-color-link: #7cc4ff;
     --nv-color-focus: #7cc4ff;
@@ -249,12 +262,12 @@
     --nv-color-danger-subtle: #3a0d0d;
     --nv-color-danger-fg: #fca5a5;
     --nv-color-info: #3eaaff;
-    --nv-color-info-subtle: #0c2440;
+    --nv-color-info-subtle: #0d2547;
     --nv-color-info-fg: #b3dcff;
-    --nv-glass-bg: rgb(21 26 36 / 0.78);
-    --nv-glass-solid: #151a24;
-    --nv-glass-border: rgb(255 255 255 / 0.10);
-    --nv-glass-hairline: rgb(0 0 0 / 0.4);
+    --nv-glass-bg: rgb(18 26 43 / 0.78);
+    --nv-glass-solid: #121a2b;
+    --nv-glass-border: rgb(182 195 216 / 0.14);
+    --nv-glass-hairline: rgb(0 0 0 / 0.45);
     color-scheme: dark;
   }
 }
@@ -315,6 +328,14 @@
     clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
+  }
+
+  /* 見出し: 丸ゴシック。本文・ボタン・入力欄には使わない */
+  .nv-heading {
+    font-family: var(--nv-font-display);
+    font-weight: var(--nv-font-weight-bold);
+    letter-spacing: 0.01em;
+    line-height: 1.3;
   }
 
   .nv-gradient-text {
@@ -563,7 +584,7 @@
   select.nv-input {
     appearance: none;
     padding-inline-end: var(--nv-space-10);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235d677d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23776e61' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right var(--nv-space-4) center;
   }
@@ -689,6 +710,7 @@
   }
   .nv-card__title {
     margin: 0;
+    font-family: var(--nv-font-display);
     font-size: var(--nv-text-lg);
     line-height: 1.5;
     font-weight: var(--nv-font-weight-bold);
@@ -873,6 +895,7 @@
   }
   .nv-dialog__title {
     margin: 0 0 var(--nv-space-2);
+    font-family: var(--nv-font-display);
     font-size: var(--nv-text-xl);
     font-weight: var(--nv-font-weight-bold);
   }
@@ -947,24 +970,24 @@ body{overflow-x:clip}
 img,svg{max-width:100%}
 .wrap{max-width:1200px;margin-inline:auto;padding-inline:max(20px,4vw)}
 section.band{padding-block:clamp(48px,7vw,96px)}
-h1,h2,h3{font-family:var(--nv-font-sans);letter-spacing:-0.01em;margin:0}
-h2{font-size:clamp(26px,3.2vw,36px);line-height:1.25;font-weight:800}
+h1,h2,h3{font-family:var(--nv-font-display);letter-spacing:0.01em;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.3;font-weight:700}
 .lead{color:var(--nv-color-fg-muted);max-width:64ch;margin:12px 0 0}
 .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:32px}
 
 /* ヒーロー */
 .hero{position:relative;isolation:isolate;overflow:hidden;padding-top:16px;background:var(--nv-color-canvas)}
 .blobs{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.blobs i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.85}
-.blobs i:nth-child(1){width:52vw;height:52vw;max-width:720px;max-height:720px;right:-8vw;top:-14vw;background:var(--nv-brand-to)}
-.blobs i:nth-child(2){width:40vw;height:40vw;max-width:560px;max-height:560px;right:22vw;top:18vw;background:var(--nv-brand-from)}
-.blobs i:nth-child(3){width:30vw;height:30vw;max-width:420px;max-height:420px;left:-10vw;bottom:-12vw;background:var(--nv-brand-from);opacity:.45}
-[data-theme=dark] .blobs i{opacity:.55}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .blobs i{opacity:.55}}
+.blobs i{position:absolute;border-radius:50%;filter:blur(70px)}
+.blobs i:nth-child(1){width:52vw;height:52vw;max-width:720px;max-height:720px;right:-8vw;top:-14vw;background:var(--nv-brand-to);opacity:.32}
+.blobs i:nth-child(2){width:40vw;height:40vw;max-width:560px;max-height:560px;right:22vw;top:18vw;background:var(--nv-brand-from);opacity:.30}
+.blobs i:nth-child(3){width:30vw;height:30vw;max-width:420px;max-height:420px;left:-10vw;bottom:-12vw;background:#ffd9a8;opacity:.35}
+[data-theme=dark] .blobs i:nth-child(1){opacity:.5}[data-theme=dark] .blobs i:nth-child(2){opacity:.22;background:#3eaaff}[data-theme=dark] .blobs i:nth-child(3){opacity:.25;background:#2e3a52}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .blobs i:nth-child(1){opacity:.5}:root:not([data-theme=light]) .blobs i:nth-child(2){opacity:.22;background:#3eaaff}:root:not([data-theme=light]) .blobs i:nth-child(3){opacity:.25;background:#2e3a52}}
 .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--nv-color-fg);text-decoration:none;border-radius:8px}
 .logo b{width:26px;height:26px;border-radius:9px;background:var(--nv-brand-gradient);display:inline-block}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(40px,7vw,96px) clamp(56px,8vw,112px)}
-.hero h1{font-size:clamp(36px,5.4vw,64px);line-height:1.08;font-weight:800}
+.hero h1{font-size:clamp(36px,5.4vw,62px);line-height:1.15;font-weight:900}
 .hero .lead{font-size:18px;color:var(--nv-color-fg)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .principles{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
@@ -1034,7 +1057,7 @@ footer p{margin:0;font-size:13px;opacity:.85}
   <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <nav class="nv-navbar nv-glass" aria-label="メイン">
-      <a class="logo" href="#top"><b aria-hidden="true"></b>Novalumo</a>
+      <a class="logo" href="#top" style="font-family:var(--nv-font-display)"><b aria-hidden="true"></b>Novalumo</a>
       <ul class="nv-navbar__links">
         <li><a class="nv-navbar__link" href="#colors" aria-current="page">色</a></li>
         <li><a class="nv-navbar__link" href="#components">部品</a></li>
@@ -1103,8 +1126,10 @@ footer p{margin:0;font-size:13px;opacity:.85}
     <div class="scale" id="scale-blue"></div>
     <p class="scale-label">ミント</p>
     <div class="scale" id="scale-mint"></div>
-    <p class="scale-label">グレー</p>
-    <div class="scale" id="scale-gray"></div>
+    <p class="scale-label">サンド（ライトのニュートラル。少し温かい）</p>
+    <div class="scale" id="scale-sand"></div>
+    <p class="scale-label">スレート（ダークのニュートラル。青みでクールに）</p>
+    <div class="scale" id="scale-slate"></div>
 
     <div class="tokens-row">
       <div class="nv-card">
@@ -1121,9 +1146,9 @@ footer p{margin:0;font-size:13px;opacity:.85}
       </div>
       <div class="nv-card type-scale">
         <h3 style="font-size:16px;font-weight:800">文字</h3>
-        <p style="font-size:36px;font-weight:800">見出し Aa</p>
-        <p style="font-size:24px;font-weight:700">小見出し Aa</p>
-        <p style="font-size:16px">本文は 16px・行間 1.75。和文は Noto Sans JP、欧文は Figtree。</p>
+        <p style="font-size:36px;font-weight:900;font-family:var(--nv-font-display)">見出し Aa</p>
+        <p style="font-size:24px;font-weight:700;font-family:var(--nv-font-display)">小見出し Aa</p>
+        <p style="font-size:16px">見出しはロゴに合わせた丸ゴシック（Zen Maru Gothic）。本文は 16px・行間 1.75 で、Noto Sans JP と Figtree。</p>
         <p class="nv-card__meta">補足は 12〜14px まで。これより小さくしない</p>
       </div>
       <div class="nv-card nv-card--muted" style="background:var(--nv-brand-gradient);color:var(--nv-brand-ink)">
@@ -1134,7 +1159,7 @@ footer p{margin:0;font-size:13px;opacity:.85}
   </div>
 </section>
 
-<section class="band" id="components" style="background:var(--nv-color-surface)">
+<section class="band" id="components" style="background:var(--nv-color-surface-muted)">
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -1143,7 +1168,7 @@ footer p{margin:0;font-size:13px;opacity:.85}
       </div>
     </div>
     <div class="gallery">
-      <div class="nv-card nv-card--muted">
+      <div class="nv-card">
         <h3>ボタン</h3>
         <div class="row">
           <button class="nv-button" type="button">保存する</button>
@@ -1165,7 +1190,7 @@ footer p{margin:0;font-size:13px;opacity:.85}
         </div>
       </div>
 
-      <div class="nv-card nv-card--muted">
+      <div class="nv-card">
         <h3>入力欄</h3>
         <div class="nv-field">
           <label class="nv-field__label" for="c-name">会社名<span class="nv-field__required">必須</span></label>
@@ -1185,7 +1210,7 @@ footer p{margin:0;font-size:13px;opacity:.85}
         </div>
       </div>
 
-      <div class="nv-card nv-card--muted">
+      <div class="nv-card">
         <h3>選択</h3>
         <div class="stack">
           <label class="nv-check"><input type="checkbox" checked id="c-news">お知らせをメールで受け取る</label>
@@ -1201,7 +1226,7 @@ footer p{margin:0;font-size:13px;opacity:.85}
         </div>
       </div>
 
-      <div class="nv-card nv-card--muted">
+      <div class="nv-card">
         <h3>状態の表示</h3>
         <div class="row">
           <span class="nv-badge">下書き</span>
@@ -1223,7 +1248,7 @@ footer p{margin:0;font-size:13px;opacity:.85}
         </div>
       </div>
 
-      <div class="nv-card nv-card--muted" style="background:var(--nv-brand-gradient);border:0">
+      <div class="nv-card" style="background:var(--nv-brand-gradient);border:0">
         <h3 style="color:var(--nv-brand-ink)">すりガラス（メニュー・ダイアログ）</h3>
         <div class="nv-menu nv-glass" role="menu" aria-label="アカウント">
           <button class="nv-menu__item" role="menuitem" type="button">プロフィール</button>
@@ -1233,7 +1258,7 @@ footer p{margin:0;font-size:13px;opacity:.85}
         <div><button class="nv-button nv-button--secondary" type="button" id="open-dialog">ダイアログを開く</button></div>
       </div>
 
-      <div class="nv-card nv-card--muted">
+      <div class="nv-card">
         <h3>アバター・リンク</h3>
         <div class="row">
           <span class="nv-avatar" style="--_size:48px">N</span>
@@ -1360,8 +1385,8 @@ footer p{margin:0;font-size:13px;opacity:.85}
       const r = ratio(f, b);
       return `<div class="sw"><div class="chipc" style="background:${b};color:${f}">あ Aa</div><dl><dt>${label}</dt><dd><span class="ok">${r.toFixed(2)}:1</span></dd><dt>文字</dt><dd>${fg}</dd><dt>背景</dt><dd>${bg}</dd></dl></div>`;
     }).join('');
-    for (const name of ['blue','mint','gray']) {
-      const steps = name === 'gray' ? [25,50,100,200,300,400,500,600,700,800,900] : [50,100,200,300,400,500,600,700,800,900,950];
+    for (const name of ['blue','mint','sand','slate']) {
+      const steps = (name === 'sand' || name === 'slate') ? [25,50,100,200,300,400,500,600,700,800,900] : [50,100,200,300,400,500,600,700,800,900,950];
       document.getElementById('scale-' + name).innerHTML = steps.map(s => {
         const c = v(`--nv-${name}-${s}`);
         const ink = ratio(c, '#ffffff') >= ratio(c, '#0b1220') ? '#ffffff' : '#0b1220';

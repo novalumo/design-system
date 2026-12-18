@@ -50,6 +50,14 @@
     border: 0;
   }
 
+  /* 見出し: 丸ゴシック。本文・ボタン・入力欄には使わない */
+  .nv-heading {
+    font-family: var(--nv-font-display);
+    font-weight: var(--nv-font-weight-bold);
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+  }
+
   .nv-gradient-text {
     background: var(--nv-brand-gradient);
     -webkit-background-clip: text;

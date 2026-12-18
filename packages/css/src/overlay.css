@@ -57,6 +57,7 @@
   }
   .nv-dialog__title {
     margin: 0 0 var(--nv-space-2);
+    font-family: var(--nv-font-display);
     font-size: var(--nv-text-xl);
     font-weight: var(--nv-font-weight-bold);
   }

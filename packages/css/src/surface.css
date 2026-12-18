@@ -54,6 +54,7 @@
   }
   .nv-card__title {
     margin: 0;
+    font-family: var(--nv-font-display);
     font-size: var(--nv-text-lg);
     line-height: 1.5;
     font-weight: var(--nv-font-weight-bold);
