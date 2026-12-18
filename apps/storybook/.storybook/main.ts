@@ -7,6 +7,6 @@ export default defineMain({
   staticDirs: ['../public'],
   core: { disableTelemetry: true },
   docs: { defaultName: '説明' },
-  // サイドバーの並び: はじめに → 基本（トークン）→ 部品 → 組み合わせ
-  storySorts: [{ order: ['はじめに', '基本', ['色', '文字', '形と余白'], '部品', '組み合わせ'] }],
+  // サイドバーの並び: はじめに → フレームワークで使う → 基本（トークン）→ 部品 → 組み合わせ
+  storySorts: [{ order: ['はじめに', 'フレームワークで使う', '基本', ['色', '文字', '形と余白'], '部品', '組み合わせ'] }],
 });

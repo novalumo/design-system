@@ -19,6 +19,8 @@ jobs:
   check:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
 
     steps:
       - name: Checkout code
@@ -36,13 +38,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build tokens, CSS and mock
+      - name: Build tokens, CSS, components and mock
         run: pnpm build
 
       - name: Check that the built mock is committed
         run: git diff --exit-code -- docs/mock
 
-      - name: Test (WCAG contrast)
+      - name: Test (contrast, component HTML parity, interactions)
         run: pnpm test
 
       - name: Type check

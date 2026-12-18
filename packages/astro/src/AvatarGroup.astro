@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+type Props = HTMLAttributes<'span'>;
+const { class: className, ...rest } = Astro.props;
+---
+
+<span class={cx('nv-avatars', className)} {...rest}><slot /></span>

@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, stepAttrs, stepState } from '@novalumo/ui-core';
+
+export type StepItem = { title: string; description?: string };
+/** 手順。済んだ手順は墨、いまの手順はグラデーションで塗る。current は 1 から */
+type Props = HTMLAttributes<'ol'> & { items: StepItem[]; current: number };
+const { items, current, class: className, ...rest } = Astro.props;
+---
+
+<ol class={cx('nv-steps', className)} {...rest}>{items.map((item, i) => <li {...stepAttrs(stepState(i, current))}><span><strong>{item.title}</strong>{item.description && <Fragment><br />{item.description}</Fragment>}</span></li>)}</ol>

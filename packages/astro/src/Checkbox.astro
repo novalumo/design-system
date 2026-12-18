@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** チェックボックス */
+type Props = Omit<HTMLAttributes<'input'>, 'type'> & { label: string };
+const { label, class: className, ...rest } = Astro.props;
+---
+
+<label class={cx('nv-check', className)}><input type="checkbox" {...rest} /><span>{label}</span></label>

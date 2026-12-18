@@ -10,13 +10,15 @@
     "storybook": "pnpm --filter '@novalumo/storybook^...' run build && pnpm --filter @novalumo/storybook dev",
     "build:storybook": "pnpm --filter '@novalumo/storybook...' run build",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit && pnpm --filter @novalumo/storybook typecheck",
+    "typecheck": "tsc --noEmit && pnpm -r --filter './packages/**' --filter @novalumo/storybook run typecheck",
     "deploy:storybook": "pnpm --filter @novalumo/storybook deploy"
   },
   "devDependencies": {
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^22.10.0",
+    "jsdom": "^31.2.0",
     "typescript": "^5.9.3",
-    "vitest": "^3.2.4"
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22.6"

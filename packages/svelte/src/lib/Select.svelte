@@ -1,0 +1,14 @@
+<script lang="ts">
+  import type { HTMLSelectAttributes } from 'svelte/elements';
+  import { cx } from '@novalumo/ui-core';
+  import FieldFrame from './FieldFrame.svelte';
+  import { fieldIds, type FieldOwn } from './field.js';
+
+  export type SelectOption = { value: string; label: string; disabled?: boolean };
+  /** 選択欄（ラベル付き）。options か <option> の子要素で選択肢を渡す。bind:value で値を受け渡す */
+  let { label, hint, error, requiredLabel = '必須', fieldClass, id, class: className, required, options, value = $bindable(), children, ...rest }: HTMLSelectAttributes & FieldOwn & { options?: SelectOption[] } = $props();
+  const auto = $props.id();
+  const f = $derived(fieldIds(id ?? `nv-${auto}`, hint, error));
+</script>
+
+<FieldFrame {...f} {label} {required} {requiredLabel} {hint} {error} class={fieldClass}><select id={f.controlId} class={cx('nv-input', className as string)} {required} aria-invalid={error ? true : undefined} aria-describedby={f.describedBy} bind:value {...rest}>{#each options ?? [] as o (o.value)}<option value={o.value} disabled={o.disabled}>{o.label}</option>{/each}{@render children?.()}</select></FieldFrame>

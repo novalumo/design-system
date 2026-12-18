@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/**
+ * ダイアログ。ネイティブの <dialog> を showModal() で開く（フォーカスの閉じ込めと Esc はブラウザが行う）。
+ * id を付け、開くボタンに data-nv-dialog-open="その id" を付ける。中の data-nv-dialog-close で閉じる。
+ * 下に並べるボタンは slot="actions"
+ */
+type Props = Omit<HTMLAttributes<'dialog'>, 'title' | 'open'> & { id: string; title: string; glass?: boolean };
+const { id, title, glass = true, class: className, ...rest } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<dialog id={id} class={cx('nv-dialog', glass && 'nv-glass', className)} aria-labelledby={titleId} {...rest}><h2 class="nv-dialog__title" id={titleId}>{title}</h2><slot />{Astro.slots.has('actions') && <div class="nv-dialog__actions"><slot name="actions" /></div>}</dialog>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element | null;
+    const opener = target?.closest<HTMLElement>('[data-nv-dialog-open]');
+    if (opener) {
+      const d = document.getElementById(opener.dataset.nvDialogOpen ?? '');
+      if (d instanceof HTMLDialogElement && !d.open) d.showModal();
+      return;
+    }
+    target?.closest('[data-nv-dialog-close]')?.closest('dialog')?.close();
+  });
+</script>

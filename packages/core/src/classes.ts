@@ -1,0 +1,31 @@
+/**
+ * 部品のクラス名。各フレームワークの部品はここから組み立てるので、どこで使っても同じ見た目になる。
+ * クラスの意味は @novalumo/ui-css を参照
+ */
+import { cx } from './cx.ts';
+import type { AlertVariant, ArrowVariant, AvatarTone, ButtonVariant, CardTone, ControlSize, DotTone } from './types.ts';
+
+export const buttonClass = (o: { variant?: ButtonVariant; size?: ControlSize; block?: boolean; iconOnly?: boolean } = {}): string =>
+  cx(
+    'nv-button',
+    o.variant && o.variant !== 'primary' && `nv-button--${o.variant}`,
+    o.size && o.size !== 'md' && `nv-button--${o.size}`,
+    o.block && 'nv-button--block',
+    o.iconOnly && 'nv-button--icon',
+  );
+
+export const arrowClass = (variant: ArrowVariant = ''): string => cx('nv-arrow', variant && `nv-arrow--${variant}`);
+
+export const dotClass = (tone: DotTone = ''): string => cx('nv-dot', tone && `nv-dot--${tone}`);
+
+export const countClass = (brand = false): string => cx('nv-count', brand && 'nv-count--brand');
+
+export const avatarClass = (tone: AvatarTone = ''): string => cx('nv-avatar', tone && `nv-avatar--${tone}`);
+
+export const cardClass = (tone: CardTone = ''): string => cx('nv-card', tone && `nv-card--${tone}`);
+
+export const alertClass = (variant: AlertVariant = 'info'): string => cx('nv-alert', variant !== 'info' && `nv-alert--${variant}`);
+
+/** アラートの種類ごとの既定の role。結果は status、失敗は alert（すぐ読み上げる）、注意と案内は note */
+export const alertRole = (variant: AlertVariant = 'info'): 'status' | 'alert' | 'note' =>
+  variant === 'danger' ? 'alert' : variant === 'success' ? 'status' : 'note';

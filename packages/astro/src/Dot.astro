@@ -1,0 +1,9 @@
+---
+import { cx, dotClass, type DotTone } from '@novalumo/ui-core';
+
+/** 点。色は必ず隣の文字と一緒に使う */
+type Props = { tone?: DotTone; class?: string };
+const { tone = '', class: className } = Astro.props;
+---
+
+<span class={cx(dotClass(tone), className)} aria-hidden="true"></span>

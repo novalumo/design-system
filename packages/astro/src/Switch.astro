@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/**
+ * スイッチ（押すとすぐ反映される設定）。名前は aria-label か aria-labelledby で付ける。
+ * 押すと aria-checked が切り替わり、"nv-change" イベント（detail.checked）を出す
+ */
+type Props = Omit<HTMLAttributes<'button'>, 'children'> & { checked?: boolean };
+const { checked = false, class: className, ...rest } = Astro.props;
+---
+
+<button type="button" role="switch" aria-checked={checked ? 'true' : 'false'} class={cx('nv-switch', className)} data-nv-switch {...rest}></button>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const el = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-nv-switch]');
+    if (!el || el.disabled) return;
+    const checked = el.getAttribute('aria-checked') !== 'true';
+    el.setAttribute('aria-checked', String(checked));
+    el.dispatchEvent(new CustomEvent('nv-change', { bubbles: true, detail: { checked } }));
+  });
+</script>

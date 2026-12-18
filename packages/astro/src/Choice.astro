@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+type Props = Omit<HTMLAttributes<'input'>, 'type' | 'title'> & {
+  title: string;
+  description?: string;
+  /** 既定は radio */
+  type?: 'radio' | 'checkbox';
+};
+/** 選択カード: 説明を添えて選ばせるラジオ（またはチェックボックス） */
+const { title, description, type = 'radio', class: className, ...rest } = Astro.props;
+---
+
+<label class={cx('nv-choice', className)}><input class="nv-visually-hidden" type={type} {...rest} /><strong>{title}</strong>{description && <span>{description}</span>}</label>

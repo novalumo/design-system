@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+type Props = HTMLAttributes<'button'>;
+const { class: className, ...rest } = Astro.props;
+---
+
+<button type="button" role="menuitem" class={cx('nv-menu__item', className)} {...rest}><slot /></button>

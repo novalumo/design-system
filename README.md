@@ -17,14 +17,24 @@
 | --- | --- |
 | `@novalumo/design-tokens` | トークンの定義（`src/tokens.ts`）と生成物: CSS 変数 `dist/tokens.css`、Tailwind v4 テーマ `dist/tailwind.css`、`dist/tokens.json` |
 | `@novalumo/ui-css` | フレームワーク非依存の部品 CSS（`nv-` クラス、`@layer nv.*`）。`dist/index.css` はトークン込み |
-| `@novalumo/ui-astro` | Astro コンポーネント（JS なしで出力。novalumo.com・ブログ・form は Astro）（予定） |
-| `@novalumo/ui-react` / `ui-vue` / `ui-svelte` | 同じクラスを出力する薄い部品（予定） |
+| `@novalumo/ui-core` | 部品のクラス名・アイコンの線・ページ送りやタブのキー操作などの小さな計算。各フレームワークの部品が共通で使う |
+| `@novalumo/ui-astro` | Astro の部品（`.astro` のまま配る。JS はスイッチ・タブ・ダイアログの小さな `<script>` だけ） |
+| `@novalumo/ui-react` | React 19 の部品 |
+| `@novalumo/ui-vue` | Vue 3.5 の部品（`v-model` 対応） |
+| `@novalumo/ui-svelte` | Svelte 5 の部品（runes。`bind:` 対応） |
 
-Astro・Vue・React・Svelte の部品は見た目を持たず、`@novalumo/ui-css` のクラスと ARIA 属性を付けるだけにする。見た目は CSS 1 か所で決まるので、どのフレームワークでも同じになる。
+Astro・Vue・React・Svelte の部品は見た目を持たず、`@novalumo/ui-css` のクラスと ARIA 属性を付けるだけにする。見た目は CSS 1 か所で決まるので、どのフレームワークでも同じになる。クラス名の組み立ては `@novalumo/ui-core` にまとめてあり、`test/parity/cases.ts` の見本（22 件）と同じ HTML が 4 つのフレームワークすべてから出ることをテストで確かめている。
 
-## 使い方（予定）
+部品は 39 個: `Button` `Arrow` `Icon` / `Tag` `Dot` `Count` `Avatar` `AvatarGroup` `Ring` `Stat` / `Card` `CardTitle` `CardText` `CardMedia` `Meta` `Notice` `Alert` / `Input` `Textarea` `Select` `Checkbox` `Radio` `Choice` `Switch` / `Navbar` `NavbarLinks` `NavbarLink` `Tabs` `Breadcrumb` `Pagination` `Steps` `List` `ListItem` `Accordion` / `Menu` `MenuItem` `MenuSeparator` `Dialog` `Toast`。
+
+## 使い方
+
+CSS はどの使い方でも 1 回だけ読み込む。
 
 ```css
+/* CSS だけ（トークン込み） */
+@import '@novalumo/ui-css';
+
 /* Tailwind v4 のサイト */
 @import 'tailwindcss';
 @import '@novalumo/design-tokens/tailwind.css'; /* bg-surface・text-fg・rounded-lg など */
@@ -32,21 +42,80 @@ Astro・Vue・React・Svelte の部品は見た目を持たず、`@novalumo/ui-c
 ```
 
 ```html
-<!-- CSS だけで使う -->
-<link rel="stylesheet" href="@novalumo/ui-css/dist/index.css">
+<!-- HTML だけ -->
 <body class="nv-root">
-  <button class="nv-button nv-button--brand">無料で相談する</button>
+  <button class="nv-button" type="button">相談する</button>
 </body>
 ```
 
-ライト / ダークは OS の設定に従い、`<html data-theme="light|dark">` で上書きできる（account-frontend と同じ方式）。
+```astro
+---
+// Astro
+import { Button, Card, CardTitle, CardText, Switch } from '@novalumo/ui-astro';
+---
+<Card tone="mint" arrow>
+  <CardTitle href="/services">サービス</CardTitle>
+  <CardText>Web とアプリの開発</CardText>
+</Card>
+<Button href="/contact" arrow>相談する</Button>
+<Switch aria-label="通知" checked />
+```
+
+```tsx
+// React
+import { Button, Input, Switch } from '@novalumo/ui-react';
+
+<Input label="メールアドレス" type="email" required hint="仕事用のアドレス" />
+<Switch aria-label="通知" checked={on} onCheckedChange={setOn} />
+<Button type="submit" arrow>送信</Button>
+```
+
+```vue
+<!-- Vue -->
+<script setup lang="ts">
+import { ref } from 'vue';
+import { Button, Input, Switch } from '@novalumo/ui-vue';
+const email = ref('');
+const on = ref(true);
+</script>
+<template>
+  <Input v-model="email" label="メールアドレス" type="email" required />
+  <Switch v-model="on" aria-label="通知" />
+  <Button type="submit" arrow>送信</Button>
+</template>
+```
+
+```svelte
+<!-- Svelte -->
+<script lang="ts">
+  import { Button, Input, Switch } from '@novalumo/ui-svelte';
+  let email = $state('');
+  let on = $state(true);
+</script>
+<Input bind:value={email} label="メールアドレス" type="email" required />
+<Switch bind:checked={on} aria-label="通知" />
+<Button type="submit" arrow>送信</Button>
+```
+
+状態を持つ部品の受け渡しはフレームワークの流儀に合わせる。
+
+| 部品 | React | Vue | Svelte | Astro |
+| --- | --- | --- | --- | --- |
+| `Switch` | `checked` / `onCheckedChange`（`defaultChecked` も可） | `v-model` | `bind:checked` | 押すと `aria-checked` が切り替わり、`nv-change` イベント（`detail.checked`） |
+| `Tabs` | `value` / `onValueChange`（`defaultValue` も可） | `v-model` | `bind:value` | 選ぶと `aria-controls` のパネルの `hidden` を切り替え、`nv-change`（`detail.value`） |
+| `Dialog` | `open` / `onClose` | `v-model:open` | `bind:open` | 開くボタンに `data-nv-dialog-open="ダイアログの id"`、閉じるボタンに `data-nv-dialog-close` |
+| 入力欄 | 通常の `value` / `onChange` | `v-model` | `bind:value`（`Checkbox` は `bind:checked`、`Radio` は `bind:group`） | 通常の属性 |
+
+入力欄（`Input` `Textarea` `Select`）は `label` を必ず取り、`hint` と `error` を渡すと `aria-describedby` と `aria-invalid` を付ける。`Switch` と `Tabs` は名前（`aria-label` か `label`）が必須。
+
+配布方法（GitHub Packages など）は未定。いまは pnpm workspace の中でだけ使える。
 
 ## 開発
 
 ```sh
 pnpm install
 pnpm build            # トークン → CSS → docs/mock/index.html
-pnpm test             # コントラストの検証
+pnpm test             # コントラストの検証・部品の HTML の一致・操作のテスト
 pnpm typecheck        # 型の検査（Storybook のストーリーも含む）
 pnpm storybook        # Storybook を http://localhost:6006 で開く
 pnpm build:storybook  # 静的な Storybook を apps/storybook/storybook-static に出力
@@ -60,7 +129,7 @@ pnpm build:storybook  # 静的な Storybook を apps/storybook/storybook-static 
 - **部品**: 部品ごとの見本。Controls で文言や種類を変えられる
 - **組み合わせ**: 部品を画面に組んだ例
 
-ツールバーでライト / ダークを切り替えられる。Accessibility パネルには axe の検査結果が出る（WCAG 2.2 AA の規則。違反はエラー扱い）。Vue・React・Svelte・Astro の部品ができたら、同じ見本をそれぞれの部品で書いたストーリーを足す。
+ツールバーでライト / ダークを切り替えられる。Accessibility パネルには axe の検査結果が出る（WCAG 2.2 AA の規則。違反はエラー扱い）。Storybook の見本は HTML で書いてあり、各フレームワークの部品は同じ HTML を出す（`test/parity`）ので、見本の見た目がそのまま部品の見た目になる。「フレームワークで使う」のページに各フレームワークでの書き方がある。
 
 ### 公開
 

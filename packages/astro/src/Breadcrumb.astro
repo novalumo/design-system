@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+export type BreadcrumbItem = { label: string; href?: string };
+/** パンくず。最後の項目がいまのページ */
+type Props = HTMLAttributes<'nav'> & { items: BreadcrumbItem[]; label?: string };
+const { items, label = 'パンくず', ...rest } = Astro.props;
+---
+
+<nav aria-label={label} {...rest}><ol class="nv-breadcrumb">{items.map((item, i) => <li aria-current={i === items.length - 1 ? 'page' : undefined}>{item.href && i !== items.length - 1 ? <a class="nv-link" href={item.href}>{item.label}</a> : item.label}</li>)}</ol></nav>

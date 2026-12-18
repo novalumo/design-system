@@ -1,0 +1,8 @@
+---
+import { cx } from '@novalumo/ui-core';
+
+type Props = { class?: string };
+const { class: className } = Astro.props;
+---
+
+<div role="separator" class={cx('nv-menu__sep', className)}></div>

@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** 大きな数字と単位、下にラベル */
+type Props = HTMLAttributes<'div'> & { value: string | number; unit?: string; label: string };
+const { value, unit, label, class: className, ...rest } = Astro.props;
+---
+
+<div class={cx('nv-stat', className)} {...rest}><span class="nv-stat__value">{value}{unit != null && <small>{unit}</small>}</span><span class="nv-stat__label">{label}</span></div>

@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** メニュー（浮く面） */
+type Props = HTMLAttributes<'div'> & { label: string; glass?: boolean };
+const { label, glass = true, class: className, ...rest } = Astro.props;
+---
+
+<div role="menu" aria-label={label} class={cx('nv-menu', glass && 'nv-glass', className)} {...rest}><slot /></div>

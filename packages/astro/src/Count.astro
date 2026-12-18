@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { countClass, cx } from '@novalumo/ui-core';
+
+/** 件数や NEW の小さな塗り。分類には使わない */
+type Props = HTMLAttributes<'span'> & { brand?: boolean };
+const { brand = false, class: className, ...rest } = Astro.props;
+---
+
+<span class={cx(countClass(brand), className)} {...rest}><slot /></span>

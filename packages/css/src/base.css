@@ -21,6 +21,13 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* 部品はどれも border-box で寸法を決める（利用側にリセットがなくても幅がはみ出さない）。:where で詳細度は 0 */
+  :where([class^='nv-'], [class*=' nv-']),
+  :where([class^='nv-'], [class*=' nv-'])::before,
+  :where([class^='nv-'], [class*=' nv-'])::after {
+    box-sizing: border-box;
+  }
+
   /*
    * フォーカス表示（WCAG 2.4.7 / 2.4.13 の目安）。2px の線 + 2px の隙間。
    * outline を使うので Windows の強制カラーモードでも消えない
