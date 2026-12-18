@@ -1,0 +1,276 @@
+/*
+ * 面。カードは枠を持たない色面（mint / sky / peach）か白い面で、影は付けない。
+ * 分類は「点 + ことば」のタグ 1 種類だけで示す（塗りのピルと箱を重ねない）
+ */
+@layer nv.components {
+  .nv-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--nv-space-3);
+    padding: var(--nv-space-6);
+    border-radius: var(--nv-radius-xl);
+    background: var(--nv-color-surface);
+    color: var(--nv-color-fg);
+  }
+  .nv-card--mint { background: var(--nv-color-tint-mint); }
+  .nv-card--sky { background: var(--nv-color-tint-sky); }
+  .nv-card--peach { background: var(--nv-color-tint-peach); }
+  .nv-card--muted { background: var(--nv-color-surface-muted); }
+  .nv-card--outline { box-shadow: inset 0 0 0 1px var(--nv-color-border); }
+  .nv-card--ink {
+    background: var(--nv-color-surface-inverse);
+    color: var(--nv-color-fg-inverse);
+  }
+
+  /* カード全体をリンクにする: 見出しの <a class="nv-card__link"> が面全体を覆う。右下の矢印が動く */
+  .nv-card__link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .nv-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .nv-card__link:focus-visible {
+    outline: none;
+  }
+  .nv-card:has(.nv-card__link:focus-visible) {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+  .nv-card > .nv-arrow {
+    margin-top: auto;
+    align-self: flex-end;
+    transition: translate var(--nv-duration-base) var(--nv-ease);
+  }
+  .nv-card:has(.nv-card__link:hover) > .nv-arrow {
+    translate: 4px 0;
+  }
+  .nv-card__media {
+    margin: calc(var(--nv-space-6) * -1 + 8px) calc(var(--nv-space-6) * -1 + 8px) var(--nv-space-1);
+    border-radius: var(--nv-radius-lg);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: var(--nv-color-surface-muted);
+  }
+  .nv-card__title {
+    margin: 0;
+    font-size: var(--nv-text-lg);
+    line-height: 1.5;
+    font-weight: var(--nv-font-weight-bold);
+  }
+  .nv-card__text {
+    margin: 0;
+    font-size: var(--nv-text-sm);
+    line-height: var(--nv-text-sm-lh);
+    color: var(--nv-color-fg-muted);
+  }
+  .nv-card--ink .nv-card__text {
+    color: inherit;
+    opacity: 0.85;
+  }
+  .nv-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nv-space-1) var(--nv-space-3);
+    font-size: var(--nv-text-xs);
+    line-height: 1.6;
+    color: var(--nv-color-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* タグ: 点 + ことば。地は付けない（色面の上でも白い面の上でも同じ見え方になる） */
+  .nv-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nv-space-1_5);
+    font-size: var(--nv-text-xs);
+    font-weight: var(--nv-font-weight-bold);
+    line-height: 1.6;
+    color: var(--nv-color-fg);
+    white-space: nowrap;
+  }
+  /* 点は文字の見た目の中心に合わせる */
+  .nv-tag > .nv-dot {
+    translate: 0 calc(var(--nv-text-shift, 0.08em) * -1);
+  }
+  /* 数や短い状態を示す小さな塗り（「3」「NEW」など）。分類には使わない */
+  .nv-count {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-width: 22px;
+    height: 22px;
+    padding: calc(var(--nv-text-shift, 0.08em) * 2) 7px 0;
+    border-radius: var(--nv-radius-full);
+    background: var(--nv-color-surface-inverse);
+    color: var(--nv-color-fg-inverse);
+    font-size: 12px;
+    font-weight: var(--nv-font-weight-bold);
+    line-height: 1;
+  }
+  .nv-count--brand {
+    background: var(--nv-brand-gradient);
+    color: var(--nv-brand-ink);
+  }
+
+  /*
+   * お知らせの帯: 1 行で「点・ことば・リンク」。ページ上部の告知に使う。箱やタグを重ねない
+   * <a class="nv-notice"><span class="nv-dot"></span><span>…</span><span class="nv-notice__more">詳しく</span></a>
+   */
+  .nv-notice {
+    display: flex;
+    align-items: center;
+    gap: var(--nv-space-3);
+    min-height: 44px;
+    padding: calc(var(--nv-space-2) + var(--nv-text-shift, 0.08em) * 2) var(--nv-space-5) var(--nv-space-2);
+    border-radius: var(--nv-radius-full);
+    background: var(--nv-color-tint-peach);
+    color: var(--nv-color-fg);
+    font-size: var(--nv-text-sm);
+    line-height: 1.5;
+    text-decoration: none;
+  }
+  .nv-notice > :nth-child(2) {
+    flex: 1;
+  }
+  .nv-notice > .nv-dot {
+    margin-block-start: calc(var(--nv-text-shift, 0.08em) * -2);
+  }
+  .nv-notice__more {
+    flex: none;
+    font-weight: var(--nv-font-weight-bold);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .nv-notice:hover .nv-notice__more {
+    text-decoration-thickness: 2px;
+  }
+  .nv-notice:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+
+  /* アラート: 操作の結果や注意。丸いアイコン + 見出し + 本文。種類は色だけでなくアイコンと見出しでも伝える */
+  .nv-alert {
+    --_bg: var(--nv-color-info-subtle);
+    --_fg: var(--nv-color-info-fg);
+    --_accent: var(--nv-color-info);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 var(--nv-space-3);
+    align-items: start;
+    padding: var(--nv-space-4) var(--nv-space-5) var(--nv-space-4) var(--nv-space-4);
+    border-radius: var(--nv-radius-lg);
+    background: var(--_bg);
+    color: var(--_fg);
+    font-size: var(--nv-text-sm);
+    line-height: var(--nv-text-sm-lh);
+  }
+  .nv-alert > svg {
+    grid-row: span 2;
+    box-sizing: border-box;
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+    border-radius: 50%;
+    background: var(--_accent);
+    color: var(--nv-color-fg-inverse);
+  }
+  .nv-alert__title {
+    margin: 0;
+    padding-top: 5px;
+    font-weight: var(--nv-font-weight-bold);
+  }
+  .nv-alert--success { --_bg: var(--nv-color-success-subtle); --_fg: var(--nv-color-success-fg); --_accent: var(--nv-color-success); }
+  .nv-alert--warning { --_bg: var(--nv-color-warning-subtle); --_fg: var(--nv-color-warning-fg); --_accent: var(--nv-color-warning); }
+  .nv-alert--danger { --_bg: var(--nv-color-danger-subtle); --_fg: var(--nv-color-danger-fg); --_accent: var(--nv-color-danger); }
+  @media (forced-colors: active) {
+    .nv-alert, .nv-notice, .nv-card { border: 1px solid CanvasText; }
+  }
+
+  .nv-avatar {
+    --_size: 40px;
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--_size);
+    height: var(--_size);
+    padding-top: calc(var(--nv-text-shift, 0.08em) * 2);
+    line-height: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--nv-brand-gradient);
+    color: var(--nv-brand-ink);
+    font-weight: var(--nv-font-weight-extrabold);
+    font-size: calc(var(--_size) * 0.4);
+  }
+  .nv-avatar--ink { background: var(--nv-color-surface-inverse); color: var(--nv-color-fg-inverse); }
+  .nv-avatar--peach { background: var(--nv-color-tint-peach); color: var(--nv-color-fg); }
+  .nv-avatar:has(> img) {
+    padding-top: 0;
+  }
+  .nv-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* 重ねて並べる */
+  .nv-avatars {
+    display: inline-flex;
+  }
+  .nv-avatars > .nv-avatar + .nv-avatar {
+    margin-inline-start: calc(var(--_size) * -0.28);
+    box-shadow: 0 0 0 3px var(--_ring, var(--nv-color-surface));
+  }
+
+  /* 数字: 大きな数字と単位、下にラベル */
+  .nv-stat {
+    display: grid;
+    gap: var(--nv-space-1);
+  }
+  .nv-stat__value {
+    font-size: var(--nv-text-5xl);
+    line-height: 1;
+    font-weight: var(--nv-font-weight-extrabold);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .nv-stat__value small {
+    margin-inline-start: 0.2em;
+    font-size: 0.4em;
+    font-weight: var(--nv-font-weight-bold);
+    letter-spacing: 0;
+  }
+  .nv-stat__label {
+    font-size: var(--nv-text-sm);
+    line-height: 1.5;
+    color: var(--nv-color-fg-muted);
+  }
+
+  /* 進み具合の輪: style="--value: 72" を渡す。数値は中の文字でも示す */
+  .nv-ring {
+    --value: 0;
+    --_size: 72px;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--_size);
+    height: var(--_size);
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, var(--_hole, var(--nv-color-surface)) 78%, transparent 80%),
+      conic-gradient(var(--nv-color-surface-inverse) calc(var(--value) * 1%), color-mix(in srgb, var(--nv-color-fg) 14%, transparent) 0);
+    box-sizing: border-box;
+    padding-top: calc(var(--nv-text-shift, 0.08em) * 2);
+    font-size: var(--nv-text-sm);
+    line-height: 1;
+    font-weight: var(--nv-font-weight-extrabold);
+    font-variant-numeric: tabular-nums;
+  }
+}

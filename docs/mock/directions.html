@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novalumo デザインの方向性</title>
+<meta name="claude:search" content="Novalumo のデザインシステムの方向性を 4 案並べて比べるページ。モノライン、ルーモ（光）、まるとドット、しずかな紙面の各案について、同じナビ・見出し・ボタン・カード・入力欄を当てはめた画面見本を、ライトとダークで切り替えて見られる。デザイン案の比較、ムードボード、スタイルタイルにあたる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--pg:light-dark(#ffffff,#0a1020);--pi:light-dark(#17191d,#eef3fb);--pm:light-dark(#575c66,#aab6cb);--pl:light-dark(#e3e5e9,#222d44);
+  --ga:light-dark(#5fe8b9,#29d3c0);--gb:light-dark(#38b6f8,#3d84ff);--g:linear-gradient(120deg,var(--ga),var(--gb));--gi:#0b1220}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--pg);color:var(--pi);font:16px/1.75 'Figtree','Noto Sans JP',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button,input{font:inherit}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(16px,4vw)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:20px}
+.top svg{height:22px;aspect-ratio:918/162;fill:currentColor}
+.sw{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:light-dark(#f1f2f4,#161f33)}
+.sw button{min-height:36px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--pm);font-weight:700;font-size:14px;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--pg);color:var(--pi);box-shadow:0 0 0 1px var(--pl)}
+:focus-visible{outline:2px solid light-dark(#0068c9,#7cc4ff);outline-offset:2px}
+.intro{padding-block:clamp(20px,4vw,48px) 8px}
+.intro h1{font-size:clamp(30px,4.4vw,48px);line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.intro p{color:var(--pm);max-width:66ch;margin-top:14px}
+.jump{display:flex;gap:8px;overflow-x:auto;padding-block:20px 4px}
+.jump a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--pl);color:var(--pi);text-decoration:none;font-size:14px;font-weight:700}
+.dir{padding-block:clamp(32px,5vw,64px)}
+.dh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 32px;align-items:end;margin-bottom:20px}
+.dh h2{font-size:clamp(24px,3vw,34px);line-height:1.25;font-weight:800}
+.dh p{color:var(--pm);font-size:15px}
+.dh ul{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 0;padding:0;list-style:none;font-size:14px;color:var(--pm)}
+.dh li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g);margin-right:8px;vertical-align:middle}
+@media(max-width:760px){.dh{grid-template-columns:minmax(0,1fr)}}
+
+/* 画面見本（共通の骨格。見た目は案ごとに下で決める） */
+.frame{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;border:1px solid var(--pl);background:var(--bg);color:var(--ink);padding:clamp(16px,2.6vw,32px)}
+.n{display:flex;align-items:center;gap:20px}
+.n svg{height:20px;aspect-ratio:918/162;fill:currentColor;flex:none}
+.n ul{display:flex;gap:20px;margin:0 0 0 auto;padding:0;list-style:none;font-size:14px;font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr);gap:24px;align-items:center;padding-block:clamp(24px,4vw,48px)}
+.hero h3{font-size:clamp(28px,4vw,46px);line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.hero p{margin-top:14px;color:var(--mut);max-width:34ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.b.s{min-height:36px;padding:0 14px;font-size:13px}
+.art{aspect-ratio:5/4;position:relative}
+.art svg{width:100%;height:100%;display:block;overflow:visible}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.c{display:grid;gap:12px;align-content:start;padding:22px}
+.c h4{margin:0;font-size:17px;line-height:1.5;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.tag{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700}
+.f{display:grid;gap:6px;font-size:14px;font-weight:700}
+.f input{width:100%;min-height:46px;padding:0 14px;font-size:16px;font-weight:400;color:var(--ink);background:transparent}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.tg{position:relative;flex:none;width:46px;height:28px;border-radius:999px;padding:0;cursor:pointer}
+.tg::after{content:"";position:absolute;top:50%;left:4px;width:18px;height:18px;border-radius:50%;translate:0 -50%;transition:translate .2s}
+.tg[aria-checked=true]::after{translate:18px -50%}
+.note{font-size:14px;line-height:1.65;padding:14px 16px}
+.note b{display:block}
+.more{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.art{max-width:360px}.cards{grid-template-columns:minmax(0,1fr)}.n ul{display:none}.n .b{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── 1. モノライン: ロゴと同じ「均一な太さの線・丸い端・正円」で UI を描く ── */
+.d1{--bg:light-dark(#ffffff,#0a1020);--ink:light-dark(#17191d,#dcebff);--mut:light-dark(#575c66,#a3b4cf);--ln:2px solid var(--ink)}
+.d1 .b1{background:var(--ink);color:var(--bg)}
+.d1 .b2{border:var(--ln);background:transparent;color:var(--ink)}
+.d1 .c{border:var(--ln);border-radius:26px}
+.d1 .tag{border:1.5px solid var(--ink)}
+.d1 .tag.on{background:var(--g);border-color:transparent;color:var(--gi)}
+.d1 .f input{border:var(--ln);border-radius:16px}
+.d1 .tg{border:var(--ln);background:transparent}
+.d1 .tg::after{background:var(--ink)}
+.d1 .tg[aria-checked=true]{background:var(--g);border-color:var(--ink)}
+.d1 .tg[aria-checked=true]::after{background:var(--gi)}
+.d1 .note{border:var(--ln);border-radius:16px;border-style:dashed}
+.d1 .more::after{content:"";width:28px;height:28px;border-radius:50%;border:var(--ln);background:no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808a9a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
+.d1 .art *{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.d1 .art .fl{fill:url(#gr);stroke:var(--ink)}
+
+/* ── 2. ルーモ: 社名の lumo（光）。面の奥からにじむ光と、光るふち ── */
+.d2{--bg:light-dark(#ffffff,#070c1a);--ink:light-dark(#17191d,#eef3fb);--mut:light-dark(#575c66,#a9b6cc);--sf:light-dark(rgb(255 255 255/.82),rgb(16 24 42/.78))}
+.d2 .frame::before,.d2 .frame::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(64px)}
+.d2 .frame::before{width:52%;aspect-ratio:1;right:-6%;top:-18%;background:light-dark(rgb(56 182 248/.36),rgb(61 132 255/.5))}
+.d2 .frame::after{width:40%;aspect-ratio:1;right:24%;top:22%;background:light-dark(rgb(95 232 185/.32),rgb(41 211 192/.24))}
+.d2 .b1{background:light-dark(#17191d,#eef3fb);color:light-dark(#fff,#0a1020);box-shadow:0 10px 24px -8px var(--gb),0 4px 14px -6px var(--ga)}
+.d2 .b2{background:var(--sf);color:var(--ink);box-shadow:inset 0 0 0 1px light-dark(rgb(23 25 29/.18),rgb(255 255 255/.22));backdrop-filter:blur(12px)}
+.d2 .c{border-radius:24px;border:1.5px solid transparent;background:linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(140deg,var(--ga),light-dark(rgb(255 255 255/.9),rgb(255 255 255/.08)) 38%,light-dark(rgb(255 255 255/.9),rgb(255 255 255/.08)) 62%,var(--gb)) border-box;backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 12px 32px -18px light-dark(rgb(20 60 110/.35),rgb(0 0 0/.6))}
+.d2 .tag{background:light-dark(#eef7ff,#12284a);color:light-dark(#0054a6,#b3dcff)}
+.d2 .tag.on{background:var(--g);color:var(--gi)}
+.d2 .f input{border:1px solid light-dark(#737a86,#7f8fab);border-radius:14px;background:light-dark(#fff,rgb(7 12 26/.6))}
+.d2 .f input:focus-visible{outline:0;border-color:var(--gb);box-shadow:0 0 0 3px light-dark(rgb(56 182 248/.35),rgb(61 132 255/.45)),0 0 24px -4px var(--ga)}
+.d2 .tg{border:1px solid light-dark(#737a86,#7f8fab);background:light-dark(#eceef1,#1a2540)}
+.d2 .tg::after{background:light-dark(#fff,#dfe8f7);box-shadow:0 1px 3px rgb(0 0 0/.3)}
+.d2 .tg[aria-checked=true]{background:var(--g);border-color:transparent;box-shadow:0 0 18px -2px var(--gb)}
+.d2 .tg[aria-checked=true]::after{background:#fff}
+.d2 .note{border-radius:14px;background:light-dark(#eef7ff,#0f2444);color:light-dark(#004385,#cfe6ff)}
+.d2 .more::after{content:"→"}
+.d2 .art .orb{fill:url(#gr)}
+.d2 .art .halo{fill:url(#gl)}
+.d2 .art .ring{fill:none;stroke:light-dark(rgb(23 25 29/.16),rgb(255 255 255/.2));stroke-width:1.5}
+.d2 .art .spark{fill:light-dark(#fff,#eaf4ff)}
+
+/* ── 3. まるとドット: ロゴの「o」。正円と色面でレイアウトする ── */
+.d3{--bg:light-dark(#fffdf9,#0a1020);--ink:light-dark(#17191d,#eef3fb);--mut:light-dark(#575c66,#b1bdd2);
+  --t1:light-dark(#d8f6e9,#0e3a3a);--t2:light-dark(#dcedfe,#11305c);--t3:light-dark(#ffe9d6,#262c52)}
+.d3 .b{padding-right:8px}
+.d3 .b::after{content:"";width:30px;height:30px;border-radius:50%;background:no-repeat center/14px}
+.d3 .b.s::after{width:24px;height:24px;background-size:12px}
+.d3 .b1{background:var(--ink);color:var(--bg)}
+.d3 .b1::after{background-color:var(--ga);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1220' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
+.d3 .b2{background:var(--t2);color:var(--ink)}
+.d3 .b2::after{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8496' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
+.d3 .c{border-radius:32px}
+.d3 .c:nth-child(1){background:var(--t1)}.d3 .c:nth-child(2){background:var(--t2)}.d3 .c:nth-child(3){background:var(--t3)}
+.d3 .tag{background:var(--bg);color:var(--ink);padding-left:8px}
+.d3 .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gb);margin-right:6px}
+.d3 .tag.on::before{background:var(--ga)}
+.d3 .f input{border:1.5px solid light-dark(#6d7480,#8fa0bd);border-radius:999px;background:var(--bg);padding-inline:20px}
+.d3 .tg{border:1.5px solid light-dark(#6d7480,#8fa0bd);background:var(--bg)}
+.d3 .tg::after{background:light-dark(#6d7480,#8fa0bd)}
+.d3 .tg[aria-checked=true]{background:var(--ink);border-color:var(--ink)}
+.d3 .tg[aria-checked=true]::after{background:var(--ga)}
+.d3 .note{border-radius:22px;background:var(--bg)}
+.d3 .more::after{content:"";width:28px;height:28px;border-radius:50%;background:var(--ink) no-repeat center/13px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338b6f8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
+.d3 .art .a{fill:url(#gr)}.d3 .art .bb{fill:var(--ink)}.d3 .art .cc{fill:var(--t3)}.d3 .art .dd{fill:none;stroke:var(--ink);stroke-width:3}
+.d3 .art .dot{fill:var(--ink);opacity:.5}
+
+/* ── 4. しずかな紙面: 余白と細い線。グラデーションは 1 本の「光の線」だけ ── */
+.d4{--bg:light-dark(#ffffff,#0b111e);--ink:light-dark(#17191d,#e9eef7);--mut:light-dark(#575c66,#a6b2c8);--hl:light-dark(#d9dce1,#27324a)}
+.d4 .n{padding-bottom:16px;border-bottom:1px solid var(--hl)}
+.d4 .hero h3{font-weight:700;letter-spacing:0}
+.d4 .hero h3::before,.d4 .c::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--g);margin-bottom:18px;box-shadow:0 0 14px light-dark(transparent,var(--gb))}
+.d4 .b1{background:var(--ink);color:var(--bg)}
+.d4 .b2{background:transparent;color:var(--ink);padding-inline:6px;border-radius:6px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+.d4 .cards{gap:32px}
+.d4 .c{padding:20px 0 0;border-top:1px solid var(--hl)}
+.d4 .c::before{width:28px;height:3px;margin:-22px 0 14px}
+.d4 .tag{padding:0;font-weight:700;color:light-dark(#0054a6,#9fd0ff)}
+.d4 .tag.on{color:light-dark(#067a4d,#52eeab)}
+.d4 .f input{border:0;border-bottom:1.5px solid light-dark(#6d7480,#8494b0);border-radius:0;padding-inline:2px}
+.d4 .f input:focus-visible{outline:0;border-image:var(--g) 1;border-bottom-width:3px}
+.d4 .tg{border:1.5px solid light-dark(#6d7480,#8494b0);background:transparent}
+.d4 .tg::after{background:light-dark(#6d7480,#8494b0)}
+.d4 .tg[aria-checked=true]{background:var(--ink);border-color:var(--ink)}
+.d4 .tg[aria-checked=true]::after{background:var(--bg)}
+.d4 .note{padding:0 0 0 14px;border-left:3px solid;border-image:var(--g) 1}
+.d4 .more{text-decoration:underline;text-underline-offset:6px}
+.d4 .more::after{content:"→"}
+.d4 .art .big{fill:var(--ink)}
+.d4 .art .line{fill:url(#gr)}
+.d4 .art .hair{stroke:var(--hl);stroke-width:1}
+
+.cmp{padding-block:clamp(32px,5vw,64px);background:light-dark(#f6f7f8,#0e1628)}
+.cmp h2{font-size:clamp(24px,3vw,34px);font-weight:800;margin-bottom:20px}
+.bars{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.bars h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr);align-items:center;gap:10px;font-size:13px;color:var(--pm);margin-top:6px}
+.bar i{height:8px;border-radius:8px;background:var(--pl);display:block;overflow:hidden}
+.bar i b{display:block;height:100%;border-radius:8px;background:var(--g)}
+.sample{font-size:13px;color:var(--pm);padding-block:20px 40px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 918 162"><path d="M8.5,153.3c-1.9-1.9-2.9-4.6-2.8-7.3V14.7C5.5,12,6.5,9.3,8.5,7.4c3-3,7.6-3.7,11.3-1.8c1.3,0.6,2.5,1.5,3.5,2.6l84.6,112.5 V14.7c-0.1-2.7,1-5.4,2.9-7.3c1.9-1.9,4.5-2.9,7.2-2.8c2.6-0.1,5.2,1,7,2.8c1.9,1.9,2.9,4.6,2.8,7.3V146c0.1,2.7-0.9,5.3-2.8,7.3 c-1.9,1.9-4.4,2.9-7.1,2.8c-1.5,0-3-0.3-4.4-0.9c-1.4-0.5-2.6-1.4-3.4-2.6L25.6,40.1V146c0.1,2.7-1,5.3-2.8,7.2 c-1.9,2-4.6,3-7.3,2.9C12.9,156.2,10.3,155.2,8.5,153.3z"/><path d="M169.6,150c-8-4.5-14.6-11.1-19-19.1c-4.6-8.5-7-18.1-6.8-27.7c0-10.5,2.3-19.8,6.8-27.9c4.4-8,11-14.7,19-19.1 c8.5-4.7,18.1-7.1,27.8-6.9c9.6-0.2,19.1,2.2,27.4,6.9c8,4.5,14.6,11.1,19,19.1c4.6,8.2,6.9,17.5,6.9,27.9 c0.2,9.7-2.2,19.2-6.8,27.7c-4.4,8-10.9,14.6-18.9,19.1c-8.4,4.7-18,7.1-27.6,6.9C187.7,157.1,178.1,154.7,169.6,150z M215.1,134.8 c5.2-3.1,9.4-7.5,12.2-12.9c3-5.8,4.5-12.2,4.4-18.7c0.1-6.5-1.4-13-4.4-18.8c-2.8-5.4-7-9.9-12.2-13c-11-6.2-24.5-6.2-35.5,0 c-5.2,3.1-9.5,7.6-12.3,13c-3,5.8-4.6,12.3-4.5,18.8c-0.1,6.5,1.4,13,4.5,18.7c2.8,5.4,7.1,9.8,12.3,12.9 C190.6,141,204,141,215.1,134.8z"/><path d="M354.1,54.6c0.9,1.4,1.4,2.9,1.4,4.6c0,1.3-0.4,2.5-1,3.7l-41.1,86.7c-1.9,4.3-4.9,6.4-8.9,6.4c-1.9,0.1-3.8-0.4-5.4-1.4 c-1.7-1.3-3-3-3.9-5L254,62.8c-0.5-1.1-0.8-2.3-0.8-3.5c0-3.5,1.8-6.2,5.4-8c1.2-0.7,2.6-1,4.1-1c1.6,0,3.1,0.4,4.5,1.3 c1.4,0.8,2.6,2.1,3.3,3.6l33.8,72.7l33.4-72.8c0.7-1.5,1.9-2.7,3.4-3.5c1.4-0.8,3.1-1.3,4.8-1.3c1.5,0,3.1,0.3,4.5,1 C351.8,52.1,353.1,53.2,354.1,54.6z"/><path d="M438.4,56.3c8,4.7,14.6,11.3,19.2,19.4c4.8,8.4,7.2,17.8,7.1,27.5v43.3c0,5.5-4.4,9.9-9.9,9.9s-9.9-4.4-9.9-9.9c0,0,0,0,0,0 v-7.2c-15.4,18.6-42.1,23.1-62.8,10.7c-7.6-4.7-13.8-11.4-17.9-19.3c-4.4-8.5-6.6-17.9-6.5-27.4c-0.1-9.6,2.3-19.1,7-27.5 c4.5-8.1,11.2-14.8,19.3-19.4c8.3-4.7,17.7-7.2,27.2-7.1C420.8,49.1,430.1,51.5,438.4,56.3z M428.8,134.7c5.2-3.1,9.5-7.6,12.3-13 c3-5.7,4.6-12.1,4.5-18.5c0.1-6.5-1.4-12.9-4.5-18.6c-9-16.6-29.8-22.7-46.4-13.7c-0.4,0.2-0.7,0.4-1.1,0.6 c-5.2,3.2-9.5,7.7-12.4,13.1c-3.1,5.7-4.6,12.1-4.6,18.6c-0.1,6.5,1.5,12.8,4.6,18.5c2.9,5.4,7.2,9.8,12.4,13 C404.6,141,418,141,428.8,134.7L428.8,134.7z"/><path d="M495.6,151.6c-4.6-3.2-8.2-7.6-10.4-12.8c-2.5-5.8-3.8-12.2-3.7-18.5V14.3c0-5.4,4.3-9.7,9.7-9.7s9.7,4.3,9.7,9.7v105.9 c0,4.8,0.9,8.7,2.7,11.8c1.8,3.1,4.1,4.7,7,4.7h4.9c2.4-0.1,4.7,0.9,6.3,2.7c1.7,1.9,2.5,4.4,2.4,7c0,2.8-1.4,5.4-3.7,7 c-2.8,1.9-6.1,2.9-9.5,2.7h-0.4C505.2,156.2,500,154.6,495.6,151.6z"/><path d="M627.6,52.5c1.9,1.9,2.8,4.5,2.7,7.2v86.5c0.1,2.6-0.9,5.2-2.7,7.1c-3.8,3.9-10.1,4-14.1,0.2c-2-1.9-3.1-4.5-3-7.3v-2.1 c-4.2,4.2-9.2,7.4-14.8,9.6c-5.8,2.3-12,3.4-18.2,3.4c-8.4,0.1-16.7-1.9-24.1-5.8c-7.1-3.9-12.9-9.8-16.7-17c-4-7.4-6-16.4-6-26.9 V59.7c-0.2-5.5,4.1-10,9.6-10.2c5.5-0.2,10,4.1,10.2,9.6c0,0.2,0,0.4,0,0.6v47.7c0,10.5,2.8,18.4,8.4,23.8s13.1,8,22.4,8 c5.1,0.1,10.2-1.1,14.8-3.3c4.2-2,7.8-5.1,10.5-8.9c2.5-3.7,3.8-8.1,3.8-12.6V59.7c-0.1-2.7,0.9-5.3,2.8-7.2 C617.4,48.9,623.5,48.9,627.6,52.5z"/><path d="M784.6,60.1c6.9,7.4,10.4,17.7,10.4,30.8v55.5c0.1,2.6-0.9,5.2-2.7,7.1c-3.8,3.9-10.1,4-14.1,0.2c-2-1.9-3-4.5-3-7.3V90.9 c0-7.9-2-13.9-5.9-17.9s-9.2-6.1-15.8-6.1c-6.3-0.2-12.3,2.4-16.6,7c-4.3,4.7-6.5,10.6-6.5,17.8v54.7c0.1,2.6-0.9,5.2-2.7,7.1 c-1.9,1.9-4.5,2.9-7.2,2.8c-5.3,0.2-9.7-4-9.9-9.3c0-0.2,0-0.4,0-0.6V90.9c0-7.9-2-13.9-5.9-17.9s-9.2-6.1-15.8-6.1 c-6.8,0-12.4,2.3-16.8,7c-4.3,4.7-6.5,10.6-6.5,17.8v54.7c0.1,2.6-0.9,5.2-2.7,7.1c-3.9,3.9-10.2,3.9-14.1,0 c-1.9-1.9-2.9-4.4-2.9-7.1V60.1c-0.1-2.7,0.9-5.3,2.8-7.2c1.9-1.8,4.5-2.8,7.1-2.7c2.6-0.1,5.1,0.8,7,2.6c1.8,1.8,2.9,4.3,2.9,6.9 c3.4-3.4,7.5-6.1,12-7.9c4.8-1.9,10-2.9,15.1-2.8c6.2-0.1,12.2,1.3,17.8,4c5.2,2.6,9.6,6.5,12.9,11.3c3.9-4.8,8.9-8.7,14.6-11.3 c6.1-2.8,12.7-4.2,19.4-4.1C768.6,49,777.7,52.7,784.6,60.1z"/><path d="M832.6,150c-8-4.5-14.6-11.1-19-19.1c-4.6-8.5-7-18.1-6.8-27.7c0-10.5,2.3-19.8,6.8-27.9c4.4-8,11-14.7,19-19.1 c8.5-4.7,18.1-7.1,27.8-6.9c9.6-0.2,19.1,2.2,27.5,6.9c8,4.5,14.6,11.1,19,19.1c4.6,8.2,6.9,17.5,6.9,27.9 c0.2,9.7-2.1,19.2-6.7,27.7c-4.4,8-11,14.6-19,19.1c-8.4,4.7-18,7.1-27.6,6.9C850.7,157,841.1,154.7,832.6,150z M878.1,134.8 c5.2-3.1,9.4-7.5,12.2-12.9c3-5.8,4.5-12.2,4.4-18.7c0.1-6.5-1.4-13-4.4-18.8c-2.8-5.4-7-9.9-12.2-13c-11-6.2-24.5-6.2-35.5,0 c-5.2,3.1-9.5,7.6-12.3,13c-3,5.8-4.6,12.3-4.5,18.8c-0.1,6.5,1.4,13,4.5,18.7c2.8,5.3,7.1,9.8,12.3,12.9 C853.7,141,867.1,141,878.1,134.8z"/></symbol>
+    <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--ga)"/><stop offset="1" stop-color="var(--gb)"/></linearGradient>
+    <radialGradient id="gl"><stop offset="0" stop-color="var(--gb)" stop-opacity=".55"/><stop offset="1" stop-color="var(--gb)" stop-opacity="0"/></radialGradient>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <div class="top">
+    <svg role="img" aria-label="Novalumo"><use href="#logo"/></svg>
+    <div class="sw" role="group" aria-label="テーマ">
+      <button type="button" data-t="light" aria-pressed="false">ライト</button>
+      <button type="button" data-t="dark" aria-pressed="false">ダーク</button>
+    </div>
+  </div>
+  <div class="intro">
+    <h1>デザインの方向性 4 案</h1>
+    <p>どの案も、白ベース・角の取れた形・WCAG 2.2 AA・決定済みのグラデーションは共通です。フォントも本文・見出しともに Figtree と Noto Sans JP のままにしています。違うのは「Novalumo らしさをどこから取るか」で、ロゴの線、社名の光、ロゴの正円、余白の 4 通りです。同じ画面を各案で組んであるので、右上でライトとダークを切り替えて比べてください。</p>
+    <nav class="jump" aria-label="案へ移動">
+      <a href="#d1">1. モノライン</a><a href="#d2">2. ルーモ（光）</a><a href="#d3">3. まるとドット</a><a href="#d4">4. しずかな紙面</a><a href="#cmp">印象の比較</a>
+    </nav>
+  </div>
+</div>
+
+<main id="dirs"></main>
+
+<section class="cmp" id="cmp">
+  <div class="wrap">
+    <h2>印象の比較</h2>
+    <div class="bars" id="bars"></div>
+  </div>
+</section>
+<div class="wrap"><p class="sample">画面の文言・日付は見本用の例です。印象の比較は、作った側の見立てです。</p></div>
+
+<script>
+{
+  const dirs = [
+    { id: 'd1', name: '1. モノライン', lead: 'ロゴは、均一な太さの線・丸い端・正円だけでできています。その描き方を UI にそのまま使う案です。枠もアイコンも同じ 2px の線で描き、塗りは最小限。グラデーションは小さな面にだけ入れます。',
+      pts: ['ロゴと UI が同じ筆で描かれて見える', '影もぼかしも使わない、いちばんフラットな案', 'ダークは線が淡い水色になり、設計図のようにクール'],
+      art: '<circle cx="150" cy="150" r="92"/><circle class="fl" cx="150" cy="150" r="40"/><path d="M285 70v185"/><path d="M330 110l50 130 50-130"/><path d="M62 290h370"/><circle class="fl" cx="455" cy="290" r="12"/>',
+      sc: [5, 4, 3, 5] },
+    { id: 'd2', name: '2. ルーモ（光）', lead: '社名の lumo は光。面の奥からにじむ光、すりガラス、光るふちで「明るさ」そのものを素材にする案です。前回のモックに近い方向ですが、光をふちと影に集めて個性を強めています。',
+      pts: ['透明感をいちばん活かせる', '主ボタンの下に色の光が落ちる', 'ダークは暗い紺に光が浮かび、いちばんクール'],
+      art: '<circle class="halo" cx="250" cy="200" r="230"/><circle class="ring" cx="250" cy="200" r="170"/><circle class="ring" cx="250" cy="200" r="125"/><circle class="orb" cx="250" cy="200" r="82"/><circle class="spark" cx="372" cy="82" r="7"/><circle class="spark" cx="118" cy="300" r="4"/><circle class="spark" cx="405" cy="258" r="3"/>',
+      sc: [3, 5, 5, 3] },
+    { id: 'd3', name: '3. まるとドット', lead: 'ロゴに 2 つある「o」の正円をモチーフにする案です。カードは枠を持たない色面、ボタンの端には丸い矢印、タグには丸い印。入力欄も丸ごと角を取ります。',
+      pts: ['いちばん明るく、温かく、親しみやすい', '色面でブロックを分けるので枠線がいらない', 'ダークは青緑・青・藍の寒色の面だけにする'],
+      art: '<circle class="cc" cx="330" cy="250" r="120"/><circle class="a" cx="190" cy="170" r="130"/><circle class="bb" cx="372" cy="118" r="52"/><circle class="dd" cx="372" cy="118" r="76"/>' + [0,1,2,3].map(y => [0,1,2,3,4].map(x => `<circle class="dot" cx="${40 + x * 22}" cy="${330 + y * 22}" r="3.5"/>`).join('')).join(''),
+      sc: [4, 2, 2, 5] },
+    { id: 'd4', name: '4. しずかな紙面', lead: '余白と細い線で組む、いちばんフォーマルな案です。箱で囲まず、区切りは 1px の線。グラデーションは見出しの上の短い「光の線」としてだけ現れます。入力欄は下線だけで、いまのアカウント画面と同じ形です。',
+      pts: ['官公庁・企業向けの落ち着きがある', '装飾が少なく、どのプロダクトにも載せやすい', 'ダークは光の線だけがほのかに光る'],
+      art: '<path class="hair" d="M0 60h500M0 340h500"/><use class="big" href="#logo" x="20" y="150" width="460" height="81"/><rect class="line" x="24" y="266" width="120" height="6" rx="3"/>',
+      sc: [3, 5, 4, 2] },
+  ];
+  const axes = ['独自性', 'フォーマル', 'クール（ダーク）', '温かさ'];
+  const screen = (d) => `
+    <nav class="n" aria-label="${d.name} の見本ナビ">
+      <svg role="img" aria-label="Novalumo"><use href="#logo"/></svg>
+      <ul><li>サービス</li><li>制作事例</li><li>お知らせ</li></ul>
+      <button class="b b1 s" type="button">お問い合わせ</button>
+    </nav>
+    <div class="hero">
+      <div>
+        <h3>Web 制作と<br>システム開発</h3>
+        <p>企画から公開後の運用まで、ひとつのチームで担当します。</p>
+        <div class="acts"><button class="b b1" type="button">相談する</button><button class="b b2" type="button">制作事例を見る</button></div>
+      </div>
+      <div class="art" aria-hidden="true"><svg viewBox="0 0 500 400">${d.art}</svg></div>
+    </div>
+    <div class="cards">
+      <div class="c">
+        <div class="meta"><span class="tag on">リリース</span><time>2026.12.18</time></div>
+        <h4>新しいお問い合わせフォームを公開しました</h4>
+        <a class="more" href="#${d.id}">続きを読む</a>
+      </div>
+      <div class="c">
+        <label class="f">メールアドレス<input type="email" id="${d.id}-mail" value="hello@example.com" autocomplete="off"></label>
+        <div class="row"><span id="${d.id}-l">お知らせを受け取る</span><button class="tg" type="button" role="switch" aria-checked="true" aria-labelledby="${d.id}-l"></button></div>
+        <div><button class="b b1 s" type="button">登録する</button></div>
+      </div>
+      <div class="c">
+        <div class="meta"><span class="tag">お知らせ</span><span class="tag on">公開中</span></div>
+        <p class="note"><b>年末年始の休業</b>12 月 29 日から 1 月 4 日までお休みします。</p>
+      </div>
+    </div>`;
+  document.getElementById('dirs').innerHTML = dirs.map(d => `
+    <section class="dir ${d.id}" id="${d.id}"><div class="wrap">
+      <div class="dh"><h2>${d.name}</h2><p>${d.lead}</p><ul>${d.pts.map(p => `<li>${p}</li>`).join('')}</ul></div>
+      <div class="frame">${screen(d)}</div>
+    </div></section>`).join('');
+  document.getElementById('bars').innerHTML = dirs.map(d => `<div><h3>${d.name}</h3>${axes.map((a, i) => `<div class="bar"><span>${a}</span><i><b style="width:${d.sc[i] * 20}%"></b></i></div>`).join('')}</div>`).join('');
+
+  for (const s of document.querySelectorAll('.tg')) s.addEventListener('click', () => s.setAttribute('aria-checked', s.getAttribute('aria-checked') !== 'true'));
+  const root = document.documentElement, btns = [...document.querySelectorAll('[data-t]')];
+  const cur = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const sync = () => btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.t === cur()));
+  btns.forEach(b => b.addEventListener('click', () => { root.dataset.theme = b.dataset.t; sync(); }));
+  const themeObserver = new MutationObserver(sync);
+  themeObserver.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+  sync();
+}
+</script>
+</body>
+</html>

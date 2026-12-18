@@ -1,0 +1,101 @@
+/*
+ * 土台。各サイトのリセット（Tailwind の preflight など）と共存できるよう、
+ * 要素セレクタには触れず `.nv-root` を付けた範囲だけを整える。
+ */
+@layer nv.base {
+  .nv-root {
+    font-family: var(--nv-font-sans);
+    font-size: var(--nv-text-md);
+    line-height: var(--nv-text-md-lh);
+    color: var(--nv-color-fg);
+    background-color: var(--nv-color-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'palt' 0;
+    font-kerning: normal;
+    /* 和文の行頭・行末の禁則を厳しめに。長い URL などは折り返す */
+    line-break: strict;
+    overflow-wrap: anywhere;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /*
+   * フォーカス表示（WCAG 2.4.7 / 2.4.13 の目安）。2px の線 + 2px の隙間。
+   * outline を使うので Windows の強制カラーモードでも消えない
+   */
+  .nv-focusable:focus-visible,
+  .nv-root :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+
+  /* 本文中のリンクは色だけに頼らず下線を出す（WCAG 1.4.1） */
+  .nv-link {
+    color: var(--nv-color-link);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    border-radius: var(--nv-radius-xs);
+    transition: text-decoration-thickness var(--nv-duration-fast) var(--nv-ease);
+  }
+  .nv-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .nv-visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* 見出し */
+  .nv-heading {
+    font-family: var(--nv-font-display);
+    font-weight: var(--nv-font-weight-extrabold);
+    line-height: 1.3;
+  }
+
+  /*
+   * 見出しと短い題の組み方。文節の途中で折り返さない（対応ブラウザのみ）。
+   * 行の長さもそろえて、最後の行に 1〜2 文字だけ残らないようにする
+   */
+  .nv-heading,
+  .nv-card__title,
+  .nv-list__title,
+  .nv-dialog__title,
+  .nv-alert__title,
+  .nv-accordion > summary {
+    word-break: auto-phrase;
+    text-wrap: balance;
+  }
+  /* 約物の詰めは大きな見出しだけ（小さな題では「・」や「？」が詰まりすぎる） */
+  .nv-heading {
+    font-feature-settings: 'palt' 1;
+    letter-spacing: 0.01em;
+  }
+
+  .nv-gradient-text {
+    background: var(--nv-brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nv-root *,
+    .nv-root *::before,
+    .nv-root *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}

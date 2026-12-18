@@ -1,0 +1,24 @@
+{
+  "name": "@novalumo/storybook",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Novalumo デザインシステムの Storybook（部品の一覧と確認用）",
+  "scripts": {
+    "dev": "storybook dev -p 6006 --no-open",
+    "build": "storybook build -o storybook-static --quiet",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@novalumo/design-tokens": "workspace:*",
+    "@novalumo/ui-css": "workspace:*"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.5",
+    "@storybook/addon-docs": "^11.0.5",
+    "@storybook/addon-themes": "^11.0.5",
+    "@storybook/html-vite": "^11.0.5",
+    "storybook": "^11.0.5",
+    "vite": "^8.4.2"
+  }
+}

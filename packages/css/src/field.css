@@ -1,0 +1,242 @@
+/*
+ * 入力欄。1 行の入力欄は pill、複数行は角丸 18px。ラベルは常に見える位置に出す。
+ * 枠は border-strong（地の色・色面のどちらに対しても 3:1 以上）。エラーは色に加えて文言とアイコンで伝える
+ */
+@layer nv.components {
+  .nv-field {
+    display: grid;
+    gap: var(--nv-space-1_5);
+  }
+  .nv-field__label {
+    font-size: var(--nv-text-sm);
+    line-height: 1.5;
+    font-weight: var(--nv-font-weight-bold);
+    color: var(--nv-color-fg);
+  }
+  .nv-field__required {
+    margin-inline-start: var(--nv-space-2);
+    color: var(--nv-color-danger-fg);
+    font-size: var(--nv-text-xs);
+  }
+  .nv-field__hint {
+    padding-inline: var(--nv-space-1);
+    font-size: var(--nv-text-xs);
+    line-height: var(--nv-text-xs-lh);
+    color: var(--nv-color-fg-muted);
+  }
+  .nv-field__error {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--nv-space-1_5);
+    padding-inline: var(--nv-space-1);
+    font-size: var(--nv-text-xs);
+    line-height: var(--nv-text-xs-lh);
+    font-weight: var(--nv-font-weight-bold);
+    color: var(--nv-color-danger-fg);
+  }
+  .nv-field__error > svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+  }
+
+  .nv-input {
+    width: 100%;
+    min-height: var(--nv-control-lg);
+    padding: calc(var(--nv-space-2) + var(--nv-text-shift, 0.08em) * 2) var(--nv-space-5) var(--nv-space-2);
+    border: 1.5px solid var(--nv-color-border-strong);
+    border-radius: var(--nv-radius-full);
+    background: var(--nv-color-surface);
+    color: var(--nv-color-fg);
+    font: inherit;
+    font-size: var(--nv-text-md); /* 16px 未満だと iOS がズームする */
+    line-height: 1.5;
+    transition: border-color var(--nv-duration-fast) var(--nv-ease);
+  }
+  .nv-input::placeholder {
+    color: var(--nv-color-fg-subtle);
+  }
+  .nv-input:hover {
+    border-color: var(--nv-color-fg-muted);
+  }
+  .nv-input:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 1px;
+    border-color: var(--nv-color-focus);
+  }
+  .nv-input[aria-invalid='true'] {
+    border-color: var(--nv-color-danger);
+    border-width: 2px;
+  }
+  .nv-input:disabled {
+    background: var(--nv-color-surface-muted);
+    color: var(--nv-color-fg-subtle);
+    cursor: not-allowed;
+  }
+  textarea.nv-input {
+    min-height: 7.5em;
+    padding-block: var(--nv-space-3);
+    border-radius: var(--nv-radius-md);
+    line-height: 1.7;
+    resize: vertical;
+  }
+  select.nv-input {
+    appearance: none;
+    padding-inline-end: var(--nv-space-12);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23776e61' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--nv-space-5) center;
+  }
+
+  /* チェックボックス・ラジオ。ネイティブ要素を描き直す。ラジオは円の中の円、チェックは丸い角の中にチェック */
+  .nv-check {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--nv-space-3);
+    min-height: var(--nv-control-sm);
+    padding-block: var(--nv-space-1);
+    font-size: var(--nv-text-sm);
+    line-height: 1.6;
+    cursor: pointer;
+  }
+  .nv-check input {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border: 1.5px solid var(--nv-color-border-strong);
+    border-radius: 7px;
+    background: var(--nv-color-surface);
+    cursor: pointer;
+  }
+  .nv-check input[type='radio'] {
+    border-radius: 50%;
+  }
+  .nv-check input::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--nv-color-primary-fg);
+    scale: 0;
+    transition: scale var(--nv-duration-fast) var(--nv-ease);
+  }
+  .nv-check input[type='checkbox']::after {
+    width: 12px;
+    height: 12px;
+    border-radius: 0;
+    background: var(--nv-color-primary-fg);
+    clip-path: polygon(14% 52%, 0 66%, 40% 100%, 100% 22%, 86% 8%, 38% 68%);
+  }
+  .nv-check input:hover {
+    border-color: var(--nv-color-primary);
+  }
+  .nv-check input:checked {
+    border-color: var(--nv-color-primary);
+    background: var(--nv-color-primary);
+  }
+  .nv-check input:checked::after {
+    scale: 1;
+  }
+  .nv-check input:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+  @media (forced-colors: active) {
+    .nv-check input:checked { background: Highlight; }
+    .nv-check input::after { background: HighlightText; }
+  }
+
+  /* 選べるカード: <label class="nv-choice"><input type="radio" class="nv-visually-hidden">…</label> */
+  .nv-choice {
+    display: grid;
+    gap: var(--nv-space-1);
+    padding: var(--nv-space-4) var(--nv-space-5);
+    border: 1.5px solid var(--nv-color-border-strong);
+    border-radius: var(--nv-radius-lg);
+    background: var(--nv-color-surface);
+    font-size: var(--nv-text-sm);
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .nv-choice strong {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nv-space-2);
+    font-size: var(--nv-text-md);
+  }
+  .nv-choice strong::after {
+    content: '';
+    box-sizing: border-box;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid var(--nv-color-border-strong);
+    background: var(--nv-color-surface);
+  }
+  .nv-choice span {
+    color: var(--nv-color-fg-muted);
+  }
+  .nv-choice:has(input:checked) {
+    border-color: var(--nv-color-primary);
+    box-shadow: inset 0 0 0 1px var(--nv-color-primary);
+    background: var(--nv-color-primary-subtle);
+  }
+  .nv-choice:has(input:checked) strong::after {
+    border: 6px solid var(--nv-color-primary);
+    background: var(--nv-color-primary-fg);
+  }
+  .nv-choice:has(input:focus-visible) {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+
+  /* スイッチ: <button role="switch" aria-checked>。オフは灰色、オンは主色の地。つまみはどちらも白 */
+  .nv-switch {
+    --_w: 48px;
+    --_h: 28px;
+    position: relative;
+    flex: none;
+    width: var(--_w);
+    height: var(--_h);
+    padding: 0;
+    border: 0;
+    border-radius: var(--nv-radius-full);
+    background: var(--nv-color-border-strong);
+    cursor: pointer;
+    transition: background-color var(--nv-duration-base) var(--nv-ease);
+  }
+  .nv-switch::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--nv-color-surface);
+    translate: 0 -50%;
+    transition: translate var(--nv-duration-base) var(--nv-ease);
+  }
+  .nv-switch[aria-checked='true'] {
+    background: var(--nv-color-primary);
+  }
+  .nv-switch[aria-checked='true']::after {
+    translate: 20px -50%;
+    background: var(--nv-color-primary-fg);
+  }
+  .nv-switch:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+  @media (forced-colors: active) {
+    .nv-switch[aria-checked='true'] { background: Highlight; }
+    .nv-switch::after { background: ButtonText; }
+  }
+}
