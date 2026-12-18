@@ -49,14 +49,12 @@ jobs:
       - name: Build Storybook
         run: pnpm build:storybook
 
-      # 静的ファイルだけの Worker として出す（設定は apps/storybook/wrangler.jsonc）。
-      # novalumo.com と同じく、トークンは secret、アカウント ID は variable に置く
+      # 静的ファイルだけの Worker として出す（アカウント ID などの設定は apps/storybook/wrangler.jsonc）
       - name: Deploy to Cloudflare Workers
         working-directory: apps/storybook
         run: pnpm exec wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_HIDE_BANNER: 'true'
           WRANGLER_SEND_METRICS: 'false'
 
