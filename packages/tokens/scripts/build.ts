@@ -7,7 +7,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import tokens, { brand, controlSize, font, fontSize, fontWeight, glass, motion, palette, radius, semantic, shadow, space } from '../src/tokens.ts';
+import tokens, { brand, brandGradient, controlSize, font, fontSize, fontWeight, glass, motion, palette, radius, semantic, shadow, space } from '../src/tokens.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -28,6 +28,9 @@ const themeVars = (t: 'light' | 'dark'): [string, string][] => {
   const g = glass[t];
   return [
     ...Object.entries(semantic[t]).map(([k, v]): [string, string] => [`--nv-color-${k}`, v]),
+    ['--nv-brand-from', brand[t].from],
+    ['--nv-brand-to', brand[t].to],
+    ['--nv-brand-gradient', brandGradient(t)],
     ['--nv-glass-bg', `rgb(${g.tint.join(' ')} / ${g.alpha})`],
     ['--nv-glass-solid', g.solid],
     ['--nv-glass-border', g.border],
@@ -37,9 +40,6 @@ const themeVars = (t: 'light' | 'dark'): [string, string][] => {
 };
 
 const staticVars: [string, string][] = [
-  ['--nv-brand-from', brand.from],
-  ['--nv-brand-to', brand.to],
-  ['--nv-brand-gradient', brand.gradient],
   ['--nv-brand-ink', brand.ink],
   ['--nv-glass-blur', glass.blur],
   ['--nv-glass-saturate', glass.saturate],

@@ -99,13 +99,20 @@ export const palette = {
 
 const p = palette;
 
-/** ブランドのグラデーション。文字色は必ず brandInk を使う（両端とも 6.5:1 以上） */
+/**
+ * ブランドのグラデーション（案 B: やわらかミント→スカイ）。テーマごとに色を変える。
+ * ライトは明るく優しく、ダークは青緑→青に寄せてクールに。上に載せる文字は必ず ink（両端とも 4.5:1 以上）。
+ * legacy はこれまでの色（#2af598 → #009efd）。既存サイトの移行が終わるまで参照用に残す。
+ */
 export const brand = {
-  from: '#2af598',
-  to: '#009efd',
-  gradient: 'linear-gradient(120deg, #2af598 0%, #009efd 100%)',
+  light: { from: '#5fe8b9', to: '#38b6f8' },
+  dark: { from: '#29d3c0', to: '#3d84ff' },
+  angle: '120deg',
   ink: '#0b1220',
+  legacy: { from: '#2af598', to: '#009efd' },
 } as const;
+
+export const brandGradient = (t: ThemeName) => `linear-gradient(${brand.angle}, ${brand[t].from} 0%, ${brand[t].to} 100%)`;
 
 export type ThemeName = 'light' | 'dark';
 

@@ -55,7 +55,7 @@ for (const theme of ['light', 'dark'] as const) {
     const g = glass[theme];
     const c = semantic[theme];
     // 背景が何であっても読めることを、黒・白・ブランドの両端・原色で確かめる
-    const backdrops: RGB[] = ['#000000', '#ffffff', brand.from, brand.to, '#ff0000', '#0000ff'].map(parseHex);
+    const backdrops: RGB[] = ['#000000', '#ffffff', brand[theme].from, brand[theme].to, '#ff0000', '#0000ff'].map(parseHex);
     for (const backdrop of backdrops) {
       const bg = composite(g.tint as unknown as RGB, g.alpha, backdrop);
       for (const fg of ['fg', 'fg-muted'] as const) {
@@ -68,7 +68,7 @@ for (const theme of ['light', 'dark'] as const) {
 }
 
 describe('brand gradient', () => {
-  it.each([brand.from, brand.to])('brand ink on %s >= 4.5:1', (stop) => {
+  it.each([brand.light.from, brand.light.to, brand.dark.from, brand.dark.to])('brand ink on %s >= 4.5:1', (stop) => {
     expect(contrast(brand.ink, stop)).toBeGreaterThanOrEqual(TEXT);
   });
 });
