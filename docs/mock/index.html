@@ -1003,6 +1003,23 @@ h2{font-size:clamp(26px,3.2vw,36px);line-height:1.3;font-weight:700}
 @media (max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.stage .login{margin-right:0}}
 @media (max-width:640px){.nv-navbar__links{display:none}.theme-switch{margin-left:auto}}
 
+.grads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.grad{border-radius:var(--nv-radius-xl);overflow:hidden;border:1px solid var(--nv-color-border);background:var(--nv-color-surface);display:flex;flex-direction:column}
+.grad .hero-strip{height:150px;background:var(--g);display:flex;align-items:flex-end;justify-content:space-between;padding:16px;color:var(--gi);font-family:var(--nv-font-display);font-weight:900;font-size:22px}
+.grad .tile{width:44px;height:44px;border-radius:14px;background:var(--g);box-shadow:0 0 0 3px rgb(255 255 255/.6)}
+.grad .body{padding:18px;display:grid;gap:12px;flex:1}
+.grad h3{font-size:18px;font-weight:700}
+.grad p{margin:0;font-size:14px;color:var(--nv-color-fg-muted)}
+.grad .gbtn{justify-self:start;background:var(--g);color:var(--gi)}
+.grad .gbtn:hover{background:var(--g);filter:brightness(1.05)}
+.grad .wash{height:56px;border-radius:14px;background:var(--w)}
+.grad .rec{justify-self:start}
+.g-b{--g:linear-gradient(120deg,#5fe8b9 0%,#38b6f8 100%);--gi:#0b1220;--w:linear-gradient(120deg,rgb(95 232 185/.18),rgb(56 182 248/.18))}
+[data-theme=dark] .g-b{--g:linear-gradient(120deg,#29d3c0 0%,#3d84ff 100%);--w:linear-gradient(120deg,rgb(41 211 192/.16),rgb(61 132 255/.2))}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .g-b{--g:linear-gradient(120deg,#29d3c0 0%,#3d84ff 100%);--w:linear-gradient(120deg,rgb(41 211 192/.16),rgb(61 132 255/.2))}}
+.g-a{--g:linear-gradient(120deg,#2af598 0%,#009efd 100%);--gi:#0b1220;--w:linear-gradient(120deg,rgb(42 245 152/.2),rgb(0 158 253/.2))}
+.g-c{--g:linear-gradient(120deg,#7ee0c4 0%,#6ab8f2 55%,#ffc9a0 100%);--gi:#0b1220;--w:linear-gradient(120deg,rgb(126 224 196/.2),rgb(106 184 242/.18),rgb(255 201 160/.24))}
+.g-d{--g:linear-gradient(120deg,#0b7d6c 0%,#1565c8 100%);--gi:#ffffff;--w:linear-gradient(120deg,rgb(11 125 108/.14),rgb(21 101 200/.14))}
 /* 色 */
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .sw{border-radius:var(--nv-radius-lg);border:1px solid var(--nv-color-border);overflow:hidden;background:var(--nv-color-surface)}
@@ -1060,7 +1077,8 @@ footer p{margin:0;font-size:13px;opacity:.85}
     <nav class="nv-navbar nv-glass" aria-label="メイン">
       <a class="logo" href="#top" style="font-family:var(--nv-font-display)"><b aria-hidden="true"></b>Novalumo</a>
       <ul class="nv-navbar__links">
-        <li><a class="nv-navbar__link" href="#colors" aria-current="page">色</a></li>
+        <li><a class="nv-navbar__link" href="#gradient">グラデーション</a></li>
+        <li><a class="nv-navbar__link" href="#colors">色</a></li>
         <li><a class="nv-navbar__link" href="#components">部品</a></li>
         <li><a class="nv-navbar__link" href="#examples">使用例</a></li>
         <li><a class="nv-navbar__link" href="#a11y">アクセシビリティ</a></li>
@@ -1116,6 +1134,58 @@ footer p{margin:0;font-size:13px;opacity:.85}
 </header>
 
 <main>
+<section class="band" id="gradient">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>ブランドグラデーションの案</h2><p class="lead">ロゴのタイル・ヒーロー・ボタン・背景のうすい面（下の帯）に当てた見え方です。右上でライトとダークを切り替えて比べられます。文字はどの案も 4.5:1 以上です。</p></div></div>
+    <div class="grads">
+      <div class="grad g-b">
+        <div class="hero-strip"><span>Novalumo</span><span class="tile" aria-hidden="true"></span></div>
+        <div class="body">
+          <span class="nv-badge nv-badge--primary rec">おすすめ</span>
+          <h3>B. やわらかミント→スカイ</h3>
+          <p>いまの色相のまま彩度を落とし、明るく優しく。ダークでは青緑→青に寄せてクールにする。</p>
+          <button class="nv-button gbtn" type="button">無料で相談する</button>
+          <div class="wash" aria-hidden="true"></div>
+          <p style="font-size:13px">ライト 12.2〜8.2:1・ダーク 10.0〜5.3:1（濃紺の文字）</p>
+        </div>
+      </div>
+      <div class="grad g-a">
+        <div class="hero-strip"><span>Novalumo</span><span class="tile" aria-hidden="true"></span></div>
+        <div class="body">
+          
+          <h3>A. いまのグラデーション</h3>
+          <p>#2af598 → #009efd。鮮やかで元気。白ベースだと少し強く、ネオン寄りに見える。</p>
+          <button class="nv-button gbtn" type="button">無料で相談する</button>
+          <div class="wash" aria-hidden="true"></div>
+          <p style="font-size:13px">13.0〜6.5:1（濃紺の文字）</p>
+        </div>
+      </div>
+      <div class="grad g-c">
+        <div class="hero-strip"><span>Novalumo</span><span class="tile" aria-hidden="true"></span></div>
+        <div class="body">
+          
+          <h3>C. 朝の光</h3>
+          <p>ミント→スカイの先に淡いピーチを足して温かみを出す。3 色なので広い面向き。</p>
+          <button class="nv-button gbtn" type="button">無料で相談する</button>
+          <div class="wash" aria-hidden="true"></div>
+          <p style="font-size:13px">11.9〜8.7:1（濃紺の文字）</p>
+        </div>
+      </div>
+      <div class="grad g-d">
+        <div class="hero-strip"><span>Novalumo</span><span class="tile" aria-hidden="true"></span></div>
+        <div class="body">
+          
+          <h3>D. 深い・フォーマル</h3>
+          <p>濃い青緑→濃い青。白い文字を載せられ、落ち着いて堅め。優しさは控えめ。</p>
+          <button class="nv-button gbtn" type="button">無料で相談する</button>
+          <div class="wash" aria-hidden="true"></div>
+          <p style="font-size:13px">5.0〜5.6:1（白い文字）</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="colors">
   <div class="wrap">
     <div class="sec-head">
