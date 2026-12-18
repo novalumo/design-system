@@ -124,11 +124,15 @@ export type ThemeName = 'light' | 'dark';
  */
 export const semantic = {
   light: {
-    canvas: p.white,
+    canvas: '#fffdf9',
     surface: p.white,
     'surface-muted': p.sand[50],
     'surface-strong': p.sand[100],
     'surface-inverse': p.sand[900],
+    /* 色面（カード・帯の地）。文字は fg / fg-muted を載せる */
+    'tint-mint': '#d8f6e9',
+    'tint-sky': '#dcedfe',
+    'tint-peach': '#ffe9d6',
     fg: p.sand[900],
     'fg-muted': p.sand[600],
     'fg-subtle': p.sand[500],
@@ -162,6 +166,10 @@ export const semantic = {
     'surface-muted': p.slate[800],
     'surface-strong': p.slate[700],
     'surface-inverse': p.slate[50],
+    /* ダークは寒色だけにする（peach は藍になる） */
+    'tint-mint': '#0e3a3a',
+    'tint-sky': '#11305c',
+    'tint-peach': '#262c52',
     fg: p.slate[50],
     'fg-muted': p.slate[300],
     'fg-subtle': p.slate[400],
@@ -205,13 +213,13 @@ export const glass = {
   saturate: '180%',
 } as const;
 
-/** 角丸。操作部品は md（入力欄）か full（ボタン・チップ）、面は lg、浮く面は xl */
+/** 角丸。操作部品は full（ボタン・1 行の入力欄・タグ）、面は xl、面の中の面は lg、複数行の入力欄は md */
 export const radius = {
   xs: '6px',
-  sm: '10px',
-  md: '14px',
-  lg: '20px',
-  xl: '28px',
+  sm: '12px',
+  md: '18px',
+  lg: '24px',
+  xl: '32px',
   full: '9999px',
 } as const;
 

@@ -1,15 +1,15 @@
 /*
- * ボタン。角は丸ごと取る（pill）。高さは sm 32 / md 40 / lg 48px で、どれも 24px の最小ターゲットを上回る。
- * variant: primary（既定）| secondary | ghost | brand | danger
+ * ボタン。丸ごと角を取った pill。主ボタンは墨色（ダークでは白）で、色はグラデーションではなく形で目立たせる。
+ * 高さは sm 32 / md 44 / lg 52px。variant: 既定（墨）| tint | outline | ghost | danger
+ * 「進む」操作には末尾に丸い矢印 <span class="nv-arrow"> を入れる（各フレームワークの部品は arrow 属性で出す）
  */
 @layer nv.components {
   .nv-button {
-    --_h: var(--nv-control-md);
+    --_h: 44px;
     --_px: var(--nv-space-5);
     --_fs: var(--nv-text-sm);
-    --_bg: var(--nv-color-primary);
-    --_bg-hover: var(--nv-color-primary-hover);
-    --_fg: var(--nv-color-primary-fg);
+    --_bg: var(--nv-color-surface-inverse);
+    --_fg: var(--nv-color-fg-inverse);
     --_border: transparent;
 
     display: inline-flex;
@@ -18,7 +18,7 @@
     gap: var(--nv-space-2);
     min-height: var(--_h);
     padding: 0 var(--_px);
-    border: 1px solid var(--_border);
+    border: 1.5px solid var(--_border);
     border-radius: var(--nv-radius-full);
     background: var(--_bg);
     color: var(--_fg);
@@ -32,15 +32,13 @@
     user-select: none;
     transition:
       background-color var(--nv-duration-fast) var(--nv-ease),
-      border-color var(--nv-duration-fast) var(--nv-ease),
-      transform var(--nv-duration-fast) var(--nv-ease),
-      filter var(--nv-duration-fast) var(--nv-ease);
+      transform var(--nv-duration-fast) var(--nv-ease);
   }
   .nv-button:hover {
-    background: var(--_bg-hover);
+    background: color-mix(in srgb, var(--_bg) 88%, var(--_fg));
   }
   .nv-button:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
   .nv-button:focus-visible {
     outline: 2px solid var(--nv-color-focus);
@@ -58,48 +56,64 @@
     flex: none;
   }
 
+  /* 末尾の丸い矢印。ボタンの右の余白を詰めて、円がボタンの端に収まるようにする */
+  .nv-button:has(> .nv-arrow:last-child) {
+    padding-inline-end: calc((var(--_h) - var(--_arrow)) / 2 - 1.5px);
+  }
+  .nv-button {
+    --_arrow: 30px;
+  }
+  .nv-button > .nv-arrow {
+    --_size: var(--_arrow);
+    transition: translate var(--nv-duration-base) var(--nv-ease);
+  }
+  .nv-button:hover > .nv-arrow {
+    translate: 2px 0;
+  }
+
   .nv-button--sm {
     --_h: var(--nv-control-sm);
     --_px: var(--nv-space-3);
     --_fs: var(--nv-text-xs);
+    --_arrow: 22px;
   }
   .nv-button--lg {
-    --_h: var(--nv-control-lg);
+    --_h: 52px;
     --_px: var(--nv-space-6);
     --_fs: var(--nv-text-md);
+    --_arrow: 36px;
   }
 
-  .nv-button--secondary {
+  .nv-button--tint {
+    --_bg: var(--nv-color-tint-sky);
+    --_fg: var(--nv-color-fg);
+  }
+  .nv-button--tint > .nv-arrow {
     --_bg: var(--nv-color-surface);
-    --_bg-hover: var(--nv-color-surface-muted);
+    --_fg: var(--nv-color-fg);
+  }
+  .nv-button--outline {
+    --_bg: var(--nv-color-surface);
     --_fg: var(--nv-color-fg);
     --_border: var(--nv-color-border-strong);
   }
   .nv-button--ghost {
     --_bg: transparent;
-    --_bg-hover: color-mix(in srgb, var(--nv-color-fg) 8%, transparent);
     --_fg: var(--nv-color-fg);
   }
-  .nv-button--brand {
-    --_bg: var(--nv-brand-gradient);
-    --_bg-hover: var(--nv-brand-gradient);
-    --_fg: var(--nv-brand-ink);
-  }
-  .nv-button--brand:hover {
-    filter: brightness(1.06) saturate(1.1);
+  .nv-button--ghost:hover {
+    background: color-mix(in srgb, var(--nv-color-fg) 8%, transparent);
   }
   .nv-button--danger {
     --_bg: var(--nv-color-danger);
-    --_bg-hover: var(--nv-color-danger-hover);
     --_fg: var(--nv-color-fg-inverse);
   }
 
-  /* アイコンだけのボタン。名前は aria-label で付ける */
+  /* アイコンだけの丸いボタン。名前は aria-label で付ける */
   .nv-button--icon {
     --_px: 0;
     width: var(--_h);
   }
-
   .nv-button--block {
     display: flex;
     width: 100%;

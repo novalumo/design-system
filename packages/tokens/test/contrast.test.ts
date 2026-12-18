@@ -13,6 +13,14 @@ const pairsFor = (t: ThemeName): Pair[] => [
   ...(['fg', 'fg-muted', 'fg-subtle'] as const).flatMap((fg) =>
     (['canvas', 'surface', 'surface-muted'] as const).map((bg): Pair => [fg, bg, TEXT]),
   ),
+  // 色面の上の文字と、色面の上に置く部品の輪郭
+  ...(['tint-mint', 'tint-sky', 'tint-peach'] as const).flatMap((bg): Pair[] => [
+    ['fg', bg, TEXT],
+    ['fg-muted', bg, TEXT],
+    ['link', bg, TEXT],
+    ['border-strong', bg, UI],
+    ['focus', bg, UI],
+  ]),
   ['fg-inverse', 'surface-inverse', TEXT],
   ['link', 'surface', TEXT],
   ['link', 'canvas', TEXT],
