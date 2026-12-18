@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // トップ（/）はブランドページ（src/pages/index.astro）、ドキュメントは Starlight で /docs/ 以下
 export default defineConfig({
-  site: 'https://designsystem.novalumo.dev',
+  site: 'https://designsystem.novalumo.com',
   integrations: [
     starlight({
       title: 'Novalumo デザインシステム',

@@ -142,7 +142,7 @@ pnpm build:site       # 静的なサイトを apps/site/dist に出力
 - テーマは Starlight と同じ `data-theme` と localStorage の `starlight-theme` を使うので、ブランドページとドキュメントで切り替えが引き継がれる。
 - ドキュメントは `src/content/docs/docs/` の MDX。見本は `src/components/Example.astro`（部品をそのまま描き、下にコードを出す）。
 
-公開先はまだ決めていない（Storybook と同じく Cloudflare Workers の静的アセットで出せる）。
+`main` に入ると `.github/workflows/deploy-site.yml` がサイトをビルドし、Storybook と同じく Cloudflare Workers の静的アセットとして https://designsystem.novalumo.com に出す（設定は `apps/site/wrangler.jsonc`。見つからないページは Starlight の 404 ページを返す）。
 
 ### 公開
 
