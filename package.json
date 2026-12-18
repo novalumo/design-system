@@ -7,8 +7,8 @@
   "scripts": {
     "build": "pnpm -r --filter './packages/**' run build && pnpm run build:mock",
     "build:mock": "node --experimental-strip-types scripts/build-mock.ts",
-    "storybook": "pnpm --filter @novalumo/storybook dev",
-    "build:storybook": "pnpm --filter @novalumo/storybook build",
+    "storybook": "pnpm --filter '@novalumo/storybook^...' run build && pnpm --filter @novalumo/storybook dev",
+    "build:storybook": "pnpm --filter '@novalumo/storybook...' run build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit && pnpm --filter @novalumo/storybook typecheck",
     "deploy:storybook": "pnpm --filter @novalumo/storybook deploy"
