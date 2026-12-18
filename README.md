@@ -62,6 +62,12 @@ pnpm build:storybook  # 静的な Storybook を apps/storybook/storybook-static 
 
 ツールバーでライト / ダークを切り替えられる。Accessibility パネルには axe の検査結果が出る（WCAG 2.2 AA の規則。違反はエラー扱い）。Vue・React・Svelte・Astro の部品ができたら、同じ見本をそれぞれの部品で書いたストーリーを足す。
 
+### 公開
+
+`main` に入ると GitHub Actions（`.github/workflows/deploy-storybook.yml`）が Storybook をビルドし、Cloudflare Workers の静的アセットとして https://designsystem.storybook.novalumo.dev に出す（設定は `apps/storybook/wrangler.jsonc`）。Actions の画面から手動でも実行できる。アカウント ID は `wrangler.jsonc` に書いてあり、リポジトリには secret `CLOUDFLARE_API_TOKEN`（Workers のスクリプトと、`novalumo.dev` のゾーンの Workers ルート・DNS を編集できる API トークン）だけが要る。
+
+PR では `.github/workflows/ci.yml` がビルド・テスト・型の検査・Storybook のビルドを確かめる。
+
 ### 依存パッケージ
 
 `pnpm-workspace.yaml` の `minimumReleaseAge` で、公開から 1 週間（10080 分）たっていない版は入れない。急ぎで入れる必要がある版は、理由を書いたうえで `minimumReleaseAgeExclude` に足す。

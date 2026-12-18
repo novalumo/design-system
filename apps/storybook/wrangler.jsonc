@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // 静的な Storybook（storybook-static）を配るだけの Worker。スクリプトは持たない
+  "name": "novalumo-design-system-storybook",
+  // Novalumo の Cloudflare アカウント
+  "account_id": "fdd0aa8d20a27a118d0e8c68d4d976b5",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./storybook-static",
+    "not_found_handling": "none",
+  },
+  "routes": [
+    {
+      "pattern": "designsystem.storybook.novalumo.dev",
+      "custom_domain": true,
+    },
+  ],
+  // 公開は上の独自ドメインだけにする（workers.dev とプレビュー URL は使わない）
+  "workers_dev": false,
+  "preview_urls": false,
+}
