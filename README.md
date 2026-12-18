@@ -45,8 +45,25 @@ Astro・Vue・React・Svelte の部品は見た目を持たず、`@novalumo/ui-c
 
 ```sh
 pnpm install
-pnpm build   # トークン → CSS → docs/mock/index.html
-pnpm test    # コントラストの検証
+pnpm build            # トークン → CSS → docs/mock/index.html
+pnpm test             # コントラストの検証
+pnpm typecheck        # 型の検査（Storybook のストーリーも含む）
+pnpm storybook        # Storybook を http://localhost:6006 で開く
+pnpm build:storybook  # 静的な Storybook を apps/storybook/storybook-static に出力
 ```
+
+### Storybook
+
+`apps/storybook` は HTML 向けの Storybook（`@storybook/html-vite`）で、部品の CSS（`packages/css/src`）をそのまま読み込む。CSS を直すとその場で反映される。ストーリーは TypeScript で、`nv-` のクラスを付けた HTML を返す。
+
+- **基本**: 色（意味の色・実測のコントラスト比）・文字・形と余白
+- **部品**: 部品ごとの見本。Controls で文言や種類を変えられる
+- **組み合わせ**: 部品を画面に組んだ例
+
+ツールバーでライト / ダークを切り替えられる。Accessibility パネルには axe の検査結果が出る（WCAG 2.2 AA の規則。違反はエラー扱い）。Vue・React・Svelte・Astro の部品ができたら、同じ見本をそれぞれの部品で書いたストーリーを足す。
+
+### 依存パッケージ
+
+`pnpm-workspace.yaml` の `minimumReleaseAge` で、公開から 1 週間（10080 分）たっていない版は入れない。急ぎで入れる必要がある版は、理由を書いたうえで `minimumReleaseAgeExclude` に足す。
 
 `docs/mock/index.html` はビルドした CSS を埋め込んだ 1 ファイルのモックで、ブラウザで直接開ける。`docs/mock/directions.html` はデザインの方向性の比較（検討中）。

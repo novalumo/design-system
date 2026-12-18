@@ -1,0 +1,21 @@
+import { addons } from 'storybook/manager-api';
+import { create } from 'storybook/theming';
+
+// Storybook 自体の見た目もブランドに合わせる（明るい地・主色の青・角丸）
+addons.setConfig({
+  theme: create({
+    base: 'light',
+    brandTitle: 'Novalumo デザインシステム',
+    brandImage: './logo.svg',
+    brandUrl: 'https://www.novalumo.com/',
+    brandTarget: '_blank',
+    colorPrimary: '#0b1220',
+    colorSecondary: '#0068c9',
+    appBg: '#fbf8f3',
+    appContentBg: '#fffdf9',
+    appBorderRadius: 12,
+    inputBorderRadius: 12,
+    fontBase: "Figtree, 'Noto Sans JP', system-ui, sans-serif",
+    fontCode: "ui-monospace, 'SFMono-Regular', Menlo, monospace",
+  }),
+});

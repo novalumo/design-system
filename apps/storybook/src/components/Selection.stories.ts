@@ -1,0 +1,74 @@
+import type { Meta, StoryObj } from '@storybook/html-vite';
+import { el, wireSwitches } from '../lib/dom.ts';
+
+const meta = {
+  title: '部品/選択',
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'チェックボックス・ラジオ・スイッチ・選択カード。選んだ状態はどれも主色の青に白い印で示し、形（印・つまみの位置・枠の太さ）でも分かるようにしています。',
+      },
+    },
+  },
+} satisfies Meta;
+
+export default meta;
+type Story = StoryObj;
+
+type CheckArgs = { label: string; type: 'checkbox' | 'radio'; checked: boolean; disabled: boolean };
+
+export const チェックボックス: StoryObj<CheckArgs> = {
+  render: (a) =>
+    `<label class="nv-check"><input type="${a.type}"${a.checked ? ' checked' : ''}${a.disabled ? ' disabled' : ''}>${a.label}</label>`,
+  args: { label: 'お知らせをメールで受け取る', type: 'checkbox', checked: true, disabled: false },
+  argTypes: {
+    label: { name: '文言' },
+    type: { name: '種類', control: 'inline-radio', options: ['checkbox', 'radio'] },
+    checked: { name: '選んだ状態' },
+    disabled: { name: '使えない' },
+  },
+};
+
+export const ラジオ: Story = {
+  render: () => `<fieldset style="border:0;margin:0;padding:0;display:flex;gap:20px">
+    <legend class="nv-field__label" style="padding:0;margin-bottom:6px">お支払い</legend>
+    <label class="nv-check"><input type="radio" name="pay" checked>月払い</label>
+    <label class="nv-check"><input type="radio" name="pay">年払い</label>
+  </fieldset>`,
+};
+
+type SwitchArgs = { label: string; checked: boolean };
+
+export const スイッチ: StoryObj<SwitchArgs> = {
+  render: (a) => {
+    const root = el(`<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:320px;font-size:14px">
+      <span id="sw-label">${a.label}</span>
+      <button class="nv-switch" type="button" role="switch" aria-checked="${a.checked}" aria-labelledby="sw-label"></button>
+    </div>`);
+    wireSwitches(root);
+    return root;
+  },
+  args: { label: '2 段階認証', checked: true },
+  argTypes: { label: { name: '文言' }, checked: { name: 'オン' } },
+  parameters: {
+    docs: {
+      description: {
+        story: '`<button role="switch" aria-checked>`。押すとすぐ反映される設定に使い、送信が必要なフォームではチェックボックスを使います。',
+      },
+    },
+  },
+};
+
+export const 選択カード: Story = {
+  render: () => `<fieldset style="border:0;margin:0;padding:0;display:grid;gap:10px;max-width:520px">
+    <legend class="nv-field__label" style="padding:0;margin-bottom:6px">ご相談の種類</legend>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+      <label class="nv-choice"><input class="nv-visually-hidden" type="radio" name="kind" checked><strong>制作のご相談</strong><span>Web サイト・システム</span></label>
+      <label class="nv-choice"><input class="nv-visually-hidden" type="radio" name="kind"><strong>その他</strong><span>採用・取材など</span></label>
+    </div>
+  </fieldset>`,
+  parameters: {
+    docs: { description: { story: '説明を添えて選ばせたいときのラジオ。`input` は見えないだけで、キーボードと読み上げでそのまま使えます。' } },
+  },
+};

@@ -5,11 +5,15 @@
   "description": "Novalumo デザインシステムのデザイントークン（CSS 変数・Tailwind v4 テーマ・JSON・TypeScript）",
   "exports": {
     ".": "./src/tokens.ts",
+    "./contrast": "./src/contrast.ts",
     "./tokens.css": "./dist/tokens.css",
     "./tailwind.css": "./dist/tailwind.css",
     "./tokens.json": "./dist/tokens.json"
   },
-  "files": ["src", "dist"],
+  "files": [
+    "src",
+    "dist"
+  ],
   "scripts": {
     "build": "node --experimental-strip-types scripts/build.ts"
   }
