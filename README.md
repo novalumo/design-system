@@ -1,0 +1,50 @@
+# Novalumo Design System
+
+コーポレートサイト（novalumo.com）・ブログ（blog.novalumo.com）・Novalumo アカウント・各プロダクトで共通に使うデザインシステム。
+
+## 方針
+
+- **フラットで角が取れた形**: 影は浮く面（メニュー・ダイアログ・トースト）だけ。ボタンとチップは pill、入力欄 14px、カード 20px、ダイアログ 28px
+- **適度な透明感**: ナビ・ダイアログ・メニュー・トーストはすりガラス（`.nv-glass`）。文字を載せる面は不透明度 0.78 以上で、どんな背景でも 4.5:1 を保つ。透明度を下げる設定・非対応ブラウザでは不透明になる
+- **WCAG 2.2 AA**: 色の組み合わせは `packages/tokens/test/contrast.test.ts` で検証。操作部品は最小 32px、フォーカスは 2px の輪、リンクは下線付き、エラーは文言とアイコンでも示す
+- **ブランド**: ミント `#2af598` → 青 `#009efd` のグラデーション（上に載せる文字は `#0b1220` だけ）。文字と塗りのボタンは濃くした青 `#0068c9`
+- **文字**: 和文 Noto Sans JP、欧文 Figtree（novalumo.com・アカウントと同じ）
+
+## パッケージ
+
+| パッケージ | 中身 |
+| --- | --- |
+| `@novalumo/design-tokens` | トークンの定義（`src/tokens.ts`）と生成物: CSS 変数 `dist/tokens.css`、Tailwind v4 テーマ `dist/tailwind.css`、`dist/tokens.json` |
+| `@novalumo/ui-css` | フレームワーク非依存の部品 CSS（`nv-` クラス、`@layer nv.*`）。`dist/index.css` はトークン込み |
+| `@novalumo/ui-react` / `ui-vue` / `ui-svelte` | 同じクラスを出力する薄い部品（予定） |
+
+Vue・React・Svelte の部品は見た目を持たず、`@novalumo/ui-css` のクラスと ARIA 属性を付けるだけにする。見た目は CSS 1 か所で決まるので、どのフレームワークでも同じになる。
+
+## 使い方（予定）
+
+```css
+/* Tailwind v4 のサイト */
+@import 'tailwindcss';
+@import '@novalumo/design-tokens/tailwind.css'; /* bg-surface・text-fg・rounded-lg など */
+@import '@novalumo/ui-css/components.css';
+```
+
+```html
+<!-- CSS だけで使う -->
+<link rel="stylesheet" href="@novalumo/ui-css/dist/index.css">
+<body class="nv-root">
+  <button class="nv-button nv-button--brand">無料で相談する</button>
+</body>
+```
+
+ライト / ダークは OS の設定に従い、`<html data-theme="light|dark">` で上書きできる（account-frontend と同じ方式）。
+
+## 開発
+
+```sh
+pnpm install
+pnpm build   # トークン → CSS → docs/mock/index.html
+pnpm test    # コントラストの検証
+```
+
+`docs/mock/index.html` はビルドした CSS を埋め込んだ 1 ファイルのモックで、ブラウザで直接開ける。
