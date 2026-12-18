@@ -146,7 +146,7 @@ pnpm build:site       # 静的なサイトを apps/site/dist に出力
 
 ### 公開
 
-`main` に入ると GitHub Actions（`.github/workflows/deploy-storybook.yml`）が Storybook をビルドし、Cloudflare Workers の静的アセットとして https://designsystem.storybook.novalumo.dev に出す（設定は `apps/storybook/wrangler.jsonc`）。Actions の画面から手動でも実行できる。アカウント ID は `wrangler.jsonc` に書いてあり、リポジトリには secret `CLOUDFLARE_API_TOKEN`（Workers のスクリプトと、`novalumo.dev` のゾーンの Workers ルート・DNS を編集できる API トークン）だけが要る。
+`main` に入ると GitHub Actions（`.github/workflows/deploy-storybook.yml`）が Storybook をビルドし、Cloudflare Workers の静的アセットとして https://designsystem.storybook.novalumo.dev に出す（設定は `apps/storybook/wrangler.jsonc`）。Actions の画面から手動でも実行できる。アカウント ID は `wrangler.jsonc` に書いてあり、リポジトリには secret `CLOUDFLARE_API_TOKEN`（Workers のスクリプトと、`novalumo.dev`・`novalumo.com` のゾーンの Workers ルート・DNS を編集できる API トークン。サイトのデプロイも同じトークンを使う）だけが要る。
 
 PR では `.github/workflows/ci.yml` がビルド・テスト・型の検査・Storybook とサイトのビルドを確かめる。
 
