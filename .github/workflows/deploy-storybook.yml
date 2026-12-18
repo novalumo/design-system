@@ -1,0 +1,72 @@
+name: Deploy Storybook
+
+# main に入った変更を https://designsystem.storybook.novalumo.dev に出す
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'packages/**'
+      - 'apps/storybook/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/deploy-storybook.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 新しいデプロイが来ても実行中のものは止めず、順番に出す
+concurrency:
+  group: deploy-storybook
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: storybook
+      url: https://designsystem.storybook.novalumo.dev
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version-file: package.json
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Storybook
+        run: pnpm build:storybook
+
+      # 静的ファイルだけの Worker として出す（設定は apps/storybook/wrangler.jsonc）。
+      # novalumo.com と同じく、トークンは secret、アカウント ID は variable に置く
+      - name: Deploy to Cloudflare Workers
+        working-directory: apps/storybook
+        run: pnpm exec wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_HIDE_BANNER: 'true'
+          WRANGLER_SEND_METRICS: 'false'
+
+      - name: Smoke test
+        run: |
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS -o /dev/null https://designsystem.storybook.novalumo.dev/iframe.html; then
+              echo "ok"; exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::https://designsystem.storybook.novalumo.dev did not respond"
+          exit 1

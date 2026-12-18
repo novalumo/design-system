@@ -5,6 +5,7 @@ packages:
 # 公開から 1 週間（10080 分）たっていない版は入れない（乗っ取られた版を避けるため）
 minimumReleaseAge: 10080
 
-# インストール時にスクリプトを実行してよい依存（esbuild はバイナリの確認だけ）
+# インストール時にスクリプトを実行してよい依存（どちらもバイナリの確認と配置だけ）
 onlyBuiltDependencies:
   - esbuild
+  - workerd
