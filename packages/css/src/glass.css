@@ -1,0 +1,36 @@
+/*
+ * 透明感（すりガラス）。文字を載せる面はトークンの alpha（0.82 / 0.78）以上を保つ。
+ * 透明度を下げたい設定・backdrop-filter 非対応・強制カラーモードでは不透明にする
+ */
+@layer nv.components {
+  .nv-glass {
+    background-color: var(--nv-glass-bg);
+    -webkit-backdrop-filter: blur(var(--nv-glass-blur)) saturate(var(--nv-glass-saturate));
+    backdrop-filter: blur(var(--nv-glass-blur)) saturate(var(--nv-glass-saturate));
+    border: 1px solid var(--nv-glass-border);
+    box-shadow:
+      0 0 0 1px var(--nv-glass-hairline),
+      var(--nv-shadow-float);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .nv-glass {
+      background-color: var(--nv-glass-solid);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .nv-glass {
+      background-color: var(--nv-glass-solid);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nv-glass {
+      background-color: Canvas;
+      border-color: CanvasText;
+    }
+  }
+}

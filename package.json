@@ -1,0 +1,22 @@
+{
+  "name": "novalumo-design-system",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Novalumo のデザインシステム（トークン・CSS・Vue / React / Svelte コンポーネント）",
+  "scripts": {
+    "build": "pnpm -r run build && pnpm run build:mock",
+    "build:mock": "node --experimental-strip-types scripts/build-mock.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "packageManager": "pnpm@10.28.0"
+}

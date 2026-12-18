@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novalumo デザインシステム モック</title>
+<meta name="claude:search" content="Novalumo のデザインシステムのモック。ブランドのミントと青のグラデーションの上に、すりガラスのナビ・ログインカード・通知を重ねた見本と、色トークンのコントラスト比、ボタンや入力欄などの部品、コーポレートサイト・ブログ・アカウント画面での使用例を並べたページ。UI キット、コンポーネントカタログ、スタイルガイドにあたる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+<style>
+/*__NV_CSS__*/
+</style>
+<style>
+/* ここから下はモックのページ自体のレイアウト（ライブラリには含めない） */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:96px}
+body{overflow-x:clip}
+img,svg{max-width:100%}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(20px,4vw)}
+section.band{padding-block:clamp(48px,7vw,96px)}
+h1,h2,h3{font-family:var(--nv-font-sans);letter-spacing:-0.01em;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.25;font-weight:800}
+.lead{color:var(--nv-color-fg-muted);max-width:64ch;margin:12px 0 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:32px}
+
+/* ヒーロー */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding-top:16px;background:var(--nv-color-canvas)}
+.blobs{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.blobs i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.85}
+.blobs i:nth-child(1){width:52vw;height:52vw;max-width:720px;max-height:720px;right:-8vw;top:-14vw;background:var(--nv-brand-to)}
+.blobs i:nth-child(2){width:40vw;height:40vw;max-width:560px;max-height:560px;right:22vw;top:18vw;background:var(--nv-brand-from)}
+.blobs i:nth-child(3){width:30vw;height:30vw;max-width:420px;max-height:420px;left:-10vw;bottom:-12vw;background:var(--nv-brand-from);opacity:.45}
+[data-theme=dark] .blobs i{opacity:.55}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .blobs i{opacity:.55}}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--nv-color-fg);text-decoration:none;border-radius:8px}
+.logo b{width:26px;height:26px;border-radius:9px;background:var(--nv-brand-gradient);display:inline-block}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(40px,7vw,96px) clamp(56px,8vw,112px)}
+.hero h1{font-size:clamp(36px,5.4vw,64px);line-height:1.08;font-weight:800}
+.hero .lead{font-size:18px;color:var(--nv-color-fg)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.principles{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.stage{position:relative;display:grid;padding-top:28px}
+.stage .login{margin-right:clamp(0px,4vw,40px);padding:28px;border-radius:var(--nv-radius-xl);display:grid;gap:16px}
+.stage .login h3{font-size:22px;font-weight:800}
+.stage .note{justify-self:end;width:min(300px,85%);margin-top:-22px;position:relative}
+.stage .chip{position:absolute;right:8px;top:0;z-index:1;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;font-size:14px;font-weight:700}
+.divider{display:flex;align-items:center;gap:12px;color:var(--nv-color-fg-muted);font-size:13px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--nv-color-border-strong);opacity:.5}
+.sample{font-size:13px;color:var(--nv-color-fg-muted);margin-top:20px}
+@media (max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.stage .login{margin-right:0}}
+@media (max-width:640px){.nv-navbar__links{display:none}.nv-navbar>.nv-button{margin-left:auto}}
+
+/* 色 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.sw{border-radius:var(--nv-radius-lg);border:1px solid var(--nv-color-border);overflow:hidden;background:var(--nv-color-surface)}
+.sw .chipc{height:84px;display:flex;align-items:flex-end;padding:12px;font-weight:800;font-size:22px}
+.sw dl{margin:0;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}
+.sw dt{color:var(--nv-color-fg-muted)}.sw dd{margin:0;text-align:end;font-variant-numeric:tabular-nums}
+.ok{color:var(--nv-color-success-fg);font-weight:700}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));border-radius:var(--nv-radius-lg);overflow:hidden;margin-top:12px}
+.scale span{height:44px;display:grid;place-items:end start;padding:6px;font-size:11px;font-weight:700}
+.scale-label{font-size:14px;font-weight:700;margin-top:20px}
+.tokens-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:32px}
+.radii{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.radii div{width:64px;height:64px;background:var(--nv-color-primary-subtle);border:2px solid var(--nv-color-primary);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--nv-color-primary-subtle-fg)}
+.type-scale p{margin:0;line-height:1.3}
+
+/* 部品 */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.gallery .nv-card h3{font-size:14px;font-weight:700;color:var(--nv-color-fg-muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stack{display:grid;gap:14px}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px}
+
+/* 使用例 */
+.examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.screen{border-radius:var(--nv-radius-xl);border:1px solid var(--nv-color-border);background:var(--nv-color-canvas);overflow:hidden}
+.screen-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;font-size:13px;font-weight:700;color:var(--nv-color-fg-muted);border-bottom:1px solid var(--nv-color-border);background:var(--nv-color-surface)}
+.screen-body{padding:20px;display:grid;gap:12px}
+.news{list-style:none;margin:0;padding:0;display:grid}
+.news li{display:grid;gap:6px;padding:14px 0;border-bottom:1px solid var(--nv-color-border)}
+.news time{font-size:13px;color:var(--nv-color-fg-muted);font-variant-numeric:tabular-nums}
+.news a{font-weight:700;color:var(--nv-color-fg);text-decoration:none;border-radius:4px}
+.news a:hover{text-decoration:underline}
+.thumb{width:100%;height:100%;display:block}
+.setting{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--nv-color-border)}
+.setting:last-child{border-bottom:0}
+.setting div{flex:1}
+.setting strong{display:block;font-size:15px}
+.setting span{font-size:13px;color:var(--nv-color-fg-muted)}
+
+/* 約束 */
+.a11y{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:0;margin:0;list-style:none}
+.a11y li{padding:20px;border-radius:var(--nv-radius-lg);background:var(--nv-color-surface);border:1px solid var(--nv-color-border)}
+.a11y strong{display:block;font-size:16px;margin-bottom:4px}
+.a11y span{font-size:14px;color:var(--nv-color-fg-muted)}
+.inverse{background:var(--nv-color-surface-inverse);color:var(--nv-color-fg-inverse)}
+footer.band{padding-block:40px}
+footer p{margin:0;font-size:13px;opacity:.85}
+</style>
+</head>
+<body class="nv-root">
+
+<header class="hero">
+  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <nav class="nv-navbar nv-glass" aria-label="メイン">
+      <a class="logo" href="#top"><b aria-hidden="true"></b>Novalumo</a>
+      <ul class="nv-navbar__links">
+        <li><a class="nv-navbar__link" href="#colors" aria-current="page">色</a></li>
+        <li><a class="nv-navbar__link" href="#components">部品</a></li>
+        <li><a class="nv-navbar__link" href="#examples">使用例</a></li>
+        <li><a class="nv-navbar__link" href="#a11y">アクセシビリティ</a></li>
+      </ul>
+      <a class="nv-button nv-button--sm" href="#components">部品を見る</a>
+    </nav>
+
+    <div class="hero-grid" id="top">
+      <div>
+        <h1>Novalumo<br>デザインシステム</h1>
+        <p class="lead">コーポレートサイト・ブログ・Novalumo アカウント・各プロダクトで共通に使う、色・形・部品のひとそろい。CSS だけでも、Vue・React・Svelte からでも同じ見た目になります。</p>
+        <div class="hero-actions">
+          <a class="nv-button nv-button--brand nv-button--lg" href="#components">部品を見る</a>
+          <a class="nv-button nv-button--secondary nv-button--lg" href="#colors">色とコントラスト</a>
+        </div>
+        <ul class="principles" aria-label="デザインの方針">
+          <li class="nv-badge nv-badge--primary">フラットで角が取れた形</li>
+          <li class="nv-badge nv-badge--success">適度な透明感</li>
+          <li class="nv-badge">WCAG 2.2 AA</li>
+        </ul>
+      </div>
+
+      <div class="stage" aria-label="すりガラスの部品の見本">
+        <div class="chip nv-glass"><span class="nv-avatar" style="--_size:32px">K</span>ログイン中</div>
+        <form class="login nv-glass" onsubmit="event.preventDefault()">
+          <h3>Novalumo アカウントにログイン</h3>
+          <div class="nv-field">
+            <label class="nv-field__label" for="h-email">メールアドレス</label>
+            <input class="nv-input" id="h-email" type="email" autocomplete="email" value="hello@example.com">
+          </div>
+          <div class="nv-field">
+            <label class="nv-field__label" for="h-pass">パスワード</label>
+            <input class="nv-input" id="h-pass" type="password" autocomplete="current-password" aria-describedby="h-pass-hint">
+            <span class="nv-field__hint" id="h-pass-hint">12 文字以上。英字と数字を含めてください</span>
+          </div>
+          <button class="nv-button nv-button--lg nv-button--block" type="submit">ログイン</button>
+          <div class="divider">または</div>
+          <button class="nv-button nv-button--secondary nv-button--lg nv-button--block" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+            パスキーでログイン
+          </button>
+        </form>
+        <div class="note nv-toast nv-glass" role="status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+          <div class="nv-toast__body">プロフィールを保存しました</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="colors">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>色とコントラスト</h2>
+        <p class="lead">ブランドのミント <code>#2af598</code> と青 <code>#009efd</code> はグラデーションと装飾に使い、文字や塗りのボタンには濃くした青を使います。下の比は、いま表示中のテーマで計算した実測値です。</p>
+      </div>
+    </div>
+    <div class="swatches" id="swatches"></div>
+
+    <p class="scale-label">ブルー（主色）</p>
+    <div class="scale" id="scale-blue"></div>
+    <p class="scale-label">ミント</p>
+    <div class="scale" id="scale-mint"></div>
+    <p class="scale-label">グレー</p>
+    <div class="scale" id="scale-gray"></div>
+
+    <div class="tokens-row">
+      <div class="nv-card">
+        <h3 style="font-size:16px;font-weight:800">角丸</h3>
+        <div class="radii">
+          <div style="border-radius:6px">6</div>
+          <div style="border-radius:10px">10</div>
+          <div style="border-radius:14px">14</div>
+          <div style="border-radius:20px">20</div>
+          <div style="border-radius:28px">28</div>
+          <div style="border-radius:999px">full</div>
+        </div>
+        <p class="nv-card__meta">入力欄 14・カード 20・ダイアログ 28・ボタンとチップは full</p>
+      </div>
+      <div class="nv-card type-scale">
+        <h3 style="font-size:16px;font-weight:800">文字</h3>
+        <p style="font-size:36px;font-weight:800">見出し Aa</p>
+        <p style="font-size:24px;font-weight:700">小見出し Aa</p>
+        <p style="font-size:16px">本文は 16px・行間 1.75。和文は Noto Sans JP、欧文は Figtree。</p>
+        <p class="nv-card__meta">補足は 12〜14px まで。これより小さくしない</p>
+      </div>
+      <div class="nv-card nv-card--muted" style="background:var(--nv-brand-gradient);color:var(--nv-brand-ink)">
+        <h3 style="font-size:16px;font-weight:800">ブランドグラデーション</h3>
+        <p style="margin:0;font-size:14px">上に載せる文字は濃紺 <code>#0b1220</code> だけ。両端とも 6.5:1 以上です。白い文字は載せません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="components" style="background:var(--nv-color-surface)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>部品</h2>
+        <p class="lead">クラス名はすべて <code>nv-</code> で始まり、Vue・React・Svelte の部品も同じクラスを出力します。Tab キーで移動すると、フォーカスの輪が見えます。</p>
+      </div>
+    </div>
+    <div class="gallery">
+      <div class="nv-card nv-card--muted">
+        <h3>ボタン</h3>
+        <div class="row">
+          <button class="nv-button" type="button">保存する</button>
+          <button class="nv-button nv-button--secondary" type="button">キャンセル</button>
+          <button class="nv-button nv-button--ghost" type="button">詳しく</button>
+        </div>
+        <div class="row">
+          <button class="nv-button nv-button--brand" type="button">無料で相談する</button>
+          <button class="nv-button nv-button--danger" type="button">削除する</button>
+          <button class="nv-button" type="button" disabled>送信中…</button>
+        </div>
+        <div class="row">
+          <button class="nv-button nv-button--sm" type="button">小 32px</button>
+          <button class="nv-button" type="button">中 40px</button>
+          <button class="nv-button nv-button--lg" type="button">大 48px</button>
+          <button class="nv-button nv-button--secondary nv-button--icon" type="button" aria-label="設定">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="nv-card nv-card--muted">
+        <h3>入力欄</h3>
+        <div class="nv-field">
+          <label class="nv-field__label" for="c-name">会社名<span class="nv-field__required">必須</span></label>
+          <input class="nv-input" id="c-name" required aria-required="true" autocomplete="organization" placeholder="例: 株式会社ノバルモ">
+        </div>
+        <div class="nv-field">
+          <label class="nv-field__label" for="c-mail">メールアドレス</label>
+          <input class="nv-input" id="c-mail" type="email" value="hello@" aria-invalid="true" aria-describedby="c-mail-err">
+          <span class="nv-field__error" id="c-mail-err">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.01"/></svg>
+            「@」のあとにドメインを入力してください（例: example.com）
+          </span>
+        </div>
+        <div class="nv-field">
+          <label class="nv-field__label" for="c-topic">ご相談の内容</label>
+          <select class="nv-input" id="c-topic"><option>Web サイトの制作</option><option>システム開発</option><option>保守・運用</option></select>
+        </div>
+      </div>
+
+      <div class="nv-card nv-card--muted">
+        <h3>選択</h3>
+        <div class="stack">
+          <label class="nv-check"><input type="checkbox" checked id="c-news">お知らせをメールで受け取る</label>
+          <label class="nv-check"><input type="radio" name="plan" checked id="c-r1">月払い</label>
+          <label class="nv-check"><input type="radio" name="plan" id="c-r2">年払い（2 か月分お得）</label>
+          <div class="toggle-row"><span id="sw1-l">2 段階認証</span><button class="nv-switch" type="button" role="switch" aria-checked="true" aria-labelledby="sw1-l"></button></div>
+          <div class="toggle-row"><span id="sw2-l">ログインの通知</span><button class="nv-switch" type="button" role="switch" aria-checked="false" aria-labelledby="sw2-l"></button></div>
+          <div class="nv-tabs" role="tablist" aria-label="表示の切り替え">
+            <button class="nv-tab" role="tab" aria-selected="true" type="button">すべて</button>
+            <button class="nv-tab" role="tab" aria-selected="false" type="button" tabindex="-1">お知らせ</button>
+            <button class="nv-tab" role="tab" aria-selected="false" type="button" tabindex="-1">プレス</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nv-card nv-card--muted">
+        <h3>状態の表示</h3>
+        <div class="row">
+          <span class="nv-badge">下書き</span>
+          <span class="nv-badge nv-badge--primary">お知らせ</span>
+          <span class="nv-badge nv-badge--success">公開中</span>
+          <span class="nv-badge nv-badge--warning">期限まで 3 日</span>
+          <span class="nv-badge nv-badge--danger">停止中</span>
+          <span class="nv-badge nv-badge--brand">NEW</span>
+        </div>
+        <div class="nv-alert" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5M12 7.5v.01"/></svg>
+          <p class="nv-alert__title">メンテナンスのお知らせ</p>
+          <span>12 月 24 日 2:00〜4:00 はログインできません。</span>
+        </div>
+        <div class="nv-alert nv-alert--danger" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17v.01"/></svg>
+          <p class="nv-alert__title">支払いに失敗しました</p>
+          <span>カードの有効期限を確認して、もう一度お試しください。</span>
+        </div>
+      </div>
+
+      <div class="nv-card nv-card--muted" style="background:var(--nv-brand-gradient);border:0">
+        <h3 style="color:var(--nv-brand-ink)">すりガラス（メニュー・ダイアログ）</h3>
+        <div class="nv-menu nv-glass" role="menu" aria-label="アカウント">
+          <button class="nv-menu__item" role="menuitem" type="button">プロフィール</button>
+          <button class="nv-menu__item" role="menuitem" type="button">セキュリティ</button>
+          <button class="nv-menu__item" role="menuitem" type="button">ログアウト</button>
+        </div>
+        <div><button class="nv-button nv-button--secondary" type="button" id="open-dialog">ダイアログを開く</button></div>
+      </div>
+
+      <div class="nv-card nv-card--muted">
+        <h3>アバター・リンク</h3>
+        <div class="row">
+          <span class="nv-avatar" style="--_size:48px">N</span>
+          <span class="nv-avatar">K</span>
+          <span class="nv-avatar" style="--_size:32px">S</span>
+        </div>
+        <p style="margin:0;font-size:15px">本文中のリンクは<a class="nv-link" href="#a11y">いつも下線付き</a>で、色だけに頼りません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="examples">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>使用例</h2>
+        <p class="lead">同じ部品で、コーポレートサイト・ブログ・アカウントの画面を組んだ例です。</p>
+      </div>
+    </div>
+    <div class="examples">
+      <div class="screen">
+        <div class="screen-bar">www.novalumo.com / お知らせ</div>
+        <div class="screen-body">
+          <div class="nv-tabs" role="tablist" aria-label="カテゴリ">
+            <button class="nv-tab" role="tab" aria-selected="true" type="button">すべて</button>
+            <button class="nv-tab" role="tab" aria-selected="false" type="button" tabindex="-1">リリース</button>
+            <button class="nv-tab" role="tab" aria-selected="false" type="button" tabindex="-1">メディア</button>
+          </div>
+          <ul class="news">
+            <li><div class="row"><time>2026.12.18</time><span class="nv-badge nv-badge--primary">お知らせ</span></div><a href="#examples">年末年始の休業期間について</a></li>
+            <li><div class="row"><time>2026.12.10</time><span class="nv-badge nv-badge--success">リリース</span></div><a href="#examples">新しいお問い合わせフォームを公開しました</a></li>
+            <li><div class="row"><time>2026.11.28</time><span class="nv-badge">メディア</span></div><a href="#examples">地域 DX の取り組みが紹介されました</a></li>
+          </ul>
+          <a class="nv-button nv-button--secondary" href="#examples">お知らせ一覧へ</a>
+        </div>
+      </div>
+
+      <div class="screen">
+        <div class="screen-bar">blog.novalumo.com</div>
+        <div class="screen-body">
+          <article class="nv-card nv-card--interactive">
+            <div class="nv-card__media">
+              <svg class="thumb" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2af598"/><stop offset="1" stop-color="#009efd"/></linearGradient></defs><rect width="320" height="180" fill="url(#g1)"/><rect x="36" y="42" width="160" height="96" rx="18" fill="#fff" fill-opacity=".8"/><rect x="54" y="62" width="90" height="10" rx="5" fill="#0b1220" fill-opacity=".8"/><rect x="54" y="82" width="120" height="8" rx="4" fill="#0b1220" fill-opacity=".35"/><rect x="54" y="98" width="100" height="8" rx="4" fill="#0b1220" fill-opacity=".35"/><circle cx="246" cy="70" r="34" fill="#fff" fill-opacity=".35"/></svg>
+            </div>
+            <div class="row"><span class="nv-badge nv-badge--primary">フロントエンド</span><span class="nv-card__meta">2026.12.18・8 分で読めます</span></div>
+            <h3 class="nv-card__title"><a class="nv-card__link" href="#examples">Vue・React・Svelte で同じ見た目を保つ CSS ファーストの部品設計</a></h3>
+          </article>
+          <article class="nv-card nv-card--interactive">
+            <div class="row"><span class="nv-badge">インフラ</span><span class="nv-card__meta">2026.12.12・5 分で読めます</span></div>
+            <h3 class="nv-card__title"><a class="nv-card__link" href="#examples">GitHub Actions の固定を actions.lock に移行した話</a></h3>
+          </article>
+        </div>
+      </div>
+
+      <div class="screen">
+        <div class="screen-bar">account.novalumo.com / セキュリティ</div>
+        <div class="screen-body">
+          <div class="nv-card">
+            <div class="row" style="gap:14px"><span class="nv-avatar" style="--_size:48px">K</span><div><strong style="display:block">Kento</strong><span class="nv-card__meta">hello@example.com</span></div></div>
+          </div>
+          <div class="nv-card" style="gap:0;padding-block:8px">
+            <div class="setting"><div><strong id="s1">パスキー</strong><span>この端末を含む 2 台で使えます</span></div><span class="nv-badge nv-badge--success">設定済み</span></div>
+            <div class="setting"><div><strong id="s2">2 段階認証</strong><span>認証アプリのコードを使います</span></div><button class="nv-switch" type="button" role="switch" aria-checked="true" aria-labelledby="s2"></button></div>
+            <div class="setting"><div><strong id="s3">ログインの通知</strong><span>新しい端末からのログインをメールで知らせます</span></div><button class="nv-switch" type="button" role="switch" aria-checked="false" aria-labelledby="s3"></button></div>
+          </div>
+          <div class="row" style="justify-content:flex-end"><button class="nv-button nv-button--ghost" type="button">すべての端末からログアウト</button></div>
+        </div>
+      </div>
+    </div>
+    <p class="sample">画面の文言・日付はモック用の例です。</p>
+  </div>
+</section>
+
+<section class="band" id="a11y" style="background:var(--nv-color-surface-muted)">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>アクセシビリティの約束（WCAG 2.2 AA）</h2><p class="lead">トークンと部品の CSS に組み込んであり、使う側が意識しなくても守られるようにしています。色の比はテストで毎回検証します。</p></div></div>
+    <ul class="a11y">
+      <li><strong>文字は 4.5:1 以上</strong><span>本文・補足・リンク・ボタンの文字を、載る可能性のあるすべての面で検証（1.4.3）。</span></li>
+      <li><strong>部品の輪郭とフォーカスは 3:1 以上</strong><span>入力欄の枠・スイッチ・フォーカスの輪（1.4.11 / 2.4.7）。</span></li>
+      <li><strong>すりガラスでも読める</strong><span>真っ黒・真っ白・原色の背景で合成した色で検証。透明度を下げる設定では不透明に（1.4.3）。</span></li>
+      <li><strong>押せる大きさ</strong><span>操作部品は最小 32px。24px の基準を上回る（2.5.8）。</span></li>
+      <li><strong>色だけに頼らない</strong><span>リンクは下線、エラーは文言とアイコン、選択中は形でも示す（1.4.1）。</span></li>
+      <li><strong>動きと表示の設定に従う</strong><span>動きを減らす・強制カラー・ダークモードに対応（2.3.3 / 1.4.11）。</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="band inverse">
+  <div class="wrap"><p>Novalumo デザインシステム v0.1（モック）・novalumo/design-system</p></div>
+</footer>
+
+<dialog class="nv-dialog nv-glass" id="dlg" aria-labelledby="dlg-title">
+  <h2 class="nv-dialog__title" id="dlg-title">このパスキーを削除しますか？</h2>
+  <p style="margin:0;color:var(--nv-color-fg-muted);font-size:15px">削除すると、この端末ではパスワードでログインすることになります。</p>
+  <form method="dialog" class="nv-dialog__actions">
+    <button class="nv-button nv-button--secondary" value="cancel">キャンセル</button>
+    <button class="nv-button nv-button--danger" value="ok">削除する</button>
+  </form>
+</dialog>
+
+<script>
+{
+  const css = getComputedStyle(document.documentElement);
+  const v = (n) => css.getPropertyValue(n).trim();
+  const rgb = (h) => { h = h.replace('#',''); return [0,2,4].map(i => parseInt(h.slice(i,i+2),16)); };
+  const lum = (c) => { const f = x => { x/=255; return x <= .03928 ? x/12.92 : ((x+.055)/1.055)**2.4; }; const [r,g,b] = rgb(c).map(f); return .2126*r+.7152*g+.0722*b; };
+  const ratio = (a,b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+  const pairs = [
+    ['本文', 'fg', 'surface'],
+    ['補足', 'fg-muted', 'surface'],
+    ['弱い補足', 'fg-subtle', 'canvas'],
+    ['リンク', 'link', 'surface'],
+    ['主ボタン', 'primary-fg', 'primary'],
+    ['成功', 'success-fg', 'success-subtle'],
+    ['注意', 'warning-fg', 'warning-subtle'],
+    ['エラー', 'danger-fg', 'danger-subtle'],
+  ];
+  const sw = document.getElementById('swatches');
+  const draw = () => {
+    sw.innerHTML = pairs.map(([label, fg, bg]) => {
+      const f = v('--nv-color-' + fg), b = v('--nv-color-' + bg);
+      const r = ratio(f, b);
+      return `<div class="sw"><div class="chipc" style="background:${b};color:${f}">あ Aa</div><dl><dt>${label}</dt><dd><span class="ok">${r.toFixed(2)}:1</span></dd><dt>文字</dt><dd>${fg}</dd><dt>背景</dt><dd>${bg}</dd></dl></div>`;
+    }).join('');
+    for (const name of ['blue','mint','gray']) {
+      const steps = name === 'gray' ? [25,50,100,200,300,400,500,600,700,800,900] : [50,100,200,300,400,500,600,700,800,900,950];
+      document.getElementById('scale-' + name).innerHTML = steps.map(s => {
+        const c = v(`--nv-${name}-${s}`);
+        const ink = ratio(c, '#ffffff') >= ratio(c, '#0b1220') ? '#ffffff' : '#0b1220';
+        return `<span style="background:${c};color:${ink}">${s}</span>`;
+      }).join('');
+    }
+  };
+  draw();
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+
+  for (const s of document.querySelectorAll('.nv-switch')) {
+    s.addEventListener('click', () => s.setAttribute('aria-checked', s.getAttribute('aria-checked') === 'true' ? 'false' : 'true'));
+  }
+  for (const list of document.querySelectorAll('[role=tablist]')) {
+    const tabs = [...list.querySelectorAll('[role=tab]')];
+    const select = (t) => { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; }); t.focus(); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length]);
+        if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length]);
+      });
+    });
+  }
+  const dlg = document.getElementById('dlg');
+  document.getElementById('open-dialog').addEventListener('click', () => dlg.showModal());
+}
+</script>
+</body>
+</html>

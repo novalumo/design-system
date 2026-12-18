@@ -1,0 +1,113 @@
+/*
+ * ボタン。角は丸ごと取る（pill）。高さは sm 32 / md 40 / lg 48px で、どれも 24px の最小ターゲットを上回る。
+ * variant: primary（既定）| secondary | ghost | brand | danger
+ */
+@layer nv.components {
+  .nv-button {
+    --_h: var(--nv-control-md);
+    --_px: var(--nv-space-5);
+    --_fs: var(--nv-text-sm);
+    --_bg: var(--nv-color-primary);
+    --_bg-hover: var(--nv-color-primary-hover);
+    --_fg: var(--nv-color-primary-fg);
+    --_border: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nv-space-2);
+    min-height: var(--_h);
+    padding: 0 var(--_px);
+    border: 1px solid var(--_border);
+    border-radius: var(--nv-radius-full);
+    background: var(--_bg);
+    color: var(--_fg);
+    font: inherit;
+    font-size: var(--_fs);
+    font-weight: var(--nv-font-weight-bold);
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--nv-duration-fast) var(--nv-ease),
+      border-color var(--nv-duration-fast) var(--nv-ease),
+      transform var(--nv-duration-fast) var(--nv-ease),
+      filter var(--nv-duration-fast) var(--nv-ease);
+  }
+  .nv-button:hover {
+    background: var(--_bg-hover);
+  }
+  .nv-button:active {
+    transform: scale(0.98);
+  }
+  .nv-button:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+  .nv-button:disabled,
+  .nv-button[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+  }
+  .nv-button > svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+  }
+
+  .nv-button--sm {
+    --_h: var(--nv-control-sm);
+    --_px: var(--nv-space-3);
+    --_fs: var(--nv-text-xs);
+  }
+  .nv-button--lg {
+    --_h: var(--nv-control-lg);
+    --_px: var(--nv-space-6);
+    --_fs: var(--nv-text-md);
+  }
+
+  .nv-button--secondary {
+    --_bg: var(--nv-color-surface);
+    --_bg-hover: var(--nv-color-surface-muted);
+    --_fg: var(--nv-color-fg);
+    --_border: var(--nv-color-border-strong);
+  }
+  .nv-button--ghost {
+    --_bg: transparent;
+    --_bg-hover: color-mix(in srgb, var(--nv-color-fg) 8%, transparent);
+    --_fg: var(--nv-color-fg);
+  }
+  .nv-button--brand {
+    --_bg: var(--nv-brand-gradient);
+    --_bg-hover: var(--nv-brand-gradient);
+    --_fg: var(--nv-brand-ink);
+  }
+  .nv-button--brand:hover {
+    filter: brightness(1.06) saturate(1.1);
+  }
+  .nv-button--danger {
+    --_bg: var(--nv-color-danger);
+    --_bg-hover: var(--nv-color-danger-hover);
+    --_fg: var(--nv-color-fg-inverse);
+  }
+
+  /* アイコンだけのボタン。名前は aria-label で付ける */
+  .nv-button--icon {
+    --_px: 0;
+    width: var(--_h);
+  }
+
+  .nv-button--block {
+    display: flex;
+    width: 100%;
+  }
+
+  @media (forced-colors: active) {
+    .nv-button {
+      border-color: ButtonText;
+    }
+  }
+}

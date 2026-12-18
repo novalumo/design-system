@@ -1,0 +1,21 @@
+{
+  "name": "@novalumo/ui-css",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Novalumo デザインシステムのコンポーネント CSS（フレームワーク非依存。Vue / React / Svelte の各パッケージはこのクラスを使う）",
+  "exports": {
+    ".": "./dist/index.css",
+    "./components.css": "./dist/components.css",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "dependencies": {
+    "@novalumo/design-tokens": "workspace:*"
+  },
+  "scripts": {
+    "build": "node --experimental-strip-types scripts/build.ts"
+  }
+}

@@ -1,0 +1,146 @@
+/*
+ * 入力欄。ラベルは常に見える位置に出す（プレースホルダーをラベル代わりにしない）。
+ * 枠は border-strong（面に対して 3:1 以上）。エラーは色に加えて文言とアイコンで伝える
+ */
+@layer nv.components {
+  .nv-field {
+    display: grid;
+    gap: var(--nv-space-1_5);
+  }
+  .nv-field__label {
+    font-size: var(--nv-text-sm);
+    font-weight: var(--nv-font-weight-bold);
+    color: var(--nv-color-fg);
+  }
+  .nv-field__required {
+    margin-inline-start: var(--nv-space-1);
+    color: var(--nv-color-danger-fg);
+    font-weight: var(--nv-font-weight-medium);
+    font-size: var(--nv-text-xs);
+  }
+  .nv-field__hint {
+    font-size: var(--nv-text-xs);
+    line-height: var(--nv-text-xs-lh);
+    color: var(--nv-color-fg-muted);
+  }
+  .nv-field__error {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--nv-space-1);
+    font-size: var(--nv-text-xs);
+    line-height: var(--nv-text-xs-lh);
+    font-weight: var(--nv-font-weight-bold);
+    color: var(--nv-color-danger-fg);
+  }
+
+  .nv-input {
+    width: 100%;
+    min-height: var(--nv-control-lg);
+    padding: var(--nv-space-2) var(--nv-space-4);
+    border: 1px solid var(--nv-color-border-strong);
+    border-radius: var(--nv-radius-md);
+    background: var(--nv-color-surface);
+    color: var(--nv-color-fg);
+    font: inherit;
+    font-size: var(--nv-text-md); /* 16px 未満だと iOS がズームする */
+    line-height: 1.5;
+    transition:
+      border-color var(--nv-duration-fast) var(--nv-ease),
+      box-shadow var(--nv-duration-fast) var(--nv-ease);
+  }
+  .nv-input::placeholder {
+    color: var(--nv-color-fg-subtle);
+  }
+  .nv-input:hover {
+    border-color: var(--nv-color-fg-muted);
+  }
+  .nv-input:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 1px;
+    border-color: var(--nv-color-focus);
+  }
+  .nv-input[aria-invalid='true'] {
+    border-color: var(--nv-color-danger);
+    border-width: 2px;
+  }
+  .nv-input:disabled {
+    background: var(--nv-color-surface-muted);
+    color: var(--nv-color-fg-subtle);
+    cursor: not-allowed;
+  }
+  textarea.nv-input {
+    min-height: 7.5em;
+    resize: vertical;
+  }
+  select.nv-input {
+    appearance: none;
+    padding-inline-end: var(--nv-space-10);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235d677d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--nv-space-4) center;
+  }
+
+  /* チェックボックス・ラジオ。ネイティブ要素をそのまま使い、色だけ合わせる */
+  .nv-check {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--nv-space-2);
+    min-height: var(--nv-control-sm);
+    padding-block: var(--nv-space-1);
+    font-size: var(--nv-text-sm);
+    cursor: pointer;
+  }
+  .nv-check input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    accent-color: var(--nv-color-primary);
+    cursor: pointer;
+  }
+
+  /* スイッチ: <button role="switch" aria-checked> に付ける */
+  .nv-switch {
+    --_w: 44px;
+    --_h: 26px;
+    position: relative;
+    flex: none;
+    width: var(--_w);
+    height: var(--_h);
+    padding: 0;
+    border: 1px solid var(--nv-color-border-strong);
+    border-radius: var(--nv-radius-full);
+    background: var(--nv-color-surface-strong);
+    cursor: pointer;
+    transition: background-color var(--nv-duration-base) var(--nv-ease);
+  }
+  .nv-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: calc(var(--_h) - 6px);
+    height: calc(var(--_h) - 6px);
+    border-radius: 50%;
+    background: var(--nv-color-surface);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+    transition: translate var(--nv-duration-base) var(--nv-ease);
+  }
+  .nv-switch[aria-checked='true'] {
+    background: var(--nv-color-primary);
+    border-color: var(--nv-color-primary);
+  }
+  .nv-switch[aria-checked='true']::after {
+    translate: calc(var(--_w) - var(--_h)) 0;
+    background: var(--nv-color-primary-fg);
+  }
+  .nv-switch:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+  @media (forced-colors: active) {
+    .nv-switch[aria-checked='true'] {
+      background: Highlight;
+    }
+  }
+}

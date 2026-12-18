@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novalumo デザインシステム モック</title>
+<meta name="claude:search" content="Novalumo のデザインシステムのモック。ブランドのミントと青のグラデーションの上に、すりガラスのナビ・ログインカード・通知を重ねた見本と、色トークンのコントラスト比、ボタンや入力欄などの部品、コーポレートサイト・ブログ・アカウント画面での使用例を並べたページ。UI キット、コンポーネントカタログ、スタイルガイドにあたる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+<style>
+/* 生成ファイル。packages/tokens/src/tokens.ts を編集して `pnpm build` すること */
+
+:root {
+  --nv-white: #ffffff;
+  --nv-black: #000000;
+  --nv-gray-25: #fafbfc;
+  --nv-gray-50: #f4f6f9;
+  --nv-gray-100: #eceff4;
+  --nv-gray-200: #dde2ea;
+  --nv-gray-300: #c4cbd6;
+  --nv-gray-400: #98a2b3;
+  --nv-gray-500: #5d677d;
+  --nv-gray-600: #4c566a;
+  --nv-gray-700: #363f50;
+  --nv-gray-800: #232a37;
+  --nv-gray-900: #151a24;
+  --nv-gray-950: #0b0f17;
+  --nv-blue-50: #eef7ff;
+  --nv-blue-100: #d9edff;
+  --nv-blue-200: #b3dcff;
+  --nv-blue-300: #7cc4ff;
+  --nv-blue-400: #3eaaff;
+  --nv-blue-500: #0a8cf0;
+  --nv-blue-600: #0068c9;
+  --nv-blue-700: #0054a6;
+  --nv-blue-800: #004385;
+  --nv-blue-900: #06386b;
+  --nv-blue-950: #082442;
+  --nv-mint-50: #e9fef4;
+  --nv-mint-100: #c9fbe3;
+  --nv-mint-200: #95f6c9;
+  --nv-mint-300: #52eeab;
+  --nv-mint-400: #2af598;
+  --nv-mint-500: #10c47a;
+  --nv-mint-600: #079a5f;
+  --nv-mint-700: #067a4d;
+  --nv-mint-800: #08603f;
+  --nv-mint-900: #0a4f35;
+  --nv-mint-950: #032c1d;
+  --nv-red-50: #fef2f2;
+  --nv-red-100: #fee2e2;
+  --nv-red-200: #fecaca;
+  --nv-red-300: #fca5a5;
+  --nv-red-400: #f87171;
+  --nv-red-500: #ef4444;
+  --nv-red-600: #dc2626;
+  --nv-red-700: #b91c1c;
+  --nv-red-800: #991b1b;
+  --nv-red-900: #7f1d1d;
+  --nv-red-950: #450a0a;
+  --nv-amber-50: #fffbeb;
+  --nv-amber-100: #fef3c7;
+  --nv-amber-200: #fde68a;
+  --nv-amber-300: #fcd34d;
+  --nv-amber-400: #fbbf24;
+  --nv-amber-500: #f59e0b;
+  --nv-amber-600: #d97706;
+  --nv-amber-700: #b45309;
+  --nv-amber-800: #92400e;
+  --nv-amber-900: #78350f;
+  --nv-amber-950: #451a03;
+  --nv-brand-from: #2af598;
+  --nv-brand-to: #009efd;
+  --nv-brand-gradient: linear-gradient(120deg, #2af598 0%, #009efd 100%);
+  --nv-brand-ink: #0b1220;
+  --nv-glass-blur: 20px;
+  --nv-glass-saturate: 180%;
+  --nv-radius-xs: 6px;
+  --nv-radius-sm: 10px;
+  --nv-radius-md: 14px;
+  --nv-radius-lg: 20px;
+  --nv-radius-xl: 28px;
+  --nv-radius-full: 9999px;
+  --nv-space-0: 0;
+  --nv-space-1: 4px;
+  --nv-space-2: 8px;
+  --nv-space-3: 12px;
+  --nv-space-4: 16px;
+  --nv-space-5: 20px;
+  --nv-space-6: 24px;
+  --nv-space-8: 32px;
+  --nv-space-10: 40px;
+  --nv-space-12: 48px;
+  --nv-space-16: 64px;
+  --nv-space-20: 80px;
+  --nv-space-24: 96px;
+  --nv-space-0_5: 2px;
+  --nv-space-1_5: 6px;
+  --nv-control-sm: 32px;
+  --nv-control-md: 40px;
+  --nv-control-lg: 48px;
+  --nv-font-sans: 'Figtree', 'Noto Sans JP', system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+  --nv-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --nv-font-weight-regular: 400;
+  --nv-font-weight-medium: 500;
+  --nv-font-weight-semibold: 600;
+  --nv-font-weight-bold: 700;
+  --nv-font-weight-extrabold: 800;
+  --nv-text-xs: 12px;
+  --nv-text-xs-lh: 1.6;
+  --nv-text-sm: 14px;
+  --nv-text-sm-lh: 1.65;
+  --nv-text-md: 16px;
+  --nv-text-md-lh: 1.75;
+  --nv-text-lg: 18px;
+  --nv-text-lg-lh: 1.7;
+  --nv-text-xl: 20px;
+  --nv-text-xl-lh: 1.6;
+  --nv-text-2xl: 24px;
+  --nv-text-2xl-lh: 1.45;
+  --nv-text-3xl: 30px;
+  --nv-text-3xl-lh: 1.35;
+  --nv-text-4xl: 36px;
+  --nv-text-4xl-lh: 1.25;
+  --nv-text-5xl: 48px;
+  --nv-text-5xl-lh: 1.15;
+  --nv-text-6xl: 60px;
+  --nv-text-6xl-lh: 1.08;
+  --nv-shadow-none: none;
+  --nv-shadow-float: 0 1px 2px rgb(11 15 23 / 0.06), 0 8px 24px rgb(11 15 23 / 0.08);
+  --nv-shadow-overlay: 0 2px 6px rgb(11 15 23 / 0.08), 0 24px 64px rgb(11 15 23 / 0.16);
+  --nv-duration-fast: 120ms;
+  --nv-duration-base: 200ms;
+  --nv-duration-slow: 320ms;
+  --nv-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ライト（既定） */
+:root,
+[data-theme='light'] {
+  --nv-color-canvas: #f4f6f9;
+  --nv-color-surface: #ffffff;
+  --nv-color-surface-muted: #eceff4;
+  --nv-color-surface-strong: #dde2ea;
+  --nv-color-surface-inverse: #151a24;
+  --nv-color-fg: #151a24;
+  --nv-color-fg-muted: #4c566a;
+  --nv-color-fg-subtle: #5d677d;
+  --nv-color-fg-inverse: #ffffff;
+  --nv-color-border: #dde2ea;
+  --nv-color-border-strong: #5d677d;
+  --nv-color-primary: #0068c9;
+  --nv-color-primary-hover: #0054a6;
+  --nv-color-primary-fg: #ffffff;
+  --nv-color-primary-subtle: #eef7ff;
+  --nv-color-primary-subtle-fg: #0054a6;
+  --nv-color-link: #0068c9;
+  --nv-color-focus: #0068c9;
+  --nv-color-success: #067a4d;
+  --nv-color-success-subtle: #e9fef4;
+  --nv-color-success-fg: #08603f;
+  --nv-color-warning: #b45309;
+  --nv-color-warning-subtle: #fffbeb;
+  --nv-color-warning-fg: #92400e;
+  --nv-color-danger: #b91c1c;
+  --nv-color-danger-hover: #991b1b;
+  --nv-color-danger-subtle: #fef2f2;
+  --nv-color-danger-fg: #b91c1c;
+  --nv-color-info: #0068c9;
+  --nv-color-info-subtle: #eef7ff;
+  --nv-color-info-fg: #0054a6;
+  --nv-glass-bg: rgb(255 255 255 / 0.82);
+  --nv-glass-solid: #ffffff;
+  --nv-glass-border: rgb(255 255 255 / 0.65);
+  --nv-glass-hairline: rgb(21 26 36 / 0.08);
+  color-scheme: light;
+}
+
+/* ダーク: data-theme="dark" を指定したとき */
+[data-theme='dark'] {
+  --nv-color-canvas: #0b0f17;
+  --nv-color-surface: #151a24;
+  --nv-color-surface-muted: #232a37;
+  --nv-color-surface-strong: #363f50;
+  --nv-color-surface-inverse: #f4f6f9;
+  --nv-color-fg: #f4f6f9;
+  --nv-color-fg-muted: #c4cbd6;
+  --nv-color-fg-subtle: #98a2b3;
+  --nv-color-fg-inverse: #0b0f17;
+  --nv-color-border: #232a37;
+  --nv-color-border-strong: #98a2b3;
+  --nv-color-primary: #3eaaff;
+  --nv-color-primary-hover: #7cc4ff;
+  --nv-color-primary-fg: #0b0f17;
+  --nv-color-primary-subtle: #0c2440;
+  --nv-color-primary-subtle-fg: #b3dcff;
+  --nv-color-link: #7cc4ff;
+  --nv-color-focus: #7cc4ff;
+  --nv-color-success: #2af598;
+  --nv-color-success-subtle: #062a1c;
+  --nv-color-success-fg: #52eeab;
+  --nv-color-warning: #fbbf24;
+  --nv-color-warning-subtle: #2e1a05;
+  --nv-color-warning-fg: #fcd34d;
+  --nv-color-danger: #f87171;
+  --nv-color-danger-hover: #fca5a5;
+  --nv-color-danger-subtle: #3a0d0d;
+  --nv-color-danger-fg: #fca5a5;
+  --nv-color-info: #3eaaff;
+  --nv-color-info-subtle: #0c2440;
+  --nv-color-info-fg: #b3dcff;
+  --nv-glass-bg: rgb(21 26 36 / 0.78);
+  --nv-glass-solid: #151a24;
+  --nv-glass-border: rgb(255 255 255 / 0.10);
+  --nv-glass-hairline: rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+/* ダーク: data-theme を指定しておらず、OS がダークのとき */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --nv-color-canvas: #0b0f17;
+    --nv-color-surface: #151a24;
+    --nv-color-surface-muted: #232a37;
+    --nv-color-surface-strong: #363f50;
+    --nv-color-surface-inverse: #f4f6f9;
+    --nv-color-fg: #f4f6f9;
+    --nv-color-fg-muted: #c4cbd6;
+    --nv-color-fg-subtle: #98a2b3;
+    --nv-color-fg-inverse: #0b0f17;
+    --nv-color-border: #232a37;
+    --nv-color-border-strong: #98a2b3;
+    --nv-color-primary: #3eaaff;
+    --nv-color-primary-hover: #7cc4ff;
+    --nv-color-primary-fg: #0b0f17;
+    --nv-color-primary-subtle: #0c2440;
+    --nv-color-primary-subtle-fg: #b3dcff;
+    --nv-color-link: #7cc4ff;
+    --nv-color-focus: #7cc4ff;
+    --nv-color-success: #2af598;
+    --nv-color-success-subtle: #062a1c;
+    --nv-color-success-fg: #52eeab;
+    --nv-color-warning: #fbbf24;
+    --nv-color-warning-subtle: #2e1a05;
+    --nv-color-warning-fg: #fcd34d;
+    --nv-color-danger: #f87171;
+    --nv-color-danger-hover: #fca5a5;
+    --nv-color-danger-subtle: #3a0d0d;
+    --nv-color-danger-fg: #fca5a5;
+    --nv-color-info: #3eaaff;
+    --nv-color-info-subtle: #0c2440;
+    --nv-color-info-fg: #b3dcff;
+    --nv-glass-bg: rgb(21 26 36 / 0.78);
+    --nv-glass-solid: #151a24;
+    --nv-glass-border: rgb(255 255 255 / 0.10);
+    --nv-glass-hairline: rgb(0 0 0 / 0.4);
+    color-scheme: dark;
+  }
+}
+
+/*
+ * @novalumo/ui-css
+ * すべて `@layer nv.*` に入れているので、各サイトのレイヤーなしの CSS や Tailwind のユーティリティで上書きできる。
+ * トークン（CSS 変数）は @novalumo/design-tokens/tokens.css を先に読み込むこと（dist/index.css には同梱済み）
+ */
+@layer nv.base, nv.components;
+/*
+ * 土台。各サイトのリセット（Tailwind の preflight など）と共存できるよう、
+ * 要素セレクタには触れず `.nv-root` を付けた範囲だけを整える。
+ */
+@layer nv.base {
+  .nv-root {
+    font-family: var(--nv-font-sans);
+    font-size: var(--nv-text-md);
+    line-height: var(--nv-text-md-lh);
+    color: var(--nv-color-fg);
+    background-color: var(--nv-color-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'palt' 0;
+  }
+
+  /*
+   * フォーカス表示（WCAG 2.4.7 / 2.4.13 の目安）。2px の線 + 2px の隙間。
+   * outline を使うので Windows の強制カラーモードでも消えない
+   */
+  .nv-focusable:focus-visible,
+  .nv-root :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+
+  /* 本文中のリンクは色だけに頼らず下線を出す（WCAG 1.4.1） */
+  .nv-link {
+    color: var(--nv-color-link);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    border-radius: var(--nv-radius-xs);
+    transition: text-decoration-thickness var(--nv-duration-fast) var(--nv-ease);
+  }
+  .nv-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .nv-visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .nv-gradient-text {
+    background: var(--nv-brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nv-root *,
+    .nv-root *::before,
+    .nv-root *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+/*
+ * 透明感（すりガラス）。文字を載せる面はトークンの alpha（0.82 / 0.78）以上を保つ。
+ * 透明度を下げたい設定・backdrop-filter 非対応・強制カラーモードでは不透明にする
+ */
+@layer nv.components {
+  .nv-glass {
+    background-color: var(--nv-glass-bg);
+    -webkit-backdrop-filter: blur(var(--nv-glass-blur)) saturate(var(--nv-glass-saturate));
+    backdrop-filter: blur(var(--nv-glass-blur)) saturate(var(--nv-glass-saturate));
+    border: 1px solid var(--nv-glass-border);
+    box-shadow:
+      0 0 0 1px var(--nv-glass-hairline),
+      var(--nv-shadow-float);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .nv-glass {
+      background-color: var(--nv-glass-solid);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .nv-glass {
+      background-color: var(--nv-glass-solid);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nv-glass {
+      background-color: Canvas;
+      border-color: CanvasText;
+    }
+  }
+}
+
+/*
+ * ボタン。角は丸ごと取る（pill）。高さは sm 32 / md 40 / lg 48px で、どれも 24px の最小ターゲットを上回る。
+ * variant: primary（既定）| secondary | ghost | brand | danger
+ */
+@layer nv.components {
+  .nv-button {
+    --_h: var(--nv-control-md);
+    --_px: var(--nv-space-5);
+    --_fs: var(--nv-text-sm);
+    --_bg: var(--nv-color-primary);
+    --_bg-hover: var(--nv-color-primary-hover);
+    --_fg: var(--nv-color-primary-fg);
+    --_border: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nv-space-2);
+    min-height: var(--_h);
+    padding: 0 var(--_px);
+    border: 1px solid var(--_border);
+    border-radius: var(--nv-radius-full);
+    background: var(--_bg);
+    color: var(--_fg);
+    font: inherit;
+    font-size: var(--_fs);
+    font-weight: var(--nv-font-weight-bold);
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--nv-duration-fast) var(--nv-ease),
+      border-color var(--nv-duration-fast) var(--nv-ease),
+      transform var(--nv-duration-fast) var(--nv-ease),
+      filter var(--nv-duration-fast) var(--nv-ease);
+  }
+  .nv-button:hover {
+    background: var(--_bg-hover);
+  }
+  .nv-button:active {
+    transform: scale(0.98);
+  }
+  .nv-button:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+  .nv-button:disabled,
+  .nv-button[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+  }
+  .nv-button > svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+  }
+
+  .nv-button--sm {
+    --_h: var(--nv-control-sm);
+    --_px: var(--nv-space-3);
+    --_fs: var(--nv-text-xs);
+  }
+  .nv-button--lg {
+    --_h: var(--nv-control-lg);
+    --_px: var(--nv-space-6);
+    --_fs: var(--nv-text-md);
+  }
+
+  .nv-button--secondary {
+    --_bg: var(--nv-color-surface);
+    --_bg-hover: var(--nv-color-surface-muted);
+    --_fg: var(--nv-color-fg);
+    --_border: var(--nv-color-border-strong);
+  }
+  .nv-button--ghost {
+    --_bg: transparent;
+    --_bg-hover: color-mix(in srgb, var(--nv-color-fg) 8%, transparent);
+    --_fg: var(--nv-color-fg);
+  }
+  .nv-button--brand {
+    --_bg: var(--nv-brand-gradient);
+    --_bg-hover: var(--nv-brand-gradient);
+    --_fg: var(--nv-brand-ink);
+  }
+  .nv-button--brand:hover {
+    filter: brightness(1.06) saturate(1.1);
+  }
+  .nv-button--danger {
+    --_bg: var(--nv-color-danger);
+    --_bg-hover: var(--nv-color-danger-hover);
+    --_fg: var(--nv-color-fg-inverse);
+  }
+
+  /* アイコンだけのボタン。名前は aria-label で付ける */
+  .nv-button--icon {
+    --_px: 0;
+    width: var(--_h);
+  }
+
+  .nv-button--block {
+    display: flex;
+    width: 100%;
+  }
+
+  @media (forced-colors: active) {
+    .nv-button {
+      border-color: ButtonText;
+    }
+  }
+}
+
+/*
+ * 入力欄。ラベルは常に見える位置に出す（プレースホルダーをラベル代わりにしない）。
+ * 枠は border-strong（面に対して 3:1 以上）。エラーは色に加えて文言とアイコンで伝える
+ */
+@layer nv.components {
+  .nv-field {
+    display: grid;
+    gap: var(--nv-space-1_5);
+  }
+  .nv-field__label {
+    font-size: var(--nv-text-sm);
+    font-weight: var(--nv-font-weight-bold);
+    color: var(--nv-color-fg);
+  }
+  .nv-field__required {
+    margin-inline-start: var(--nv-space-1);
+    color: var(--nv-color-danger-fg);
+    font-weight: var(--nv-font-weight-medium);
+    font-size: var(--nv-text-xs);
+  }
+  .nv-field__hint {
+    font-size: var(--nv-text-xs);
+    line-height: var(--nv-text-xs-lh);
+    color: var(--nv-color-fg-muted);
+  }
+  .nv-field__error {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--nv-space-1);
+    font-size: var(--nv-text-xs);
+    line-height: var(--nv-text-xs-lh);
+    font-weight: var(--nv-font-weight-bold);
+    color: var(--nv-color-danger-fg);
+  }
+
+  .nv-input {
+    width: 100%;
+    min-height: var(--nv-control-lg);
+    padding: var(--nv-space-2) var(--nv-space-4);
+    border: 1px solid var(--nv-color-border-strong);
+    border-radius: var(--nv-radius-md);
+    background: var(--nv-color-surface);
+    color: var(--nv-color-fg);
+    font: inherit;
+    font-size: var(--nv-text-md); /* 16px 未満だと iOS がズームする */
+    line-height: 1.5;
+    transition:
+      border-color var(--nv-duration-fast) var(--nv-ease),
+      box-shadow var(--nv-duration-fast) var(--nv-ease);
+  }
+  .nv-input::placeholder {
+    color: var(--nv-color-fg-subtle);
+  }
+  .nv-input:hover {
+    border-color: var(--nv-color-fg-muted);
+  }
+  .nv-input:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 1px;
+    border-color: var(--nv-color-focus);
+  }
+  .nv-input[aria-invalid='true'] {
+    border-color: var(--nv-color-danger);
+    border-width: 2px;
+  }
+  .nv-input:disabled {
+    background: var(--nv-color-surface-muted);
+    color: var(--nv-color-fg-subtle);
+    cursor: not-allowed;
+  }
+  textarea.nv-input {
+    min-height: 7.5em;
+    resize: vertical;
+  }
+  select.nv-input {
+    appearance: none;
+    padding-inline-end: var(--nv-space-10);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235d677d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--nv-space-4) center;
+  }
+
+  /* チェックボックス・ラジオ。ネイティブ要素をそのまま使い、色だけ合わせる */
+  .nv-check {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--nv-space-2);
+    min-height: var(--nv-control-sm);
+    padding-block: var(--nv-space-1);
+    font-size: var(--nv-text-sm);
+    cursor: pointer;
+  }
+  .nv-check input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    accent-color: var(--nv-color-primary);
+    cursor: pointer;
+  }
+
+  /* スイッチ: <button role="switch" aria-checked> に付ける */
+  .nv-switch {
+    --_w: 44px;
+    --_h: 26px;
+    position: relative;
+    flex: none;
+    width: var(--_w);
+    height: var(--_h);
+    padding: 0;
+    border: 1px solid var(--nv-color-border-strong);
+    border-radius: var(--nv-radius-full);
+    background: var(--nv-color-surface-strong);
+    cursor: pointer;
+    transition: background-color var(--nv-duration-base) var(--nv-ease);
+  }
+  .nv-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: calc(var(--_h) - 6px);
+    height: calc(var(--_h) - 6px);
+    border-radius: 50%;
+    background: var(--nv-color-surface);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+    transition: translate var(--nv-duration-base) var(--nv-ease);
+  }
+  .nv-switch[aria-checked='true'] {
+    background: var(--nv-color-primary);
+    border-color: var(--nv-color-primary);
+  }
+  .nv-switch[aria-checked='true']::after {
+    translate: calc(var(--_w) - var(--_h)) 0;
+    background: var(--nv-color-primary-fg);
+  }
+  .nv-switch:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+  @media (forced-colors: active) {
+    .nv-switch[aria-checked='true'] {
+      background: Highlight;
+    }
+  }
+}
+
+/*
+ * 面: カード・バッジ・アラート・アバター・タブ
+ * フラットが基本で、カードは影を付けず枠と背景色で区切る
+ */
+@layer nv.components {
+  .nv-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--nv-space-3);
+    padding: var(--nv-space-6);
+    border: 1px solid var(--nv-color-border);
+    border-radius: var(--nv-radius-lg);
+    background: var(--nv-color-surface);
+    color: var(--nv-color-fg);
+  }
+  .nv-card--muted {
+    background: var(--nv-color-surface-muted);
+    border-color: transparent;
+  }
+  /* カード全体をリンクにする: 見出しの <a> に .nv-card__link を付けると面全体が押せる */
+  .nv-card--interactive {
+    transition:
+      border-color var(--nv-duration-fast) var(--nv-ease),
+      transform var(--nv-duration-base) var(--nv-ease);
+  }
+  .nv-card--interactive:hover {
+    border-color: var(--nv-color-border-strong);
+    transform: translateY(-2px);
+  }
+  .nv-card__link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .nv-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .nv-card__link:focus-visible {
+    outline: none;
+  }
+  .nv-card:has(.nv-card__link:focus-visible) {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+  .nv-card__media {
+    margin: calc(var(--nv-space-6) * -1) calc(var(--nv-space-6) * -1) 0;
+    border-radius: var(--nv-radius-lg) var(--nv-radius-lg) 0 0;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: var(--nv-color-surface-muted);
+  }
+  .nv-card__title {
+    margin: 0;
+    font-size: var(--nv-text-lg);
+    line-height: 1.5;
+    font-weight: var(--nv-font-weight-bold);
+  }
+  .nv-card__meta {
+    font-size: var(--nv-text-xs);
+    color: var(--nv-color-fg-muted);
+  }
+
+  .nv-badge {
+    --_bg: var(--nv-color-surface-muted);
+    --_fg: var(--nv-color-fg-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nv-space-1);
+    min-height: 24px;
+    padding: 0 10px;
+    border-radius: var(--nv-radius-full);
+    background: var(--_bg);
+    color: var(--_fg);
+    font-size: var(--nv-text-xs);
+    font-weight: var(--nv-font-weight-bold);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .nv-badge--primary { --_bg: var(--nv-color-primary-subtle); --_fg: var(--nv-color-primary-subtle-fg); }
+  .nv-badge--success { --_bg: var(--nv-color-success-subtle); --_fg: var(--nv-color-success-fg); }
+  .nv-badge--warning { --_bg: var(--nv-color-warning-subtle); --_fg: var(--nv-color-warning-fg); }
+  .nv-badge--danger { --_bg: var(--nv-color-danger-subtle); --_fg: var(--nv-color-danger-fg); }
+  .nv-badge--brand { --_bg: var(--nv-brand-gradient); --_fg: var(--nv-brand-ink); }
+  @media (forced-colors: active) {
+    .nv-badge { border: 1px solid CanvasText; }
+  }
+
+  /* アラート: 種類は色だけでなくアイコンと見出しでも伝える */
+  .nv-alert {
+    --_bg: var(--nv-color-info-subtle);
+    --_fg: var(--nv-color-info-fg);
+    --_accent: var(--nv-color-info);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--nv-space-1) var(--nv-space-3);
+    padding: var(--nv-space-4) var(--nv-space-5);
+    border-radius: var(--nv-radius-md);
+    background: var(--_bg);
+    color: var(--_fg);
+    font-size: var(--nv-text-sm);
+    line-height: var(--nv-text-sm-lh);
+  }
+  .nv-alert > svg {
+    grid-row: span 2;
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    color: var(--_accent);
+  }
+  .nv-alert__title {
+    margin: 0;
+    font-weight: var(--nv-font-weight-bold);
+  }
+  .nv-alert--success { --_bg: var(--nv-color-success-subtle); --_fg: var(--nv-color-success-fg); --_accent: var(--nv-color-success); }
+  .nv-alert--warning { --_bg: var(--nv-color-warning-subtle); --_fg: var(--nv-color-warning-fg); --_accent: var(--nv-color-warning); }
+  .nv-alert--danger { --_bg: var(--nv-color-danger-subtle); --_fg: var(--nv-color-danger-fg); --_accent: var(--nv-color-danger); }
+  @media (forced-colors: active) {
+    .nv-alert { border: 1px solid CanvasText; }
+  }
+
+  .nv-avatar {
+    --_size: 40px;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--_size);
+    height: var(--_size);
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--nv-brand-gradient);
+    color: var(--nv-brand-ink);
+    font-weight: var(--nv-font-weight-extrabold);
+    font-size: calc(var(--_size) * 0.4);
+  }
+  .nv-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* タブ（セグメント）: role="tablist" の中に role="tab" aria-selected */
+  .nv-tabs {
+    display: inline-flex;
+    gap: var(--nv-space-1);
+    padding: var(--nv-space-1);
+    border-radius: var(--nv-radius-full);
+    background: var(--nv-color-surface-muted);
+  }
+  .nv-tab {
+    min-height: var(--nv-control-sm);
+    padding: 0 var(--nv-space-4);
+    border: 0;
+    border-radius: var(--nv-radius-full);
+    background: transparent;
+    color: var(--nv-color-fg-muted);
+    font: inherit;
+    font-size: var(--nv-text-sm);
+    font-weight: var(--nv-font-weight-bold);
+    cursor: pointer;
+    transition: background-color var(--nv-duration-fast) var(--nv-ease);
+  }
+  .nv-tab:hover {
+    color: var(--nv-color-fg);
+  }
+  .nv-tab[aria-selected='true'] {
+    background: var(--nv-color-surface);
+    color: var(--nv-color-fg);
+    box-shadow: 0 1px 2px rgb(11 15 23 / 0.08), 0 0 0 1px var(--nv-color-border);
+  }
+  .nv-tab:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 1px;
+  }
+  @media (forced-colors: active) {
+    .nv-tab[aria-selected='true'] { border: 2px solid Highlight; }
+  }
+}
+
+/*
+ * 浮く部品: ヘッダー（ナビ）・ダイアログ・トースト・メニュー。すりガラス（.nv-glass）と組み合わせる
+ */
+@layer nv.components {
+  .nv-navbar {
+    position: sticky;
+    top: var(--nv-space-3);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: var(--nv-space-4);
+    min-height: 56px;
+    margin-inline: auto;
+    padding: var(--nv-space-2) var(--nv-space-2) var(--nv-space-2) var(--nv-space-5);
+    border-radius: var(--nv-radius-full);
+  }
+  .nv-navbar__links {
+    display: flex;
+    gap: var(--nv-space-1);
+    margin: 0 0 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  .nv-navbar__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--nv-control-md);
+    padding: 0 var(--nv-space-3);
+    border-radius: var(--nv-radius-full);
+    color: var(--nv-color-fg);
+    font-size: var(--nv-text-sm);
+    font-weight: var(--nv-font-weight-medium);
+    text-decoration: none;
+  }
+  .nv-navbar__link:hover {
+    background: color-mix(in srgb, var(--nv-color-fg) 7%, transparent);
+  }
+  .nv-navbar__link[aria-current='page'] {
+    font-weight: var(--nv-font-weight-bold);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
+
+  /* <dialog class="nv-dialog nv-glass"> */
+  .nv-dialog {
+    width: min(100% - 32px, 480px);
+    padding: var(--nv-space-6);
+    border-radius: var(--nv-radius-xl);
+    color: var(--nv-color-fg);
+    box-shadow: var(--nv-shadow-overlay);
+  }
+  .nv-dialog::backdrop {
+    background: rgb(11 15 23 / 0.4);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  .nv-dialog__title {
+    margin: 0 0 var(--nv-space-2);
+    font-size: var(--nv-text-xl);
+    font-weight: var(--nv-font-weight-bold);
+  }
+  .nv-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--nv-space-2);
+    margin-top: var(--nv-space-6);
+  }
+
+  /* トースト: 置き場所に role="status"（重要なものは role="alert"）を付ける */
+  .nv-toast {
+    display: flex;
+    align-items: center;
+    gap: var(--nv-space-3);
+    max-width: 420px;
+    padding: var(--nv-space-3) var(--nv-space-3) var(--nv-space-3) var(--nv-space-4);
+    border-radius: var(--nv-radius-lg);
+    color: var(--nv-color-fg);
+    font-size: var(--nv-text-sm);
+  }
+  .nv-toast > svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--nv-color-success);
+  }
+  .nv-toast__body {
+    flex: 1;
+  }
+
+  .nv-menu {
+    display: grid;
+    min-width: 220px;
+    padding: var(--nv-space-1_5);
+    border-radius: var(--nv-radius-lg);
+  }
+  .nv-menu__item {
+    display: flex;
+    align-items: center;
+    gap: var(--nv-space-2);
+    min-height: var(--nv-control-md);
+    padding: 0 var(--nv-space-3);
+    border: 0;
+    border-radius: var(--nv-radius-sm);
+    background: transparent;
+    color: var(--nv-color-fg);
+    font: inherit;
+    font-size: var(--nv-text-sm);
+    text-align: start;
+    cursor: pointer;
+  }
+  .nv-menu__item:hover,
+  .nv-menu__item:focus-visible {
+    background: color-mix(in srgb, var(--nv-color-primary) 12%, transparent);
+    outline: none;
+  }
+  .nv-menu__item:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--nv-color-focus);
+  }
+}
+
+
+</style>
+<style>
+/* ここから下はモックのページ自体のレイアウト（ライブラリには含めない） */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:96px}
+body{overflow-x:clip}
+img,svg{max-width:100%}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(20px,4vw)}
+section.band{padding-block:clamp(48px,7vw,96px)}
+h1,h2,h3{font-family:var(--nv-font-sans);letter-spacing:-0.01em;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.25;font-weight:800}
+.lead{color:var(--nv-color-fg-muted);max-width:64ch;margin:12px 0 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:32px}
+
+/* ヒーロー */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding-top:16px;background:var(--nv-color-canvas)}
+.blobs{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.blobs i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.85}
+.blobs i:nth-child(1){width:52vw;height:52vw;max-width:720px;max-height:720px;right:-8vw;top:-14vw;background:var(--nv-brand-to)}
+.blobs i:nth-child(2){width:40vw;height:40vw;max-width:560px;max-height:560px;right:22vw;top:18vw;background:var(--nv-brand-from)}
+.blobs i:nth-child(3){width:30vw;height:30vw;max-width:420px;max-height:420px;left:-10vw;bottom:-12vw;background:var(--nv-brand-from);opacity:.45}
+[data-theme=dark] .blobs i{opacity:.55}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .blobs i{opacity:.55}}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--nv-color-fg);text-decoration:none;border-radius:8px}
+.logo b{width:26px;height:26px;border-radius:9px;background:var(--nv-brand-gradient);display:inline-block}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(40px,7vw,96px) clamp(56px,8vw,112px)}
+.hero h1{font-size:clamp(36px,5.4vw,64px);line-height:1.08;font-weight:800}
+.hero .lead{font-size:18px;color:var(--nv-color-fg)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.principles{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.stage{position:relative;display:grid;padding-top:28px}
+.stage .login{margin-right:clamp(0px,4vw,40px);padding:28px;border-radius:var(--nv-radius-xl);display:grid;gap:16px}
+.stage .login h3{font-size:22px;font-weight:800}
+.stage .note{justify-self:end;width:min(300px,85%);margin-top:-22px;position:relative}
+.stage .chip{position:absolute;right:8px;top:0;z-index:1;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;font-size:14px;font-weight:700}
+.divider{display:flex;align-items:center;gap:12px;color:var(--nv-color-fg-muted);font-size:13px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--nv-color-border-strong);opacity:.5}
+.sample{font-size:13px;color:var(--nv-color-fg-muted);margin-top:20px}
+@media (max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.stage .login{margin-right:0}}
+@media (max-width:640px){.nv-navbar__links{display:none}.nv-navbar>.nv-button{margin-left:auto}}
+
+/* 色 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.sw{border-radius:var(--nv-radius-lg);border:1px solid var(--nv-color-border);overflow:hidden;background:var(--nv-color-surface)}
+.sw .chipc{height:84px;display:flex;align-items:flex-end;padding:12px;font-weight:800;font-size:22px}
+.sw dl{margin:0;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}
+.sw dt{color:var(--nv-color-fg-muted)}.sw dd{margin:0;text-align:end;font-variant-numeric:tabular-nums}
+.ok{color:var(--nv-color-success-fg);font-weight:700}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));border-radius:var(--nv-radius-lg);overflow:hidden;margin-top:12px}
+.scale span{height:44px;display:grid;place-items:end start;padding:6px;font-size:11px;font-weight:700}
+.scale-label{font-size:14px;font-weight:700;margin-top:20px}
+.tokens-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:32px}
+.radii{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.radii div{width:64px;height:64px;background:var(--nv-color-primary-subtle);border:2px solid var(--nv-color-primary);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--nv-color-primary-subtle-fg)}
+.type-scale p{margin:0;line-height:1.3}
+
+/* 部品 */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.gallery .nv-card h3{font-size:14px;font-weight:700;color:var(--nv-color-fg-muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stack{display:grid;gap:14px}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px}
+
+/* 使用例 */
+.examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.screen{border-radius:var(--nv-radius-xl);border:1px solid var(--nv-color-border);background:var(--nv-color-canvas);overflow:hidden}
+.screen-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;font-size:13px;font-weight:700;color:var(--nv-color-fg-muted);border-bottom:1px solid var(--nv-color-border);background:var(--nv-color-surface)}
+.screen-body{padding:20px;display:grid;gap:12px}
+.news{list-style:none;margin:0;padding:0;display:grid}
+.news li{display:grid;gap:6px;padding:14px 0;border-bottom:1px solid var(--nv-color-border)}
+.news time{font-size:13px;color:var(--nv-color-fg-muted);font-variant-numeric:tabular-nums}
+.news a{font-weight:700;color:var(--nv-color-fg);text-decoration:none;border-radius:4px}
+.news a:hover{text-decoration:underline}
+.thumb{width:100%;height:100%;display:block}
+.setting{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--nv-color-border)}
+.setting:last-child{border-bottom:0}
+.setting div{flex:1}
+.setting strong{display:block;font-size:15px}
+.setting span{font-size:13px;color:var(--nv-color-fg-muted)}
+
+/* 約束 */
+.a11y{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:0;margin:0;list-style:none}
+.a11y li{padding:20px;border-radius:var(--nv-radius-lg);background:var(--nv-color-surface);border:1px solid var(--nv-color-border)}
+.a11y strong{display:block;font-size:16px;margin-bottom:4px}
+.a11y span{font-size:14px;color:var(--nv-color-fg-muted)}
+.inverse{background:var(--nv-color-surface-inverse);color:var(--nv-color-fg-inverse)}
+footer.band{padding-block:40px}
+footer p{margin:0;font-size:13px;opacity:.85}
+</style>
+</head>
+<body class="nv-root">
+
+<header class="hero">
+  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <nav class="nv-navbar nv-glass" aria-label="メイン">
+      <a class="logo" href="#top"><b aria-hidden="true"></b>Novalumo</a>
+      <ul class="nv-navbar__links">
+        <li><a class="nv-navbar__link" href="#colors" aria-current="page">色</a></li>
+        <li><a class="nv-navbar__link" href="#components">部品</a></li>
+        <li><a class="nv-navbar__link" href="#examples">使用例</a></li>
+        <li><a class="nv-navbar__link" href="#a11y">アクセシビリティ</a></li>
+      </ul>
+      <a class="nv-button nv-button--sm" href="#components">部品を見る</a>
+    </nav>
+
+    <div class="hero-grid" id="top">
+      <div>
+        <h1>Novalumo<br>デザインシステム</h1>
+        <p class="lead">コーポレートサイト・ブログ・Novalumo アカウント・各プロダクトで共通に使う、色・形・部品のひとそろい。CSS だけでも、Vue・React・Svelte からでも同じ見た目になります。</p>
+        <div class="hero-actions">
+          <a class="nv-button nv-button--brand nv-button--lg" href="#components">部品を見る</a>
+          <a class="nv-button nv-button--secondary nv-button--lg" href="#colors">色とコントラスト</a>
+        </div>
+        <ul class="principles" aria-label="デザインの方針">
+          <li class="nv-badge nv-badge--primary">フラットで角が取れた形</li>
+          <li class="nv-badge nv-badge--success">適度な透明感</li>
+          <li class="nv-badge">WCAG 2.2 AA</li>
+        </ul>
+      </div>
+
+      <div class="stage" aria-label="すりガラスの部品の見本">
+        <div class="chip nv-glass"><span class="nv-avatar" style="--_size:32px">K</span>ログイン中</div>
+        <form class="login nv-glass" onsubmit="event.preventDefault()">
+          <h3>Novalumo アカウントにログイン</h3>
+          <div class="nv-field">
+            <label class="nv-field__label" for="h-email">メールアドレス</label>
+            <input class="nv-input" id="h-email" type="email" autocomplete="email" value="hello@example.com">
+          </div>
+          <div class="nv-field">
+            <label class="nv-field__label" for="h-pass">パスワード</label>
+            <input class="nv-input" id="h-pass" type="password" autocomplete="current-password" aria-describedby="h-pass-hint">
+            <span class="nv-field__hint" id="h-pass-hint">12 文字以上。英字と数字を含めてください</span>
+          </div>
+          <button class="nv-button nv-button--lg nv-button--block" type="submit">ログイン</button>
+          <div class="divider">または</div>
+          <button class="nv-button nv-button--secondary nv-button--lg nv-button--block" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+            パスキーでログイン
+          </button>
+        </form>
+        <div class="note nv-toast nv-glass" role="status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+          <div class="nv-toast__body">プロフィールを保存しました</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="colors">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>色とコントラスト</h2>
+        <p class="lead">ブランドのミント <code>#2af598</code> と青 <code>#009efd</code> はグラデーションと装飾に使い、文字や塗りのボタンには濃くした青を使います。下の比は、いま表示中のテーマで計算した実測値です。</p>
+      </div>
+    </div>
+    <div class="swatches" id="swatches"></div>
+
+    <p class="scale-label">ブルー（主色）</p>
+    <div class="scale" id="scale-blue"></div>
+    <p class="scale-label">ミント</p>
+    <div class="scale" id="scale-mint"></div>
+    <p class="scale-label">グレー</p>
+    <div class="scale" id="scale-gray"></div>
+
+    <div class="tokens-row">
+      <div class="nv-card">
+        <h3 style="font-size:16px;font-weight:800">角丸</h3>
+        <div class="radii">
+          <div style="border-radius:6px">6</div>
+          <div style="border-radius:10px">10</div>
+          <div style="border-radius:14px">14</div>
+          <div style="border-radius:20px">20</div>
+          <div style="border-radius:28px">28</div>
+          <div style="border-radius:999px">full</div>
+        </div>
+        <p class="nv-card__meta">入力欄 14・カード 20・ダイアログ 28・ボタンとチップは full</p>
+      </div>
+      <div class="nv-card type-scale">
+        <h3 style="font-size:16px;font-weight:800">文字</h3>
+        <p style="font-size:36px;font-weight:800">見出し Aa</p>
+        <p style="font-size:24px;font-weight:700">小見出し Aa</p>
+        <p style="font-size:16px">本文は 16px・行間 1.75。和文は Noto Sans JP、欧文は Figtree。</p>
+        <p class="nv-card__meta">補足は 12〜14px まで。これより小さくしない</p>
+      </div>
+      <div class="nv-card nv-card--muted" style="background:var(--nv-brand-gradient);color:var(--nv-brand-ink)">
+        <h3 style="font-size:16px;font-weight:800">ブランドグラデーション</h3>
+        <p style="margin:0;font-size:14px">上に載せる文字は濃紺 <code>#0b1220</code> だけ。両端とも 6.5:1 以上です。白い文字は載せません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="components" style="background:var(--nv-color-surface)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>部品</h2>
+        <p class="lead">クラス名はすべて <code>nv-</code> で始まり、Vue・React・Svelte の部品も同じクラスを出力します。Tab キーで移動すると、フォーカスの輪が見えます。</p>
+      </div>
+    </div>
+    <div class="gallery">
+      <div class="nv-card nv-card--muted">
+        <h3>ボタン</h3>
+        <div class="row">
+          <button class="nv-button" type="button">保存する</button>
+          <button class="nv-button nv-button--secondary" type="button">キャンセル</button>
+          <button class="nv-button nv-button--ghost" type="button">詳しく</button>
+        </div>
+        <div class="row">
+          <button class="nv-button nv-button--brand" type="button">無料で相談する</button>
+          <button class="nv-button nv-button--danger" type="button">削除する</button>
+          <button class="nv-button" type="button" disabled>送信中…</button>
+        </div>
+        <div class="row">
+          <button class="nv-button nv-button--sm" type="button">小 32px</button>
+          <button class="nv-button" type="button">中 40px</button>
+          <button class="nv-button nv-button--lg" type="button">大 48px</button>
+          <button class="nv-button nv-button--secondary nv-button--icon" type="button" aria-label="設定">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="nv-card nv-card--muted">
+        <h3>入力欄</h3>
+        <div class="nv-field">
+          <label class="nv-field__label" for="c-name">会社名<span class="nv-field__required">必須</span></label>
+          <input class="nv-input" id="c-name" required aria-required="true" autocomplete="organization" placeholder="例: 株式会社ノバルモ">
+        </div>
+        <div class="nv-field">
+          <label class="nv-field__label" for="c-mail">メールアドレス</label>
+          <input class="nv-input" id="c-mail" type="email" value="hello@" aria-invalid="true" aria-describedby="c-mail-err">
+          <span class="nv-field__error" id="c-mail-err">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.01"/></svg>
+            「@」のあとにドメインを入力してください（例: example.com）
+          </span>
+        </div>
+        <div class="nv-field">
+          <label class="nv-field__label" for="c-topic">ご相談の内容</label>
+          <select class="nv-input" id="c-topic"><option>Web サイトの制作</option><option>システム開発</option><option>保守・運用</option></select>
+        </div>
+      </div>
+
+      <div class="nv-card nv-card--muted">
+        <h3>選択</h3>
+        <div class="stack">
+          <label class="nv-check"><input type="checkbox" checked id="c-news">お知らせをメールで受け取る</label>
+          <label class="nv-check"><input type="radio" name="plan" checked id="c-r1">月払い</label>
+          <label class="nv-check"><input type="radio" name="plan" id="c-r2">年払い（2 か月分お得）</label>
+          <div class="toggle-row"><span id="sw1-l">2 段階認証</span><button class="nv-switch" type="button" role="switch" aria-checked="true" aria-labelledby="sw1-l"></button></div>
+          <div class="toggle-row"><span id="sw2-l">ログインの通知</span><button class="nv-switch" type="button" role="switch" aria-checked="false" aria-labelledby="sw2-l"></button></div>
+          <div class="nv-tabs" role="tablist" aria-label="表示の切り替え">
+            <button class="nv-tab" role="tab" aria-selected="true" type="button">すべて</button>
+            <button class="nv-tab" role="tab" aria-selected="false" type="button" tabindex="-1">お知らせ</button>
+            <button class="nv-tab" role="tab" aria-selected="false" type="button" tabindex="-1">プレス</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nv-card nv-card--muted">
+        <h3>状態の表示</h3>
+        <div class="row">
+          <span class="nv-badge">下書き</span>
+          <span class="nv-badge nv-badge--primary">お知らせ</span>
+          <span class="nv-badge nv-badge--success">公開中</span>
+          <span class="nv-badge nv-badge--warning">期限まで 3 日</span>
+          <span class="nv-badge nv-badge--danger">停止中</span>
+          <span class="nv-badge nv-badge--brand">NEW</span>
+        </div>
+        <div class="nv-alert" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5M12 7.5v.01"/></svg>
+          <p class="nv-alert__title">メンテナンスのお知らせ</p>
+          <span>12 月 24 日 2:00〜4:00 はログインできません。</span>
+        </div>
+        <div class="nv-alert nv-alert--danger" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17v.01"/></svg>
+          <p class="nv-alert__title">支払いに失敗しました</p>
+          <span>カードの有効期限を確認して、もう一度お試しください。</span>
+        </div>
+      </div>
+
+      <div class="nv-card nv-card--muted" style="background:var(--nv-brand-gradient);border:0">
+        <h3 style="color:var(--nv-brand-ink)">すりガラス（メニュー・ダイアログ）</h3>
+        <div class="nv-menu nv-glass" role="menu" aria-label="アカウント">
+          <button class="nv-menu__item" role="menuitem" type="button">プロフィール</button>
+          <button class="nv-menu__item" role="menuitem" type="button">セキュリティ</button>
+          <button class="nv-menu__item" role="menuitem" type="button">ログアウト</button>
+        </div>
+        <div><button class="nv-button nv-button--secondary" type="button" id="open-dialog">ダイアログを開く</button></div>
+      </div>
+
+      <div class="nv-card nv-card--muted">
+        <h3>アバター・リンク</h3>
+        <div class="row">
+          <span class="nv-avatar" style="--_size:48px">N</span>
+          <span class="nv-avatar">K</span>
+          <span class="nv-avatar" style="--_size:32px">S</span>
+        </div>
+        <p style="margin:0;font-size:15px">本文中のリンクは<a class="nv-link" href="#a11y">いつも下線付き</a>で、色だけに頼りません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="examples">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>使用例</h2>
+        <p class="lead">同じ部品で、コーポレートサイト・ブログ・アカウントの画面を組んだ例です。</p>
+      </div>
+    </div>
+    <div class="examples">
+      <div class="screen">
+        <div class="screen-bar">www.novalumo.com / お知らせ</div>
+        <div class="screen-body">
+          <div class="nv-tabs" role="tablist" aria-label="カテゴリ">
+            <button class="nv-tab" role="tab" aria-selected="true" type="button">すべて</button>
+            <button class="nv-tab" role="tab" aria-selected="false" type="button" tabindex="-1">リリース</button>
+            <button class="nv-tab" role="tab" aria-selected="false" type="button" tabindex="-1">メディア</button>
+          </div>
+          <ul class="news">
+            <li><div class="row"><time>2026.12.18</time><span class="nv-badge nv-badge--primary">お知らせ</span></div><a href="#examples">年末年始の休業期間について</a></li>
+            <li><div class="row"><time>2026.12.10</time><span class="nv-badge nv-badge--success">リリース</span></div><a href="#examples">新しいお問い合わせフォームを公開しました</a></li>
+            <li><div class="row"><time>2026.11.28</time><span class="nv-badge">メディア</span></div><a href="#examples">地域 DX の取り組みが紹介されました</a></li>
+          </ul>
+          <a class="nv-button nv-button--secondary" href="#examples">お知らせ一覧へ</a>
+        </div>
+      </div>
+
+      <div class="screen">
+        <div class="screen-bar">blog.novalumo.com</div>
+        <div class="screen-body">
+          <article class="nv-card nv-card--interactive">
+            <div class="nv-card__media">
+              <svg class="thumb" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2af598"/><stop offset="1" stop-color="#009efd"/></linearGradient></defs><rect width="320" height="180" fill="url(#g1)"/><rect x="36" y="42" width="160" height="96" rx="18" fill="#fff" fill-opacity=".8"/><rect x="54" y="62" width="90" height="10" rx="5" fill="#0b1220" fill-opacity=".8"/><rect x="54" y="82" width="120" height="8" rx="4" fill="#0b1220" fill-opacity=".35"/><rect x="54" y="98" width="100" height="8" rx="4" fill="#0b1220" fill-opacity=".35"/><circle cx="246" cy="70" r="34" fill="#fff" fill-opacity=".35"/></svg>
+            </div>
+            <div class="row"><span class="nv-badge nv-badge--primary">フロントエンド</span><span class="nv-card__meta">2026.12.18・8 分で読めます</span></div>
+            <h3 class="nv-card__title"><a class="nv-card__link" href="#examples">Vue・React・Svelte で同じ見た目を保つ CSS ファーストの部品設計</a></h3>
+          </article>
+          <article class="nv-card nv-card--interactive">
+            <div class="row"><span class="nv-badge">インフラ</span><span class="nv-card__meta">2026.12.12・5 分で読めます</span></div>
+            <h3 class="nv-card__title"><a class="nv-card__link" href="#examples">GitHub Actions の固定を actions.lock に移行した話</a></h3>
+          </article>
+        </div>
+      </div>
+
+      <div class="screen">
+        <div class="screen-bar">account.novalumo.com / セキュリティ</div>
+        <div class="screen-body">
+          <div class="nv-card">
+            <div class="row" style="gap:14px"><span class="nv-avatar" style="--_size:48px">K</span><div><strong style="display:block">Kento</strong><span class="nv-card__meta">hello@example.com</span></div></div>
+          </div>
+          <div class="nv-card" style="gap:0;padding-block:8px">
+            <div class="setting"><div><strong id="s1">パスキー</strong><span>この端末を含む 2 台で使えます</span></div><span class="nv-badge nv-badge--success">設定済み</span></div>
+            <div class="setting"><div><strong id="s2">2 段階認証</strong><span>認証アプリのコードを使います</span></div><button class="nv-switch" type="button" role="switch" aria-checked="true" aria-labelledby="s2"></button></div>
+            <div class="setting"><div><strong id="s3">ログインの通知</strong><span>新しい端末からのログインをメールで知らせます</span></div><button class="nv-switch" type="button" role="switch" aria-checked="false" aria-labelledby="s3"></button></div>
+          </div>
+          <div class="row" style="justify-content:flex-end"><button class="nv-button nv-button--ghost" type="button">すべての端末からログアウト</button></div>
+        </div>
+      </div>
+    </div>
+    <p class="sample">画面の文言・日付はモック用の例です。</p>
+  </div>
+</section>
+
+<section class="band" id="a11y" style="background:var(--nv-color-surface-muted)">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>アクセシビリティの約束（WCAG 2.2 AA）</h2><p class="lead">トークンと部品の CSS に組み込んであり、使う側が意識しなくても守られるようにしています。色の比はテストで毎回検証します。</p></div></div>
+    <ul class="a11y">
+      <li><strong>文字は 4.5:1 以上</strong><span>本文・補足・リンク・ボタンの文字を、載る可能性のあるすべての面で検証（1.4.3）。</span></li>
+      <li><strong>部品の輪郭とフォーカスは 3:1 以上</strong><span>入力欄の枠・スイッチ・フォーカスの輪（1.4.11 / 2.4.7）。</span></li>
+      <li><strong>すりガラスでも読める</strong><span>真っ黒・真っ白・原色の背景で合成した色で検証。透明度を下げる設定では不透明に（1.4.3）。</span></li>
+      <li><strong>押せる大きさ</strong><span>操作部品は最小 32px。24px の基準を上回る（2.5.8）。</span></li>
+      <li><strong>色だけに頼らない</strong><span>リンクは下線、エラーは文言とアイコン、選択中は形でも示す（1.4.1）。</span></li>
+      <li><strong>動きと表示の設定に従う</strong><span>動きを減らす・強制カラー・ダークモードに対応（2.3.3 / 1.4.11）。</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="band inverse">
+  <div class="wrap"><p>Novalumo デザインシステム v0.1（モック）・novalumo/design-system</p></div>
+</footer>
+
+<dialog class="nv-dialog nv-glass" id="dlg" aria-labelledby="dlg-title">
+  <h2 class="nv-dialog__title" id="dlg-title">このパスキーを削除しますか？</h2>
+  <p style="margin:0;color:var(--nv-color-fg-muted);font-size:15px">削除すると、この端末ではパスワードでログインすることになります。</p>
+  <form method="dialog" class="nv-dialog__actions">
+    <button class="nv-button nv-button--secondary" value="cancel">キャンセル</button>
+    <button class="nv-button nv-button--danger" value="ok">削除する</button>
+  </form>
+</dialog>
+
+<script>
+{
+  const css = getComputedStyle(document.documentElement);
+  const v = (n) => css.getPropertyValue(n).trim();
+  const rgb = (h) => { h = h.replace('#',''); return [0,2,4].map(i => parseInt(h.slice(i,i+2),16)); };
+  const lum = (c) => { const f = x => { x/=255; return x <= .03928 ? x/12.92 : ((x+.055)/1.055)**2.4; }; const [r,g,b] = rgb(c).map(f); return .2126*r+.7152*g+.0722*b; };
+  const ratio = (a,b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+  const pairs = [
+    ['本文', 'fg', 'surface'],
+    ['補足', 'fg-muted', 'surface'],
+    ['弱い補足', 'fg-subtle', 'canvas'],
+    ['リンク', 'link', 'surface'],
+    ['主ボタン', 'primary-fg', 'primary'],
+    ['成功', 'success-fg', 'success-subtle'],
+    ['注意', 'warning-fg', 'warning-subtle'],
+    ['エラー', 'danger-fg', 'danger-subtle'],
+  ];
+  const sw = document.getElementById('swatches');
+  const draw = () => {
+    sw.innerHTML = pairs.map(([label, fg, bg]) => {
+      const f = v('--nv-color-' + fg), b = v('--nv-color-' + bg);
+      const r = ratio(f, b);
+      return `<div class="sw"><div class="chipc" style="background:${b};color:${f}">あ Aa</div><dl><dt>${label}</dt><dd><span class="ok">${r.toFixed(2)}:1</span></dd><dt>文字</dt><dd>${fg}</dd><dt>背景</dt><dd>${bg}</dd></dl></div>`;
+    }).join('');
+    for (const name of ['blue','mint','gray']) {
+      const steps = name === 'gray' ? [25,50,100,200,300,400,500,600,700,800,900] : [50,100,200,300,400,500,600,700,800,900,950];
+      document.getElementById('scale-' + name).innerHTML = steps.map(s => {
+        const c = v(`--nv-${name}-${s}`);
+        const ink = ratio(c, '#ffffff') >= ratio(c, '#0b1220') ? '#ffffff' : '#0b1220';
+        return `<span style="background:${c};color:${ink}">${s}</span>`;
+      }).join('');
+    }
+  };
+  draw();
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+
+  for (const s of document.querySelectorAll('.nv-switch')) {
+    s.addEventListener('click', () => s.setAttribute('aria-checked', s.getAttribute('aria-checked') === 'true' ? 'false' : 'true'));
+  }
+  for (const list of document.querySelectorAll('[role=tablist]')) {
+    const tabs = [...list.querySelectorAll('[role=tab]')];
+    const select = (t) => { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; }); t.focus(); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length]);
+        if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length]);
+      });
+    });
+  }
+  const dlg = document.getElementById('dlg');
+  document.getElementById('open-dialog').addEventListener('click', () => dlg.showModal());
+}
+</script>
+</body>
+</html>

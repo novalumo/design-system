@@ -1,0 +1,180 @@
+/*
+ * 面: カード・バッジ・アラート・アバター・タブ
+ * フラットが基本で、カードは影を付けず枠と背景色で区切る
+ */
+@layer nv.components {
+  .nv-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--nv-space-3);
+    padding: var(--nv-space-6);
+    border: 1px solid var(--nv-color-border);
+    border-radius: var(--nv-radius-lg);
+    background: var(--nv-color-surface);
+    color: var(--nv-color-fg);
+  }
+  .nv-card--muted {
+    background: var(--nv-color-surface-muted);
+    border-color: transparent;
+  }
+  /* カード全体をリンクにする: 見出しの <a> に .nv-card__link を付けると面全体が押せる */
+  .nv-card--interactive {
+    transition:
+      border-color var(--nv-duration-fast) var(--nv-ease),
+      transform var(--nv-duration-base) var(--nv-ease);
+  }
+  .nv-card--interactive:hover {
+    border-color: var(--nv-color-border-strong);
+    transform: translateY(-2px);
+  }
+  .nv-card__link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .nv-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .nv-card__link:focus-visible {
+    outline: none;
+  }
+  .nv-card:has(.nv-card__link:focus-visible) {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+  .nv-card__media {
+    margin: calc(var(--nv-space-6) * -1) calc(var(--nv-space-6) * -1) 0;
+    border-radius: var(--nv-radius-lg) var(--nv-radius-lg) 0 0;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: var(--nv-color-surface-muted);
+  }
+  .nv-card__title {
+    margin: 0;
+    font-size: var(--nv-text-lg);
+    line-height: 1.5;
+    font-weight: var(--nv-font-weight-bold);
+  }
+  .nv-card__meta {
+    font-size: var(--nv-text-xs);
+    color: var(--nv-color-fg-muted);
+  }
+
+  .nv-badge {
+    --_bg: var(--nv-color-surface-muted);
+    --_fg: var(--nv-color-fg-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nv-space-1);
+    min-height: 24px;
+    padding: 0 10px;
+    border-radius: var(--nv-radius-full);
+    background: var(--_bg);
+    color: var(--_fg);
+    font-size: var(--nv-text-xs);
+    font-weight: var(--nv-font-weight-bold);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .nv-badge--primary { --_bg: var(--nv-color-primary-subtle); --_fg: var(--nv-color-primary-subtle-fg); }
+  .nv-badge--success { --_bg: var(--nv-color-success-subtle); --_fg: var(--nv-color-success-fg); }
+  .nv-badge--warning { --_bg: var(--nv-color-warning-subtle); --_fg: var(--nv-color-warning-fg); }
+  .nv-badge--danger { --_bg: var(--nv-color-danger-subtle); --_fg: var(--nv-color-danger-fg); }
+  .nv-badge--brand { --_bg: var(--nv-brand-gradient); --_fg: var(--nv-brand-ink); }
+  @media (forced-colors: active) {
+    .nv-badge { border: 1px solid CanvasText; }
+  }
+
+  /* アラート: 種類は色だけでなくアイコンと見出しでも伝える */
+  .nv-alert {
+    --_bg: var(--nv-color-info-subtle);
+    --_fg: var(--nv-color-info-fg);
+    --_accent: var(--nv-color-info);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--nv-space-1) var(--nv-space-3);
+    padding: var(--nv-space-4) var(--nv-space-5);
+    border-radius: var(--nv-radius-md);
+    background: var(--_bg);
+    color: var(--_fg);
+    font-size: var(--nv-text-sm);
+    line-height: var(--nv-text-sm-lh);
+  }
+  .nv-alert > svg {
+    grid-row: span 2;
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    color: var(--_accent);
+  }
+  .nv-alert__title {
+    margin: 0;
+    font-weight: var(--nv-font-weight-bold);
+  }
+  .nv-alert--success { --_bg: var(--nv-color-success-subtle); --_fg: var(--nv-color-success-fg); --_accent: var(--nv-color-success); }
+  .nv-alert--warning { --_bg: var(--nv-color-warning-subtle); --_fg: var(--nv-color-warning-fg); --_accent: var(--nv-color-warning); }
+  .nv-alert--danger { --_bg: var(--nv-color-danger-subtle); --_fg: var(--nv-color-danger-fg); --_accent: var(--nv-color-danger); }
+  @media (forced-colors: active) {
+    .nv-alert { border: 1px solid CanvasText; }
+  }
+
+  .nv-avatar {
+    --_size: 40px;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--_size);
+    height: var(--_size);
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--nv-brand-gradient);
+    color: var(--nv-brand-ink);
+    font-weight: var(--nv-font-weight-extrabold);
+    font-size: calc(var(--_size) * 0.4);
+  }
+  .nv-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* タブ（セグメント）: role="tablist" の中に role="tab" aria-selected */
+  .nv-tabs {
+    display: inline-flex;
+    gap: var(--nv-space-1);
+    padding: var(--nv-space-1);
+    border-radius: var(--nv-radius-full);
+    background: var(--nv-color-surface-muted);
+  }
+  .nv-tab {
+    min-height: var(--nv-control-sm);
+    padding: 0 var(--nv-space-4);
+    border: 0;
+    border-radius: var(--nv-radius-full);
+    background: transparent;
+    color: var(--nv-color-fg-muted);
+    font: inherit;
+    font-size: var(--nv-text-sm);
+    font-weight: var(--nv-font-weight-bold);
+    cursor: pointer;
+    transition: background-color var(--nv-duration-fast) var(--nv-ease);
+  }
+  .nv-tab:hover {
+    color: var(--nv-color-fg);
+  }
+  .nv-tab[aria-selected='true'] {
+    background: var(--nv-color-surface);
+    color: var(--nv-color-fg);
+    box-shadow: 0 1px 2px rgb(11 15 23 / 0.08), 0 0 0 1px var(--nv-color-border);
+  }
+  .nv-tab:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 1px;
+  }
+  @media (forced-colors: active) {
+    .nv-tab[aria-selected='true'] { border: 2px solid Highlight; }
+  }
+}
