@@ -1,0 +1,51 @@
+---
+title: 浮く面
+description: メニューとダイアログ。すりガラスと影を持つのはこの面だけ。
+sidebar:
+  order: 8
+---
+
+import { Button, Dialog, Menu, MenuItem, MenuSeparator } from '@novalumo/ui-astro';
+import Example from '../../../../components/Example.astro';
+
+## メニュー
+
+<Example code={`<Menu label="記事の操作">
+  <MenuItem>編集する</MenuItem>
+  <MenuItem>複製する</MenuItem>
+  <MenuSeparator />
+  <MenuItem>削除する</MenuItem>
+</Menu>`}>
+  <Menu label="記事の操作" class="w-56">
+    <MenuItem>編集する</MenuItem>
+    <MenuItem>複製する</MenuItem>
+    <MenuSeparator />
+    <MenuItem>削除する</MenuItem>
+  </Menu>
+</Example>
+
+開閉とキー操作は、使う側のメニューの仕組み（ポップオーバーなど）に任せます。
+
+## ダイアログ
+
+ネイティブの `<dialog>` を `showModal()` で開きます。フォーカスの閉じ込めと Esc はブラウザが行います。
+
+<Example code={`<Button data-nv-dialog-open="confirm" variant="danger">削除する</Button>
+<Dialog id="confirm" title="記事を削除しますか？">
+  <p>削除すると元に戻せません。</p>
+  <Fragment slot="actions">
+    <Button variant="ghost" data-nv-dialog-close>やめる</Button>
+    <Button variant="danger" data-nv-dialog-close>削除する</Button>
+  </Fragment>
+</Dialog>`}>
+  <Button data-nv-dialog-open="confirm" variant="danger">削除する</Button>
+  <Dialog id="confirm" title="記事を削除しますか？">
+    <p>削除すると元に戻せません。</p>
+    <Fragment slot="actions">
+      <Button variant="ghost" data-nv-dialog-close>やめる</Button>
+      <Button variant="danger" data-nv-dialog-close>削除する</Button>
+    </Fragment>
+  </Dialog>
+</Example>
+
+Astro では、開くボタンに `data-nv-dialog-open="ダイアログの id"`、閉じるボタンに `data-nv-dialog-close` を付けます。React は `open` / `onClose`、Vue は `v-model:open`、Svelte は `bind:open` です。

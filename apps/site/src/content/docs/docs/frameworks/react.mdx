@@ -1,0 +1,41 @@
+---
+title: React
+description: '@novalumo/ui-react の使い方。'
+sidebar:
+  order: 2
+---
+
+React 19 の部品です。部品ごとにふつうの HTML の属性も受け取ります（`className` も可）。
+
+```sh
+pnpm add @novalumo/ui-react @novalumo/ui-css
+```
+
+```tsx
+import { useState } from 'react';
+import { Button, Input, Switch, Tabs } from '@novalumo/ui-react';
+
+export function Settings() {
+  const [on, setOn] = useState(true);
+  const [range, setRange] = useState('w');
+  return (
+    <form>
+      <Input label="メールアドレス" type="email" required hint="仕事用のアドレス" />
+      <Switch aria-label="通知" checked={on} onCheckedChange={setOn} />
+      <Tabs label="期間" items={[{ value: 'd', label: '日' }, { value: 'w', label: '週' }]} value={range} onValueChange={setRange} />
+      <Button type="submit" arrow>保存する</Button>
+    </form>
+  );
+}
+```
+
+## 状態を持つ部品
+
+| 部品 | 書き方 |
+| --- | --- |
+| `Switch` | `checked` / `onCheckedChange`（`defaultChecked` も可） |
+| `Tabs` | `value` / `onValueChange`（`defaultValue` も可） |
+| `Dialog` | `open` / `onClose`、下のボタンは `actions` |
+| 入力欄 | ふつうの `value` / `onChange` |
+
+入力欄の id は `useId` で作るので、サーバーで描いてもずれません。

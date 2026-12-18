@@ -120,6 +120,8 @@ pnpm test             # コントラストの検証・部品の HTML の一致�
 pnpm typecheck        # 型の検査（Storybook のストーリーも含む）
 pnpm storybook        # Storybook を http://localhost:6006 で開く
 pnpm build:storybook  # 静的な Storybook を apps/storybook/storybook-static に出力
+pnpm --filter @novalumo/site dev  # ブランドページとドキュメントを http://localhost:4321 で開く
+pnpm build:site       # 静的なサイトを apps/site/dist に出力
 ```
 
 ### Storybook
@@ -132,11 +134,21 @@ pnpm build:storybook  # 静的な Storybook を apps/storybook/storybook-static 
 
 ツールバーでライト / ダークを切り替えられる。Accessibility パネルには axe の検査結果が出る（WCAG 2.2 AA の規則。違反はエラー扱い）。Storybook の見本は HTML で書いてあり、各フレームワークの部品は同じ HTML を出す（`test/parity`）ので、見本の見た目がそのまま部品の見た目になる。「フレームワークで使う」のページに各フレームワークでの書き方がある。
 
+### ブランドページとドキュメント（apps/site）
+
+`apps/site` は Astro のサイトで、トップ（`/`）がデザインシステムのブランドページ、`/docs/` 以下が Starlight のドキュメント（導入・アクセシビリティ・色・文字・形・各部品・各フレームワーク）。どちらも `@novalumo/ui-astro` の部品で組んでいて、Astro で使うときの実例を兼ねる。
+
+- CSS は Tailwind v4（`@tailwindcss/vite`）の上に `@novalumo/ui-css` を載せる。ドキュメントは `@astrojs/starlight-tailwind` で Starlight とつなぎ、Starlight の色（`--sl-color-*`）をトークンに合わせている（`src/styles/docs.css`）。
+- テーマは Starlight と同じ `data-theme` と localStorage の `starlight-theme` を使うので、ブランドページとドキュメントで切り替えが引き継がれる。
+- ドキュメントは `src/content/docs/docs/` の MDX。見本は `src/components/Example.astro`（部品をそのまま描き、下にコードを出す）。
+
+公開先はまだ決めていない（Storybook と同じく Cloudflare Workers の静的アセットで出せる）。
+
 ### 公開
 
 `main` に入ると GitHub Actions（`.github/workflows/deploy-storybook.yml`）が Storybook をビルドし、Cloudflare Workers の静的アセットとして https://designsystem.storybook.novalumo.dev に出す（設定は `apps/storybook/wrangler.jsonc`）。Actions の画面から手動でも実行できる。アカウント ID は `wrangler.jsonc` に書いてあり、リポジトリには secret `CLOUDFLARE_API_TOKEN`（Workers のスクリプトと、`novalumo.dev` のゾーンの Workers ルート・DNS を編集できる API トークン）だけが要る。
 
-PR では `.github/workflows/ci.yml` がビルド・テスト・型の検査・Storybook のビルドを確かめる。
+PR では `.github/workflows/ci.yml` がビルド・テスト・型の検査・Storybook とサイトのビルドを確かめる。
 
 ### 依存パッケージ
 

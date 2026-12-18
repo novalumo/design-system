@@ -1,0 +1,27 @@
+{
+  "name": "@novalumo/site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Novalumo デザインシステムのブランドページとドキュメント（Astro + Starlight。部品は @novalumo/ui-astro）",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.3",
+    "@astrojs/starlight-tailwind": "^5.0.0",
+    "@novalumo/design-tokens": "workspace:*",
+    "@novalumo/ui-astro": "workspace:*",
+    "@novalumo/ui-css": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  }
+}

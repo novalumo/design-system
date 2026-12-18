@@ -1,0 +1,114 @@
+/*
+ * ドキュメント（Starlight）の CSS。
+ * Starlight と Tailwind v4 をつなぎ（@astrojs/starlight-tailwind）、リセットは Tailwind の preflight に任せる。
+ * preflight は base レイヤーなので、Starlight の本文の組み方（starlight レイヤー）が上に来る。部品（components）はさらに上
+ */
+@layer base, starlight, theme, components, utilities;
+
+@import '@astrojs/starlight-tailwind';
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import '@novalumo/ui-css';
+@source '../';
+
+/*
+ * Starlight の色と文字をトークンに合わせる。トークンは data-theme で切り替わるので、ライト・ダークで同じ書き方になる。
+ * Starlight は「white = 文字の一番濃い色、black = 地の色」として扱う
+ */
+:root,
+:root[data-theme='light'] {
+  --sl-font: var(--nv-font-sans);
+  --sl-font-mono: var(--nv-font-mono);
+  --sl-color-white: var(--nv-color-fg);
+  --sl-color-gray-1: var(--nv-color-fg);
+  --sl-color-gray-2: var(--nv-color-fg);
+  --sl-color-gray-3: var(--nv-color-fg-muted);
+  --sl-color-gray-4: var(--nv-color-fg-subtle);
+  --sl-color-gray-5: var(--nv-color-border);
+  --sl-color-gray-6: var(--nv-color-surface-muted);
+  --sl-color-gray-7: var(--nv-color-surface-muted);
+  --sl-color-black: var(--nv-color-canvas);
+  --sl-color-accent-low: var(--nv-color-primary-subtle);
+  --sl-color-accent: var(--nv-color-primary);
+  --sl-color-accent-high: var(--nv-color-primary-subtle-fg);
+  --sl-color-text-accent: var(--nv-color-link);
+  --sl-color-bg: var(--nv-color-canvas);
+  --sl-color-bg-nav: var(--nv-color-canvas);
+  --sl-color-bg-sidebar: var(--nv-color-canvas);
+  --sl-color-bg-inline-code: var(--nv-color-surface-muted);
+  --sl-color-hairline: var(--nv-color-border);
+  --sl-color-hairline-light: var(--nv-color-border);
+  --sl-color-hairline-shade: var(--nv-color-border);
+  --sl-text-h1: var(--nv-text-4xl);
+}
+
+/* 見出しは本文と同じ書体を太く組む（トークンと同じ） */
+.sl-markdown-content :is(h1, h2, h3, h4),
+h1#_top {
+  font-family: var(--nv-font-display);
+  font-weight: var(--nv-font-weight-extrabold);
+  word-break: auto-phrase;
+}
+
+/* 部品の見本の枠（components レイヤーに入れ、Tailwind のユーティリティで上書きできるようにする） */
+@layer components {
+  .nv-example {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 24px;
+    border-radius: var(--nv-radius-lg);
+    background: var(--nv-color-surface-muted);
+    color: var(--nv-color-fg);
+    font-size: var(--nv-text-md);
+    line-height: var(--nv-text-md-lh);
+  }
+  .nv-example--stack {
+    display: grid;
+    align-items: stretch;
+  }
+  .nv-example--brand {
+    background: var(--nv-brand-gradient);
+  }
+}
+
+/*
+ * 本文中のリンクは下線を引く（色だけで見分けさせない。WCAG 1.4.1 / axe link-in-text-block）
+ */
+.sl-markdown-content a:not(:where(.not-content *)) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/*
+ * 検索ボタンの「Ctrl K」表示は名前（aria-label="検索"）に含まれず、WCAG 2.5.3（ラベルと名前の一致）に触れるため出さない。
+ * ショートカット自体は aria-keyshortcuts で伝わり、使える
+ */
+site-search button[data-open-modal] > kbd {
+  display: none !important;
+}
+
+/* preflight が消したリストの印を本文だけ戻す */
+.sl-markdown-content :is(ul, ol):not(:where(.not-content *)) {
+  padding-inline-start: 1.25em;
+}
+.sl-markdown-content ul:not(:where(.not-content *)) {
+  list-style: disc;
+}
+.sl-markdown-content ol:not(:where(.not-content *)) {
+  list-style: decimal;
+}
+
+/* 上の段: ロゴ（Novalumo）に続く題は、ロゴより控えめに */
+.site-title {
+  color: var(--nv-color-fg-muted);
+  font-size: var(--nv-text-md);
+  font-weight: var(--nv-font-weight-bold);
+}
+.site-title img {
+  height: 1.375rem;
+  width: auto;
+}

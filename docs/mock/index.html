@@ -330,6 +330,13 @@
     background-clip: text;
   }
 
+  .nv-gradient-mark {
+    background: var(--nv-brand-gradient) no-repeat 0 100% / 100% .14em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding-bottom: .06em;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .nv-root *, .nv-root :before, .nv-root :after {
       transition-duration: .01ms !important;

@@ -1,0 +1,113 @@
+---
+title: 導入
+description: Tailwind v4 のサイト、Tailwind を使わないサイト、各フレームワークでの読み込み方。
+sidebar:
+  order: 1
+---
+
+import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+
+## CSS を読み込む
+
+CSS はどの場合も 1 回だけ読み込みます。
+
+<Tabs syncKey="css">
+  <TabItem label="Tailwind v4 のサイト">
+
+```css
+@import 'tailwindcss';
+@import '@novalumo/ui-css';
+```
+
+トークンが Tailwind のテーマにもなるので、`bg-surface`・`text-fg-muted`・`rounded-xl`・`font-display` のようなクラスが使えます。部品は Tailwind の `base` と `components` レイヤーに入るので、ユーティリティで上書きできます。
+
+  </TabItem>
+  <TabItem label="Tailwind を使わないサイト">
+
+```css
+@import '@novalumo/ui-css/standalone.css';
+```
+
+Tailwind の preflight（リセット）・トークン・部品を 1 つにした CSS です。ユーティリティは入っていません。
+
+  </TabItem>
+</Tabs>
+
+<Aside type="note">
+部品の CSS は自前のリセットを持たず、`box-sizing`・余白・リストの印・ボタンや入力欄の文字の継承などを preflight に任せています。preflight を外しているサイトでは崩れることがあります。
+</Aside>
+
+## 土台のクラスとテーマ
+
+`<body>` に `nv-root` を付けると、文字・行間・禁則・地の色・フォーカスの輪がそろいます。テーマは `<html data-theme="light">` か `data-theme="dark"` で切り替え、指定がなければ OS の設定に従います。
+
+```html
+<html lang="ja" data-theme="light">
+  <body class="nv-root">…</body>
+</html>
+```
+
+文字は欧文 Figtree・和文 Noto Sans JP です。サイトで読み込んでください（Google Fonts の例）。
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+```
+
+## 部品を使う
+
+<Tabs syncKey="fw">
+  <TabItem label="Astro">
+
+```astro
+---
+import { Button } from '@novalumo/ui-astro';
+---
+<Button href="/contact" arrow>相談する</Button>
+```
+
+  </TabItem>
+  <TabItem label="React">
+
+```tsx
+import { Button } from '@novalumo/ui-react';
+
+<Button href="/contact" arrow>相談する</Button>
+```
+
+  </TabItem>
+  <TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Button } from '@novalumo/ui-vue';
+</script>
+
+<template>
+  <Button href="/contact" arrow>相談する</Button>
+</template>
+```
+
+  </TabItem>
+  <TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Button } from '@novalumo/ui-svelte';
+</script>
+
+<Button href="/contact" arrow>相談する</Button>
+```
+
+  </TabItem>
+  <TabItem label="HTML">
+
+```html
+<a class="nv-button" href="/contact">相談する<span class="nv-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+```
+
+  </TabItem>
+</Tabs>
+
+<Aside type="caution" title="配布方法">
+パッケージの配布方法（GitHub Packages など）はまだ決めていません。いまは `novalumo/design-system` のリポジトリの中でだけ使えます。
+</Aside>

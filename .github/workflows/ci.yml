@@ -52,3 +52,6 @@ jobs:
 
       - name: Build Storybook
         run: pnpm build:storybook
+
+      - name: Build the brand and docs site
+        run: pnpm build:site
