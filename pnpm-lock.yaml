@@ -87,11 +87,11 @@ importers:
       '@novalumo/design-tokens':
         specifier: workspace:*
         version: link:../tokens
-      tailwindcss:
-        specifier: ^4.3.5
-        version: 4.3.5
     devDependencies:
       '@tailwindcss/node':
+        specifier: ^4.3.5
+        version: 4.3.5
+      tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
 
