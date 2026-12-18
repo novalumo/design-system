@@ -109,7 +109,11 @@ const on = ref(true);
 
 入力欄（`Input` `Textarea` `Select`）は `label` を必ず取り、`hint` と `error` を渡すと `aria-describedby` と `aria-invalid` を付ける。`Switch` と `Tabs` は名前（`aria-label` か `label`）が必須。
 
-配布方法（GitHub Packages など）は未定。いまは pnpm workspace の中でだけ使える。
+npm で公開している（MIT）。使う側は部品と CSS と Tailwind を入れる。
+
+```sh
+npm install @novalumo/ui-react @novalumo/ui-css tailwindcss   # Vue・Svelte・Astro は ui-vue・ui-svelte・ui-astro
+```
 
 ## 開発
 
@@ -149,6 +153,16 @@ pnpm build:site       # 静的なサイトを apps/site/dist に出力
 `main` に入ると GitHub Actions（`.github/workflows/deploy-storybook.yml`）が Storybook をビルドし、Cloudflare Workers の静的アセットとして https://designsystem.storybook.novalumo.dev に出す（設定は `apps/storybook/wrangler.jsonc`）。Actions の画面から手動でも実行できる。アカウント ID は `wrangler.jsonc` に書いてあり、リポジトリには secret `CLOUDFLARE_API_TOKEN`（Workers のスクリプトと、`novalumo.dev`・`novalumo.com` のゾーンの Workers ルート・DNS を編集できる API トークン。サイトのデプロイも同じトークンを使う）だけが要る。
 
 PR では `.github/workflows/ci.yml` がビルド・テスト・型の検査・Storybook とサイトのビルドを確かめる。
+
+### 公開（npm）
+
+公開する 7 パッケージ（`@novalumo/*`）は同じ版で出す（Changesets の `fixed`）。
+
+1. 変更を入れる PR で `pnpm changeset` を実行し、変更の種類と説明を `.changeset/` に足す
+2. 出すときは `pnpm changeset version` で版と CHANGELOG を更新し、その PR を main に入れる
+3. main に入ると `.github/workflows/release.yml` が、まだ npm にない版を `scripts/publish.ts` で公開する（`pnpm pack` で `workspace:*` を実際の版にしてから `npm publish`）
+
+認証は npm の Trusted Publishing（OIDC）で、npm 側で各パッケージにこのリポジトリの `release.yml`・環境 `npm` を Trusted Publisher として登録してある。トークンは置かない。CI では `pnpm release --dry-run` で、公開物を作れることだけを確かめる。
 
 ### 依存パッケージ
 

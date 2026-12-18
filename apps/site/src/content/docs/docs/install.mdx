@@ -7,6 +7,50 @@ sidebar:
 
 import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
 
+## パッケージを入れる
+
+npm で公開しています（MIT ライセンス）。使うフレームワークの部品と、CSS と Tailwind を入れます。
+
+<Tabs syncKey="framework">
+  <TabItem label="React">
+
+```sh
+npm install @novalumo/ui-react @novalumo/ui-css tailwindcss
+```
+
+  </TabItem>
+  <TabItem label="Vue">
+
+```sh
+npm install @novalumo/ui-vue @novalumo/ui-css tailwindcss
+```
+
+  </TabItem>
+  <TabItem label="Svelte">
+
+```sh
+npm install @novalumo/ui-svelte @novalumo/ui-css tailwindcss
+```
+
+  </TabItem>
+  <TabItem label="Astro">
+
+```sh
+npm install @novalumo/ui-astro @novalumo/ui-css tailwindcss
+```
+
+  </TabItem>
+  <TabItem label="CSS だけ">
+
+```sh
+npm install @novalumo/ui-css
+```
+
+  </TabItem>
+</Tabs>
+
+トークンだけを TypeScript や JSON で使うときは `@novalumo/design-tokens` を入れます。
+
 ## CSS を読み込む
 
 CSS はどの場合も 1 回だけ読み込みます。
@@ -107,7 +151,3 @@ import { Button } from '@novalumo/ui-vue';
 
   </TabItem>
 </Tabs>
-
-<Aside type="caution" title="配布方法">
-パッケージの配布方法（GitHub Packages など）はまだ決めていません。いまは `novalumo/design-system` のリポジトリの中でだけ使えます。
-</Aside>

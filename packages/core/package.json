@@ -1,8 +1,20 @@
 {
   "name": "@novalumo/ui-core",
   "version": "0.1.0",
+  "description": "Novalumo デザインシステムの各フレームワーク部品が共通で使うクラス名の組み立てとキー操作の計算",
+  "keywords": [
+    "novalumo",
+    "design-system"
+  ],
+  "homepage": "https://designsystem.novalumo.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/novalumo/design-system.git",
+    "directory": "packages/core"
+  },
+  "license": "MIT",
+  "author": "Novalumo",
   "type": "module",
-  "description": "Novalumo の部品のクラス名・アイコン・小さな計算（Astro / Vue / React / Svelte の部品が共通で使う）",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -15,5 +27,8 @@
   "sideEffects": false,
   "scripts": {
     "build": "tsc -p tsconfig.build.json"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

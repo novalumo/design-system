@@ -1,0 +1,65 @@
+name: Release
+
+# main に入った版のうち、まだ npm にないものを公開する（scripts/publish.ts）。
+# 認証は npm の Trusted Publishing（OIDC）。最初の公開だけは、パッケージがまだ npm にないため
+# secret NPM_TOKEN（公開できる granular token）を使う。公開後に各パッケージで Trusted Publisher を設定し、NPM_TOKEN は消す
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'packages/*/package.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: npm
+      url: https://www.npmjs.com/org/novalumo
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version-file: package.json
+          registry-url: https://registry.npmjs.org
+          # 公開物はキャッシュを使わずに作る
+          package-manager-cache: false
+
+      # Trusted Publishing には npm CLI 11.5.1 以上が要る
+      - name: Update npm
+        run: npm install -g npm@^11.5.1
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Test
+        run: pnpm test
+
+      - name: Publish
+        run: pnpm release
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

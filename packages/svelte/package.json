@@ -1,8 +1,21 @@
 {
   "name": "@novalumo/ui-svelte",
   "version": "0.1.0",
+  "description": "Novalumo デザインシステムの Svelte 5 部品",
+  "keywords": [
+    "novalumo",
+    "design-system",
+    "svelte"
+  ],
+  "homepage": "https://designsystem.novalumo.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/novalumo/design-system.git",
+    "directory": "packages/svelte"
+  },
+  "license": "MIT",
+  "author": "Novalumo",
   "type": "module",
-  "description": "Novalumo の Svelte 部品（@novalumo/ui-css のクラスを出す薄い部品。Svelte 5）",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -34,5 +47,8 @@
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.9",
     "typescript": "^6.0.3"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
