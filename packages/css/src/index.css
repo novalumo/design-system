@@ -1,9 +1,15 @@
 /*
- * @novalumo/ui-css
- * すべて `@layer nv.*` に入れているので、各サイトのレイヤーなしの CSS や Tailwind のユーティリティで上書きできる。
- * トークン（CSS 変数）は @novalumo/design-tokens/tokens.css を先に読み込むこと（dist/index.css には同梱済み）
+ * @novalumo/ui-css（Tailwind v4 の上に載せる入口）
+ *
+ *   @import 'tailwindcss';
+ *   @import '@novalumo/ui-css';
+ *
+ * - リセットは Tailwind の preflight に任せる
+ * - トークンを Tailwind のテーマとして登録する（bg-surface・text-fg・rounded-lg・font-display など）
+ * - 部品は base / components レイヤーに入る。utilities のほうが後なので、Tailwind のクラスで部品を上書きできる
+ * Tailwind を使わないサイトは dist/standalone.css（preflight・トークン・部品を 1 つにしたもの）を読み込む
  */
-@layer nv.base, nv.components;
+@import '@novalumo/design-tokens/tailwind.css';
 @import './base.css';
 @import './glass.css';
 @import './shape.css';

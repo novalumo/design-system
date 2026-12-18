@@ -1,8 +1,8 @@
 /*
- * 土台。各サイトのリセット（Tailwind の preflight など）と共存できるよう、
- * 要素セレクタには触れず `.nv-root` を付けた範囲だけを整える。
+ * 土台。リセットは Tailwind の preflight に任せる（box-sizing・余白・リスト・ボタンの見た目など）。
+ * ここでは要素セレクタには触れず、`.nv-root` を付けた範囲の文字組みと、共通のクラスだけを書く。
  */
-@layer nv.base {
+@layer base {
   .nv-root {
     font-family: var(--nv-font-sans);
     font-size: var(--nv-text-md);
@@ -19,13 +19,6 @@
     overflow-wrap: anywhere;
     text-size-adjust: 100%;
     -webkit-text-size-adjust: 100%;
-  }
-
-  /* 部品はどれも border-box で寸法を決める（利用側にリセットがなくても幅がはみ出さない）。:where で詳細度は 0 */
-  :where([class^='nv-'], [class*=' nv-']),
-  :where([class^='nv-'], [class*=' nv-'])::before,
-  :where([class^='nv-'], [class*=' nv-'])::after {
-    box-sizing: border-box;
   }
 
   /*

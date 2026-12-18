@@ -16,7 +16,7 @@
 | パッケージ | 中身 |
 | --- | --- |
 | `@novalumo/design-tokens` | トークンの定義（`src/tokens.ts`）と生成物: CSS 変数 `dist/tokens.css`、Tailwind v4 テーマ `dist/tailwind.css`、`dist/tokens.json` |
-| `@novalumo/ui-css` | フレームワーク非依存の部品 CSS（`nv-` クラス、`@layer nv.*`）。`dist/index.css` はトークン込み |
+| `@novalumo/ui-css` | 部品の CSS（`nv-` クラス）。Tailwind v4 の上に載せ、リセットは Tailwind の preflight に任せる。部品は `base` / `components` レイヤーに入るので、Tailwind のユーティリティで上書きできる。Tailwind を使わないサイト向けに preflight・トークン込みの `dist/standalone.css` も出す |
 | `@novalumo/ui-core` | 部品のクラス名・アイコンの線・ページ送りやタブのキー操作などの小さな計算。各フレームワークの部品が共通で使う |
 | `@novalumo/ui-astro` | Astro の部品（`.astro` のまま配る。JS はスイッチ・タブ・ダイアログの小さな `<script>` だけ） |
 | `@novalumo/ui-react` | React 19 の部品 |
@@ -32,14 +32,15 @@ Astro・Vue・React・Svelte の部品は見た目を持たず、`@novalumo/ui-c
 CSS はどの使い方でも 1 回だけ読み込む。
 
 ```css
-/* CSS だけ（トークン込み） */
-@import '@novalumo/ui-css';
-
-/* Tailwind v4 のサイト */
+/* 基本: Tailwind v4 の上に載せる。リセットは Tailwind の preflight */
 @import 'tailwindcss';
-@import '@novalumo/design-tokens/tailwind.css'; /* bg-surface・text-fg・rounded-lg など */
-@import '@novalumo/ui-css/components.css';
+@import '@novalumo/ui-css'; /* トークンを Tailwind のテーマにする（bg-surface・text-fg・rounded-lg など）＋部品 */
+
+/* Tailwind を使わないサイト: preflight・トークン・部品を 1 つにした CSS */
+@import '@novalumo/ui-css/standalone.css';
 ```
+
+部品の CSS は自前のリセットを持たず、`box-sizing`・余白・リストの印・ボタンや入力欄の文字の継承などは preflight を前提にしている。
 
 ```html
 <!-- HTML だけ -->
@@ -123,7 +124,7 @@ pnpm build:storybook  # 静的な Storybook を apps/storybook/storybook-static 
 
 ### Storybook
 
-`apps/storybook` は HTML 向けの Storybook（`@storybook/html-vite`）で、部品の CSS（`packages/css/src`）をそのまま読み込む。CSS を直すとその場で反映される。ストーリーは TypeScript で、`nv-` のクラスを付けた HTML を返す。
+`apps/storybook` は HTML 向けの Storybook（`@storybook/html-vite`）で、Tailwind（`@tailwindcss/vite`）を通して部品の CSS（`packages/css/src`）をそのまま読み込む（`.storybook/tailwind.css`。利用側のサイトと同じ読み込み方）。ストーリーでは Tailwind のユーティリティも使える。CSS を直すとその場で反映される。ストーリーは TypeScript で、`nv-` のクラスを付けた HTML を返す。
 
 - **基本**: 色（意味の色・実測のコントラスト比）・文字・形と余白
 - **部品**: 部品ごとの見本。Controls で文言や種類を変えられる

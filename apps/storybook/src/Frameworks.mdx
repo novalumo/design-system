@@ -6,9 +6,10 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 Astro・React・Vue・Svelte の部品は、この Storybook の見本と同じ HTML（`nv-` のクラスと ARIA 属性）を出す薄い部品です。見た目は `@novalumo/ui-css` だけが決めるので、どのフレームワークでも同じになります。同じ HTML が出ることは、リポジトリの `test/parity` で 22 件の見本を使って確かめています。
 
-CSS はどの場合も 1 回だけ読み込みます。
+CSS はどの場合も 1 回だけ読み込みます（Tailwind を使わないサイトは `@novalumo/ui-css/standalone.css`）。
 
 ```css
+@import 'tailwindcss';
 @import '@novalumo/ui-css';
 ```
 

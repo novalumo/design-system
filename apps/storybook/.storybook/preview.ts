@@ -1,9 +1,8 @@
 import type { Preview } from '@storybook/html-vite';
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
 
-// トークン（CSS 変数）→ 部品の CSS の順に読む。src を読むので、CSS を直すとその場で反映される
-import '@novalumo/design-tokens/tokens.css';
-import '@novalumo/ui-css/src/index.css';
+// Tailwind → トークン → 部品の CSS の順に読む（tailwind.css）。部品は src を読むので、CSS を直すとその場で反映される
+import './tailwind.css';
 import './preview.css';
 import { svgDefs } from '../src/lib/icons.ts';
 

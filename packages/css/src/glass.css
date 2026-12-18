@@ -2,7 +2,7 @@
  * 透明感（すりガラス）。文字を載せる面はトークンの alpha（0.82 / 0.78）以上を保つ。
  * 透明度を下げたい設定・backdrop-filter 非対応・強制カラーモードでは不透明にする
  */
-@layer nv.components {
+@layer components {
   .nv-glass {
     background-color: var(--nv-glass-bg);
     -webkit-backdrop-filter: blur(var(--nv-glass-blur)) saturate(var(--nv-glass-saturate));

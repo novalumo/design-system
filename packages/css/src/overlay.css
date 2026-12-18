@@ -1,7 +1,7 @@
 /*
  * 浮く部品: ダイアログ・メニュー・トースト。すりガラス（.nv-glass）と組み合わせる。影を持つのはこの 3 つとナビだけ
  */
-@layer nv.components {
+@layer components {
   /* <dialog class="nv-dialog nv-glass"> */
   .nv-dialog {
     width: min(100% - 32px, 460px);
@@ -43,7 +43,6 @@
     font-weight: var(--nv-font-weight-semibold);
   }
   .nv-toast > svg {
-    box-sizing: border-box;
     flex: none;
     width: 32px;
     height: 32px;
@@ -67,11 +66,9 @@
     min-height: var(--nv-control-md);
     padding: calc(var(--nv-text-shift, 0.08em) * 2) var(--nv-space-4) 0;
     line-height: 1.2;
-    border: 0;
     border-radius: var(--nv-radius-full);
     background: transparent;
     color: var(--nv-color-fg);
-    font: inherit;
     font-size: var(--nv-text-sm);
     text-align: start;
     cursor: pointer;
