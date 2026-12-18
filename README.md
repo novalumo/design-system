@@ -9,7 +9,7 @@
 - **WCAG 2.2 AA**: 色の組み合わせは `packages/tokens/test/contrast.test.ts` で検証。操作部品は最小 32px、フォーカスは 2px の輪、リンクは下線付き、エラーは文言とアイコンでも示す
 - **ブランド**: グラデーションはライト `#5fe8b9` → `#38b6f8`、ダーク `#29d3c0` → `#3d84ff`（上に載せる文字は `#0b1220` だけ）。文字と塗りのボタンは濃くした青 `#0068c9`
 - **トーン**: ライトは白ベースで、少し温かいニュートラル（sand）を使い、明るく優しく、かつフォーマルに。ダークは青みの強いニュートラル（slate）でクールに
-- **文字**: 見出しはロゴの角丸ゴシックに合わせて Zen Maru Gothic。本文は和文 Noto Sans JP、欧文 Figtree（novalumo.com・アカウントと同じ）
+- **文字**: 見出し・本文とも和文 Noto Sans JP、欧文 Figtree（novalumo.com・アカウントと同じ）。丸ゴシックにはせず、ロゴの丸みは形と線で受ける
 
 ## パッケージ
 
@@ -17,9 +17,10 @@
 | --- | --- |
 | `@novalumo/design-tokens` | トークンの定義（`src/tokens.ts`）と生成物: CSS 変数 `dist/tokens.css`、Tailwind v4 テーマ `dist/tailwind.css`、`dist/tokens.json` |
 | `@novalumo/ui-css` | フレームワーク非依存の部品 CSS（`nv-` クラス、`@layer nv.*`）。`dist/index.css` はトークン込み |
+| `@novalumo/ui-astro` | Astro コンポーネント（JS なしで出力。novalumo.com・ブログ・form は Astro）（予定） |
 | `@novalumo/ui-react` / `ui-vue` / `ui-svelte` | 同じクラスを出力する薄い部品（予定） |
 
-Vue・React・Svelte の部品は見た目を持たず、`@novalumo/ui-css` のクラスと ARIA 属性を付けるだけにする。見た目は CSS 1 か所で決まるので、どのフレームワークでも同じになる。
+Astro・Vue・React・Svelte の部品は見た目を持たず、`@novalumo/ui-css` のクラスと ARIA 属性を付けるだけにする。見た目は CSS 1 か所で決まるので、どのフレームワークでも同じになる。
 
 ## 使い方（予定）
 
@@ -48,4 +49,4 @@ pnpm build   # トークン → CSS → docs/mock/index.html
 pnpm test    # コントラストの検証
 ```
 
-`docs/mock/index.html` はビルドした CSS を埋め込んだ 1 ファイルのモックで、ブラウザで直接開ける。
+`docs/mock/index.html` はビルドした CSS を埋め込んだ 1 ファイルのモックで、ブラウザで直接開ける。`docs/mock/directions.html` はデザインの方向性の比較（検討中）。

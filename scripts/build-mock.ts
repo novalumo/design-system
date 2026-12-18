@@ -7,4 +7,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const css = readFileSync(join(root, 'packages/css/dist/index.css'), 'utf8');
 const template = readFileSync(join(root, 'docs/mock/template.html'), 'utf8');
 writeFileSync(join(root, 'docs/mock/index.html'), template.replace('/*__NV_CSS__*/', () => css));
-console.log('mock: docs/mock/index.html');
+
+/* 方向性の比較ページ。ロゴのパスを埋め込む */
+const logo = readFileSync(join(root, 'docs/mock/logo-paths.svg.txt'), 'utf8').trim();
+const directions = readFileSync(join(root, 'docs/mock/directions.template.html'), 'utf8');
+writeFileSync(join(root, 'docs/mock/directions.html'), directions.replace('/*__LOGO__*/', () => logo));
+console.log('mock: docs/mock/index.html, docs/mock/directions.html');

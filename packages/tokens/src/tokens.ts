@@ -244,8 +244,8 @@ export const controlSize = {
 export const font = {
   /** 本文。欧文 Figtree・和文 Noto Sans JP（novalumo.com・アカウントと同じ） */
   sans: "'Figtree', 'Noto Sans JP', system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif",
-  /** 見出し。ロゴの角丸ゴシックに合わせた丸ゴシック。本文には使わない */
-  display: "'Zen Maru Gothic', 'Figtree', 'Noto Sans JP', 'Hiragino Maru Gothic ProN', sans-serif",
+  /** 見出し。本文と同じ書体を太く組む（丸ゴシックにはしない。ロゴの丸みは形と線で受ける） */
+  display: "'Figtree', 'Noto Sans JP', system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif",
   mono: "'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace",
 } as const;
 
