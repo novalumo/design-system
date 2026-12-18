@@ -1,0 +1,53 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+export type TabItem = { value: string; label: string; disabled?: boolean; controls?: string };
+type Props = Omit<HTMLAttributes<'div'>, 'children'> & {
+  items: TabItem[];
+  /** タブの並びの名前 */
+  label: string;
+  /** 最初に選んでおくタブ */
+  value?: string;
+};
+/**
+ * タブ（セグメント）。クリックと左右・Home・End キーで選ぶ。
+ * controls に渡したパネルは選んでいないとき hidden にする。選ぶと "nv-change" イベント（detail.value）を出す
+ */
+const { items, label, value, class: className, ...rest } = Astro.props;
+const current = value ?? items[0]?.value;
+---
+
+<div role="tablist" aria-label={label} class={cx('nv-tabs', className)} data-nv-tabs {...rest}>{items.map((item) => <button type="button" role="tab" class="nv-tab" aria-selected={item.value === current ? 'true' : 'false'} aria-controls={item.controls} tabindex={item.value === current ? 0 : -1} disabled={item.disabled} data-value={item.value}>{item.label}</button>)}</div>
+
+<script>
+  import { nextTabIndex } from '@novalumo/ui-core';
+
+  const select = (list: Element, tab: HTMLButtonElement) => {
+    if (tab.disabled) return;
+    for (const t of list.querySelectorAll<HTMLButtonElement>('[role="tab"]')) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = t.getAttribute('aria-controls');
+      if (panel) document.getElementById(panel)?.toggleAttribute('hidden', !on);
+    }
+    tab.focus();
+    list.dispatchEvent(new CustomEvent('nv-change', { bubbles: true, detail: { value: tab.dataset.value } }));
+  };
+  document.addEventListener('click', (e) => {
+    const tab = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-nv-tabs] [role="tab"]');
+    const list = tab?.closest('[data-nv-tabs]');
+    if (tab && list) select(list, tab);
+  });
+  document.addEventListener('keydown', (e) => {
+    const tab = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-nv-tabs] [role="tab"]');
+    const list = tab?.closest('[data-nv-tabs]');
+    if (!tab || !list) return;
+    const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const next = nextTabIndex(e.key, tabs.indexOf(tab), tabs.length);
+    if (next === null) return;
+    e.preventDefault();
+    select(list, tabs[next]!);
+  });
+</script>

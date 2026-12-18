@@ -1,0 +1,25 @@
+---
+import { Code } from '@astrojs/starlight/components';
+
+/**
+ * 部品の見本。上に実際の部品、下にコードを出す。
+ * not-content で Starlight の本文の組み方（余白・リストの印など）を外す
+ */
+type Props = { code?: string; lang?: string; stack?: boolean; brand?: boolean };
+const { code, lang = 'astro', stack = false, brand = false } = Astro.props;
+---
+
+<div class="not-content my-6">
+  <div class:list={['nv-example', stack && 'nv-example--stack', brand && 'nv-example--brand', code && 'rounded-b-none']}><slot /></div>
+  {code && <div class="nv-example-code"><Code code={code.trim()} lang={lang} /></div>}
+</div>
+
+<style>
+  .nv-example-code :global(.expressive-code .frame) {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+  .nv-example-code :global(.expressive-code) {
+    margin-top: 0;
+  }
+</style>

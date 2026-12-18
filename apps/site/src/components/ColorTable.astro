@@ -1,0 +1,37 @@
+---
+import { semantic, type SemanticColor } from '@novalumo/design-tokens';
+import { contrast } from '@novalumo/design-tokens/contrast';
+
+/** 役割ごとの色の表。値はトークンから読み、文字色は想定する背景とのコントラスト比も出す */
+type Props = { keys: SemanticColor[]; on?: SemanticColor };
+const { keys, on } = Astro.props;
+const ratio = (fg: SemanticColor, t: 'light' | 'dark') => (on ? contrast(semantic[t][fg], semantic[t][on]).toFixed(2) : null);
+---
+
+<div class="not-content my-6 overflow-x-auto">
+  <table class="w-full border-collapse text-sm">
+    <thead>
+      <tr class="text-left text-fg-muted">
+        <th class="py-2 pr-4 font-bold">役割</th>
+        <th class="py-2 pr-4 font-bold">ライト</th>
+        <th class="py-2 pr-4 font-bold">ダーク</th>
+      </tr>
+    </thead>
+    <tbody>
+      {keys.map((k) => (
+        <tr class="border-t border-border">
+          <td class="py-2.5 pr-4"><code class="font-mono">--nv-color-{k}</code></td>
+          {(['light', 'dark'] as const).map((t) => (
+            <td class="py-2.5 pr-4">
+              <span class="flex items-center gap-2.5 tabular-nums">
+                <span class="size-6 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)]" style={`background:${semantic[t][k]}`}></span>
+                <span class="font-mono">{semantic[t][k]}</span>
+                {ratio(k, t) && <span class="text-fg-muted">{ratio(k, t)}:1</span>}
+              </span>
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

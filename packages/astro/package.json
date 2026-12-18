@@ -1,0 +1,28 @@
+{
+  "name": "@novalumo/ui-astro",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Novalumo の Astro 部品（@novalumo/ui-css のクラスを出す薄い部品。.astro のまま配る）",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*.astro": "./src/*.astro"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "astro check --root . --tsconfig tsconfig.json"
+  },
+  "peerDependencies": {
+    "astro": ">=5.0.0"
+  },
+  "dependencies": {
+    "@novalumo/ui-core": "workspace:*",
+    "@novalumo/ui-css": "workspace:*"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.5.1",
+    "typescript": "^5.9.3"
+  }
+}

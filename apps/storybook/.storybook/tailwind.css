@@ -1,0 +1,4 @@
+/* Tailwind v4（preflight・テーマ・ユーティリティ）の上に部品の CSS を載せる。利用側のサイトと同じ読み込み方 */
+@import 'tailwindcss';
+@import '@novalumo/ui-css';
+@source '../src';

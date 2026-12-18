@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { paginationItems } from '@novalumo/ui-core';
+
+type Props = HTMLAttributes<'nav'> & {
+  current: number;
+  total: number;
+  /** ページ番号からリンク先を作る */
+  href: (page: number) => string;
+  label?: string;
+  /** 読み上げ用の「n ページ」 */
+  pageLabel?: (page: number) => string;
+};
+/** ページ送り。間は「…」にまとめる */
+const { current, total, href, label = 'ページ送り', pageLabel = (p: number) => `${p} ページ`, ...rest } = Astro.props;
+---
+
+<nav aria-label={label} {...rest}><ol class="nv-pagination">{paginationItems(current, total).map((item) => <li>{item.type === 'gap' ? <span aria-hidden="true">…</span> : <a href={href(item.page)} aria-current={item.current ? 'page' : undefined} aria-label={pageLabel(item.page)}>{item.page}</a>}</li>)}</ol></nav>

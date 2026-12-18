@@ -1,0 +1,73 @@
+---
+title: タグ・点・件数・アバター
+description: 小さなしるし。分類と状態は「点とことば」のタグで示す。
+sidebar:
+  order: 2
+---
+
+import { Avatar, AvatarGroup, Count, Dot, Ring, Stat, Tag } from '@novalumo/ui-astro';
+import Example from '../../../../components/Example.astro';
+
+## タグ
+
+分類と状態は、点とことばのタグだけで示します。色は必ず文字と一緒に使います。
+
+<Example code={`<Tag>お知らせ</Tag>
+<Tag tone="mint">公開中</Tag>
+<Tag tone="success">完了</Tag>
+<Tag tone="warning">確認待ち</Tag>
+<Tag tone="danger">停止中</Tag>
+<Tag tone="muted">下書き</Tag>`}>
+  <Tag>お知らせ</Tag>
+  <Tag tone="mint">公開中</Tag>
+  <Tag tone="success">完了</Tag>
+  <Tag tone="warning">確認待ち</Tag>
+  <Tag tone="danger">停止中</Tag>
+  <Tag tone="muted">下書き</Tag>
+</Example>
+
+## 件数
+
+件数や NEW の小さな塗りです。分類には使いません。
+
+<Example code={`<Count>3</Count>
+<Count brand>NEW</Count>`}>
+  <Count>3</Count>
+  <Count brand>NEW</Count>
+</Example>
+
+## アバター
+
+画像がなければ頭文字を出します。頭文字だけのときは `name` が読み上げられます。
+
+<Example code={`<AvatarGroup>
+  <Avatar name="ノバ">ノ</Avatar>
+  <Avatar tone="peach" name="ルモ">ル</Avatar>
+  <Avatar tone="ink" name="ほか 3 人">+3</Avatar>
+</AvatarGroup>
+<Avatar size={56} name="ノバ">ノ</Avatar>`}>
+  <AvatarGroup>
+    <Avatar name="ノバ">ノ</Avatar>
+    <Avatar tone="peach" name="ルモ">ル</Avatar>
+    <Avatar tone="ink" name="ほか 3 人">+3</Avatar>
+  </AvatarGroup>
+  <Avatar size={56} name="ノバ">ノ</Avatar>
+</Example>
+
+## 進み具合と数字
+
+<Example code={`<Ring value={72} />
+<Stat value={98} unit="%" label="満足度" />`}>
+  <Ring value={72} />
+  <Stat value={98} unit="%" label="満足度" />
+</Example>
+
+輪の数値は中の文字でも示し、`label` を渡さなければ「72 パーセント」と読み上げます。
+
+## 点
+
+<Example code={`<Dot /> <Dot tone="mint" /> <Dot tone="danger" />`}>
+  <Dot /> <Dot tone="mint" /> <Dot tone="danger" />
+</Example>
+
+点は飾りとして扱い（`aria-hidden`）、意味は隣の文字で伝えます。

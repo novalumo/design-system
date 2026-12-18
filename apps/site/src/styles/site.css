@@ -1,0 +1,10 @@
+/* ブランドページの CSS。利用側のサイトと同じく Tailwind v4 の上に部品を載せる */
+@import 'tailwindcss';
+@import '@novalumo/ui-css';
+@source '../';
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+html {
+  scroll-padding-top: 96px;
+}

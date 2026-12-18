@@ -1,0 +1,81 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="フレームワークで使う" />
+
+# フレームワークで使う
+
+Astro・React・Vue・Svelte の部品は、この Storybook の見本と同じ HTML（`nv-` のクラスと ARIA 属性）を出す薄い部品です。見た目は `@novalumo/ui-css` だけが決めるので、どのフレームワークでも同じになります。同じ HTML が出ることは、リポジトリの `test/parity` で 22 件の見本を使って確かめています。
+
+CSS はどの場合も 1 回だけ読み込みます（Tailwind を使わないサイトは `@novalumo/ui-css/standalone.css`）。
+
+```css
+@import 'tailwindcss';
+@import '@novalumo/ui-css';
+```
+
+## Astro
+
+```astro
+---
+import { Button, Card, CardTitle, CardText, Switch } from '@novalumo/ui-astro';
+---
+<Card tone="mint" arrow>
+  <CardTitle href="/services">サービス</CardTitle>
+  <CardText>Web とアプリの開発</CardText>
+</Card>
+<Button href="/contact" arrow>相談する</Button>
+<Switch aria-label="通知" checked />
+```
+
+JS を使うのはスイッチ・タブ・ダイアログの小さな `<script>` だけです。スイッチとタブは変わると `nv-change` イベントを出します。ダイアログは、開くボタンに `data-nv-dialog-open="ダイアログの id"` を付けます。
+
+## React
+
+```tsx
+import { Button, Input, Switch } from '@novalumo/ui-react';
+
+<Input label="メールアドレス" type="email" required hint="仕事用のアドレス" />
+<Switch aria-label="通知" checked={on} onCheckedChange={setOn} />
+<Button type="submit" arrow>送信</Button>
+```
+
+## Vue
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+import { Button, Input, Switch } from '@novalumo/ui-vue';
+const email = ref('');
+const on = ref(true);
+</script>
+
+<template>
+  <Input v-model="email" label="メールアドレス" type="email" required />
+  <Switch v-model="on" aria-label="通知" />
+  <Button type="submit" arrow>送信</Button>
+</template>
+```
+
+## Svelte
+
+```svelte
+<script lang="ts">
+  import { Button, Input, Switch } from '@novalumo/ui-svelte';
+  let email = $state('');
+  let on = $state(true);
+</script>
+
+<Input bind:value={email} label="メールアドレス" type="email" required />
+<Switch bind:checked={on} aria-label="通知" />
+<Button type="submit" arrow>送信</Button>
+```
+
+## 状態の受け渡し
+
+| 部品 | React | Vue | Svelte | Astro |
+| --- | --- | --- | --- | --- |
+| Switch | `checked` / `onCheckedChange` | `v-model` | `bind:checked` | `nv-change`（`detail.checked`） |
+| Tabs | `value` / `onValueChange` | `v-model` | `bind:value` | `nv-change`（`detail.value`）。`aria-controls` のパネルの表示も切り替える |
+| Dialog | `open` / `onClose` | `v-model:open` | `bind:open` | `data-nv-dialog-open` / `data-nv-dialog-close` |
+
+入力欄（Input・Textarea・Select）は `label` を必ず取り、`hint` と `error` を渡すと `aria-describedby` と `aria-invalid` を付けます。Switch と Tabs には名前（`aria-label` か `label`）を付けてください。

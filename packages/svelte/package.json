@@ -1,0 +1,38 @@
+{
+  "name": "@novalumo/ui-svelte",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Novalumo の Svelte 部品（@novalumo/ui-css のクラスを出す薄い部品。Svelte 5）",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "svelte": "./dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "svelte-package -i src/lib -o dist",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json --threshold error"
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
+  },
+  "dependencies": {
+    "@novalumo/ui-core": "workspace:*",
+    "@novalumo/ui-css": "workspace:*"
+  },
+  "devDependencies": {
+    "@sveltejs/package": "^3.0.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@testing-library/svelte": "^5.4.2",
+    "jsdom": "^31.2.0",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "typescript": "^6.0.3"
+  }
+}

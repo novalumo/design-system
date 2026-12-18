@@ -1,0 +1,49 @@
+---
+title: カード
+description: 色面のカード。区切りは色で付け、枠と影は付けない。
+sidebar:
+  order: 3
+---
+
+import { Card, CardText, CardTitle, Meta, Tag } from '@novalumo/ui-astro';
+import Example from '../../../../components/Example.astro';
+
+<Example stack code={`<Card tone="mint" arrow>
+  <Meta><Tag tone="mint">サービス</Tag></Meta>
+  <CardTitle href="/services/web">Web 制作</CardTitle>
+  <CardText>企画から公開・運用まで。</CardText>
+</Card>`}>
+  <div class="grid gap-3 sm:grid-cols-3">
+    <Card tone="mint" arrow>
+      <Meta><Tag tone="mint">サービス</Tag></Meta>
+      <CardTitle href="#">Web 制作</CardTitle>
+      <CardText>企画から公開・運用まで。</CardText>
+    </Card>
+    <Card tone="sky" arrow>
+      <Meta><Tag>サービス</Tag></Meta>
+      <CardTitle href="#">アプリ開発</CardTitle>
+      <CardText>iOS・Android・Web アプリ。</CardText>
+    </Card>
+    <Card tone="peach" arrow>
+      <Meta><Tag tone="warning">相談</Tag></Meta>
+      <CardTitle href="#">技術顧問</CardTitle>
+      <CardText>選定やレビューを伴走で。</CardText>
+    </Card>
+  </div>
+</Example>
+
+## 色
+
+`tone` は `mint` `sky` `peach` `muted` `outline` `ink`、なし（白い面）。ダークでは peach は藍になり、寒色だけでそろいます。
+
+## カード全体をリンクにする
+
+`CardTitle` に `href` を渡すと、見出しのリンクがカード全体に広がります（読み上げはタイトルだけ）。そのときは `arrow` で右下に丸い矢印を出します。カードの中に別のリンクやボタンは置きません。
+
+## 属性
+
+| 部品 | 属性 |
+| --- | --- |
+| `Card` | `tone`・`as`（`article` `section` `div` `li`）・`arrow` |
+| `CardTitle` | `level`（2〜4、既定 3）・`href` |
+| `CardText`・`CardMedia`・`Meta` | なし |

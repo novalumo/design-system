@@ -3,7 +3,7 @@
  * 高さは sm 32 / md 44 / lg 52px。variant: 既定（墨）| tint | outline | ghost | danger
  * 「進む」操作には末尾に丸い矢印 <span class="nv-arrow"> を入れる（各フレームワークの部品は arrow 属性で出す）
  */
-@layer nv.components {
+@layer components {
   .nv-button {
     --_h: 44px;
     --_px: var(--nv-space-5);
@@ -23,11 +23,9 @@
     border-radius: var(--nv-radius-full);
     background: var(--_bg);
     color: var(--_fg);
-    font: inherit;
     font-size: var(--_fs);
     font-weight: var(--nv-font-weight-bold);
     line-height: 1.2;
-    text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;

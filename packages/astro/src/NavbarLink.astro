@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+type Props = HTMLAttributes<'a'> & { current?: boolean };
+const { current = false, class: className, ...rest } = Astro.props;
+---
+
+<li><a class={cx('nv-navbar__link', className)} aria-current={current ? 'page' : undefined} {...rest}><slot /></a></li>

@@ -1,0 +1,47 @@
+---
+title: Vue
+description: '@novalumo/ui-vue の使い方。'
+sidebar:
+  order: 3
+---
+
+Vue 3.5 の部品です。値の受け渡しは `v-model` です。
+
+```sh
+pnpm add @novalumo/ui-vue @novalumo/ui-css
+```
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+import { Button, Dialog, Input, Switch } from '@novalumo/ui-vue';
+
+const email = ref('');
+const on = ref(true);
+const open = ref(false);
+</script>
+
+<template>
+  <Input v-model="email" label="メールアドレス" type="email" required />
+  <Switch v-model="on" aria-label="通知" />
+  <Button variant="danger" @click="open = true">削除する</Button>
+  <Dialog v-model:open="open" title="記事を削除しますか？">
+    <p>削除すると元に戻せません。</p>
+    <template #actions>
+      <Button variant="ghost" @click="open = false">やめる</Button>
+    </template>
+  </Dialog>
+</template>
+```
+
+## 状態を持つ部品
+
+| 部品 | 書き方 |
+| --- | --- |
+| `Switch`・`Checkbox` | `v-model`（真偽値） |
+| `Radio`・`Choice` | `v-model`（選んだ `value`） |
+| `Tabs` | `v-model`（選んだ `value`） |
+| `Dialog` | `v-model:open`、下のボタンは `#actions` |
+| 入力欄 | `v-model` |
+
+`ListItem` の上の情報は `#meta` の slot で渡します。

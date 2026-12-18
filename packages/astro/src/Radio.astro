@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** ラジオ。同じ name で束ね、まとまりは <fieldset> と <legend> で名前を付ける */
+type Props = Omit<HTMLAttributes<'input'>, 'type'> & { label: string };
+const { label, class: className, ...rest } = Astro.props;
+---
+
+<label class={cx('nv-check', className)}><input type="radio" {...rest} /><span>{label}</span></label>

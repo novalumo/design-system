@@ -1,0 +1,55 @@
+---
+title: ボタン
+description: 操作のきっかけ。主な操作は墨色の pill、「進む」操作には丸い矢印。
+sidebar:
+  order: 1
+---
+
+import { Button, Icon } from '@novalumo/ui-astro';
+import Example from '../../../../components/Example.astro';
+
+<Example code={`<Button arrow>相談する</Button>
+<Button variant="tint">資料を見る</Button>
+<Button variant="outline">あとで</Button>
+<Button variant="ghost">キャンセル</Button>
+<Button variant="danger">削除する</Button>`}>
+  <Button arrow>相談する</Button>
+  <Button variant="tint">資料を見る</Button>
+  <Button variant="outline">あとで</Button>
+  <Button variant="ghost">キャンセル</Button>
+  <Button variant="danger">削除する</Button>
+</Example>
+
+## 大きさ
+
+<Example code={`<Button size="sm">小</Button>
+<Button>中</Button>
+<Button size="lg" arrow>大</Button>
+<Button iconOnly aria-label="追加"><Icon name="plus" /></Button>`}>
+  <Button size="sm">小</Button>
+  <Button>中</Button>
+  <Button size="lg" arrow>大</Button>
+  <Button iconOnly aria-label="追加"><Icon name="plus" /></Button>
+</Example>
+
+高さは 32・40・48px。アイコンだけのボタンには必ず `aria-label` を付けます。
+
+## 使い分け
+
+- 1 つの画面で主な操作（墨色）は 1 つだけにします
+- 丸い矢印（`arrow`）は、次の画面へ・送信など「進む」操作にだけ付けます
+- `href` を渡すと `<a>` になります。画面を移るならリンク、その場で何かするならボタンです
+- 取り消せない操作は `danger` にし、確認のダイアログを挟みます
+
+## 属性
+
+| 属性 | 値 | 既定 |
+| --- | --- | --- |
+| `variant` | `primary` `tint` `outline` `ghost` `danger` | `primary` |
+| `size` | `sm` `md` `lg` | `md` |
+| `arrow` | 末尾に丸い矢印 | `false` |
+| `iconOnly` | アイコンだけの丸いボタン | `false` |
+| `block` | 横幅いっぱい | `false` |
+| `href` | 渡すと `<a>` になる | — |
+
+CSS だけで使うときのクラス: `nv-button` `nv-button--tint` `nv-button--sm` `nv-button--icon` `nv-button--block`

@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+import Arrow from './Arrow.astro';
+
+/** 一覧の行（行全体がリンク。右に丸い矢印）。上に出す日付やタグは meta（文字）か slot="meta" */
+type Props = Omit<HTMLAttributes<'a'>, 'title'> & { href: string; title: string; meta?: string };
+const { title, meta, class: className, ...rest } = Astro.props;
+const hasMeta = meta != null || Astro.slots.has('meta');
+---
+
+<li><a class={cx('nv-list__row', className)} {...rest}>{hasMeta && <span class="nv-meta">{meta ?? <slot name="meta" />}</span>}<span class="nv-list__title">{title}</span><Arrow /></a></li>

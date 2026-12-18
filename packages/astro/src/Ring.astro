@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { clampPercent, cx } from '@novalumo/ui-core';
+
+type Props = HTMLAttributes<'span'> & {
+  /** 0〜100 */
+  value: number;
+  /** 読み上げ用の説明。省略すると「72 パーセント」 */
+  label?: string;
+};
+/** 進み具合の輪。数値は中の文字でも示す（slot で差し替えられる） */
+const { value, label, class: className, style, ...rest } = Astro.props;
+const v = clampPercent(value);
+const s = [`--value: ${v}`, typeof style === 'string' ? style : ''].filter(Boolean).join('; ');
+---
+
+<span class={cx('nv-ring', className)} style={s} role="img" aria-label={label ?? `${v} パーセント`} {...rest}>{Astro.slots.has('default') ? <slot /> : `${v}%`}</span>

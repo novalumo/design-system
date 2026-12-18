@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+import FieldFrame from './FieldFrame.astro';
+import { fieldIds, type FieldOwn } from './field.ts';
+
+export type SelectOption = { value: string; label: string; disabled?: boolean };
+/** 選択欄（ラベル付き）。options か <option> の子要素で選択肢を渡す。value で選んでおく値 */
+type Props = HTMLAttributes<'select'> & FieldOwn & { options?: SelectOption[]; value?: string };
+const { label, hint, error, requiredLabel = '必須', fieldClass, id, class: className, required, options, value, ...rest } = Astro.props;
+const f = fieldIds(id, hint, error);
+---
+
+<FieldFrame {...f} label={label} required={required} requiredLabel={requiredLabel} hint={hint} error={error} class={fieldClass}><select id={f.controlId} class={cx('nv-input', className)} required={required} aria-invalid={error ? 'true' : undefined} aria-describedby={f.describedBy} {...rest}>{options?.map((o) => <option value={o.value} disabled={o.disabled} selected={o.value === value}>{o.label}</option>)}<slot /></select></FieldFrame>

@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** 浮いた pill のナビ。label は aria-label（既定「メイン」）、glass はすりガラス（既定 true） */
+type Props = HTMLAttributes<'nav'> & { label?: string; glass?: boolean };
+const { label = 'メイン', glass = true, class: className, ...rest } = Astro.props;
+---
+
+<nav aria-label={label} class={cx('nv-navbar', glass && 'nv-glass', className)} {...rest}><slot /></nav>

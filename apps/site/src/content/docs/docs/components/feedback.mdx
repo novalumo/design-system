@@ -1,0 +1,43 @@
+---
+title: お知らせと結果
+description: 告知は 1 行の帯、操作の結果はアラート、一時的な知らせはトースト。
+sidebar:
+  order: 7
+---
+
+import { Alert, Notice, Toast } from '@novalumo/ui-astro';
+import Example from '../../../../components/Example.astro';
+
+ひとつの役割にひとつの部品。同じ情報を帯とアラートで重ねて出しません。
+
+## お知らせの帯
+
+サイト全体への告知。1 行で「点・ことば・リンク」。
+
+<Example stack code={`<Notice href="/news/holiday" tone="warning">年末年始の休業のお知らせ</Notice>`}>
+  <Notice href="#" tone="warning">年末年始の休業のお知らせ</Notice>
+</Example>
+
+## アラート
+
+操作の結果や注意。種類は色・アイコン・見出しで伝えます。
+
+<Example stack code={`<Alert title="ご案内">メンテナンスは 2:00〜4:00 です。</Alert>
+<Alert variant="success" title="保存しました">変更はすぐに反映されます。</Alert>
+<Alert variant="warning" title="まもなく期限です">12 月 25 日までに更新してください。</Alert>
+<Alert variant="danger" title="送信できませんでした">時間をおいてもう一度お試しください。</Alert>`}>
+  <Alert title="ご案内">メンテナンスは 2:00〜4:00 です。</Alert>
+  <Alert variant="success" title="保存しました">変更はすぐに反映されます。</Alert>
+  <Alert variant="warning" title="まもなく期限です">12 月 25 日までに更新してください。</Alert>
+  <Alert variant="danger" title="送信できませんでした">時間をおいてもう一度お試しください。</Alert>
+</Example>
+
+読み上げの役割は種類に合わせて付きます（成功は `status`、失敗は `alert`、それ以外は `note`）。
+
+## トースト
+
+一時的な知らせ。浮く面なのですりガラスと影を持ちます。置き場所には `role="status"` を付けます。
+
+<Example code={`<Toast>リンクをコピーしました</Toast>`}>
+  <Toast>リンクをコピーしました</Toast>
+</Example>

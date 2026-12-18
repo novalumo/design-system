@@ -1,0 +1,36 @@
+---
+title: 文字
+description: 書体・大きさと行間・太さ。
+sidebar:
+  order: 2
+---
+
+import { fontSize } from '@novalumo/design-tokens';
+
+見出しも本文も、欧文 Figtree・和文 Noto Sans JP（novalumo.com・Novalumo アカウントと同じ）。丸ゴシックにはせず、ロゴの丸みは形と線で受けます。見出しは同じ書体を太く（800）組みます。
+
+## 大きさと行間
+
+本文は日本語を前提に、行間を広めにとっています。
+
+<div class="not-content my-6 grid gap-3">
+  {Object.entries(fontSize).reverse().map(([k, [size, lh]]) => (
+    <div class="grid items-baseline gap-4 border-t border-border pt-3 sm:grid-cols-[120px_1fr]">
+      <code class="font-mono text-xs text-fg-muted">text-{k}<br />{size} / {lh}</code>
+      <span class={Number.parseInt(size) >= 24 ? 'nv-heading' : ''} style={`font-size:${size};line-height:${lh}`}>ロゴの「o」をしるしに。Novalumo 2026</span>
+    </div>
+  ))}
+</div>
+
+```css
+font-size: var(--nv-text-lg);
+line-height: var(--nv-text-lg-lh);
+```
+
+Tailwind では `text-lg` などで大きさと行間が一度に付きます。
+
+## 組み方
+
+- `nv-root` の範囲では、行頭・行末の禁則を厳しめにし、長い URL などは折り返します
+- 見出しと短い題は、文節の途中で折り返さず（対応ブラウザのみ）、行の長さをそろえます
+- 約物の詰め（`palt`）は大きな見出し（`nv-heading`）だけ。小さな題では詰めません

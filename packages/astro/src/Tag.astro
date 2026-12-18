@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, type DotTone } from '@novalumo/ui-core';
+import Dot from './Dot.astro';
+
+/** タグ: 点 + ことば。分類と状態はこれだけで示す */
+type Props = HTMLAttributes<'span'> & { tone?: DotTone };
+const { tone = '', class: className, ...rest } = Astro.props;
+---
+
+<span class={cx('nv-tag', className)} {...rest}><Dot tone={tone} /><slot /></span>

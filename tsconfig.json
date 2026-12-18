@@ -10,5 +10,6 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["packages/*/src", "packages/*/scripts", "packages/*/test", "scripts"]
+  "include": ["packages/tokens", "packages/css", "packages/core/src", "packages/core/test", "scripts", "test", "vitest.config.ts"],
+  "exclude": ["**/node_modules", "**/dist"]
 }

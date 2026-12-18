@@ -1,0 +1,65 @@
+/**
+ * フレームワーク間で同じ HTML が出ることを確かめる見本。
+ * 各パッケージの test/fixtures が、ここの名前ごとに同じ部品を組み、出力をこの HTML と比べる
+ */
+const svg = (d: string) =>
+  `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
+const ARROW = svg('M5 12h14M13 6l6 6-6 6');
+const CHECK = svg('m5 12.5 4.5 4.5L19 7.5');
+const BANG = svg('M12 5v9M12 18.5v.01');
+
+export const cases = {
+  /** <Button>送る</Button> */
+  button: `<button type="button" class="nv-button">送る</button>`,
+  /** <Button href="/next" variant="tint" arrow>次へ</Button> */
+  buttonLink: `<a class="nv-button nv-button--tint" href="/next">次へ<span class="nv-arrow">${ARROW}</span></a>`,
+  /** <Tag tone="mint">公開中</Tag> */
+  tag: `<span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>公開中</span>`,
+  /** <Card tone="sky" arrow><CardTitle href="/a">見出し</CardTitle><CardText>本文</CardText></Card> */
+  card: `<article class="nv-card nv-card--sky"><h3 class="nv-card__title"><a class="nv-card__link" href="/a">見出し</a></h3><p class="nv-card__text">本文</p><span class="nv-arrow nv-arrow--ink">${ARROW}</span></article>`,
+  /** <Alert variant="success" title="保存しました">内容</Alert> */
+  alert: `<div class="nv-alert nv-alert--success" role="status">${CHECK}<p class="nv-alert__title">保存しました</p><span>内容</span></div>`,
+  /** <Input id="email" label="メール" hint="仕事用" error="形式が違います" required /> */
+  input: `<div class="nv-field"><label class="nv-field__label" for="email">メール<span class="nv-field__required">必須</span></label><input id="email" class="nv-input" required="" aria-invalid="true" aria-describedby="email-error email-hint"><span class="nv-field__error" id="email-error">${BANG}形式が違います</span><span class="nv-field__hint" id="email-hint">仕事用</span></div>`,
+  /** <Select id="region" label="地域" options={[{ value: 'jp', label: '日本' }]} /> */
+  select: `<div class="nv-field"><label class="nv-field__label" for="region">地域</label><select id="region" class="nv-input"><option value="jp">日本</option></select></div>`,
+  /** <Checkbox label="同意する" name="agree" /> */
+  checkbox: `<label class="nv-check"><input type="checkbox" name="agree"><span>同意する</span></label>`,
+  /** <Choice title="月額" description="毎月払う" name="plan" value="monthly" /> */
+  choice: `<label class="nv-choice"><input class="nv-visually-hidden" type="radio" name="plan" value="monthly"><strong>月額</strong><span>毎月払う</span></label>`,
+  /** <Switch aria-label="通知" checked /> */
+  switch: `<button type="button" role="switch" aria-checked="true" class="nv-switch" aria-label="通知"></button>`,
+  /** <Tabs label="期間" items={[{ value: 'm', label: '月' }, { value: 'y', label: '年' }]} value="y" /> */
+  tabs: `<div role="tablist" aria-label="期間" class="nv-tabs"><button type="button" role="tab" class="nv-tab" aria-selected="false" tabindex="-1">月</button><button type="button" role="tab" class="nv-tab" aria-selected="true" tabindex="0">年</button></div>`,
+  /** <Navbar><NavbarLinks><NavbarLink href="/" current>ホーム</NavbarLink></NavbarLinks></Navbar> */
+  navbar: `<nav aria-label="メイン" class="nv-navbar nv-glass"><ul class="nv-navbar__links"><li><a class="nv-navbar__link" aria-current="page" href="/">ホーム</a></li></ul></nav>`,
+  /** <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お知らせ' }]} /> */
+  breadcrumb: `<nav aria-label="パンくず"><ol class="nv-breadcrumb"><li><a class="nv-link" href="/">ホーム</a></li><li aria-current="page">お知らせ</li></ol></nav>`,
+  /** <Pagination current={6} total={12} href={(p) => `/p/${p}`} /> */
+  pagination: `<nav aria-label="ページ送り"><ol class="nv-pagination">${[1, '…', 5, 6, 7, '…', 12]
+    .map((p) =>
+      p === '…'
+        ? `<li><span aria-hidden="true">…</span></li>`
+        : `<li><a href="/p/${p}"${p === 6 ? ' aria-current="page"' : ''} aria-label="${p} ページ">${p}</a></li>`,
+    )
+    .join('')}</ol></nav>`,
+  /** <Steps current={2} items={[{ title: '入力', description: '内容を書く' }, { title: '確認' }, { title: '完了' }]} /> */
+  steps: `<ol class="nv-steps"><li data-done=""><span><strong>入力</strong><br>内容を書く</span></li><li aria-current="step"><span><strong>確認</strong></span></li><li><span><strong>完了</strong></span></li></ol>`,
+  /** <ListItem href="/n/1" title="お知らせ" meta="2026.12.18" /> */
+  listItem: `<li><a class="nv-list__row" href="/n/1"><span class="nv-meta">2026.12.18</span><span class="nv-list__title">お知らせ</span><span class="nv-arrow">${ARROW}</span></a></li>`,
+  /** <Notice href="/info" tone="warning">年末年始の休業</Notice> */
+  notice: `<a class="nv-notice" href="/info"><span class="nv-dot nv-dot--warning" aria-hidden="true"></span><span>年末年始の休業</span><span class="nv-notice__more">詳しく</span></a>`,
+  /** <Avatar tone="peach" size={40} name="ノバ">ノ</Avatar> */
+  avatar: `<span class="nv-avatar nv-avatar--peach" style="--_size: 40px" role="img" aria-label="ノバ">ノ</span>`,
+  /** <Ring value={72} /> */
+  ring: `<span class="nv-ring" style="--value: 72" role="img" aria-label="72 パーセント">72%</span>`,
+  /** <Stat value={98} unit="%" label="満足度" /> */
+  stat: `<div class="nv-stat"><span class="nv-stat__value">98<small>%</small></span><span class="nv-stat__label">満足度</span></div>`,
+  /** <Accordion summary="質問">答え</Accordion> */
+  accordion: `<details class="nv-accordion"><summary>質問</summary><div>答え</div></details>`,
+  /** <Toast>コピーしました</Toast> */
+  toast: `<div role="status" class="nv-toast nv-glass">${CHECK}コピーしました</div>`,
+} as const;
+
+export type CaseName = keyof typeof cases;
+export const caseNames = Object.keys(cases) as CaseName[];

@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+type Props = HTMLAttributes<'h3'> & {
+  /** 見出しのレベル。既定は 3 */
+  level?: 2 | 3 | 4;
+  /** 渡すとカード全体がこのリンクになる */
+  href?: string;
+};
+const { level = 3, href, class: className, ...rest } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3' | 'h4';
+---
+
+<H class={cx('nv-card__title', className)} {...rest}>{href ? <a class="nv-card__link" href={href}><slot /></a> : <slot />}</H>

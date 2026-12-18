@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { buttonClass, cx, type ButtonVariant, type ControlSize } from '@novalumo/ui-core';
+import Arrow from './Arrow.astro';
+
+type Common = {
+  variant?: ButtonVariant;
+  size?: ControlSize;
+  block?: boolean;
+  /** 末尾に丸い矢印を付ける（次の画面へ・送信へなど「進む」操作だけ） */
+  arrow?: boolean;
+  /** アイコンだけの丸いボタン。aria-label を必ず付ける */
+  iconOnly?: boolean;
+};
+/** ボタン。href を渡すと <a> になる */
+type Props = Common & ((HTMLAttributes<'button'> & { href?: undefined }) | (HTMLAttributes<'a'> & { href: string }));
+const { variant, size, block, arrow, iconOnly, class: className, ...rest } = Astro.props;
+const cls = cx(buttonClass({ variant, size, block, iconOnly }), className);
+const isLink = typeof rest.href === 'string';
+---
+
+{isLink ? <a class={cls} {...rest as HTMLAttributes<'a'>}><slot />{arrow && <Arrow />}</a> : <button type="button" class={cls} {...rest as HTMLAttributes<'button'>}><slot />{arrow && <Arrow />}</button>}

@@ -1,7 +1,7 @@
 /*
  * 並びと移動: ナビ・タブ・パンくず・ページ送り・手順・一覧・開閉
  */
-@layer nv.components {
+@layer components {
   /* ナビ: 浮いた pill。すりガラス（.nv-glass）と組み合わせる */
   .nv-navbar {
     position: sticky;
@@ -18,8 +18,6 @@
     display: flex;
     gap: var(--nv-space-1);
     margin: 0 0 0 auto;
-    padding: 0;
-    list-style: none;
   }
   .nv-navbar__link {
     position: relative;
@@ -32,7 +30,6 @@
     color: var(--nv-color-fg);
     font-size: var(--nv-text-sm);
     font-weight: var(--nv-font-weight-semibold);
-    text-decoration: none;
   }
   .nv-navbar__link:hover {
     background: color-mix(in srgb, var(--nv-color-fg) 7%, transparent);
@@ -65,11 +62,9 @@
     min-height: 36px;
     padding: calc(var(--nv-text-shift, 0.08em) * 2) var(--nv-space-4) 0;
     line-height: 1.2;
-    border: 0;
     border-radius: var(--nv-radius-full);
     background: transparent;
     color: var(--nv-color-fg-muted);
-    font: inherit;
     font-size: var(--nv-text-sm);
     font-weight: var(--nv-font-weight-bold);
     cursor: pointer;
@@ -95,9 +90,6 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--nv-space-1) var(--nv-space-3);
-    margin: 0;
-    padding: 0;
-    list-style: none;
     font-size: var(--nv-text-sm);
     line-height: 1.6;
     color: var(--nv-color-fg-muted);
@@ -127,15 +119,11 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--nv-space-1_5);
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
   .nv-pagination a,
   .nv-pagination span {
     display: grid;
     place-items: center;
-    box-sizing: border-box;
     min-width: 40px;
     height: 40px;
     padding-top: calc(var(--nv-text-shift, 0.08em) * 2);
@@ -145,7 +133,6 @@
     font-size: var(--nv-text-sm);
     font-weight: var(--nv-font-weight-bold);
     font-variant-numeric: tabular-nums;
-    text-decoration: none;
   }
   .nv-pagination a:hover {
     background: var(--nv-color-surface-muted);
@@ -161,9 +148,6 @@
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
     gap: var(--nv-space-3);
-    margin: 0;
-    padding: 0;
-    list-style: none;
     counter-reset: nv-step;
   }
   .nv-steps > li {
@@ -182,7 +166,6 @@
     z-index: 1;
     display: grid;
     place-items: center;
-    box-sizing: border-box;
     width: 36px;
     height: 36px;
     padding-top: calc(var(--nv-text-shift, 0.08em) * 2);
@@ -224,9 +207,6 @@
   /* 一覧: 行ごとにリンク。<ul class="nv-list"><li><a class="nv-list__row">…<span class="nv-arrow"></span></a></li></ul> */
   .nv-list {
     display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
   .nv-list > li + li {
     border-top: 1px solid var(--nv-color-border);
@@ -239,7 +219,6 @@
     padding: var(--nv-space-4) var(--nv-space-2);
     border-radius: var(--nv-radius-md);
     color: var(--nv-color-fg);
-    text-decoration: none;
   }
   .nv-list__row > .nv-arrow {
     grid-row: span 2;

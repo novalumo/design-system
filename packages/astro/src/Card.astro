@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cardClass, cx, type ArrowVariant, type CardTone } from '@novalumo/ui-core';
+import Arrow from './Arrow.astro';
+
+type Props = HTMLAttributes<'article'> & {
+  tone?: CardTone;
+  /** 外側の要素。既定は article */
+  as?: 'article' | 'section' | 'div' | 'li';
+  /** 右下に丸い矢印を出す（カード全体をリンクにするとき） */
+  arrow?: boolean | ArrowVariant;
+};
+/** 色面のカード。区切りは色で付け、枠と影は付けない */
+const { tone = '', as: Tag = 'article', arrow = false, class: className, ...rest } = Astro.props;
+const arrowVariant: ArrowVariant = arrow === true ? (tone === 'ink' ? '' : 'ink') : arrow || '';
+---
+
+<Tag class={cx(cardClass(tone), className)} {...rest}><slot />{arrow && <Arrow variant={arrowVariant} />}</Tag>

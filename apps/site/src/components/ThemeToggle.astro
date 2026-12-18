@@ -1,0 +1,22 @@
+---
+/** ライト・ダークの切り替え。ドキュメント（Starlight）と同じ localStorage の値を使う */
+---
+
+<button type="button" class="nv-button nv-button--ghost nv-button--icon" data-theme-toggle aria-label="ダークモード" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="3" /><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" /></svg>
+</button>
+
+<script>
+  const sync = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    for (const b of document.querySelectorAll('[data-theme-toggle]')) b.setAttribute('aria-pressed', String(dark));
+  };
+  sync();
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element | null)?.closest('[data-theme-toggle]')) return;
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('starlight-theme', next);
+    sync();
+  });
+</script>

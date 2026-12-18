@@ -1,0 +1,40 @@
+---
+title: 入力欄
+description: ラベル付きの入力欄。補足とエラーは aria でつなぐ。
+sidebar:
+  order: 4
+---
+
+import { Input, Select, Textarea } from '@novalumo/ui-astro';
+import Example from '../../../../components/Example.astro';
+
+<Example stack code={`<Input label="お名前" required autocomplete="name" />
+<Input label="メールアドレス" type="email" required value="hello@"
+  error="「@」のあとにドメインを入力してください" />
+<Select label="ご相談の種類" options={[{ value: 'web', label: 'Web 制作' }, { value: 'app', label: 'アプリ開発' }]} />
+<Textarea label="ご相談の内容" hint="決まっていない部分は空欄のままで大丈夫です。" />`}>
+  <Input id="f-name" label="お名前" required autocomplete="name" />
+  <Input id="f-mail" label="メールアドレス" type="email" required value="hello@" error="「@」のあとにドメインを入力してください" />
+  <Select id="f-kind" label="ご相談の種類" options={[{ value: 'web', label: 'Web 制作' }, { value: 'app', label: 'アプリ開発' }]} />
+  <Textarea id="f-body" label="ご相談の内容" hint="決まっていない部分は空欄のままで大丈夫です。" />
+</Example>
+
+## 決まりごと
+
+- `label` は必須です。入力例（placeholder）をラベルの代わりにしません
+- `hint` と `error` を渡すと、`aria-describedby` でつながり、エラーのときは `aria-invalid` が付きます
+- エラーは色だけでなく、アイコンと文言で示します。何をすれば直るかを書きます
+- `required` を付けると「必須」の印が出ます（文言は `requiredLabel` で変えられます）
+
+## 属性
+
+| 属性 | 内容 |
+| --- | --- |
+| `label` | ラベル（必須） |
+| `hint` | 補足 |
+| `error` | エラーの文言 |
+| `requiredLabel` | 「必須」の印の文言 |
+| `fieldClass` | 外側の `.nv-field` に付けるクラス |
+| `options` | `Select` の選択肢（`value`・`label`・`disabled`） |
+
+そのほかの属性（`type`・`name`・`autocomplete` など）は入力欄そのものに付きます。

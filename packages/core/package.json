@@ -1,0 +1,19 @@
+{
+  "name": "@novalumo/ui-core",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Novalumo の部品のクラス名・アイコン・小さな計算（Astro / Vue / React / Svelte の部品が共通で使う）",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  }
+}

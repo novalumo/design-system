@@ -2,7 +2,7 @@
  * 「まる」の部品。ロゴの o（正円）から取った形で、システム全体のしるしになる。
  * 矢印の円・点・ドットの格子・重なる円の飾り
  */
-@layer nv.components {
+@layer components {
   /* 丸い矢印: <span class="nv-arrow"><svg …/></span>。ボタン・カード・一覧の行の「進む」に使う */
   .nv-arrow {
     --_size: 32px;

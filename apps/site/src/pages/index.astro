@@ -1,0 +1,251 @@
+---
+import {
+  Alert, Avatar, AvatarGroup, Button, Card, CardText, CardTitle, Choice, Count, Input, List, ListItem,
+  Navbar, NavbarLink, NavbarLinks, Notice, Ring, Stat, Steps, Switch, Tabs, Tag, Toast,
+} from '@novalumo/ui-astro';
+import { semantic, brand, fontSize } from '@novalumo/design-tokens';
+import Brand from '../layouts/Brand.astro';
+import Logo from '../components/Logo.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+const principles = [
+  { tone: 'mint', title: 'フラットで、角が取れた形', text: '操作部品は pill、面は大きな角丸。区切りは枠や影ではなく、色面で付けます。' },
+  { tone: 'sky', title: '透明感は、浮く面だけに', text: 'ナビ・メニュー・ダイアログ・トーストだけが、すりガラスと影を持ちます。' },
+  { tone: 'peach', title: 'WCAG 2.2 AA を最低限に', text: '文字は 4.5:1、輪郭とフォーカスは 3:1 以上。色だけに頼らず、形と文言でも伝えます。' },
+  { tone: 'muted', title: 'ひとつの役割に、ひとつの部品', text: '分類は「点とことば」のタグ、告知は 1 行の帯、結果はアラート。同じ情報を重ねません。' },
+] as const;
+
+const swatches = [
+  ['canvas', '地'],
+  ['surface', '面'],
+  ['tint-mint', '色面 ミント'],
+  ['tint-sky', '色面 スカイ'],
+  ['tint-peach', '色面 ピーチ'],
+  ['surface-inverse', '墨'],
+  ['primary', '主色'],
+  ['success', '成功'],
+  ['warning', '注意'],
+  ['danger', '危険'],
+] as const satisfies ReadonlyArray<readonly [keyof (typeof semantic)['light'], string]>;
+
+const scale = (['5xl', '3xl', 'xl', 'md', 'sm'] as const).map((k) => ({ key: k, size: fontSize[k][0], lh: fontSize[k][1] }));
+
+const frameworks = [
+  { name: 'Astro', pkg: '@novalumo/ui-astro', note: '.astro のまま。JS はスイッチ・タブ・ダイアログだけ', tone: 'peach' },
+  { name: 'React', pkg: '@novalumo/ui-react', note: 'React 19。checked / onCheckedChange', tone: 'sky' },
+  { name: 'Vue', pkg: '@novalumo/ui-vue', note: 'Vue 3.5。v-model に対応', tone: 'mint' },
+  { name: 'Svelte', pkg: '@novalumo/ui-svelte', note: 'Svelte 5（runes）。bind: に対応', tone: 'muted' },
+] as const;
+---
+
+<Brand title="Novalumo デザインシステム" description="ロゴの「o」の正円をしるしにした、色面と丸でつくる Novalumo の部品のひとそろい。Astro・React・Vue・Svelte と Tailwind v4 で使えます。">
+  <header class="sticky top-3 z-10 mx-auto max-w-6xl px-4">
+    <Navbar label="メイン">
+      <a href="/" class="flex rounded-md text-fg" aria-label="Novalumo デザインシステム"><Logo class="h-5" /></a>
+      <NavbarLinks class="max-md:hidden">
+        <NavbarLink href="#principles">原則</NavbarLink>
+        <NavbarLink href="#foundations">色と文字</NavbarLink>
+        <NavbarLink href="#components">部品</NavbarLink>
+        <NavbarLink href="/docs/">ドキュメント</NavbarLink>
+      </NavbarLinks>
+      <ThemeToggle />
+      <Button href="/docs/install/" size="sm" arrow class="max-sm:hidden">はじめる</Button>
+    </Navbar>
+  </header>
+
+  <main>
+    {/* ヒーロー */}
+    <section class="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-16 pb-12 md:grid-cols-[1.1fr_0.9fr] md:pt-24">
+      <div>
+        <Tag tone="mint">Novalumo Design System</Tag>
+        <h1 class="nv-heading mt-5 text-[clamp(36px,5.4vw,64px)] leading-[1.15]">
+          まると点で、<br />やさしく、<span class="nv-gradient-mark">きちんと</span>。
+        </h1>
+        <p class="mt-6 max-w-[34em] text-lg leading-[1.8] text-fg-muted">
+          ロゴの「o」の正円をしるしにした、色面と丸でつくる部品のひとそろいです。コーポレートサイト・ブログ・Novalumo アカウント・各プロダクトで、同じ見た目と同じ使いやすさを届けます。
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href="/docs/install/" size="lg" arrow>はじめる</Button>
+          <Button href="https://designsystem.storybook.novalumo.dev" size="lg" variant="outline">Storybook を見る</Button>
+        </div>
+      </div>
+      <div class="relative aspect-[5/4] max-md:max-w-md">
+        <svg viewBox="0 0 500 400" class="block size-full overflow-visible" aria-hidden="true">
+          <circle cx="330" cy="250" r="120" fill="var(--nv-color-tint-peach)" />
+          <circle cx="190" cy="170" r="130" fill="url(#nv-brand)" />
+          <circle cx="372" cy="118" r="52" fill="var(--nv-color-surface-inverse)" />
+          <circle cx="372" cy="118" r="76" fill="none" stroke="var(--nv-color-surface-inverse)" stroke-width="3" />
+        </svg>
+        <div class="nv-dots absolute bottom-[4%] left-0" aria-hidden="true"></div>
+        <Toast role="presentation" aria-hidden="true" class="absolute right-0 bottom-[10%]">部品を 39 個そろえました</Toast>
+      </div>
+    </section>
+
+    {/* 原則 */}
+    <section id="principles" class="mx-auto max-w-6xl px-4 py-16">
+      <h2 class="nv-heading text-[clamp(26px,3.2vw,38px)] leading-[1.3]">4 つの原則</h2>
+      <p class="mt-3 max-w-[40em] leading-[1.8] text-fg-muted">見た目を決めるときに立ち返る約束です。迷ったら、より静かで、より伝わるほうを選びます。</p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {principles.map((p, i) => (
+          <Card tone={p.tone} class="min-h-60">
+            <span class="text-sm font-extrabold text-fg-muted">0{i + 1}</span>
+            <CardTitle>{p.title}</CardTitle>
+            <CardText>{p.text}</CardText>
+          </Card>
+        ))}
+      </div>
+    </section>
+
+    {/* 色と文字 */}
+    <section id="foundations" class="mx-auto max-w-6xl px-4 py-16">
+      <h2 class="nv-heading text-[clamp(26px,3.2vw,38px)] leading-[1.3]">色と文字</h2>
+      <p class="mt-3 max-w-[40em] leading-[1.8] text-fg-muted">ライトは白を地に、少し温かいニュートラルで。ダークは青みのあるニュートラルで、クールに。どの組み合わせもコントラストをテストで確かめています。</p>
+
+      <div class="mt-8 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
+        <Card class="min-h-64 justify-end bg-(image:--nv-brand-gradient)">
+          <span class="text-sm font-bold text-(--nv-brand-ink)">ブランドのグラデーション</span>
+          <p class="nv-heading text-3xl text-(--nv-brand-ink)">ミント → スカイ</p>
+          <p class="text-sm font-bold text-(--nv-brand-ink) tabular-nums">ライト {brand.light.from} → {brand.light.to}　ダーク {brand.dark.from} → {brand.dark.to}</p>
+        </Card>
+        <Card tone="muted">
+          <span class="text-sm font-bold text-fg-muted">文字 — Figtree ＋ Noto Sans JP</span>
+          <ul class="mt-2 grid gap-1">
+            {scale.map((s) => (
+              <li class="flex items-baseline justify-between gap-4">
+                <span class="nv-heading truncate" style={`font-size:${s.size};line-height:${s.lh}`}>まると点 Aa</span>
+                <span class="shrink-0 font-mono text-xs text-fg-muted">{s.size} / {s.lh}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </div>
+
+      <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {swatches.map(([key, label]) => (
+          <li class="overflow-hidden rounded-lg bg-surface">
+            <div class="h-16 shadow-[inset_0_0_0_1px_var(--nv-color-border)] rounded-t-lg" style={`background:var(--nv-color-${key})`}></div>
+            <div class="grid gap-0.5 px-4 py-3 text-sm">
+              <strong>{label}</strong>
+              <span class="font-mono text-xs text-fg-muted">{key}</span>
+              <span class="font-mono text-xs text-fg-muted tabular-nums">{semantic.light[key]} / {semantic.dark[key]}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {/* 部品 */}
+    <section id="components" class="mx-auto max-w-6xl px-4 py-16">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="nv-heading text-[clamp(26px,3.2vw,38px)] leading-[1.3]">部品</h2>
+          <p class="mt-3 max-w-[40em] leading-[1.8] text-fg-muted">このページの部品はすべて <code class="font-mono text-sm">@novalumo/ui-astro</code> で組んでいます。React・Vue・Svelte からも、同じ HTML が出ます。</p>
+        </div>
+        <Button href="/docs/components/button/" variant="tint" arrow>部品の一覧</Button>
+      </div>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <Card>
+          <span class="text-sm font-bold text-fg-muted">ボタン</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <Button arrow>相談する</Button>
+            <Button variant="tint">資料を見る</Button>
+            <Button variant="outline">あとで</Button>
+          </div>
+        </Card>
+        <Card>
+          <span class="text-sm font-bold text-fg-muted">タグと件数</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <Tag tone="mint">公開中</Tag>
+            <Tag tone="warning">確認待ち</Tag>
+            <Tag tone="muted">下書き</Tag>
+            <Count brand>NEW</Count>
+            <Count>12</Count>
+          </div>
+        </Card>
+        <Card>
+          <span class="text-sm font-bold text-fg-muted">進み具合</span>
+          <div class="flex items-center gap-6">
+            <Ring value={72} />
+            <Stat value={98} unit="%" label="満足度" />
+            <AvatarGroup>
+              <Avatar name="ノバ">ノ</Avatar>
+              <Avatar tone="peach" name="ルモ">ル</Avatar>
+              <Avatar tone="ink" name="ほか 3 人">+3</Avatar>
+            </AvatarGroup>
+          </div>
+        </Card>
+        <Card class="md:col-span-2 lg:col-span-1">
+          <span class="text-sm font-bold text-fg-muted">入力</span>
+          <Input id="demo-mail" label="メールアドレス" type="email" value="hello@" error="「@」のあとにドメインを入力してください" required />
+        </Card>
+        <Card>
+          <span class="text-sm font-bold text-fg-muted">選択</span>
+          <fieldset class="grid gap-2.5">
+            <legend class="sr-only">プラン</legend>
+            <Choice name="plan" value="m" title="月額" description="毎月お支払い" checked />
+            <Choice name="plan" value="y" title="年額" description="2 か月分お得" />
+          </fieldset>
+        </Card>
+        <Card>
+          <span class="text-sm font-bold text-fg-muted">切り替え</span>
+          <Tabs label="期間" items={[{ value: 'd', label: '日' }, { value: 'w', label: '週' }, { value: 'm', label: '月' }]} value="w" />
+          <div class="flex items-center justify-between gap-4">
+            <span id="demo-sw">メールで通知する</span>
+            <Switch aria-labelledby="demo-sw" checked />
+          </div>
+        </Card>
+        <Card class="md:col-span-2">
+          <span class="text-sm font-bold text-fg-muted">お知らせと一覧</span>
+          <Notice href="/docs/components/feedback/" tone="warning">年末年始の休業のお知らせ</Notice>
+          <List>
+            <ListItem href="/docs/components/navigation/" title="デザインシステムを公開しました" meta="2026.12.18" />
+            <ListItem href="/docs/frameworks/astro/" title="Astro の部品を追加しました" meta="2026.12.18" />
+          </List>
+        </Card>
+        <Card>
+          <span class="text-sm font-bold text-fg-muted">結果と手順</span>
+          <Alert variant="success" title="保存しました">変更はすぐに反映されます。</Alert>
+          <Steps current={2} items={[{ title: '入力' }, { title: '確認' }, { title: '完了' }]} />
+        </Card>
+      </div>
+    </section>
+
+    {/* フレームワーク */}
+    <section id="frameworks" class="mx-auto max-w-6xl px-4 py-16">
+      <h2 class="nv-heading text-[clamp(26px,3.2vw,38px)] leading-[1.3]">どのフレームワークでも、同じ部品</h2>
+      <p class="mt-3 max-w-[40em] leading-[1.8] text-fg-muted">部品は見た目を持たず、クラスと ARIA 属性を付けるだけ。見た目は CSS ひとつが決めます。Tailwind v4 の上に載り、ユーティリティで上書きもできます。</p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {frameworks.map((f) => (
+          <Card tone={f.tone} arrow>
+            <CardTitle href={`/docs/frameworks/${f.name.toLowerCase()}/`}>{f.name}</CardTitle>
+            <CardText><code class="font-mono text-xs">{f.pkg}</code><br />{f.note}</CardText>
+          </Card>
+        ))}
+      </div>
+      <div class="mt-4 grid gap-4 rounded-xl bg-surface p-8 sm:grid-cols-3">
+        <Stat value={39} unit="個" label="部品" />
+        <Stat value={4} unit="種類" label="フレームワーク" />
+        <Stat value={0} unit="件" label="axe の違反（WCAG 2.2 AA）" />
+      </div>
+    </section>
+
+    {/* 誘導 */}
+    <section class="mx-auto max-w-6xl px-4 pt-8 pb-20">
+      <Card tone="ink" class="relative isolate overflow-hidden p-[clamp(28px,5vw,56px)]">
+        <div class="absolute -top-24 -right-16 -z-10 size-72 rounded-full bg-(image:--nv-brand-gradient)" aria-hidden="true"></div>
+        <h2 class="nv-heading max-w-[16em] text-[clamp(24px,3vw,34px)] leading-[1.3]">まずは、いつものサイトに 2 行から。</h2>
+        <pre class="mt-4 w-fit max-w-full overflow-x-auto rounded-md bg-white/10 px-5 py-4 font-mono text-sm leading-relaxed"><code>@import 'tailwindcss';
+@import '@novalumo/ui-css';</code></pre>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button href="/docs/install/" class="[--_bg:var(--nv-color-surface)] [--_fg:var(--nv-color-fg)]" arrow>導入の手順</Button>
+        </div>
+      </Card>
+    </section>
+  </main>
+
+  <footer class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 pb-12 text-sm text-fg-muted">
+    <Logo class="h-4 text-fg" />
+    <span>© Novalumo</span>
+  </footer>
+</Brand>
