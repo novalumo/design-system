@@ -1,7 +1,7 @@
 /**
  * Astro の部品のブラウザ側の動き（部品の <script> から読み込む。Astro が 1 回だけ読み込むようまとめる）
  */
-import { bindDropdown, bindTooltip, isBackdropClick, syncSlider } from '@novalumo/ui-core';
+import { bindCarousel, bindDropdown, bindTooltip, isBackdropClick, syncSlider } from '@novalumo/ui-core';
 
 const w = window as Window & { __nvAstroClient?: boolean };
 if (!w.__nvAstroClient) {
@@ -41,6 +41,10 @@ if (!w.__nvAstroClient) {
     for (const t of document.querySelectorAll<HTMLElement>('.nv-tooltip:not([data-nv-bound])')) {
       t.dataset.nvBound = '';
       bindTooltip(t);
+    }
+    for (const c of document.querySelectorAll<HTMLElement>('.nv-carousel:not([data-nv-bound])')) {
+      c.dataset.nvBound = '';
+      bindCarousel(c);
     }
   };
   bindAll();

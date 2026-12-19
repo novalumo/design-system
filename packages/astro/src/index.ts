@@ -9,6 +9,8 @@ export { default as Card } from './Card.astro';
 export { default as CardMedia } from './CardMedia.astro';
 export { default as CardText } from './CardText.astro';
 export { default as CardTitle } from './CardTitle.astro';
+export { default as Carousel } from './Carousel.astro';
+export { default as CarouselItem } from './CarouselItem.astro';
 export { default as Checkbox } from './Checkbox.astro';
 export { default as Chip } from './Chip.astro';
 export { default as ChipGroup } from './ChipGroup.astro';
@@ -23,6 +25,8 @@ export { default as Footer } from './Footer.astro';
 export { default as FooterBrand } from './FooterBrand.astro';
 export { default as FooterNav } from './FooterNav.astro';
 export { default as Icon } from './Icon.astro';
+export { default as IconNav } from './IconNav.astro';
+export { default as IconNavLink } from './IconNavLink.astro';
 export { default as Input } from './Input.astro';
 export { default as LinkGroup } from './LinkGroup.astro';
 export { default as LinkGroupItem } from './LinkGroupItem.astro';
@@ -62,6 +66,6 @@ export type { TabItem } from './Tabs.astro';
 export type { BreadcrumbItem } from './Breadcrumb.astro';
 export type { StepItem } from './Steps.astro';
 export type {
-  AlertVariant, ArrowVariant, AvatarTone, ButtonVariant, CardTone, ControlSize, DotTone, DrawerPlacement, FooterTone, FooterVariant, IconName, NavbarVariant,
+  AlertVariant, ArrowVariant, AvatarTone, ButtonVariant, CardTone, ControlSize, DotTone, DrawerPlacement, FooterTone, FooterVariant, IconName, IconNavVariant, NavbarVariant,
   SocialNetwork,
 } from '@novalumo/ui-core';

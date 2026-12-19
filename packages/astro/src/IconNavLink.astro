@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, type IconName } from '@novalumo/ui-core';
+import Icon from './Icon.astro';
+
+/** IconNav の 1 項目。アイコンは icon か slot="icon"、ことばは短く */
+type Props = HTMLAttributes<'a'> & { icon?: IconName; current?: boolean };
+const { icon = 'home', current = false, class: className, ...rest } = Astro.props;
+---
+
+<li><a class={cx('nv-iconnav__link', className)} aria-current={current ? 'page' : undefined} {...rest}>{Astro.slots.has('icon') ? <slot name="icon" /> : <Icon name={icon} />}<span><slot /></span></a></li>

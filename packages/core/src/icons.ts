@@ -12,6 +12,10 @@ export const iconPaths = {
   close: 'M6 6l12 12M18 6 6 18',
   chevron: 'm6 9.5 6 6 6-6',
   search: 'M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4.5-4.5',
+  home: 'M4.5 11 12 4.5l7.5 6.5v8.5h-5v-5h-5v5h-5z',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM5 20a7 7 0 0 1 14 0',
+  bell: 'M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5h-14zM10 21h4',
+  calendar: 'M5 6.5h14V19H5zM5 11h14M9 4v4M15 4v4',
 } as const;
 
 export type IconName = keyof typeof iconPaths;

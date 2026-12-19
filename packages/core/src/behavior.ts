@@ -82,3 +82,34 @@ export const bindTooltip = (wrap: HTMLElement): (() => void) => {
     wrap.removeEventListener('focusout', reset);
   };
 };
+
+/**
+ * カルーセル（<section class="nv-carousel">）。前へ・次へのボタンで 1 画面ぶん送り、端ではボタンを押せなくする。
+ * 送りは横スクロール（scroll-snap）なので、指やトラックパッド・キーボード（中にフォーカスして左右キー）でも動く
+ */
+export const bindCarousel = (root: HTMLElement): (() => void) => {
+  const track = root.querySelector<HTMLElement>('.nv-carousel__track');
+  const prev = root.querySelector<HTMLButtonElement>('.nv-carousel__prev');
+  const next = root.querySelector<HTMLButtonElement>('.nv-carousel__next');
+  if (!track) return () => {};
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth - 1;
+    if (prev) prev.disabled = track.scrollLeft <= 0;
+    if (next) next.disabled = track.scrollLeft >= max;
+  };
+  const go = (dir: 1 | -1) => () => track.scrollBy({ left: dir * track.clientWidth * 0.9 });
+  const onPrev = go(-1);
+  const onNext = go(1);
+  prev?.addEventListener('click', onPrev);
+  next?.addEventListener('click', onNext);
+  track.addEventListener('scroll', update, { passive: true });
+  const view = root.ownerDocument.defaultView;
+  view?.addEventListener('resize', update);
+  update();
+  return () => {
+    prev?.removeEventListener('click', onPrev);
+    next?.removeEventListener('click', onNext);
+    track.removeEventListener('scroll', update);
+    view?.removeEventListener('resize', update);
+  };
+};
