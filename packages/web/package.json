@@ -1,0 +1,54 @@
+{
+  "name": "@novalumo/ui-web",
+  "version": "0.4.0",
+  "description": "Novalumo デザインシステムの nv- の HTML を、読み込むだけで動かすスクリプト（フレームワークなし）",
+  "keywords": [
+    "design-system",
+    "novalumo",
+    "vanilla",
+    "web"
+  ],
+  "homepage": "https://designsystem.novalumo.com",
+  "license": "MIT",
+  "author": "Novalumo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/novalumo/design-system.git",
+    "directory": "packages/web"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./dist/auto.js",
+    "./dist/novalumo-ui.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./auto": {
+      "types": "./dist/auto.d.ts",
+      "default": "./dist/auto.js"
+    },
+    "./novalumo-ui.js": "./dist/novalumo-ui.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && vite build",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@novalumo/ui-core": "workspace:*",
+    "@novalumo/ui-css": "workspace:*"
+  },
+  "devDependencies": {
+    "jsdom": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

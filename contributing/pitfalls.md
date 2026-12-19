@@ -32,6 +32,12 @@
 - **`Dynamic` はサーバーの HTML に `_hk`（hydration の目印）を付ける。** parity の比較では無視しています。
 - **テストは 2 通りにコンパイルする。** 見本との比較はサーバー用（`vitest.config.ts`）、操作のテストはブラウザー用（`vitest.dom.config.ts`、`*.dom.test.tsx`）です。Solid 2 は更新をまとめて反映するので、操作のあとに `flush()` を呼んでから確かめます。
 
+## HTML（ui-web）
+
+- **`sideEffects` に載っていないファイルの `import './x.ts'` は、Vite が消す。** `packages/web/package.json` の `sideEffects` は配る `dist` のファイルだけを挙げているので、1 ファイル版（`src/standalone.ts`）で `import './auto.ts'` と書くと起動が消えました。起動は `start()` を呼ぶ形にしています。1 ファイル版を直したら、ブラウザーで実際に読み込んで確かめます。
+- **jsdom には `showModal` と `close` がない。** ダイアログのテストでは prototype に足します。
+- **Astro の部品とフレームワークの島を同じページに置くと、クラスだけで探す動きは島の部品にも付く。** スイッチとタブは Astro の印（`[data-nv-switch]`・`[data-nv-tabs]`）だけを見るようにしています。
+
 ## ドキュメントと道具
 
 - **MDX の中では TypeScript の `as const` が使えない。**

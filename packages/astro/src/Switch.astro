@@ -13,11 +13,5 @@ const { checked = false, class: className, ...rest } = Astro.props;
 <button type="button" role="switch" aria-checked={checked ? 'true' : 'false'} class={cx('nv-switch', className)} data-nv-switch {...rest}></button>
 
 <script>
-  document.addEventListener('click', (e) => {
-    const el = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-nv-switch]');
-    if (!el || el.disabled) return;
-    const checked = el.getAttribute('aria-checked') !== 'true';
-    el.setAttribute('aria-checked', String(checked));
-    el.dispatchEvent(new CustomEvent('nv-change', { bubbles: true, detail: { checked } }));
-  });
+  import './client.ts';
 </script>

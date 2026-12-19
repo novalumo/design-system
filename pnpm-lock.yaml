@@ -114,6 +114,9 @@ importers:
       '@novalumo/ui-css':
         specifier: workspace:*
         version: link:../../packages/css
+      '@novalumo/ui-web':
+        specifier: workspace:*
+        version: link:../../packages/web
     devDependencies:
       '@storybook/addon-a11y':
         specifier: ^11.0.5
@@ -293,6 +296,25 @@ importers:
       vue-tsc:
         specifier: ^3.4.1
         version: 3.4.1(typescript@6.0.3)
+
+  packages/web:
+    dependencies:
+      '@novalumo/ui-core':
+        specifier: workspace:*
+        version: link:../core
+      '@novalumo/ui-css':
+        specifier: workspace:*
+        version: link:../css
+    devDependencies:
+      jsdom:
+        specifier: 'catalog:'
+        version: 31.2.0
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.2(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
 packages:
 

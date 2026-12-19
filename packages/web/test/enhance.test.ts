@@ -1,0 +1,115 @@
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { cases } from '../../../test/parity/cases.ts';
+import { enhance } from '../src/index.ts';
+
+let stop: (() => void) | undefined;
+const mount = (html: string) => {
+  document.body.innerHTML = html;
+  stop = enhance();
+};
+const flush = () => new Promise((r) => setTimeout(r, 0));
+
+beforeAll(() => {
+  // jsdom には showModal と close がない
+  HTMLDialogElement.prototype.showModal = function () {
+    this.setAttribute('open', '');
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.removeAttribute('open');
+    this.dispatchEvent(new Event('close'));
+  };
+});
+
+afterEach(() => {
+  stop?.();
+  document.body.innerHTML = '';
+});
+
+describe('enhance', () => {
+  it('ドキュメントの HTML のままのスイッチを切り替え、nv-change を出す', () => {
+    mount(cases.switch);
+    const sw = document.querySelector<HTMLButtonElement>('.nv-switch')!;
+    const onChange = vi.fn<(e: Event) => void>();
+    document.addEventListener('nv-change', onChange);
+    sw.click();
+    expect(sw.getAttribute('aria-checked')).toBe('false');
+    expect((onChange.mock.calls[0]![0] as CustomEvent).detail).toEqual({ checked: false });
+    document.removeEventListener('nv-change', onChange);
+  });
+
+  it('押せないスイッチは切り替えない', () => {
+    mount(cases.switch.replace('<button', '<button disabled'));
+    const sw = document.querySelector<HTMLButtonElement>('.nv-switch')!;
+    sw.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(sw.getAttribute('aria-checked')).toBe('true');
+  });
+
+  it('タブをクリックと左右キーで選び、パネルの hidden を切り替える', () => {
+    mount(
+      `<div role="tablist" aria-label="期間" class="nv-tabs"><button type="button" role="tab" class="nv-tab" aria-selected="true" tabindex="0" aria-controls="p1" data-value="m">月</button><button type="button" role="tab" class="nv-tab" aria-selected="false" tabindex="-1" aria-controls="p2" data-value="y">年</button></div><div id="p1"></div><div id="p2" hidden></div>`,
+    );
+    const [m, y] = document.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+    y!.click();
+    expect(y!.getAttribute('aria-selected')).toBe('true');
+    expect(m!.tabIndex).toBe(-1);
+    expect(document.getElementById('p1')!.hidden).toBe(true);
+    expect(document.getElementById('p2')!.hidden).toBe(false);
+    y!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(m!.getAttribute('aria-selected')).toBe('true');
+    expect(document.activeElement).toBe(m);
+  });
+
+  it('data-nv-dialog-open で開き、data-nv-dialog-close で閉じる', () => {
+    mount(
+      `<button type="button" data-nv-dialog-open="d" aria-expanded="false">開く</button><dialog id="d" class="nv-dialog"><button type="button" data-nv-dialog-close>閉じる</button></dialog>`,
+    );
+    const opener = document.querySelector<HTMLButtonElement>('[data-nv-dialog-open]')!;
+    const dialog = document.querySelector('dialog')!;
+    opener.click();
+    expect(dialog.open).toBe(true);
+    expect(opener.getAttribute('aria-expanded')).toBe('true');
+    document.querySelector<HTMLButtonElement>('[data-nv-dialog-close]')!.click();
+    expect(dialog.open).toBe(false);
+    expect(opener.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('スライダーの塗りを値に合わせる', () => {
+    mount(cases.slider);
+    const input = document.querySelector<HTMLInputElement>('.nv-slider')!;
+    input.value = '75';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(input.style.getPropertyValue('--_pct')).toBe('75%');
+  });
+
+  it('ドロップダウンは外を押すと閉じる。あとから足したものにも付く', async () => {
+    mount('<main></main>');
+    document.querySelector('main')!.innerHTML = cases.navbarDropdown;
+    await flush();
+    const details = document.querySelector('details')!;
+    details.open = true;
+    document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    expect(details.open).toBe(false);
+  });
+
+  it('外した要素の動きは外し、2 回呼んでも 1 回ぶんしか付けない', async () => {
+    mount(cases.switch);
+    expect(enhance()).toBe(stop);
+    const sw = document.querySelector<HTMLButtonElement>('.nv-switch')!;
+    sw.click();
+    expect(sw.getAttribute('aria-checked')).toBe('false');
+    stop!();
+    sw.click();
+    expect(sw.getAttribute('aria-checked')).toBe('false');
+    stop = undefined;
+  });
+
+  it('選ぶ要素を変えると、その印のある要素だけを動かす', () => {
+    document.body.innerHTML = `${cases.switch}<button type="button" role="switch" aria-checked="false" class="nv-switch" data-nv-switch aria-label="b"></button>`;
+    stop = enhance(document, { switch: '[data-nv-switch]' });
+    const [a, b] = document.querySelectorAll<HTMLButtonElement>('.nv-switch');
+    a!.click();
+    b!.click();
+    expect(a!.getAttribute('aria-checked')).toBe('true');
+    expect(b!.getAttribute('aria-checked')).toBe('true');
+  });
+});

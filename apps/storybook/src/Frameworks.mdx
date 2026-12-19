@@ -83,9 +83,19 @@ const [on, setOn] = createSignal(true);
 <Button type="submit" arrow>送信</Button>
 ```
 
+## HTML（フレームワークなし）
+
+この Storybook の見本の HTML をそのまま書き、`@novalumo/ui-web` を読み込むと動きます（この Storybook も同じ読み込み方をしています）。
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/@novalumo/ui-web/dist/novalumo-ui.js"></script>
+
+<button type="button" role="switch" aria-checked="true" class="nv-switch" aria-label="通知"></button>
+```
+
 ## 状態の受け渡し
 
-| 部品   | React                         | Vue            | Svelte         | Astro                                                                     |
+| 部品   | React                         | Vue            | Svelte         | Astro・HTML                                                               |
 | ------ | ----------------------------- | -------------- | -------------- | ------------------------------------------------------------------------- |
 | Switch | `checked` / `onCheckedChange` | `v-model`      | `bind:checked` | `nv-change`（`detail.checked`）                                           |
 | Tabs   | `value` / `onValueChange`     | `v-model`      | `bind:value`   | `nv-change`（`detail.value`）。`aria-controls` のパネルの表示も切り替える |
