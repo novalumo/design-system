@@ -1,0 +1,16 @@
+---
+/** 本文の見本（MDX に直接書くと、整形で行が分かれて段落が増えるため Astro に置く） */
+import { Prose } from '@novalumo/ui-astro';
+---
+
+<Prose size="lg">
+  <h2 id="demo-setup">入れ方<a class="nv-prose__anchor" href="#demo-setup" aria-hidden="true" tabindex="-1">#</a></h2>
+  <p>パッケージを入れて、<a href="/docs/start/">はじめに</a> の手順で CSS を読み込みます。インラインの <code>nv-prose</code> はチップになります。</p>
+  <ul>
+    <li>Tailwind v4 の上に載せる</li>
+    <li>Tailwind なしなら standalone.css</li>
+  </ul>
+  <blockquote><p>引用は斜体にせず、色の面で分けます。日本語に合成の斜体をかけると読みにくいためです。</p></blockquote>
+  <pre tabindex="0"><code>pnpm add @novalumo/ui-css @novalumo/ui-astro</code></pre>
+  <div><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>商号</td><td>Novalumo</td></tr><tr><td>事業</td><td>Web サービスの開発・運営</td></tr></tbody></table></div>
+</Prose>

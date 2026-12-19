@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, tocHTML, type TocItem } from '@novalumo/ui-core';
+
+/**
+ * 目次: ページ内の見出しへのリンク。いまの見出しはスクロールに合わせて aria-current で示す。
+ * collapsible は開け閉めできる形（狭い画面で本文の前に置く向け）
+ */
+type Props = Omit<HTMLAttributes<'nav'>, 'children' | 'title'> & {
+  items: TocItem[];
+  /** nav の名前 */
+  label: string;
+  /** 目に見える題 */
+  title?: string;
+  collapsible?: boolean;
+  /** collapsible のとき最初に開いておく。既定は true */
+  open?: boolean;
+};
+const { items, label, title, collapsible, open, class: className, ...rest } = Astro.props;
+---
+
+<nav class={cx('nv-toc', className)} aria-label={label} {...rest} set:html={tocHTML(items, { label, title, collapsible, open })} />
+
+<script>
+  import './client.ts';
+</script>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { commandItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
+  import { commandItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
   import {
     Calendar,
     Combobox,
@@ -9,7 +9,7 @@
     OtpInput,
     PasswordInput,
     Accordion, Alert, Menu, MenuItem, MenuSeparator, Popover, Carousel, CarouselItem, IconNav, IconNavLink, Chip, ChipGroup, Divider, Fab, Progress, SearchField, Slider, Spinner, Tooltip, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
-    LinkGroup, LinkGroupItem, ListItem, Timeline, TimelineItem, Toolbar, ToolbarSeparator, Tree, CommandPalette, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
+    LinkGroup, LinkGroupItem, ListItem, Timeline, TimelineItem, Toolbar, ToolbarSeparator, Tree, Prose, Toc, CommandPalette, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
   } from '../src/lib/index.ts';
 
   /** test/parity/cases.ts と同じ組み立て */
@@ -66,6 +66,9 @@
 {:else if name === 'calendar'}<Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" />
 {:else if name === 'commandPalette'}<CommandPalette id="cmd" items={commandItems} placeholder="何をしますか" hotkey="k" />
 {:else if name === 'tree'}<Tree label="ファイル" items={treeItems} value="src/tree.ts" />
+{:else if name === 'prose'}<Prose size="lg"><p>本文</p></Prose>
+{:else if name === 'toc'}<Toc label="目次" title="Contents" items={tocItems} />
+{:else if name === 'tocCollapsible'}<Toc label="目次" items={tocItems} collapsible />
 {:else if name === 'toolbar'}<Toolbar label="書式"><Button variant="ghost" aria-pressed="true">太字</Button><ToolbarSeparator /><Button variant="ghost">リンク</Button></Toolbar>
 {:else if name === 'timeline'}<Timeline><TimelineItem tone="mint" time="2026.12.19" datetime="2026-12-19" title="0.6.0 を公開">部品を足した</TimelineItem><TimelineItem tone="muted" title="次の版" /></Timeline>
 {/if}

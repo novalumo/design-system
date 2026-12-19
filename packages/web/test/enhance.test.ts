@@ -436,3 +436,26 @@ it('カレンダーの中身が空なら描く', () => {
   expect(document.querySelector('.nv-calendar__title')!.textContent).toBe('2027年2月');
   expect(document.querySelector('[data-date="2027-02-14"]')!.getAttribute('aria-pressed')).toBe('true');
 });
+
+describe('目次', () => {
+  const page = (scrolled: string) =>
+    `${cases.toc}<h2 id="intro">はじめに</h2><h2 id="setup">入れ方</h2><h3 id="setup-astro">Astro の場合</h3>${scrolled}`;
+  const current = () => [...document.querySelectorAll('a.nv-toc__link[aria-current="location"]')].map((a) => a.textContent);
+
+  it('上端を越えた最後の見出しを aria-current で示す', () => {
+    const tops: Record<string, number> = { intro: -400, setup: 40, 'setup-astro': 600 };
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      return { top: tops[this.id] ?? 0, bottom: 0, height: 0 } as DOMRect;
+    });
+    Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 5000 });
+    mount(page(''));
+    expect(current()).toEqual(['入れ方']);
+    vi.restoreAllMocks();
+  });
+
+  it('ページの末尾では最後の見出し', () => {
+    Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 0 });
+    mount(page(''));
+    expect(current()).toEqual(['Astro の場合']);
+  });
+});
