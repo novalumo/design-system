@@ -21,6 +21,7 @@ import {
   type DrawerPlacement,
 } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
+import { useMessages } from './locale.tsx';
 
 export type MenuProps = HTMLAttributes<HTMLDivElement> & { label: string; glass?: boolean };
 
@@ -119,12 +120,14 @@ export function Drawer({
   title,
   placement = 'end',
   glass = true,
-  closeLabel = '閉じる',
+  closeLabel,
   className,
   children,
   onClick,
   ...rest
 }: DrawerProps) {
+  const t = useMessages();
+  closeLabel ??= t.close;
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = `nv${useId().replace(/:/g, '')}-title`;
   useEffect(() => {
@@ -191,7 +194,7 @@ export function CommandPalette({
   open = false,
   onClose,
   onValueChange,
-  label = 'コマンド',
+  label,
   inputLabel,
   placeholder,
   emptyText,
@@ -200,6 +203,8 @@ export function CommandPalette({
   className,
   ...rest
 }: CommandPaletteProps) {
+  const t = useMessages();
+  label ??= t.commands;
   const auto = useId();
   const cid = id ?? `nv${auto.replace(/:/g, '')}`;
   const ref = useRef<HTMLDialogElement>(null);
@@ -208,8 +213,8 @@ export function CommandPalette({
     handler.current = onValueChange;
   });
   const html = useMemo(
-    () => commandHTML({ id: cid, items, label, inputLabel, placeholder, emptyText }),
-    [cid, items, label, inputLabel, placeholder, emptyText],
+    () => commandHTML({ id: cid, items, label, inputLabel, placeholder, emptyText, locale: t.locale }),
+    [cid, items, label, inputLabel, placeholder, emptyText, t.locale],
   );
   useEffect(() => {
     const d = ref.current;

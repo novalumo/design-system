@@ -2,6 +2,7 @@
  * カレンダー（月の表から日付を選ぶ）。中身の HTML は core が作り、どのフレームワークも同じものを外側の要素に入れる。
  * 月を送ったときの描き直しも core の bindCalendar が行う（フレームワークは外側の要素だけを持つ）
  */
+import { getMessages } from './messages.ts';
 import { iconPaths } from './icons.ts';
 
 export type CalendarOptions = {
@@ -18,6 +19,8 @@ export type CalendarOptions = {
   today?: string | null;
   prevLabel?: string;
   nextLabel?: string;
+  /** Language of the month title, weekdays and default button names (`en` by default) */
+  locale?: string | null;
 };
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -85,7 +88,6 @@ export const calendarWeeks = (month: string): Array<Array<string | null>> => {
   return Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7));
 };
 
-const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
 const chevron = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${iconPaths.chevron}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
 
 const inRange = (iso: string, min?: string | null, max?: string | null) => (!min || iso >= min) && (!max || iso <= max);
@@ -109,8 +111,9 @@ export const calendarHTML = (o: CalendarOptions, focus?: string): string => {
   const tabStop = focus ?? state.focus;
   const [y, m] = month.split('-').map(Number) as [number, number];
   const titleId = `${o.id}-title`;
-  const head = `<div class="nv-calendar__head"><button type="button" class="nv-calendar__prev" aria-label="${o.prevLabel ?? '前の月'}">${chevron}</button><p class="nv-calendar__title" id="${titleId}" aria-live="polite">${y}年${m}月</p><button type="button" class="nv-calendar__next" aria-label="${o.nextLabel ?? '次の月'}">${chevron}</button></div>`;
-  const th = WEEKDAYS.map((w) => `<th scope="col" abbr="${w}曜日">${w}</th>`).join('');
+  const t = getMessages(o.locale);
+  const head = `<div class="nv-calendar__head"><button type="button" class="nv-calendar__prev" aria-label="${o.prevLabel ?? t.prevMonth}">${chevron}</button><p class="nv-calendar__title" id="${titleId}" aria-live="polite">${t.monthTitle(y, m)}</p><button type="button" class="nv-calendar__next" aria-label="${o.nextLabel ?? t.nextMonth}">${chevron}</button></div>`;
+  const th = t.weekdays.map((w, i) => `<th scope="col" abbr="${t.weekdaysLong[i]}">${w}</th>`).join('');
   const rows = calendarWeeks(`${month}-01`)
     .map(
       (week) =>
@@ -144,4 +147,5 @@ export const calendarOptionsFrom = (root: HTMLElement): CalendarOptions => ({
   today: root.dataset.nvToday || null,
   prevLabel: root.dataset.nvPrevLabel,
   nextLabel: root.dataset.nvNextLabel,
+  locale: root.dataset.nvLocale || root.closest('[lang]')?.getAttribute('lang'),
 });

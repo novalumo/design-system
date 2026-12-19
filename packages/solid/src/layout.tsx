@@ -3,6 +3,7 @@ import { omit, onSettled } from 'solid-js';
 import { bindCarousel, cx, type IconName, type IconNavVariant } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 import { withVars } from './util.ts';
+import { useMessages } from './locale.tsx';
 
 export type IconNavProps = JSX.HTMLAttributes<HTMLElement> & {
   label?: string;
@@ -14,11 +15,12 @@ export type IconNavProps = JSX.HTMLAttributes<HTMLElement> & {
 
 /** アイコン付きのナビ。variant: bottom（画面下に浮くバー）・rail（画面左の縦の列）。中に IconNavLink を 3〜5 個 */
 export function IconNav(props: IconNavProps) {
+  const t = useMessages();
   const rest = omit(props, 'label', 'variant', 'glass', 'lead', 'class', 'children');
   const variant = () => props.variant ?? 'bottom';
   return (
     <nav
-      aria-label={props.label ?? 'メイン'}
+      aria-label={props.label ?? t.main}
       class={cx('nv-iconnav', `nv-iconnav--${variant()}`, (props.glass ?? variant() === 'bottom') && 'nv-glass', props.class as string)}
       {...rest}
     >
@@ -52,6 +54,7 @@ export type CarouselProps = JSX.HTMLAttributes<HTMLElement> & { label: string; p
 
 /** カルーセル。中に CarouselItem を並べる。自動では送らない（ボタン・横スクロール・左右キー） */
 export function Carousel(props: CarouselProps) {
+  const t = useMessages();
   const rest = omit(props, 'label', 'per', 'prevLabel', 'nextLabel', 'class', 'style', 'children');
   let el: HTMLElement | undefined;
   onSettled(() => (el ? bindCarousel(el) : undefined));
@@ -59,16 +62,16 @@ export function Carousel(props: CarouselProps) {
     <section
       ref={(s) => (el = s)}
       class={cx('nv-carousel', props.class as string)}
-      aria-roledescription="カルーセル"
+      aria-roledescription={t.carousel}
       aria-label={props.label}
       style={withVars({ '--_per': props.per ?? 3 }, props.style)}
       {...rest}
     >
       <div class="nv-carousel__controls">
-        <button type="button" class="nv-carousel__prev" aria-label={props.prevLabel ?? '前へ'}>
+        <button type="button" class="nv-carousel__prev" aria-label={props.prevLabel ?? t.prev}>
           <Icon name="arrow" />
         </button>
-        <button type="button" class="nv-carousel__next" aria-label={props.nextLabel ?? '次へ'}>
+        <button type="button" class="nv-carousel__next" aria-label={props.nextLabel ?? t.next}>
           <Icon name="arrow" />
         </button>
       </div>

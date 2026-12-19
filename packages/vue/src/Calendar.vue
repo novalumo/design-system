@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useMessages } from './locale.ts';
 import { computed, onBeforeUnmount, onMounted, ref, useId } from 'vue';
 import { bindCalendar, calendarHTML } from '@novalumo/ui-core';
 
@@ -14,8 +15,9 @@ const props = withDefaults(
     prevLabel?: string;
     nextLabel?: string;
   }>(),
-  { label: '日付' },
+  { label: () => useMessages().date },
 );
+const t = useMessages();
 const model = defineModel<string>();
 const auto = useId();
 const cid = computed(() => props.id ?? `nv-${auto}`);
@@ -29,6 +31,7 @@ const html = computed(() =>
     today: props.today,
     prevLabel: props.prevLabel,
     nextLabel: props.nextLabel,
+    locale: t.locale,
   }),
 );
 const el = ref<HTMLDivElement>();
@@ -63,6 +66,7 @@ onBeforeUnmount(() => {
     :data-nv-today="today"
     :data-nv-prev-label="prevLabel"
     :data-nv-next-label="nextLabel"
+    :data-nv-locale="t.locale"
     v-html="html"
   ></div>
 </template>

@@ -32,6 +32,7 @@ import {
   type IconName,
 } from '@novalumo/ui-core';
 import { NvIcon } from './icon.ts';
+import { injectMessages } from './locale.ts';
 
 /** ツールバー: 操作ボタンの帯。`<div nvToolbar label="書式"><button nvButton variant="ghost">…</button><div nvToolbarSeparator></div></div>`。中は左右・Home・End で移る */
 @Directive({ selector: 'div[nvToolbar]', host: { role: 'toolbar', class: 'nv-toolbar', '[attr.aria-label]': 'label()' } })
@@ -134,7 +135,7 @@ export class NvProgress {
   template: `<span class="nv-visually-hidden">{{ label() }}</span>`,
 })
 export class NvSpinner {
-  readonly label = input('読み込み中');
+  readonly label = input(injectMessages().loading);
 }
 
 /** スライダー。`<input type="range" nvSlider min="0" max="100" value="30" aria-label="音量">`。塗りを値に合わせる */
@@ -238,6 +239,7 @@ let calendarId = 0;
     '[attr.data-nv-today]': 'today() ?? null',
     '[attr.data-nv-prev-label]': 'prevLabel() ?? null',
     '[attr.data-nv-next-label]': 'nextLabel() ?? null',
+    '[attr.data-nv-locale]': 'locale',
     '(nv-change)': 'value.set($any($event).detail.value)',
   },
 })
@@ -250,7 +252,8 @@ export class NvCalendar {
   readonly max = input<string>();
   /** 今日（YYYY-MM-DD）。省くと端末の今日 */
   readonly today = input<string>();
-  readonly label = input('日付');
+  readonly label = input(injectMessages().date);
+  protected readonly locale = injectMessages().locale;
   readonly prevLabel = input<string>();
   readonly nextLabel = input<string>();
   protected readonly cid = inject(new HostAttributeToken('id'), { optional: true }) ?? `nv-calendar-${++calendarId}`;
@@ -269,6 +272,7 @@ export class NvCalendar {
         today: this.today(),
         prevLabel: this.prevLabel(),
         nextLabel: this.nextLabel(),
+        locale: this.locale,
       });
       renderer.setProperty(el, 'innerHTML', html);
     });

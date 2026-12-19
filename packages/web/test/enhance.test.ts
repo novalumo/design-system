@@ -186,7 +186,7 @@ describe('入力欄', () => {
     toggle.click();
     expect(input.type).toBe('text');
     expect(toggle.getAttribute('aria-pressed')).toBe('true');
-    expect(toggle.getAttribute('aria-label')).toBe('パスワードを表示');
+    expect(toggle.getAttribute('aria-label')).toBe('Show password');
     toggle.click();
     expect(input.type).toBe('password');
     expect(toggle.getAttribute('aria-pressed')).toBe('false');
@@ -417,24 +417,30 @@ describe('カレンダー', () => {
     key(start, 'ArrowDown');
     expect(document.activeElement?.getAttribute('data-date')).toBe('2026-12-26');
     key(document.activeElement!, 'ArrowDown');
-    expect(title()).toBe('2027年1月');
+    expect(title()).toBe('January 2027');
     expect(document.activeElement?.getAttribute('data-date')).toBe('2027-01-02');
     // 選べる最初の日（12/3）より前へは移らない
     key(document.activeElement!, 'PageUp');
-    expect(title()).toBe('2027年1月');
+    expect(title()).toBe('January 2027');
     key(document.activeElement!, 'ArrowUp');
-    expect(title()).toBe('2026年12月');
+    expect(title()).toBe('December 2026');
     expect(document.activeElement?.getAttribute('data-date')).toBe('2026-12-26');
     document.querySelector<HTMLButtonElement>('.nv-calendar__next')!.click();
-    expect(title()).toBe('2027年1月');
+    expect(title()).toBe('January 2027');
     expect(document.activeElement?.className).toBe('nv-calendar__next');
   });
 });
 
 it('カレンダーの中身が空なら描く', () => {
   mount('<div id="c" class="nv-calendar" role="group" aria-label="日付" data-nv-value="2027-02-14" data-nv-today="2027-02-01"></div>');
-  expect(document.querySelector('.nv-calendar__title')!.textContent).toBe('2027年2月');
+  expect(document.querySelector('.nv-calendar__title')!.textContent).toBe('February 2027');
   expect(document.querySelector('[data-date="2027-02-14"]')!.getAttribute('aria-pressed')).toBe('true');
+});
+
+it('カレンダーは近くの lang の言語で描く', () => {
+  mount('<div lang="ja"><div id="c" class="nv-calendar" role="group" aria-label="日付" data-nv-today="2027-02-01"></div></div>');
+  expect(document.querySelector('.nv-calendar__title')!.textContent).toBe('2027年2月');
+  expect(document.querySelector('.nv-calendar__prev')!.getAttribute('aria-label')).toBe('前の月');
 });
 
 describe('目次', () => {

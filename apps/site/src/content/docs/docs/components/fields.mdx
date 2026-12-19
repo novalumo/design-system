@@ -95,19 +95,19 @@ Use it when there are many options and typing should narrow them down. Only opti
 
 ## Props
 
-| Prop                               | Contents                                                                         |
-| ---------------------------------- | -------------------------------------------------------------------------------- |
-| `label`                            | The label (required)                                                             |
-| `hint`                             | A hint                                                                           |
-| `error`                            | The error message                                                                |
-| `requiredLabel`                    | Text of the “required” mark (default `必須`)                                     |
-| `fieldClass`                       | Class for the outer `.nv-field`                                                  |
-| `options`                          | Options of a `Select` (`value`, `label`, `disabled`)                             |
-| `showLabel`                        | Name of the `PasswordInput` toggle (default `パスワードを表示`)                  |
-| `decrementLabel`, `incrementLabel` | Names of the `NumberInput` step buttons (default `減らす`, `増やす`)             |
-| `length`                           | Number of digits of an `OtpInput`                                                |
-| `options`, `listLabel`             | Options of a `Combobox`, and the screen-reader name of its list (default `候補`) |
+| Prop                               | Contents                                                                                |
+| ---------------------------------- | --------------------------------------------------------------------------------------- |
+| `label`                            | The label (required)                                                                    |
+| `hint`                             | A hint                                                                                  |
+| `error`                            | The error message                                                                       |
+| `requiredLabel`                    | Text of the “required” mark (default “Required”)                                        |
+| `fieldClass`                       | Class for the outer `.nv-field`                                                         |
+| `options`                          | Options of a `Select` (`value`, `label`, `disabled`)                                    |
+| `showLabel`                        | Name of the `PasswordInput` toggle (default “Show password”)                            |
+| `decrementLabel`, `incrementLabel` | Names of the `NumberInput` step buttons (default “Decrease”, “Increase”)                |
+| `length`                           | Number of digits of an `OtpInput`                                                       |
+| `options`, `listLabel`             | Options of a `Combobox`, and the screen-reader name of its list (default “Suggestions”) |
 
 Other attributes (`type`, `name`, `autocomplete` and so on) go on the input itself.
 
-Default labels are currently in Japanese. On English pages, pass the label props above.
+Default labels follow the [language setting](/docs/install/#language-of-the-default-labels).

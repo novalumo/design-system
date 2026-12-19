@@ -2,6 +2,7 @@ import type { JSX } from '@solidjs/web';
 import { omit } from 'solid-js';
 import { avatarClass, clampPercent, countClass, cx, dotClass, type AvatarTone, type DotTone } from '@novalumo/ui-core';
 import { withVars } from './util.ts';
+import { useMessages } from './locale.tsx';
 
 export type DotProps = { tone?: DotTone; class?: string };
 
@@ -84,6 +85,7 @@ export type RingProps = Omit<JSX.HTMLAttributes<HTMLSpanElement>, 'children'> & 
 
 /** 進み具合の輪。数値は中の文字でも示す */
 export function Ring(props: RingProps) {
+  const t = useMessages();
   const rest = omit(props, 'value', 'label', 'class', 'style', 'children');
   const v = () => clampPercent(props.value);
   return (
@@ -91,7 +93,7 @@ export function Ring(props: RingProps) {
       class={cx('nv-ring', props.class as string)}
       style={withVars({ '--value': v() }, props.style)}
       role="img"
-      aria-label={props.label ?? `${v()} パーセント`}
+      aria-label={props.label ?? t.percent(v())}
       {...rest}
     >
       {props.children ?? `${v()}%`}

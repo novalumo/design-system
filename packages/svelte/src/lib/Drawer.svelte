@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useMessages } from './locale.js';
   import type { HTMLDialogAttributes } from 'svelte/elements';
   import { buttonClass, cx, drawerClass, isBackdropClick, type DrawerPlacement } from '@novalumo/ui-core';
   import Icon from './Icon.svelte';
@@ -13,8 +14,9 @@
     /** 閉じるボタンの読み上げ名 */
     closeLabel?: string;
   };
+  const t = useMessages();
   /** ドロワー。ネイティブの <dialog> を showModal() で開く。閉じるボタン・Esc・背景で閉じる */
-  let { open = $bindable(false), title, placement = 'end', glass = true, closeLabel = '閉じる', class: className, children, onclose, onclick, ...rest }: Props = $props();
+  let { open = $bindable(false), title, placement = 'end', glass = true, closeLabel = t.close, class: className, children, onclose, onclick, ...rest }: Props = $props();
   let el: HTMLDialogElement | undefined = $state();
   const uid = $props.id();
   const titleId = `nv-${uid}-title`;

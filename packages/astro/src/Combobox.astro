@@ -4,10 +4,12 @@ import { cx } from '@novalumo/ui-core';
 import FieldFrame from './FieldFrame.astro';
 import { fieldIds, type FieldOwn } from './field.ts';
 import type { SelectOption } from './Select.astro';
+import { messagesFor } from './locale.ts';
 
 /** コンボボックス: 入力して候補から選ぶ。打った文字を含む候補だけが出て、上下キーと Enter で選べる。選ぶと外側の要素に nv-change（detail.value）が出る */
 type Props = Omit<HTMLAttributes<'input'>, 'value'> & FieldOwn & { options: SelectOption[]; value?: string; listLabel?: string };
-const { label, hint, error, requiredLabel = '必須', fieldClass, id, class: className, required, options, value, listLabel = '候補', ...rest } = Astro.props;
+const t = messagesFor(Astro);
+const { label, hint, error, requiredLabel = t.required, fieldClass, id, class: className, required, options, value, listLabel = t.suggestions, ...rest } = Astro.props;
 const f = fieldIds(id, hint, error);
 const selected = options.find((o) => o.value === value);
 ---

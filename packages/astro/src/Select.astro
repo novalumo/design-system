@@ -3,11 +3,13 @@ import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 import FieldFrame from './FieldFrame.astro';
 import { fieldIds, type FieldOwn } from './field.ts';
+import { messagesFor } from './locale.ts';
 
 export type SelectOption = { value: string; label: string; disabled?: boolean };
 /** 選択欄（ラベル付き）。options か <option> の子要素で選択肢を渡す。value で選んでおく値 */
 type Props = HTMLAttributes<'select'> & FieldOwn & { options?: SelectOption[]; value?: string };
-const { label, hint, error, requiredLabel = '必須', fieldClass, id, class: className, required, options, value, ...rest } = Astro.props;
+const t = messagesFor(Astro);
+const { label, hint, error, requiredLabel = t.required, fieldClass, id, class: className, required, options, value, ...rest } = Astro.props;
 const f = fieldIds(id, hint, error);
 ---
 

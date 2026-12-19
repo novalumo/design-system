@@ -89,6 +89,7 @@ export { default as Carousel } from './Carousel.vue';
 export { default as CarouselItem } from './CarouselItem.vue';
 export { default as IconNav } from './IconNav.vue';
 export { default as IconNavLink } from './IconNavLink.vue';
+export { LocaleProvider, provideLocale, useMessages, NV_LOCALE } from './locale.ts';
 export type { SelectOption } from './Select.vue';
 export type { TabItem } from './Tabs.vue';
 export type { BreadcrumbItem } from './Breadcrumb.vue';
@@ -114,4 +115,6 @@ export type {
   TreeNode,
   CommandItem,
   TocItem,
+  Locale,
+  Messages,
 } from '@novalumo/ui-core';

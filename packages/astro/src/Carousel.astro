@@ -2,17 +2,19 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 import Icon from './Icon.astro';
+import { messagesFor } from './locale.ts';
 
 /**
  * カルーセル。中に CarouselItem を並べる。per は 1 画面に見せる数（狭い画面では 1 枚 + 次の端）。
  * 自動では送らない。前へ・次へのボタン、横スクロール、キーボード（帯にフォーカスして左右キー）で動く
  */
 type Props = HTMLAttributes<'section'> & { label: string; per?: number; prevLabel?: string; nextLabel?: string };
-const { label, per = 3, prevLabel = '前へ', nextLabel = '次へ', class: className, style, ...rest } = Astro.props;
+const t = messagesFor(Astro);
+const { label, per = 3, prevLabel = t.prev, nextLabel = t.next, class: className, style, ...rest } = Astro.props;
 const s = [`--_per: ${per}`, typeof style === 'string' ? style : ''].filter(Boolean).join('; ');
 ---
 
-<section class={cx('nv-carousel', className)} aria-roledescription="カルーセル" aria-label={label} style={s} {...rest}><div class="nv-carousel__controls"><button type="button" class="nv-carousel__prev" aria-label={prevLabel}><Icon name="arrow" /></button><button type="button" class="nv-carousel__next" aria-label={nextLabel}><Icon name="arrow" /></button></div><div class="nv-carousel__track" tabindex="0"><slot /></div></section>
+<section class={cx('nv-carousel', className)} aria-roledescription={t.carousel} aria-label={label} style={s} {...rest}><div class="nv-carousel__controls"><button type="button" class="nv-carousel__prev" aria-label={prevLabel}><Icon name="arrow" /></button><button type="button" class="nv-carousel__next" aria-label={nextLabel}><Icon name="arrow" /></button></div><div class="nv-carousel__track" tabindex="0"><slot /></div></section>
 
 <script>
   import './client.ts';

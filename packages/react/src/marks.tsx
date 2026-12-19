@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { avatarClass, clampPercent, countClass, cx, dotClass, type AvatarTone, type DotTone } from '@novalumo/ui-core';
+import { useMessages } from './locale.tsx';
 
 export type DotProps = { tone?: DotTone; className?: string };
 
@@ -74,12 +75,13 @@ export type RingProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
 /** 進み具合の輪。数値は中の文字でも示す */
 export function Ring({ value, label, className, style, children, ...rest }: RingProps) {
   const v = clampPercent(value);
+  const t = useMessages();
   return (
     <span
       className={cx('nv-ring', className)}
       style={{ '--value': v, ...style } as CSSProperties}
       role="img"
-      aria-label={label ?? `${v} パーセント`}
+      aria-label={label ?? t.percent(v)}
       {...rest}
     >
       {children ?? `${v}%`}

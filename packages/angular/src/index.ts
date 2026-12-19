@@ -11,6 +11,7 @@ export * from './layout.ts';
 export * from './prose.ts';
 export * from './landing.ts';
 export * from './all.ts';
+export { NV_LOCALE, provideNvLocale, injectMessages } from './locale.ts';
 export type {
   AlertVariant,
   ArrowVariant,
@@ -32,4 +33,6 @@ export type {
   TreeNode,
   CommandItem,
   TocItem,
+  Locale,
+  Messages,
 } from '@novalumo/ui-core';

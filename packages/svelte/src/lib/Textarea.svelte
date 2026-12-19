@@ -1,11 +1,13 @@
 <script lang="ts">
+  import { useMessages } from './locale.js';
   import type { HTMLTextareaAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
   import FieldFrame from './FieldFrame.svelte';
   import { fieldIds, type FieldOwn } from './field.js';
 
+  const t = useMessages();
   /** 複数行の入力欄（ラベル付き）。bind:value で値を受け渡す */
-  let { label, hint, error, requiredLabel = '必須', fieldClass, id, class: className, required, value = $bindable(), ...rest }: HTMLTextareaAttributes & FieldOwn = $props();
+  let { label, hint, error, requiredLabel = t.required, fieldClass, id, class: className, required, value = $bindable(), ...rest }: HTMLTextareaAttributes & FieldOwn = $props();
   const auto = $props.id();
   const f = $derived(fieldIds(id ?? `nv-${auto}`, hint, error));
 </script>

@@ -13,6 +13,7 @@ import {
 } from '@novalumo/ui-core';
 import { Arrow, Icon } from './icon.tsx';
 import { Dot } from './marks.tsx';
+import { useMessages } from './locale.tsx';
 
 export type CardProps = JSX.HTMLAttributes<HTMLElement> & {
   tone?: CardTone;
@@ -81,12 +82,13 @@ export type NoticeProps = JSX.AnchorHTMLAttributes<HTMLAnchorElement> & {
 
 /** お知らせの帯。1 行で「点・ことば・リンク」 */
 export function Notice(props: NoticeProps) {
+  const t = useMessages();
   const rest = omit(props, 'tone', 'more', 'class', 'children');
   return (
     <a class={cx('nv-notice', props.class as string)} {...rest}>
       <Dot tone={props.tone} />
       <span>{props.children}</span>
-      <span class="nv-notice__more">{props.more ?? '詳しく'}</span>
+      <span class="nv-notice__more">{props.more ?? t.more}</span>
     </a>
   );
 }

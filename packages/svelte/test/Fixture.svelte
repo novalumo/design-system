@@ -9,7 +9,7 @@
     OtpInput,
     PasswordInput,
     Accordion, Alert, Menu, MenuItem, MenuSeparator, Popover, Carousel, CarouselItem, IconNav, IconNavLink, Chip, ChipGroup, Divider, Fab, Progress, SearchField, Slider, Spinner, Tooltip, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
-    LinkGroup, LinkGroupItem, ListItem, Timeline, TimelineItem, Toolbar, ToolbarSeparator, Tree, Prose, Toc, PageHeader, SectionHeader, DescriptionList, DescriptionItem, Hero, Cta, Feature, FeatureGrid, Form, FormRow, FormActions, CommandPalette, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
+    LinkGroup, LinkGroupItem, ListItem, Timeline, TimelineItem, Toolbar, ToolbarSeparator, Tree, Prose, Toc, PageHeader, SectionHeader, DescriptionList, DescriptionItem, Hero, Cta, Feature, FeatureGrid, Form, FormRow, FormActions, CommandPalette, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, LocaleProvider, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
   } from '../src/lib/index.ts';
 
   /** test/parity/cases.ts と同じ組み立て */
@@ -37,6 +37,7 @@
 {:else if name === 'breadcrumb'}<Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お知らせ' }]} />
 {:else if name === 'pagination'}<Pagination current={6} total={12} href={(p) => `/p/${p}`} />
 {:else if name === 'paginationPrevNext'}<Pagination current={1} total={2} href={(p) => `/p/${p}`} prevNext />
+{:else if name === 'paginationJa'}<LocaleProvider locale="ja"><Pagination current={1} total={2} href={(p) => `/p/${p}`} prevNext /></LocaleProvider>
 {:else if name === 'steps'}<Steps current={2} items={[{ title: '入力', description: '内容を書く' }, { title: '確認' }, { title: '完了' }]} />
 {:else if name === 'listItem'}<ListItem href="/n/1" title="お知らせ" meta="2026.12.18" />
 {:else if name === 'notice'}<Notice href="/info" tone="warning">年末年始の休業</Notice>

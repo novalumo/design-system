@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { paginationItems, paginationSteps } from '@novalumo/ui-core';
 import Icon from './Icon.astro';
+import { messagesFor } from './locale.ts';
 
 type Props = HTMLAttributes<'nav'> & {
   current: number;
@@ -16,16 +17,17 @@ type Props = HTMLAttributes<'nav'> & {
   prevLabel?: string;
   nextLabel?: string;
 };
+const t = messagesFor(Astro);
 /** ページ送り。間は「…」にまとめる */
 const {
   current,
   total,
   href,
-  label = 'ページ送り',
-  pageLabel = (p: number) => `${p} ページ`,
+  label = t.pagination,
+  pageLabel = t.page,
   prevNext = false,
-  prevLabel = '前のページ',
-  nextLabel = '次のページ',
+  prevLabel = t.prevPage,
+  nextLabel = t.nextPage,
   ...rest
 } = Astro.props;
 const steps = paginationSteps(current, total);

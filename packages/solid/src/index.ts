@@ -11,6 +11,7 @@ export * from './layout.tsx';
 export * from './prose.tsx';
 export * from './section.tsx';
 export * from './landing.tsx';
+export { LocaleProvider, useMessages, type LocaleProviderProps } from './locale.tsx';
 export type {
   AlertVariant,
   ArrowVariant,
@@ -32,4 +33,6 @@ export type {
   TreeNode,
   CommandItem,
   TocItem,
+  Locale,
+  Messages,
 } from '@novalumo/ui-core';

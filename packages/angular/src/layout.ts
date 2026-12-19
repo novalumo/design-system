@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 import { bindCarousel, type IconName, type IconNavVariant } from '@novalumo/ui-core';
 import { NvIcon } from './icon.ts';
+import { injectMessages } from './locale.ts';
 
 /** アイコン付きのナビ。`<nav nvIconNav variant="bottom">`。中に `<li><a nvIconNavLink></a></li>` を 3〜5 個。rail の上に置くもの（FAB など）は nvIconNavLead を付ける */
 @Component({
@@ -24,7 +25,7 @@ import { NvIcon } from './icon.ts';
   template: `<ng-content select="[nvIconNavLead]" /><ul><ng-content /></ul>`,
 })
 export class NvIconNav {
-  readonly label = input('メイン');
+  readonly label = input(injectMessages().main);
   readonly variant = input<IconNavVariant>('bottom');
   readonly glass = input<boolean | undefined, unknown>(undefined, {
     transform: (v: unknown) => (v == null ? undefined : booleanAttribute(v)),
@@ -54,15 +55,21 @@ export class NvIconNavLink {
   imports: [NvIcon],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'nv-carousel', 'aria-roledescription': 'カルーセル', '[attr.aria-label]': 'label()', '[style.--_per]': 'per()' },
+  host: {
+    class: 'nv-carousel',
+    '[attr.aria-roledescription]': 'roledescription',
+    '[attr.aria-label]': 'label()',
+    '[style.--_per]': 'per()',
+  },
   // 横にスクロールする帯をキーボードで動かせるよう、帯に tabindex="0" を付ける（WCAG 2.1.1）
   template: `<div class="nv-carousel__controls"><button type="button" class="nv-carousel__prev" [attr.aria-label]="prevLabel()"><svg nvIcon="arrow"></svg></button ><button type="button" class="nv-carousel__next" [attr.aria-label]="nextLabel()"><svg nvIcon="arrow"></svg></button></div><div class="nv-carousel__track" tabindex="0"><ng-content /></div>`,
 })
 export class NvCarousel {
   readonly label = input.required<string>();
   readonly per = input(3, { transform: numberAttribute });
-  readonly prevLabel = input('前へ');
-  readonly nextLabel = input('次へ');
+  protected readonly roledescription = injectMessages().carousel;
+  readonly prevLabel = input(injectMessages().prev);
+  readonly nextLabel = input(injectMessages().next);
 
   constructor() {
     const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

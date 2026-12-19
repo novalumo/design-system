@@ -30,6 +30,7 @@ import {
   stepState,
 } from '@novalumo/ui-core';
 import { Arrow, Icon } from './icon.tsx';
+import { useMessages } from './locale.tsx';
 
 export type NavbarProps = HTMLAttributes<HTMLElement> & {
   /** ナビの名前（aria-label）。既定は「メイン」 */
@@ -43,7 +44,9 @@ export type NavbarProps = HTMLAttributes<HTMLElement> & {
 };
 
 /** ナビ */
-export function Navbar({ label = 'メイン', variant = 'floating', center = false, glass, className, ...rest }: NavbarProps) {
+export function Navbar({ label, variant = 'floating', center = false, glass, className, ...rest }: NavbarProps) {
+  const t = useMessages();
+  label ??= t.main;
   return <nav aria-label={label} className={cx(navbarClass({ variant, center, glass }), className)} {...rest} />;
 }
 
@@ -111,7 +114,9 @@ export function LinkGroupItem({ current, description, className, children, ...re
 export type SocialLinksProps = HTMLAttributes<HTMLUListElement> & { label?: string };
 
 /** SNS のアイコンの並び */
-export function SocialLinks({ label = 'SNS', className, ...rest }: SocialLinksProps) {
+export function SocialLinks({ label, className, ...rest }: SocialLinksProps) {
+  const t = useMessages();
+  label ??= t.social;
   return <ul aria-label={label} className={cx('nv-social', className)} {...rest} />;
 }
 
@@ -157,7 +162,9 @@ export function FooterBrand({ className, ...rest }: HTMLAttributes<HTMLDivElemen
 export type FooterNavProps = HTMLAttributes<HTMLElement> & { label?: string };
 
 /** フッターのリンクの列（LinkGroup を並べる） */
-export function FooterNav({ label = 'フッター', className, ...rest }: FooterNavProps) {
+export function FooterNav({ label, className, ...rest }: FooterNavProps) {
+  const t = useMessages();
+  label ??= t.footer;
   return <nav aria-label={label} className={cx('nv-footer__nav', className)} {...rest} />;
 }
 
@@ -235,7 +242,9 @@ export type BreadcrumbItem = { label: ReactNode; href?: string };
 export type BreadcrumbProps = HTMLAttributes<HTMLElement> & { items: BreadcrumbItem[]; label?: string };
 
 /** パンくず。最後の項目がいまのページ */
-export function Breadcrumb({ items, label = 'パンくず', className, ...rest }: BreadcrumbProps) {
+export function Breadcrumb({ items, label, className, ...rest }: BreadcrumbProps) {
+  const t = useMessages();
+  label ??= t.breadcrumb;
   return (
     <nav aria-label={label} className={className} {...rest}>
       <ol className="nv-breadcrumb">
@@ -304,14 +313,19 @@ export function Pagination({
   current,
   total,
   href,
-  label = 'ページ送り',
-  pageLabel = (p) => `${p} ページ`,
+  label,
+  pageLabel,
   prevNext = false,
-  prevLabel = '前のページ',
-  nextLabel = '次のページ',
+  prevLabel,
+  nextLabel,
   className,
   ...rest
 }: PaginationProps) {
+  const t = useMessages();
+  label ??= t.pagination;
+  prevLabel ??= t.prevPage;
+  nextLabel ??= t.nextPage;
+  pageLabel ??= t.page;
   const steps = paginationSteps(current, total);
   return (
     <nav aria-label={label} className={className} {...rest}>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useMessages } from './locale.js';
   import type { HTMLAttributes } from 'svelte/elements';
   import { bindCalendar, calendarHTML, cx } from '@novalumo/ui-core';
 
@@ -18,11 +19,12 @@
     onValueChange?: (value: string) => void;
   };
 
+  const t = useMessages();
   /** カレンダー: 月の表から日を選ぶ。中身は core が描き、月を送るときも core が描き直す */
-  let { id, value = $bindable(), month, min, max, today, label = '日付', prevLabel, nextLabel, onValueChange, class: className, ...rest }: Props = $props();
+  let { id, value = $bindable(), month, min, max, today, label = t.date, prevLabel, nextLabel, onValueChange, class: className, ...rest }: Props = $props();
   const auto = $props.id();
   const cid = $derived(id ?? `nv-${auto}`);
-  const html = $derived(calendarHTML({ id: cid, value, month, min, max, today, prevLabel, nextLabel }));
+  const html = $derived(calendarHTML({ id: cid, value, month, min, max, today, prevLabel, nextLabel, locale: t.locale }));
   let el: HTMLDivElement | undefined = $state();
   $effect(() => {
     if (!el) return;
@@ -41,4 +43,4 @@
 </script>
 
 <!-- 中身は core が作る HTML（日付と、渡したラベルだけから作る） -->
-<div bind:this={el} id={cid} class={cx('nv-calendar', className as string)} role="group" aria-label={label} data-nv-value={value} data-nv-month={month} data-nv-min={min} data-nv-max={max} data-nv-today={today} data-nv-prev-label={prevLabel} data-nv-next-label={nextLabel} {...rest}>{@html html}</div>
+<div bind:this={el} id={cid} class={cx('nv-calendar', className as string)} role="group" aria-label={label} data-nv-value={value} data-nv-month={month} data-nv-min={min} data-nv-max={max} data-nv-today={today} data-nv-prev-label={prevLabel} data-nv-next-label={nextLabel} data-nv-locale={t.locale} {...rest}>{@html html}</div>

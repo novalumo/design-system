@@ -25,6 +25,7 @@ import {
   type IconName,
 } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
+import { useMessages } from './locale.tsx';
 
 export type ChipProps = ButtonHTMLAttributes<HTMLButtonElement> & { selected?: boolean };
 
@@ -73,7 +74,9 @@ export function Progress({ value, label, className, style, ...rest }: ProgressPr
 export type SpinnerProps = HTMLAttributes<HTMLSpanElement> & { label?: string };
 
 /** くるくる（読み込み中） */
-export function Spinner({ label = '読み込み中', className, ...rest }: SpinnerProps) {
+export function Spinner({ label, className, ...rest }: SpinnerProps) {
+  const t = useMessages();
+  label ??= t.loading;
   return (
     <span role="status" className={cx('nv-spinner', className)} {...rest}>
       <span className="nv-visually-hidden">{label}</span>
@@ -290,13 +293,15 @@ export function Calendar({
   min,
   max,
   today,
-  label = '日付',
+  label,
   prevLabel,
   nextLabel,
   onValueChange,
   className,
   ...rest
 }: CalendarProps) {
+  const t = useMessages();
+  label ??= t.date;
   const auto = useId();
   const cid = id ?? `nv${auto.replace(/:/g, '')}`;
   const ref = useRef<HTMLDivElement>(null);
@@ -315,7 +320,7 @@ export function Calendar({
       el.removeEventListener('nv-change', onChange);
     };
   }, []);
-  const html = calendarHTML({ id: cid, value, month, min, max, today, prevLabel, nextLabel });
+  const html = calendarHTML({ id: cid, value, month, min, max, today, prevLabel, nextLabel, locale: t.locale });
   return (
     <div
       ref={ref}
@@ -330,6 +335,7 @@ export function Calendar({
       data-nv-today={today}
       data-nv-prev-label={prevLabel}
       data-nv-next-label={nextLabel}
+      data-nv-locale={t.locale}
       // 中身は core が作る HTML（日付と、渡したラベルだけから作る）
       dangerouslySetInnerHTML={{ __html: html }}
       {...rest}

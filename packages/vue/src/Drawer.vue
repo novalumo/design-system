@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useMessages } from './locale.ts';
 import { onMounted, ref, useId, watch } from 'vue';
 import { buttonClass, drawerClass, isBackdropClick, type DrawerPlacement } from '@novalumo/ui-core';
 import Icon from './Icon.vue';
@@ -10,7 +11,7 @@ import Icon from './Icon.vue';
 withDefaults(defineProps<{ title: string; placement?: DrawerPlacement; glass?: boolean; closeLabel?: string }>(), {
   placement: 'end',
   glass: true,
-  closeLabel: '閉じる',
+  closeLabel: () => useMessages().close,
 });
 const open = defineModel<boolean>('open', { default: false });
 const el = ref<HTMLDialogElement>();

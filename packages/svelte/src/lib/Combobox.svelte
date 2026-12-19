@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useMessages } from './locale.js';
   import type { HTMLInputAttributes } from 'svelte/elements';
   import { bindCombobox, cx } from '@novalumo/ui-core';
   import FieldFrame from './FieldFrame.svelte';
@@ -16,8 +17,9 @@
       listLabel?: string;
     };
 
+  const t = useMessages();
   /** コンボボックス: 入力して候補から選ぶ。打った文字を含む候補だけが出て、上下キーと Enter で選べる */
-  let { label, hint, error, requiredLabel = '必須', fieldClass, id, class: className, required, options, value = $bindable(), onValueChange, listLabel = '候補', ...rest }: Props = $props();
+  let { label, hint, error, requiredLabel = t.required, fieldClass, id, class: className, required, options, value = $bindable(), onValueChange, listLabel = t.suggestions, ...rest }: Props = $props();
   const auto = $props.id();
   const f = $derived(fieldIds(id ?? `nv-${auto}`, hint, error));
   const selectedLabel = $derived(options.find((o) => o.value === value)?.label);

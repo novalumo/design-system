@@ -4,10 +4,12 @@ import { cx } from '@novalumo/ui-core';
 import FieldFrame from './FieldFrame.astro';
 import Icon from './Icon.astro';
 import { fieldIds, type FieldOwn } from './field.ts';
+import { messagesFor } from './locale.ts';
 
 /** 数値の入力欄。両端に増減ボタン（Tab では止まらない。キーボードでは上下キーで増減する）。その他の属性は入力欄に付く */
 type Props = Omit<HTMLAttributes<'input'>, 'type'> & FieldOwn & { decrementLabel?: string; incrementLabel?: string };
-const { label, hint, error, requiredLabel = '必須', fieldClass, id, class: className, required, decrementLabel = '減らす', incrementLabel = '増やす', ...rest } = Astro.props;
+const t = messagesFor(Astro);
+const { label, hint, error, requiredLabel = t.required, fieldClass, id, class: className, required, decrementLabel = t.decrement, incrementLabel = t.increment, ...rest } = Astro.props;
 const f = fieldIds(id, hint, error);
 ---
 

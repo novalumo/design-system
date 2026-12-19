@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { useMessages } from './locale.ts';
 import { computed } from 'vue';
 import type { IconNavVariant } from '@novalumo/ui-core';
 
 /** アイコン付きのナビ。variant: bottom（画面下に浮くバー）・rail（画面左の縦の列）。中に IconNavLink を 3〜5 個。rail の上に置くものは lead の slot */
 const props = withDefaults(defineProps<{ label?: string; variant?: IconNavVariant; glass?: boolean }>(), {
-  label: 'メイン',
+  label: () => useMessages().main,
   variant: 'bottom',
   glass: undefined,
 });

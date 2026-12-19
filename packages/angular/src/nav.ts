@@ -35,6 +35,7 @@ import {
 } from '@novalumo/ui-core';
 import { NgTemplateOutlet } from '@angular/common';
 import { NvArrow, NvIcon } from './icon.ts';
+import { injectMessages } from './locale.ts';
 
 /** ナビ。`<nav nvNavbar>`。中に NvNavbarBrand・NvNavbarLinks・NvNavbarActions を置く */
 @Directive({
@@ -43,7 +44,7 @@ import { NvArrow, NvIcon } from './icon.ts';
 })
 export class NvNavbar {
   /** ナビの名前（aria-label）。既定は「メイン」 */
-  readonly label = input('メイン');
+  readonly label = input(injectMessages().main);
   /** floating（浮いた pill、既定）・bar（画面幅の帯）・plain（面なし） */
   readonly variant = input<NavbarVariant>('floating');
   /** リンクを真ん中に置く */
@@ -125,7 +126,7 @@ export class NvLinkGroupItem {
 /** SNS のアイコンの並び。中は `<li><a nvSocialLink network="github"></a></li>` */
 @Directive({ selector: 'ul[nvSocialLinks]', host: { class: 'nv-social', '[attr.aria-label]': 'label()' } })
 export class NvSocialLinks {
-  readonly label = input('SNS');
+  readonly label = input(injectMessages().social);
 }
 
 /** SNS のアイコンのリンク。label を省くとサービス名を読み上げる */
@@ -164,7 +165,7 @@ export class NvFooterBrand {}
 /** フッターのリンクの列（NvLinkGroup を並べる） */
 @Directive({ selector: 'nav[nvFooterNav]', host: { class: 'nv-footer__nav', '[attr.aria-label]': 'label()' } })
 export class NvFooterNav {
-  readonly label = input('フッター');
+  readonly label = input(injectMessages().footer);
 }
 
 /** フッターの下の段（著作権など） */
@@ -216,7 +217,7 @@ export type BreadcrumbItem = { label: string; href?: string };
 })
 export class NvBreadcrumb {
   readonly items = input.required<BreadcrumbItem[]>();
-  readonly label = input('パンくず');
+  readonly label = input(injectMessages().breadcrumb);
 }
 
 /** ページ送り。`<nav nvPagination [current]="6" [total]="12" [href]="toHref">`。間は「…」にまとめる */
@@ -233,13 +234,13 @@ export class NvPagination {
   readonly total = input.required({ transform: numberAttribute });
   /** ページ番号からリンク先を作る */
   readonly href = input.required<(page: number) => string>();
-  readonly label = input('ページ送り');
+  readonly label = input(injectMessages().pagination);
   /** 読み上げ用の「n ページ」 */
-  readonly pageLabel = input<(page: number) => string>((p) => `${p} ページ`);
+  readonly pageLabel = input<(page: number) => string>(injectMessages().page);
   /** 両端に「前へ」「次へ」の丸い矢印を出す。端のページでは薄くして押せなくする */
   readonly prevNext = input(false, { transform: booleanAttribute });
-  readonly prevLabel = input('前のページ');
-  readonly nextLabel = input('次のページ');
+  readonly prevLabel = input(injectMessages().prevPage);
+  readonly nextLabel = input(injectMessages().nextPage);
   protected readonly items = computed(() => paginationItems(this.current(), this.total()));
   protected readonly steps = computed(() => paginationSteps(this.current(), this.total()));
 }

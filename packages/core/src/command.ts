@@ -2,6 +2,7 @@
  * コマンドパレット（打って絞り込み、Enter で操作を選ぶダイアログ）。中身の HTML は core が作り、
  * どのフレームワークも同じものを外側の <dialog class="nv-command"> に入れる。絞り込みとキー操作は bindCommand が行う
  */
+import { getMessages } from './messages.ts';
 import { iconPaths } from './icons.ts';
 
 export type CommandItem = {
@@ -27,6 +28,8 @@ export type CommandOptions = {
   placeholder?: string;
   /** 当てはまる項目がないときの文 */
   emptyText?: string;
+  /** Language of the default names and text (`en` by default) */
+  locale?: string | null;
 };
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -34,6 +37,7 @@ const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', 
 const SEARCH = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${iconPaths.search}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
 
 export const commandHTML = (o: CommandOptions): string => {
+  const t = getMessages(o.locale);
   const id = esc(o.id);
   let n = 0;
   const option = (it: CommandItem) => {
@@ -65,8 +69,8 @@ export const commandHTML = (o: CommandOptions): string => {
     })
     .join('');
   return (
-    `<div class="nv-command__search">${SEARCH}<input id="${id}-input" class="nv-command__input" role="combobox" aria-expanded="true" aria-controls="${id}-list" aria-autocomplete="list" autocomplete="off" aria-label="${esc(o.inputLabel ?? 'コマンドを検索')}"${o.placeholder ? ` placeholder="${esc(o.placeholder)}"` : ''}></div>` +
-    `<div id="${id}-list" role="listbox" class="nv-command__list" aria-label="${esc(o.label ?? 'コマンド')}">${list}</div>` +
-    `<p class="nv-command__empty" hidden>${esc(o.emptyText ?? '見つかりません')}</p>`
+    `<div class="nv-command__search">${SEARCH}<input id="${id}-input" class="nv-command__input" role="combobox" aria-expanded="true" aria-controls="${id}-list" aria-autocomplete="list" autocomplete="off" aria-label="${esc(o.inputLabel ?? t.searchCommands)}"${o.placeholder ? ` placeholder="${esc(o.placeholder)}"` : ''}></div>` +
+    `<div id="${id}-list" role="listbox" class="nv-command__list" aria-label="${esc(o.label ?? t.commands)}">${list}</div>` +
+    `<p class="nv-command__empty" hidden>${esc(o.emptyText ?? t.noResults)}</p>`
   );
 };

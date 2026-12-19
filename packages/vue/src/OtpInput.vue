@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useMessages } from './locale.ts';
 import FieldFrame from './FieldFrame.vue';
 import { useField } from './useField.ts';
 
@@ -6,7 +7,7 @@ import { useField } from './useField.ts';
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(
   defineProps<{ label: string; hint?: string; error?: string; required?: boolean; requiredLabel?: string; id?: string; length?: number }>(),
-  { requiredLabel: '必須', length: 6 },
+  { requiredLabel: () => useMessages().required, length: 6 },
 );
 const model = defineModel<string>();
 const f = useField(props);

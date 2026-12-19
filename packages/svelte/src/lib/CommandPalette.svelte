@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useMessages } from './locale.js';
   import type { HTMLDialogAttributes } from 'svelte/elements';
   import { bindCommand, commandHTML, cx, type CommandItem } from '@novalumo/ui-core';
 
@@ -17,6 +18,7 @@
     onValueChange?: (value: string) => void;
   };
 
+  const t = useMessages();
   /**
    * コマンドパレット: 打って絞り込み、上下で移り Enter・クリックで操作を選ぶダイアログ。選ぶと閉じる。
    * hotkey="k" で Ctrl・⌘＋K でも開け閉めする。中身は core が描く
@@ -25,7 +27,7 @@
     id,
     items,
     open = $bindable(false),
-    label = 'コマンド',
+    label = t.commands,
     inputLabel,
     placeholder,
     emptyText,
@@ -38,7 +40,7 @@
   }: Props = $props();
   const auto = $props.id();
   const cid = $derived(id ?? `nv-${auto}`);
-  const html = $derived(commandHTML({ id: cid, items, label, inputLabel, placeholder, emptyText }));
+  const html = $derived(commandHTML({ id: cid, items, label, inputLabel, placeholder, emptyText, locale: t.locale }));
   let el: HTMLDialogElement | undefined = $state();
   $effect(() => {
     if (!el) return;

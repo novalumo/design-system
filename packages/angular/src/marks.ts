@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, input, numberAttribute } from '@angular/core';
 import { avatarClass, clampPercent, countClass, dotClass, type AvatarTone, type DotTone } from '@novalumo/ui-core';
+import { injectMessages } from './locale.ts';
 
 /** 点。色は必ず隣の文字と一緒に使う。`<span nvDot="mint"></span>` */
 @Component({
@@ -91,7 +92,8 @@ export class NvRing {
   /** 読み上げ用の説明。省略すると「72 パーセント」 */
   readonly label = input<string>();
   protected readonly v = computed(() => clampPercent(this.value()));
-  protected readonly ariaLabel = computed(() => this.label() ?? `${this.v()} パーセント`);
+  private readonly t = injectMessages();
+  protected readonly ariaLabel = computed(() => this.label() ?? this.t.percent(this.v()));
 }
 
 /** 大きな数字と単位、下にラベル */

@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { buttonClass, cx, drawerClass, type DrawerPlacement } from '@novalumo/ui-core';
 import Icon from './Icon.astro';
+import { messagesFor } from './locale.ts';
 
 /**
  * ドロワー。placement: end（右から、既定）・start（左から）・bottom（下から）・full（全画面メニュー）。
@@ -16,7 +17,8 @@ type Props = Omit<HTMLAttributes<'dialog'>, 'title' | 'open'> & {
   /** 閉じるボタンの読み上げ名 */
   closeLabel?: string;
 };
-const { id, title, placement = 'end', glass = true, closeLabel = '閉じる', class: className, ...rest } = Astro.props;
+const t = messagesFor(Astro);
+const { id, title, placement = 'end', glass = true, closeLabel = t.close, class: className, ...rest } = Astro.props;
 const titleId = `${id}-title`;
 ---
 

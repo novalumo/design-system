@@ -71,6 +71,7 @@ import {
   Notice,
   SocialLink,
   SocialLinks,
+  LocaleProvider,
   Pagination,
   Ring,
   Select,
@@ -171,6 +172,11 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
   breadcrumb: () => <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お知らせ' }]} />,
   pagination: () => <Pagination current={6} total={12} href={(p) => `/p/${p}`} />,
   paginationPrevNext: () => <Pagination current={1} total={2} href={(p) => `/p/${p}`} prevNext />,
+  paginationJa: () => (
+    <LocaleProvider locale="ja">
+      <Pagination current={1} total={2} href={(p) => `/p/${p}`} prevNext />
+    </LocaleProvider>
+  ),
   steps: () => <Steps current={2} items={[{ title: '入力', description: '内容を書く' }, { title: '確認' }, { title: '完了' }]} />,
   listItem: () => <ListItem href="/n/1" title="お知らせ" meta="2026.12.18" />,
   notice: () => (

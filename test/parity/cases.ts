@@ -67,7 +67,7 @@ export const cases = {
   /** <Alert variant="success" title="保存しました">内容</Alert> */
   alert: `<div class="nv-alert nv-alert--success" role="status">${CHECK}<p class="nv-alert__title">保存しました</p><span>内容</span></div>`,
   /** <Input id="email" label="メール" hint="仕事用" error="形式が違います" required /> */
-  input: `<div class="nv-field"><label class="nv-field__label" for="email">メール<span class="nv-field__required">必須</span></label><input id="email" class="nv-input" required="" aria-invalid="true" aria-describedby="email-error email-hint"><span class="nv-field__error" id="email-error">${BANG}形式が違います</span><span class="nv-field__hint" id="email-hint">仕事用</span></div>`,
+  input: `<div class="nv-field"><label class="nv-field__label" for="email">メール<span class="nv-field__required">Required</span></label><input id="email" class="nv-input" required="" aria-invalid="true" aria-describedby="email-error email-hint"><span class="nv-field__error" id="email-error">${BANG}形式が違います</span><span class="nv-field__hint" id="email-hint">仕事用</span></div>`,
   /** <Select id="region" label="地域" options={[{ value: 'jp', label: '日本' }]} /> */
   select: `<div class="nv-field"><label class="nv-field__label" for="region">地域</label><select id="region" class="nv-input"><option value="jp">日本</option></select></div>`,
   /** <Checkbox label="同意する" name="agree" /> */
@@ -79,37 +79,39 @@ export const cases = {
   /** <Tabs label="期間" items={[{ value: 'm', label: '月' }, { value: 'y', label: '年' }]} value="y" /> */
   tabs: `<div role="tablist" aria-label="期間" class="nv-tabs"><button type="button" role="tab" class="nv-tab" aria-selected="false" tabindex="-1">月</button><button type="button" role="tab" class="nv-tab" aria-selected="true" tabindex="0">年</button></div>`,
   /** <Navbar><NavbarLinks><NavbarLink href="/" current>ホーム</NavbarLink></NavbarLinks></Navbar> */
-  navbar: `<nav aria-label="メイン" class="nv-navbar nv-glass"><ul class="nv-navbar__links"><li><a class="nv-navbar__link" aria-current="page" href="/">ホーム</a></li></ul></nav>`,
+  navbar: `<nav aria-label="Main" class="nv-navbar nv-glass"><ul class="nv-navbar__links"><li><a class="nv-navbar__link" aria-current="page" href="/">ホーム</a></li></ul></nav>`,
   /** <Navbar variant="bar" center label="サイト"><NavbarBrand href="/">Novalumo</NavbarBrand><NavbarLinks><NavbarLink href="/a">A</NavbarLink></NavbarLinks><NavbarActions><Button>B</Button></NavbarActions></Navbar> */
   navbarBar: `<nav aria-label="サイト" class="nv-navbar nv-navbar--bar nv-navbar--center nv-glass"><a class="nv-navbar__brand" href="/">Novalumo</a><ul class="nv-navbar__links"><li><a class="nv-navbar__link" href="/a">A</a></li></ul><div class="nv-navbar__actions"><button type="button" class="nv-button">B</button></div></nav>`,
   /** <NavbarDropdown label="製品" mega><LinkGroup title="アプリ"><LinkGroupItem href="/x" description="説明">X</LinkGroupItem></LinkGroup></NavbarDropdown> */
   navbarDropdown: `<li class="nv-navbar__item"><details class="nv-dropdown nv-dropdown--mega"><summary class="nv-navbar__link">製品${CHEVRON}</summary><div class="nv-dropdown__panel nv-glass">${LINK_X}</div></details></li>`,
   /** <SocialLinks><SocialLink network="github" href="https://github.com/novalumo" /></SocialLinks> */
-  social: `<ul aria-label="SNS" class="nv-social"><li><a class="nv-social__link" aria-label="GitHub" href="https://github.com/novalumo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${socialPaths.github}" fill="currentColor"></path></svg></a></li></div>`,
+  social: `<ul aria-label="Social" class="nv-social"><li><a class="nv-social__link" aria-label="GitHub" href="https://github.com/novalumo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${socialPaths.github}" fill="currentColor"></path></svg></a></li></div>`,
   /** <Footer tone="ink"><FooterBrand>ロゴ</FooterBrand><FooterNav><LinkGroup title="会社"><LinkGroupItem href="/about">概要</LinkGroupItem></LinkGroup></FooterNav> 下の段: <p>© Novalumo</p></Footer> */
-  footer: `<footer class="nv-footer nv-footer--ink" data-theme="dark"><div class="nv-footer__brand">ロゴ</div><nav aria-label="フッター" class="nv-footer__nav"><div class="nv-linkgroup"><p class="nv-linkgroup__title">会社</p><ul class="nv-linkgroup__list"><li><a class="nv-linkgroup__link" href="/about"><span>概要</span></a></li></div></div></nav><div class="nv-footer__bottom"><p>© Novalumo</p></div></footer>`,
+  footer: `<footer class="nv-footer nv-footer--ink" data-theme="dark"><div class="nv-footer__brand">ロゴ</div><nav aria-label="Footer" class="nv-footer__nav"><div class="nv-linkgroup"><p class="nv-linkgroup__title">会社</p><ul class="nv-linkgroup__list"><li><a class="nv-linkgroup__link" href="/about"><span>概要</span></a></li></div></div></nav><div class="nv-footer__bottom"><p>© Novalumo</p></div></footer>`,
   /** <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お知らせ' }]} /> */
-  breadcrumb: `<nav aria-label="パンくず"><ol class="nv-breadcrumb"><li><a class="nv-link" href="/">ホーム</a></li><li aria-current="page">お知らせ</li></ol></nav>`,
+  breadcrumb: `<nav aria-label="Breadcrumb"><ol class="nv-breadcrumb"><li><a class="nv-link" href="/">ホーム</a></li><li aria-current="page">お知らせ</li></ol></nav>`,
   /** <Pagination current={6} total={12} href={(p) => `/p/${p}`} /> */
-  pagination: `<nav aria-label="ページ送り"><ol class="nv-pagination">${[1, '…', 5, 6, 7, '…', 12]
+  pagination: `<nav aria-label="Pagination"><ol class="nv-pagination">${[1, '…', 5, 6, 7, '…', 12]
     .map((p) =>
       p === '…'
         ? `<li><span aria-hidden="true">…</span></li>`
-        : `<li><a href="/p/${p}"${p === 6 ? ' aria-current="page"' : ''} aria-label="${p} ページ">${p}</a></li>`,
+        : `<li><a href="/p/${p}"${p === 6 ? ' aria-current="page"' : ''} aria-label="Page ${p}">${p}</a></li>`,
     )
     .join('')}</ol></nav>`,
   /** <Pagination current={1} total={2} href={(p) => `/p/${p}`} prevNext /> */
-  paginationPrevNext: `<nav aria-label="ページ送り"><ol class="nv-pagination"><li aria-hidden="true"><span class="nv-pagination__prev">${ARROW}</span></li><li><a href="/p/1" aria-current="page" aria-label="1 ページ">1</a></li><li><a href="/p/2" aria-label="2 ページ">2</a></li><li><a class="nv-pagination__next" href="/p/2" rel="next" aria-label="次のページ">${ARROW}</a></li></ol></nav>`,
+  paginationPrevNext: `<nav aria-label="Pagination"><ol class="nv-pagination"><li aria-hidden="true"><span class="nv-pagination__prev">${ARROW}</span></li><li><a href="/p/1" aria-current="page" aria-label="Page 1">1</a></li><li><a href="/p/2" aria-label="Page 2">2</a></li><li><a class="nv-pagination__next" href="/p/2" rel="next" aria-label="Next page">${ARROW}</a></li></ol></nav>`,
+  /** <LocaleProvider locale="ja"><Pagination current={1} total={2} href={(p) => `/p/${p}`} prevNext /></LocaleProvider> */
+  paginationJa: `<nav aria-label="ページ送り"><ol class="nv-pagination"><li aria-hidden="true"><span class="nv-pagination__prev">${ARROW}</span></li><li><a href="/p/1" aria-current="page" aria-label="1 ページ">1</a></li><li><a href="/p/2" aria-label="2 ページ">2</a></li><li><a class="nv-pagination__next" href="/p/2" rel="next" aria-label="次のページ">${ARROW}</a></li></ol></nav>`,
   /** <Steps current={2} items={[{ title: '入力', description: '内容を書く' }, { title: '確認' }, { title: '完了' }]} /> */
   steps: `<ol class="nv-steps"><li data-done=""><span><strong>入力</strong><br>内容を書く</span></li><li aria-current="step"><span><strong>確認</strong></span></li><li><span><strong>完了</strong></span></li></ol>`,
   /** <ListItem href="/n/1" title="お知らせ" meta="2026.12.18" /> */
   listItem: `<li><a class="nv-list__row" href="/n/1"><span class="nv-meta">2026.12.18</span><span class="nv-list__title">お知らせ</span><span class="nv-arrow">${ARROW}</span></a></li>`,
   /** <Notice href="/info" tone="warning">年末年始の休業</Notice> */
-  notice: `<a class="nv-notice" href="/info"><span class="nv-dot nv-dot--warning" aria-hidden="true"></span><span>年末年始の休業</span><span class="nv-notice__more">詳しく</span></a>`,
+  notice: `<a class="nv-notice" href="/info"><span class="nv-dot nv-dot--warning" aria-hidden="true"></span><span>年末年始の休業</span><span class="nv-notice__more">Details</span></a>`,
   /** <Avatar tone="peach" size={40} name="ノバ">ノ</Avatar> */
   avatar: `<span class="nv-avatar nv-avatar--peach" style="--_size: 40px" role="img" aria-label="ノバ">ノ</span>`,
   /** <Ring value={72} /> */
-  ring: `<span class="nv-ring" style="--value: 72" role="img" aria-label="72 パーセント">72%</span>`,
+  ring: `<span class="nv-ring" style="--value: 72" role="img" aria-label="72 percent">72%</span>`,
   /** <Stat value={98} unit="%" label="満足度" /> */
   stat: `<div class="nv-stat"><span class="nv-stat__value">98<small>%</small></span><span class="nv-stat__label">満足度</span></div>`,
   /** <Accordion summary="質問">答え</Accordion> */
@@ -123,7 +125,7 @@ export const cases = {
   /** <Progress label="読み込み中" /> */
   progressIndeterminate: `<div role="progressbar" aria-label="読み込み中" class="nv-progress nv-progress--indeterminate"></div>`,
   /** <Spinner /> */
-  spinner: `<span role="status" class="nv-spinner"><span class="nv-visually-hidden">読み込み中</span></span>`,
+  spinner: `<span role="status" class="nv-spinner"><span class="nv-visually-hidden">Loading</span></span>`,
   /** <Slider aria-label="音量" value={30} /> */
   slider: `<input type="range" class="nv-slider" min="0" max="100" value="30" style="--_pct: 30%" aria-label="音量">`,
   /** <Tooltip id="tip" text="コピー"><button type="button" aria-describedby="tip">C</button></Tooltip> */
@@ -137,21 +139,21 @@ export const cases = {
   /** <IconNav label="アプリ"><IconNavLink href="/" icon="home" current>ホーム</IconNavLink></IconNav> */
   iconNav: `<nav aria-label="アプリ" class="nv-iconnav nv-iconnav--bottom nv-glass"><ul><li><a class="nv-iconnav__link" aria-current="page" href="/">${HOME}<span>ホーム</span></a></li></ul></nav>`,
   /** <Carousel label="特集" per={2}><CarouselItem>A</CarouselItem></Carousel> */
-  carousel: `<section class="nv-carousel" aria-roledescription="カルーセル" aria-label="特集" style="--_per: 2"><div class="nv-carousel__controls"><button type="button" class="nv-carousel__prev" aria-label="前へ">${ARROW}</button><button type="button" class="nv-carousel__next" aria-label="次へ">${ARROW}</button></div><div class="nv-carousel__track" tabindex="0"><div class="nv-carousel__item">A</div></div></section>`,
+  carousel: `<section class="nv-carousel" aria-roledescription="carousel" aria-label="特集" style="--_per: 2"><div class="nv-carousel__controls"><button type="button" class="nv-carousel__prev" aria-label="Previous">${ARROW}</button><button type="button" class="nv-carousel__next" aria-label="Next">${ARROW}</button></div><div class="nv-carousel__track" tabindex="0"><div class="nv-carousel__item">A</div></div></section>`,
   /** <Popover id="help">内容</Popover> */
   popover: `<div id="help" popover="auto" class="nv-popover nv-glass">内容</div>`,
   /** <Menu label="記事の操作" id="m" popover="auto"><MenuItem>編集する</MenuItem><MenuSeparator /></Menu> */
   menuPopover: `<div role="menu" aria-label="記事の操作" class="nv-menu nv-glass" id="m" popover="auto"><button type="button" role="menuitem" class="nv-menu__item">編集する</button><div role="separator" class="nv-menu__sep"></div></div>`,
   /** <PasswordInput label="パスワード" id="pw" autocomplete="current-password" /> */
-  password: `<div class="nv-field"><label class="nv-field__label" for="pw">パスワード</label><div class="nv-password"><input id="pw" class="nv-input" type="password" autocomplete="current-password"><button type="button" class="nv-password__toggle" aria-label="パスワードを表示" aria-pressed="false" aria-controls="pw">${EYE}${EYE_OFF}</button></div></div>`,
+  password: `<div class="nv-field"><label class="nv-field__label" for="pw">パスワード</label><div class="nv-password"><input id="pw" class="nv-input" type="password" autocomplete="current-password"><button type="button" class="nv-password__toggle" aria-label="Show password" aria-pressed="false" aria-controls="pw">${EYE}${EYE_OFF}</button></div></div>`,
   /** <NumberInput label="数量" id="qty" min={1} max={9} /> */
-  number: `<div class="nv-field"><label class="nv-field__label" for="qty">数量</label><div class="nv-number"><button type="button" class="nv-number__dec" tabindex="-1" aria-label="減らす" aria-controls="qty">${MINUS}</button><input id="qty" class="nv-input" type="number" min="1" max="9"><button type="button" class="nv-number__inc" tabindex="-1" aria-label="増やす" aria-controls="qty">${PLUS}</button></div></div>`,
+  number: `<div class="nv-field"><label class="nv-field__label" for="qty">数量</label><div class="nv-number"><button type="button" class="nv-number__dec" tabindex="-1" aria-label="Decrease" aria-controls="qty">${MINUS}</button><input id="qty" class="nv-input" type="number" min="1" max="9"><button type="button" class="nv-number__inc" tabindex="-1" aria-label="Increase" aria-controls="qty">${PLUS}</button></div></div>`,
   /** <OtpInput label="確認コード" id="code" length={6} /> */
   otp: `<div class="nv-field"><label class="nv-field__label" for="code">確認コード</label><input id="code" class="nv-input nv-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--_len: 6"></div>`,
   /** <Segmented label="表示"><Segment label="一覧" name="view" value="list" /></Segmented> */
   segmented: `<div role="radiogroup" aria-label="表示" class="nv-segmented"><label class="nv-segmented__item"><input class="nv-visually-hidden" type="radio" name="view" value="list"><span>一覧</span></label></div>`,
   /** <Combobox label="都市" id="city" options={[{ value: 'tokyo', label: '東京' }, { value: 'osaka', label: '大阪', disabled: true }]} /> */
-  combobox: `<div class="nv-field"><label class="nv-field__label" for="city">都市</label><div class="nv-combobox"><input id="city" class="nv-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-list" autocomplete="off"><div id="city-list" role="listbox" class="nv-combobox__list" aria-label="候補" hidden=""><div id="city-opt-0" role="option" class="nv-combobox__option" data-value="tokyo" aria-selected="false">東京</div><div id="city-opt-1" role="option" class="nv-combobox__option" data-value="osaka" aria-selected="false" aria-disabled="true">大阪</div></div></div></div>`,
+  combobox: `<div class="nv-field"><label class="nv-field__label" for="city">都市</label><div class="nv-combobox"><input id="city" class="nv-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-list" autocomplete="off"><div id="city-list" role="listbox" class="nv-combobox__list" aria-label="Suggestions" hidden=""><div id="city-opt-0" role="option" class="nv-combobox__option" data-value="tokyo" aria-selected="false">東京</div><div id="city-opt-1" role="option" class="nv-combobox__option" data-value="osaka" aria-selected="false" aria-disabled="true">大阪</div></div></div></div>`,
   /** <Timeline><TimelineItem tone="mint" time="2026.12.19" datetime="2026-12-19" title="0.6.0 を公開">部品を足した</TimelineItem><TimelineItem tone="muted" title="次の版" /></Timeline> */
   timeline: `<ol class="nv-timeline"><li class="nv-timeline__item"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span><time class="nv-meta" datetime="2026-12-19">2026.12.19</time><p class="nv-timeline__title">0.6.0 を公開</p><div class="nv-timeline__body">部品を足した</div></li><li class="nv-timeline__item"><span class="nv-dot nv-dot--muted" aria-hidden="true"></span><p class="nv-timeline__title">次の版</p><div class="nv-timeline__body"></div></li></ol>`,
   /** <Toolbar label="書式"><Button variant="ghost" aria-pressed="true">太字</Button><ToolbarSeparator /><Button variant="ghost">リンク</Button></Toolbar> */
@@ -187,9 +189,9 @@ export const cases = {
   /** <Tree label="ファイル" items={treeItems} value="src/tree.ts" /> */
   tree: `<div role="tree" aria-label="ファイル" class="nv-tree" data-nv-value="src/tree.ts">${treeHTML(treeItems, 'src/tree.ts')}</div>`,
   /** <CommandPalette id="cmd" items={commandItems} placeholder="何をしますか" hotkey="k" /> */
-  commandPalette: `<dialog id="cmd" class="nv-command nv-glass" aria-label="コマンド" data-nv-hotkey="k">${commandHTML({ id: 'cmd', items: commandItems, placeholder: '何をしますか' })}</dialog>`,
+  commandPalette: `<dialog id="cmd" class="nv-command nv-glass" aria-label="Commands" data-nv-hotkey="k">${commandHTML({ id: 'cmd', items: commandItems, placeholder: '何をしますか' })}</dialog>`,
   /** <Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" /> */
-  calendar: `<div id="cal" class="nv-calendar" role="group" aria-label="日付" data-nv-value="2026-12-19" data-nv-today="2026-12-19" data-nv-min="2026-12-03">${calendarHTML({ id: 'cal', value: '2026-12-19', today: '2026-12-19', min: '2026-12-03' })}</div>`,
+  calendar: `<div id="cal" class="nv-calendar" role="group" aria-label="Date" data-nv-value="2026-12-19" data-nv-today="2026-12-19" data-nv-min="2026-12-03">${calendarHTML({ id: 'cal', value: '2026-12-19', today: '2026-12-19', min: '2026-12-03' })}</div>`,
 } as const;
 
 export type CaseName = keyof typeof cases;

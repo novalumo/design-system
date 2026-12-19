@@ -118,6 +118,9 @@ export const CASE = new InjectionToken<CaseName>('case');
       @case ('paginationPrevNext') {
         <nav nvPagination [current]="1" [total]="2" [href]="toHref" [prevNext]="true"></nav>
       }
+      @case ('paginationJa') {
+        <nav nvPagination [current]="1" [total]="2" [href]="toHref" [prevNext]="true"></nav>
+      }
       @case ('steps') {
         <ol nvSteps [current]="2" [items]="[{ title: '入力', description: '内容を書く' }, { title: '確認' }, { title: '完了' }]"></ol>
       }

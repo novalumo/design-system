@@ -14,6 +14,7 @@ import {
 } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 import { callHandler } from './util.ts';
+import { useMessages } from './locale.tsx';
 
 export type MenuProps = JSX.HTMLAttributes<HTMLDivElement> & { label: string; glass?: boolean };
 
@@ -138,6 +139,7 @@ export type DrawerProps = Omit<JSX.DialogHtmlAttributes<HTMLDialogElement>, 'ope
 
 /** ドロワー。ネイティブの <dialog> を showModal() で開く */
 export function Drawer(props: DrawerProps) {
+  const t = useMessages();
   const rest = omit(props, 'open', 'onClose', 'title', 'placement', 'glass', 'closeLabel', 'class', 'children', 'onClick');
   let el: HTMLDialogElement | undefined;
   const titleId = titleIdOf();
@@ -166,7 +168,7 @@ export function Drawer(props: DrawerProps) {
         <button
           type="button"
           class={buttonClass({ variant: 'ghost', iconOnly: true })}
-          aria-label={props.closeLabel ?? '閉じる'}
+          aria-label={props.closeLabel ?? t.close}
           onClick={() => el?.close()}
         >
           <Icon name="close" />
@@ -198,6 +200,7 @@ export type CommandPaletteProps = Omit<JSX.DialogHtmlAttributes<HTMLDialogElemen
  * hotkey="k" で Ctrl・⌘＋K でも開け閉めする。中身は core が描く
  */
 export function CommandPalette(props: CommandPaletteProps) {
+  const t = useMessages();
   const rest = omit(
     props,
     'id',
@@ -224,10 +227,11 @@ export function CommandPalette(props: CommandPaletteProps) {
     commandHTML({
       id: cid(),
       items: props.items,
-      label: props.label ?? 'コマンド',
+      label: props.label ?? t.commands,
       inputLabel: props.inputLabel,
       placeholder: props.placeholder,
       emptyText: props.emptyText,
+      locale: t.locale,
     }),
   );
   onSettled(() => {
@@ -246,7 +250,7 @@ export function CommandPalette(props: CommandPaletteProps) {
       ref={(d) => (el = d)}
       id={cid()}
       class={cx('nv-command', (props.glass ?? true) && 'nv-glass', props.class as string)}
-      aria-label={props.label ?? 'コマンド'}
+      aria-label={props.label ?? t.commands}
       data-nv-hotkey={props.hotkey}
       onClose={() => props.onClose?.()}
       {...rest}

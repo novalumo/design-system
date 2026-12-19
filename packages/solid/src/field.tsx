@@ -3,6 +3,7 @@ import { createUniqueId, For, omit, onSettled } from 'solid-js';
 import { bindCombobox, bindNumber, bindPassword, cx } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 import { withVars } from './util.ts';
+import { useMessages } from './locale.tsx';
 
 type FieldOwn = {
   /** ラベル。入力例（placeholder）をラベルの代わりにしない */
@@ -30,11 +31,12 @@ function useField(props: FieldOwn & { id?: unknown }) {
 }
 
 function FieldFrame(props: FieldOwn & { f: ReturnType<typeof useField>; required?: unknown; children: JSX.Element }) {
+  const t = useMessages();
   return (
     <div class={cx('nv-field', props.fieldClass)}>
       <label class="nv-field__label" for={props.f.controlId()}>
         {props.label}
-        {props.required && <span class="nv-field__required">{props.requiredLabel ?? '必須'}</span>}
+        {props.required && <span class="nv-field__required">{props.requiredLabel ?? t.required}</span>}
       </label>
       {props.children}
       {props.error != null && (
@@ -169,6 +171,7 @@ export type PasswordInputProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>,
 
 /** パスワードの入力欄。表示を切り替えるボタン付き（ボタンの名前は showLabel、状態は aria-pressed） */
 export function PasswordInput(props: PasswordInputProps) {
+  const t = useMessages();
   const rest = omit(props, ...OWN, 'showLabel');
   const f = useField(props);
   let el: HTMLDivElement | undefined;
@@ -188,7 +191,7 @@ export function PasswordInput(props: PasswordInputProps) {
         <button
           type="button"
           class="nv-password__toggle"
-          aria-label={props.showLabel ?? 'パスワードを表示'}
+          aria-label={props.showLabel ?? t.showPassword}
           aria-pressed="false"
           aria-controls={f.controlId()}
         >
@@ -205,6 +208,7 @@ export type NumberInputProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, '
 
 /** 数値の入力欄。両端に増減ボタン（Tab では止まらない。キーボードでは上下キーで増減する） */
 export function NumberInput(props: NumberInputProps) {
+  const t = useMessages();
   const rest = omit(props, ...OWN, 'decrementLabel', 'incrementLabel');
   const f = useField(props);
   let el: HTMLDivElement | undefined;
@@ -216,7 +220,7 @@ export function NumberInput(props: NumberInputProps) {
           type="button"
           class="nv-number__dec"
           tabindex={-1}
-          aria-label={props.decrementLabel ?? '減らす'}
+          aria-label={props.decrementLabel ?? t.decrement}
           aria-controls={f.controlId()}
         >
           <Icon name="minus" />
@@ -234,7 +238,7 @@ export function NumberInput(props: NumberInputProps) {
           type="button"
           class="nv-number__inc"
           tabindex={-1}
-          aria-label={props.incrementLabel ?? '増やす'}
+          aria-label={props.incrementLabel ?? t.increment}
           aria-controls={f.controlId()}
         >
           <Icon name="plus" />
@@ -283,6 +287,7 @@ export type ComboboxProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'val
 
 /** コンボボックス: 入力して候補から選ぶ。打った文字を含む候補だけが出て、上下キーと Enter で選べる */
 export function Combobox(props: ComboboxProps) {
+  const t = useMessages();
   const rest = omit(props, ...OWN, 'options', 'value', 'onValueChange', 'listLabel');
   const f = useField(props);
   let el: HTMLDivElement | undefined;
@@ -315,7 +320,7 @@ export function Combobox(props: ComboboxProps) {
           value={props.options.find((o) => o.value === props.value)?.label}
           {...rest}
         />
-        <div id={listId()} role="listbox" class="nv-combobox__list" aria-label={props.listLabel ?? '候補'} hidden>
+        <div id={listId()} role="listbox" class="nv-combobox__list" aria-label={props.listLabel ?? t.suggestions} hidden>
           <For each={props.options}>
             {(o, i) => (
               <div

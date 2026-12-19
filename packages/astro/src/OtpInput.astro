@@ -3,10 +3,12 @@ import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 import FieldFrame from './FieldFrame.astro';
 import { fieldIds, type FieldOwn } from './field.ts';
+import { messagesFor } from './locale.ts';
 
 /** ワンタイムコードの入力欄。1 つの入力欄なので、貼り付けと SMS の自動入力がそのまま効く。その他の属性は入力欄に付く */
 type Props = Omit<HTMLAttributes<'input'>, 'type' | 'maxlength'> & FieldOwn & { length?: number };
-const { label, hint, error, requiredLabel = '必須', fieldClass, id, class: className, required, length = 6, style, ...rest } = Astro.props;
+const t = messagesFor(Astro);
+const { label, hint, error, requiredLabel = t.required, fieldClass, id, class: className, required, length = 6, style, ...rest } = Astro.props;
 const f = fieldIds(id, hint, error);
 const s = [`--_len: ${length}`, typeof style === 'string' ? style : ''].filter(Boolean).join('; ');
 ---

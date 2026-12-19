@@ -18,6 +18,7 @@ import {
 } from '@angular/core';
 import { bindCombobox, bindNumber, bindPassword } from '@novalumo/ui-core';
 import { NvIcon } from './icon.ts';
+import { injectMessages } from './locale.ts';
 
 let nextId = 0;
 
@@ -41,7 +42,7 @@ export class NvField {
   /** エラーの文言。渡すと入力欄が aria-invalid になる */
   readonly error = input<string>();
   /** 「必須」の印の文言 */
-  readonly requiredLabel = input('必須');
+  readonly requiredLabel = input(injectMessages().required);
 
   readonly control = signal<NvInput | null>(null);
   private readonly autoId = `nv-field-${++nextId}`;
@@ -147,7 +148,7 @@ const bindOnRender = (bind: (el: HTMLElement) => () => void) => {
 })
 export class NvPassword {
   /** 切り替えボタンの名前。状態は aria-pressed で伝えるので、名前は変えない */
-  readonly showLabel = input('パスワードを表示');
+  readonly showLabel = input(injectMessages().showPassword);
   protected readonly field = inject(NvField, { optional: true });
 
   constructor() {
@@ -165,8 +166,8 @@ export class NvPassword {
   template: `<button type="button" class="nv-number__dec" tabindex="-1" [attr.aria-label]="decrementLabel()" [attr.aria-controls]="field?.controlId() ?? null"><svg nvIcon="minus"></svg></button><ng-content /><button type="button" class="nv-number__inc" tabindex="-1" [attr.aria-label]="incrementLabel()" [attr.aria-controls]="field?.controlId() ?? null"><svg nvIcon="plus"></svg></button>`,
 })
 export class NvNumber {
-  readonly decrementLabel = input('減らす');
-  readonly incrementLabel = input('増やす');
+  readonly decrementLabel = input(injectMessages().decrement);
+  readonly incrementLabel = input(injectMessages().increment);
   protected readonly field = inject(NvField, { optional: true });
 
   constructor() {
@@ -208,7 +209,7 @@ export class NvCombobox implements AfterViewInit {
   /** 選んでいる候補の value。入力欄には候補の文字が入る */
   readonly value = model<string>();
   /** 候補の一覧の読み上げ名 */
-  readonly listLabel = input('候補');
+  readonly listLabel = input(injectMessages().suggestions);
   private readonly field = inject(NvField, { optional: true });
   private readonly autoId = `nv-combobox-${++nextId}`;
   protected readonly baseId = computed(() => this.field?.controlId() ?? this.autoId);
