@@ -324,6 +324,119 @@ const bindTreeRaw = (root: HTMLElement): (() => void) => {
 };
 
 /**
+ * コマンドパレット（<dialog class="nv-command">）。打った文字を含む項目だけを出し、上下で移り Enter・クリックで選ぶ。
+ * フォーカスは入力欄に残し、今の項目は aria-activedescendant で伝える。選ぶと nv-change（detail.value）を出して閉じる。
+ * data-nv-hotkey="k" があれば Ctrl・⌘ と一緒に押すと開け閉めする。閉じると入力を空に戻す
+ */
+const bindCommandRaw = (root: HTMLElement): (() => void) => {
+  const dialog = root as HTMLDialogElement;
+  const doc = root.ownerDocument;
+  const fold = (t: string) => t.normalize('NFKC').toLowerCase().trim();
+  // 中身はフレームワークが描き直すことがあるので、そのつど探す
+  const input = () => root.querySelector<HTMLInputElement>('.nv-command__input');
+  const options = () => [...root.querySelectorAll<HTMLElement>('[role="option"]')];
+  const visible = () => options().filter((o) => !o.hidden && o.getAttribute('aria-disabled') !== 'true');
+  const active = () => root.querySelector<HTMLElement>('[role="option"][data-active]');
+
+  const setActive = (o: HTMLElement | null | undefined) => {
+    for (const x of options()) {
+      x.removeAttribute('data-active');
+      x.setAttribute('aria-selected', 'false');
+    }
+    const field = input();
+    if (!o) return field?.removeAttribute('aria-activedescendant');
+    o.setAttribute('data-active', '');
+    o.setAttribute('aria-selected', 'true');
+    field?.setAttribute('aria-activedescendant', o.id);
+    o.scrollIntoView?.({ block: 'nearest' });
+  };
+  const filter = () => {
+    const q = fold(input()?.value ?? '');
+    for (const o of options()) {
+      const text = `${o.querySelector('.nv-command__label')?.textContent ?? ''} ${o.dataset.keywords ?? ''}`;
+      o.hidden = q !== '' && !fold(text).includes(q);
+    }
+    for (const g of root.querySelectorAll<HTMLElement>('.nv-command__group'))
+      g.hidden = ![...g.querySelectorAll<HTMLElement>('[role="option"]')].some((o) => !o.hidden);
+    const empty = root.querySelector<HTMLElement>('.nv-command__empty');
+    if (empty) empty.hidden = options().some((o) => !o.hidden);
+    setActive(visible()[0]);
+  };
+  const choose = (o: HTMLElement) => {
+    if (o.getAttribute('aria-disabled') === 'true') return;
+    root.dispatchEvent(new CustomEvent('nv-change', { detail: { value: o.dataset.value }, bubbles: true }));
+    if (dialog.open) dialog.close();
+  };
+
+  const onInput = (e: Event) => {
+    if ((e.target as Element).classList?.contains('nv-command__input')) filter();
+  };
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (!(e.target as Element).classList?.contains('nv-command__input')) return;
+    const list = visible();
+    const i = list.indexOf(active()!);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (list.length === 0) return;
+      const step = e.key === 'ArrowDown' ? 1 : -1;
+      setActive(list[i < 0 ? 0 : (i + step + list.length) % list.length]);
+    } else if (e.key === 'Enter') {
+      const o = active();
+      if (!o) return;
+      e.preventDefault();
+      choose(o);
+    }
+  };
+  const optionOf = (e: Event) => (e.target as Element | null)?.closest?.<HTMLElement>('[role="option"]') ?? null;
+  const onMouseMove = (e: MouseEvent) => {
+    const o = optionOf(e);
+    if (o && o !== active() && o.getAttribute('aria-disabled') !== 'true') setActive(o);
+  };
+  // 項目を押しても入力欄からフォーカスを外さない
+  const onMouseDown = (e: MouseEvent) => {
+    if (optionOf(e)) e.preventDefault();
+  };
+  const onClick = (e: MouseEvent) => {
+    const o = optionOf(e);
+    if (o) choose(o);
+    else if (isBackdropClick(dialog, e)) dialog.close();
+  };
+  const onClose = () => {
+    const field = input();
+    if (field) field.value = '';
+    filter();
+  };
+  const onHotkey = (e: KeyboardEvent) => {
+    const key = root.dataset.nvHotkey;
+    if (!key || !(e.metaKey || e.ctrlKey) || e.altKey || e.key.toLowerCase() !== key.toLowerCase()) return;
+    e.preventDefault();
+    if (dialog.open) dialog.close();
+    else {
+      dialog.showModal();
+      input()?.focus();
+    }
+  };
+
+  filter();
+  root.addEventListener('input', onInput);
+  root.addEventListener('keydown', onKeyDown);
+  root.addEventListener('mousemove', onMouseMove);
+  root.addEventListener('mousedown', onMouseDown);
+  root.addEventListener('click', onClick);
+  root.addEventListener('close', onClose);
+  doc.addEventListener('keydown', onHotkey);
+  return () => {
+    root.removeEventListener('input', onInput);
+    root.removeEventListener('keydown', onKeyDown);
+    root.removeEventListener('mousemove', onMouseMove);
+    root.removeEventListener('mousedown', onMouseDown);
+    root.removeEventListener('click', onClick);
+    root.removeEventListener('close', onClose);
+    doc.removeEventListener('keydown', onHotkey);
+  };
+};
+
+/**
  * パスワードの表示切り替え。ボタンの名前は変えず、aria-pressed で今の状態を伝える
  */
 const bindPasswordRaw = (root: HTMLElement): (() => void) => {
@@ -546,3 +659,4 @@ export const bindCombobox = once(bindComboboxRaw);
 export const bindCalendar = once(bindCalendarRaw);
 export const bindToolbar = once(bindToolbarRaw);
 export const bindTree = once(bindTreeRaw);
+export const bindCommand = once(bindCommandRaw);

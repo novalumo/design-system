@@ -333,6 +333,66 @@ describe('ツリー', () => {
   });
 });
 
+describe('コマンドパレット', () => {
+  const key = (el: Element, k: string, init: KeyboardEventInit = {}) =>
+    el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, ...init }));
+  const type = (input: HTMLInputElement, text: string) => {
+    input.value = text;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  const labels = () => [...document.querySelectorAll<HTMLElement>('.nv-command__item')].filter((o) => !o.hidden).map((o) => o.textContent);
+
+  it('打った文字で絞り込み、当てはまらない見出しを隠す。keywords にも当てる', () => {
+    mount(cases.commandPalette);
+    const input = document.querySelector<HTMLInputElement>('.nv-command__input')!;
+    expect(document.querySelector('[data-active]')!.textContent).toBe('記事を書くN');
+    type(input, 'ｔｏｐ');
+    expect(labels()).toEqual(['ホーム']);
+    expect(document.querySelectorAll<HTMLElement>('.nv-command__group')[1]!.hidden).toBe(true);
+    expect(input.getAttribute('aria-activedescendant')).toBe('cmd-opt-1');
+    type(input, 'zzz');
+    expect(labels()).toEqual([]);
+    expect(document.querySelector<HTMLElement>('.nv-command__empty')!.hidden).toBe(false);
+  });
+
+  it('上下で移り（使えない項目は飛ばす）、Enter で nv-change を出して閉じる。閉じると入力を空に戻す', () => {
+    mount(cases.commandPalette);
+    const dialog = document.querySelector<HTMLDialogElement>('dialog')!;
+    const picked: string[] = [];
+    dialog.addEventListener('nv-change', (e) => picked.push((e as CustomEvent).detail.value));
+    dialog.showModal();
+    const input = document.querySelector<HTMLInputElement>('.nv-command__input')!;
+    type(input, 'する');
+    expect(labels()).toEqual(['削除する']);
+    key(input, 'ArrowDown');
+    key(input, 'Enter');
+    expect(document.querySelector('[data-active]')).toBeNull();
+    expect(picked).toEqual([]);
+    type(input, '');
+    key(input, 'ArrowDown');
+    key(input, 'ArrowDown');
+    key(input, 'ArrowDown');
+    expect(document.querySelector('[data-active]')!.getAttribute('data-value')).toBe('new');
+    key(input, 'ArrowUp');
+    expect(document.querySelector('[data-active]')!.getAttribute('data-value')).toBe('settings');
+    key(input, 'Enter');
+    expect(picked).toEqual(['settings']);
+    expect(dialog.open).toBe(false);
+    expect(input.value).toBe('');
+  });
+
+  it('Ctrl・⌘ と hotkey で開け閉めする', () => {
+    mount(cases.commandPalette);
+    const dialog = document.querySelector<HTMLDialogElement>('dialog')!;
+    key(document.body, 'k', { ctrlKey: true });
+    expect(dialog.open).toBe(true);
+    key(document.body, 'K', { metaKey: true });
+    expect(dialog.open).toBe(false);
+    key(document.body, 'k');
+    expect(dialog.open).toBe(false);
+  });
+});
+
 describe('カレンダー', () => {
   const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
   const title = () => document.querySelector('.nv-calendar__title')!.textContent;

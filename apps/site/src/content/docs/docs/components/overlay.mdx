@@ -1,11 +1,19 @@
 ---
 title: 浮く面
-description: メニュー・ポップオーバー・ダイアログ。すりガラスと影を持つのはこの面だけ。
+description: メニュー・ポップオーバー・ダイアログ・コマンドパレット。すりガラスと影を持つのはこの面だけ。
 sidebar:
   order: 8
 ---
 
-import { Button, Dialog, Menu, MenuItem, MenuSeparator, Popover } from '@novalumo/ui-astro';
+import { Button, CommandPalette, Dialog, Menu, MenuItem, MenuSeparator, Popover } from '@novalumo/ui-astro';
+
+export const commands = [
+  { value: 'new', label: '記事を書く', hint: 'N' },
+  { value: 'home', label: 'ホーム', group: '移動', keywords: ['top'] },
+  { value: 'news', label: 'お知らせ', group: '移動' },
+  { value: 'theme', label: '暗い色にする', group: '表示', keywords: ['dark', 'テーマ'] },
+  { value: 'delete', label: 'すべて削除する', group: '表示', disabled: true },
+];
 import Example from '../../../../components/Example.astro';
 
 ## メニュー
@@ -111,3 +119,32 @@ React では `popoverTarget="post-menu"` と書きます。
 取り消せない操作の確認には `alert` を付けます（`role="alertdialog"` になり、読み上げで確認だと伝わります）。
 
 Astro では、開くボタンに `data-nv-dialog-open="ダイアログの id"`、閉じるボタンに `data-nv-dialog-close` を付けます。React は `open` / `onClose`、Vue は `v-model:open`、Svelte は `bind:open` です。
+
+## コマンドパレット
+
+打って絞り込み、上下で移り Enter かクリックで操作を選ぶダイアログです。フォーカスは入力欄に残り、今の項目は `aria-activedescendant` で伝えます。`group` で見出しにまとめ、`keywords` は表示しないことばでも当たるようにします。選ぶと `nv-change`（`detail.value`）を出して閉じ、閉じると入力を空に戻します。`hotkey="k"` を渡すと Ctrl・⌘＋K でも開け閉めします。
+
+<Example
+  code={`<Button data-nv-dialog-open="cmd" variant="outline">コマンドを開く（Ctrl＋K）</Button>
+<CommandPalette
+  id="cmd"
+  hotkey="k"
+  placeholder="何をしますか"
+  items={[
+    { value: 'new', label: '記事を書く', hint: 'N' },
+    { value: 'home', label: 'ホーム', group: '移動', keywords: ['top'] },
+    { value: 'news', label: 'お知らせ', group: '移動' },
+    { value: 'theme', label: '暗い色にする', group: '表示', keywords: ['dark', 'テーマ'] },
+    { value: 'delete', label: 'すべて削除する', group: '表示', disabled: true },
+  ]}
+/>`}
+>
+  <Button data-nv-dialog-open="cmd" variant="outline">
+    コマンドを開く
+  </Button>
+  <CommandPalette id="cmd" placeholder="何をしますか" items={commands} />
+</Example>
+
+このページの見本は、サイトの検索が Ctrl・⌘＋K を使うので、ボタンだけで開きます。
+
+中身は core の `commandHTML` が作ります。React・Solid は `open` / `onClose` / `onValueChange`、Vue は `v-model:open` と `@select`、Svelte は `bind:open` と `onValueChange`、Angular は `[(open)]` と `(valueChange)` です。

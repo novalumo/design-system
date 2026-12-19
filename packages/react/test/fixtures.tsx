@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { treeItems, type CaseName } from '../../../test/parity/cases.ts';
+import { commandItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
 import {
   Calendar,
   Combobox,
@@ -47,6 +47,7 @@ import {
   Toolbar,
   ToolbarSeparator,
   Tree,
+  CommandPalette,
   TimelineItem,
   Navbar,
   NavbarActions,
@@ -231,6 +232,7 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
     />
   ),
   calendar: () => <Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" />,
+  commandPalette: () => <CommandPalette id="cmd" items={commandItems} placeholder="何をしますか" hotkey="k" />,
   tree: () => <Tree label="ファイル" items={treeItems} value="src/tree.ts" />,
   toolbar: () => (
     <Toolbar label="書式">

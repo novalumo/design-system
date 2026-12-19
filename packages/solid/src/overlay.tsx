@@ -1,6 +1,17 @@
 import type { JSX } from '@solidjs/web';
-import { createEffect, createUniqueId, omit, onSettled } from 'solid-js';
-import { bindMenu, bindPopover, buttonClass, cx, drawerClass, isBackdropClick, type DrawerPlacement } from '@novalumo/ui-core';
+import { createEffect, createMemo, createUniqueId, omit, onSettled } from 'solid-js';
+import {
+  bindCommand,
+  bindMenu,
+  bindPopover,
+  buttonClass,
+  commandHTML,
+  cx,
+  drawerClass,
+  isBackdropClick,
+  type CommandItem,
+  type DrawerPlacement,
+} from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 import { callHandler } from './util.ts';
 
@@ -163,5 +174,83 @@ export function Drawer(props: DrawerProps) {
       </div>
       <div class="nv-drawer__body">{props.children}</div>
     </dialog>
+  );
+}
+
+export type CommandPaletteProps = Omit<JSX.DialogHtmlAttributes<HTMLDialogElement>, 'open' | 'children'> & {
+  items: CommandItem[];
+  open?: boolean;
+  /** Esc・背景・選んだあとに閉じたとき */
+  onClose?: () => void;
+  /** 項目を選んだとき（value） */
+  onValueChange?: (value: string) => void;
+  label?: string;
+  inputLabel?: string;
+  placeholder?: string;
+  emptyText?: string;
+  /** Ctrl・⌘ と一緒に押すと開け閉めするキー（例: k） */
+  hotkey?: string;
+  glass?: boolean;
+};
+
+/**
+ * コマンドパレット: 打って絞り込み、上下で移り Enter・クリックで操作を選ぶダイアログ。選ぶと閉じる。
+ * hotkey="k" で Ctrl・⌘＋K でも開け閉めする。中身は core が描く
+ */
+export function CommandPalette(props: CommandPaletteProps) {
+  const rest = omit(
+    props,
+    'id',
+    'items',
+    'open',
+    'onClose',
+    'onValueChange',
+    'label',
+    'inputLabel',
+    'placeholder',
+    'emptyText',
+    'hotkey',
+    'glass',
+    'class',
+  );
+  const auto = `nv${createUniqueId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const cid = () => (typeof props.id === 'string' ? props.id : auto);
+  let el: HTMLDialogElement | undefined;
+  syncOpen(
+    () => el,
+    () => props.open ?? false,
+  );
+  const html = createMemo(() =>
+    commandHTML({
+      id: cid(),
+      items: props.items,
+      label: props.label ?? 'コマンド',
+      inputLabel: props.inputLabel,
+      placeholder: props.placeholder,
+      emptyText: props.emptyText,
+    }),
+  );
+  onSettled(() => {
+    if (!el) return;
+    const root = el;
+    const off = bindCommand(root);
+    const onChange = (e: Event) => props.onValueChange?.((e as CustomEvent<{ value: string }>).detail.value);
+    root.addEventListener('nv-change', onChange);
+    return () => {
+      off();
+      root.removeEventListener('nv-change', onChange);
+    };
+  });
+  return (
+    <dialog
+      ref={(d) => (el = d)}
+      id={cid()}
+      class={cx('nv-command', (props.glass ?? true) && 'nv-glass', props.class as string)}
+      aria-label={props.label ?? 'コマンド'}
+      data-nv-hotkey={props.hotkey}
+      onClose={() => props.onClose?.()}
+      {...rest}
+      innerHTML={html()}
+    />
   );
 }

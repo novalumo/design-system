@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { commandHTML, cx, type CommandItem } from '@novalumo/ui-core';
+
+/**
+ * コマンドパレット: 打って絞り込み、上下で移り Enter・クリックで操作を選ぶダイアログ。選ぶと要素に nv-change（detail.value）が出て閉じる。
+ * 開くボタンに data-nv-dialog-open="その id" を付けるか、hotkey="k" で Ctrl・⌘＋K。中身は core が描く
+ */
+type Props = Omit<HTMLAttributes<'dialog'>, 'open' | 'children'> & {
+  id: string;
+  items: CommandItem[];
+  label?: string;
+  inputLabel?: string;
+  placeholder?: string;
+  emptyText?: string;
+  hotkey?: string;
+  glass?: boolean;
+};
+const { id, items, label = 'コマンド', inputLabel, placeholder, emptyText, hotkey, glass = true, class: className, ...rest } = Astro.props;
+const html = commandHTML({ id, items, label, inputLabel, placeholder, emptyText });
+---
+
+<dialog id={id} class={cx('nv-command', glass && 'nv-glass', className)} aria-label={label} data-nv-hotkey={hotkey} {...rest} set:html={html} />
+
+<script>
+  import './client.ts';
+</script>

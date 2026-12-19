@@ -4,6 +4,8 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
+  HostAttributeToken,
+  Renderer2,
   afterNextRender,
   ViewEncapsulation,
   booleanAttribute,
@@ -12,8 +14,19 @@ import {
   inject,
   input,
   model,
+  output,
 } from '@angular/core';
-import { bindMenu, bindPopover, buttonClass, drawerClass, isBackdropClick, type DrawerPlacement } from '@novalumo/ui-core';
+import {
+  bindCommand,
+  bindMenu,
+  bindPopover,
+  buttonClass,
+  commandHTML,
+  drawerClass,
+  isBackdropClick,
+  type CommandItem,
+  type DrawerPlacement,
+} from '@novalumo/ui-core';
 import { NvIcon } from './icon.ts';
 
 let nextId = 0;
@@ -155,5 +168,56 @@ export class NvDrawer {
 
   protected onClick(e: MouseEvent): void {
     if (isBackdropClick(this.el, e)) this.el.close();
+  }
+}
+
+/**
+ * コマンドパレット: `<dialog nvCommandPalette [items]="items" [(open)]="open" hotkey="k" (valueChange)="run($event)"></dialog>`。
+ * 打って絞り込み、上下で移り Enter・クリックで操作を選ぶ。選ぶと閉じる。中身は core が描く
+ */
+@Directive({
+  selector: 'dialog[nvCommandPalette]',
+  host: {
+    '[attr.id]': 'cid',
+    '[class.nv-command]': 'true',
+    '[class.nv-glass]': 'glass()',
+    '[attr.aria-label]': 'label()',
+    '[attr.data-nv-hotkey]': 'hotkey() ?? null',
+    '(close)': 'open.set(false)',
+    '(nv-change)': 'valueChange.emit($any($event).detail.value)',
+  },
+})
+export class NvCommandPalette {
+  readonly items = input.required<CommandItem[]>();
+  readonly open = model(false);
+  readonly label = input('コマンド');
+  readonly inputLabel = input<string>();
+  readonly placeholder = input<string>();
+  readonly emptyText = input<string>();
+  /** Ctrl・⌘ と一緒に押すと開け閉めするキー（例: k） */
+  readonly hotkey = input<string>();
+  readonly glass = input(true, { transform: booleanAttribute });
+  /** 項目を選んだとき（value） */
+  readonly valueChange = output<string>();
+  protected readonly cid = inject(new HostAttributeToken('id'), { optional: true }) ?? `nv-command-${++nextId}`;
+
+  constructor() {
+    const el = inject<ElementRef<HTMLDialogElement>>(ElementRef).nativeElement;
+    const renderer = inject(Renderer2);
+    // テンプレートの [innerHTML] はサニタイザーが属性を落とすので Renderer で入れる
+    effect(() => {
+      const html = commandHTML({
+        id: this.cid,
+        items: this.items(),
+        label: this.label(),
+        inputLabel: this.inputLabel(),
+        placeholder: this.placeholder(),
+        emptyText: this.emptyText(),
+      });
+      renderer.setProperty(el, 'innerHTML', html);
+    });
+    syncDialog(el, this.open);
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => destroyRef.onDestroy(bindCommand(el)));
   }
 }

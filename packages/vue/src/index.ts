@@ -10,6 +10,7 @@ export { default as Calendar } from './Calendar.vue';
 export { default as Toolbar } from './Toolbar.vue';
 export { default as ToolbarSeparator } from './ToolbarSeparator.vue';
 export { default as Tree } from './Tree.vue';
+export { default as CommandPalette } from './CommandPalette.vue';
 export { default as Card } from './Card.vue';
 export { default as CardMedia } from './CardMedia.vue';
 export { default as CardText } from './CardText.vue';
@@ -95,4 +96,5 @@ export type {
   NavbarVariant,
   SocialNetwork,
   TreeNode,
+  CommandItem,
 } from '@novalumo/ui-core';

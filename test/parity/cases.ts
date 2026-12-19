@@ -5,6 +5,15 @@
 import { socialPaths } from '../../packages/core/src/social.ts';
 import { calendarHTML } from '../../packages/core/src/calendar.ts';
 import { treeHTML, type TreeNode } from '../../packages/core/src/tree.ts';
+import { commandHTML, type CommandItem } from '../../packages/core/src/command.ts';
+
+/** コマンドパレットの見本の項目（各フレームワークの fixture も使う） */
+export const commandItems: CommandItem[] = [
+  { value: 'new', label: '記事を書く', hint: 'N' },
+  { value: 'home', label: 'ホーム', group: '移動', keywords: ['top'] },
+  { value: 'settings', label: '設定', group: '移動' },
+  { value: 'delete', label: '削除する', group: '操作', disabled: true },
+];
 
 /** ツリーの見本の項目（各フレームワークの fixture も使う） */
 export const treeItems: TreeNode[] = [
@@ -141,6 +150,8 @@ export const cases = {
   toolbar: `<div role="toolbar" aria-label="書式" class="nv-toolbar"><button type="button" class="nv-button nv-button--ghost" aria-pressed="true">太字</button><div role="separator" aria-orientation="vertical" class="nv-toolbar__sep"></div><button type="button" class="nv-button nv-button--ghost">リンク</button></div>`,
   /** <Tree label="ファイル" items={treeItems} value="src/tree.ts" /> */
   tree: `<div role="tree" aria-label="ファイル" class="nv-tree" data-nv-value="src/tree.ts">${treeHTML(treeItems, 'src/tree.ts')}</div>`,
+  /** <CommandPalette id="cmd" items={commandItems} placeholder="何をしますか" hotkey="k" /> */
+  commandPalette: `<dialog id="cmd" class="nv-command nv-glass" aria-label="コマンド" data-nv-hotkey="k">${commandHTML({ id: 'cmd', items: commandItems, placeholder: '何をしますか' })}</dialog>`,
   /** <Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" /> */
   calendar: `<div id="cal" class="nv-calendar" role="group" aria-label="日付" data-nv-value="2026-12-19" data-nv-today="2026-12-19" data-nv-min="2026-12-03">${calendarHTML({ id: 'cal', value: '2026-12-19', today: '2026-12-19', min: '2026-12-03' })}</div>`,
 } as const;
