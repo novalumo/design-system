@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { calendarHTML, cx, uid } from '@novalumo/ui-core';
+
+/** カレンダー: 月の表から日を選ぶ。選ぶと要素に nv-change（detail.value）が出る。中身は core が描き、月を送るときも core が描き直す */
+type Props = Omit<HTMLAttributes<'div'>, 'children'> & {
+  value?: string;
+  month?: string;
+  min?: string;
+  max?: string;
+  today?: string;
+  label?: string;
+  prevLabel?: string;
+  nextLabel?: string;
+};
+const { id = uid('nv-calendar'), value, month, min, max, today, label = '日付', prevLabel, nextLabel, class: className, ...rest } = Astro.props;
+const html = calendarHTML({ id, value, month, min, max, today, prevLabel, nextLabel });
+---
+
+<div id={id} class={cx('nv-calendar', className)} role="group" aria-label={label} data-nv-value={value} data-nv-month={month} data-nv-min={min} data-nv-max={max} data-nv-today={today} data-nv-prev-label={prevLabel} data-nv-next-label={nextLabel} {...rest} set:html={html} />
+
+<script>
+  import './client.ts';
+</script>

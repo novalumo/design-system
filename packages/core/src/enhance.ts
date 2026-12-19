@@ -3,6 +3,7 @@
  * React・Vue などの部品は自分で動きを持つので、同じ要素に重ねて使わない
  */
 import {
+  bindCalendar,
   bindCarousel,
   bindCombobox,
   bindDropdown,
@@ -37,6 +38,7 @@ const BINDERS: Binder[] = [
   { selector: '.nv-password', bind: (el) => bindPassword(el as HTMLElement) },
   { selector: '.nv-number', bind: (el) => bindNumber(el as HTMLElement) },
   { selector: '.nv-combobox', bind: (el) => bindCombobox(el as HTMLElement) },
+  { selector: '.nv-calendar', bind: (el) => bindCalendar(el as HTMLElement) },
 ];
 
 const running = new WeakMap<Document, () => void>();

@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
+  Calendar,
   Combobox,
   Segment,
   Segmented,
@@ -224,4 +225,5 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
       ]}
     />
   ),
+  calendar: () => <Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" />,
 };

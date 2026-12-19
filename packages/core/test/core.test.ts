@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  calendarKeyTarget,
+  calendarState,
+  calendarWeeks,
   alertClass,
   alertRole,
   buttonClass,
@@ -64,5 +67,29 @@ describe('手順とタブ', () => {
     expect(nextTabIndex('ArrowLeft', 0, 3)).toBe(2);
     expect(nextTabIndex('End', 0, 3)).toBe(2);
     expect(nextTabIndex('Enter', 0, 3)).toBeNull();
+  });
+});
+
+describe('カレンダーの日付', () => {
+  it('月の週を日曜始まりで並べ、月の外は null にする', () => {
+    const weeks = calendarWeeks('2026-12-01');
+    expect(weeks[0]).toEqual([null, null, '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05']);
+    expect(weeks.at(-1)).toEqual(['2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', null, null]);
+  });
+
+  it('キー操作の移る先。月末をまたぐ・月を送るときは日を丸める', () => {
+    expect(calendarKeyTarget('2026-12-31', 'ArrowRight')).toBe('2027-01-01');
+    expect(calendarKeyTarget('2026-12-19', 'ArrowUp')).toBe('2026-12-12');
+    expect(calendarKeyTarget('2026-12-19', 'Home')).toBe('2026-12-13');
+    expect(calendarKeyTarget('2026-12-19', 'End')).toBe('2026-12-19');
+    expect(calendarKeyTarget('2027-01-31', 'PageDown')).toBe('2027-02-28');
+    expect(calendarKeyTarget('2026-12-19', 'PageUp', true)).toBe('2025-12-19');
+    expect(calendarKeyTarget('2026-12-19', 'Enter')).toBeNull();
+  });
+
+  it('Tab で入る日は、選んだ日 → 今日 → 選べる最初の日', () => {
+    expect(calendarState({ id: 'c', value: '2026-12-05', today: '2026-12-19' }).focus).toBe('2026-12-05');
+    expect(calendarState({ id: 'c', today: '2026-12-19' }).focus).toBe('2026-12-19');
+    expect(calendarState({ id: 'c', month: '2027-01', today: '2026-12-19', min: '2027-01-04' }).focus).toBe('2027-01-04');
   });
 });

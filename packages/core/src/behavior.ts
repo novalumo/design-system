@@ -1,6 +1,7 @@
 /**
  * ブラウザでの動き。各フレームワークの部品が mount 時に呼び、戻り値の関数で外す
  */
+import { addMonths, calendarHTML, calendarKeyTarget, calendarOptionsFrom, calendarState } from './calendar.ts';
 
 /**
  * ナビのドロップダウン（<details class="nv-dropdown">）。
@@ -350,6 +351,62 @@ const bindComboboxRaw = (root: HTMLElement): (() => void) => {
 };
 
 /**
+ * カレンダー。月を送る・日を選ぶたびに中身を描き直す（状態は外側の要素の data-nv-* と、Tab で入る日の tabindex にだけ持つ）。
+ * 矢印・Home・End・PageUp・PageDown で日を移り、月をまたぐと月も送る。選ぶと nv-change（detail.value）を出す
+ */
+const bindCalendarRaw = (root: HTMLElement): (() => void) => {
+  const current = () =>
+    root.querySelector<HTMLElement>('.nv-calendar__day[tabindex="0"]')?.dataset.date ?? calendarState(calendarOptionsFrom(root)).focus;
+  const render = (focus: string) => {
+    root.innerHTML = calendarHTML(calendarOptionsFrom(root), focus);
+  };
+  const dayButton = (iso: string) => root.querySelector<HTMLButtonElement>(`.nv-calendar__day[data-date="${iso}"]`);
+  // 素の HTML では中身を書かずに置けるよう、空なら描く
+  if (!root.querySelector('.nv-calendar__grid')) root.innerHTML = calendarHTML(calendarOptionsFrom(root));
+
+  const onClick = (e: MouseEvent) => {
+    const t = e.target as Element | null;
+    const day = t?.closest<HTMLButtonElement>('.nv-calendar__day');
+    if (day && !day.disabled && day.dataset.date) {
+      const value = day.dataset.date;
+      root.dataset.nvValue = value;
+      render(value);
+      dayButton(value)?.focus();
+      root.dispatchEvent(new CustomEvent('nv-change', { bubbles: true, detail: { value } }));
+      return;
+    }
+    const step = t?.closest('.nv-calendar__prev') ? -1 : t?.closest('.nv-calendar__next') ? 1 : 0;
+    if (!step) return;
+    render(addMonths(current(), step));
+    root.querySelector<HTMLElement>(step < 0 ? '.nv-calendar__prev' : '.nv-calendar__next')?.focus();
+  };
+  const onKeyDown = (e: KeyboardEvent) => {
+    const day = (e.target as Element | null)?.closest<HTMLButtonElement>('.nv-calendar__day');
+    if (!day?.dataset.date) return;
+    const target = calendarKeyTarget(day.dataset.date, e.key, e.shiftKey);
+    if (!target) return;
+    e.preventDefault();
+    const { min, max } = calendarOptionsFrom(root);
+    if ((min && target < min) || (max && target > max)) return;
+    let next = dayButton(target);
+    if (next) {
+      day.tabIndex = -1;
+      next.tabIndex = 0;
+    } else {
+      render(target);
+      next = dayButton(target);
+    }
+    next?.focus();
+  };
+  root.addEventListener('click', onClick);
+  root.addEventListener('keydown', onKeyDown);
+  return () => {
+    root.removeEventListener('click', onClick);
+    root.removeEventListener('keydown', onKeyDown);
+  };
+};
+
+/**
  * 同じ要素に 2 回付けない。Astro のページに React などの島があると、ページ全体の enhance と島の部品の両方が付けようとするため
  */
 const once = <T extends Element>(bind: (el: T) => () => void): ((el: T) => () => void) => {
@@ -373,3 +430,4 @@ export const bindMenu = once(bindMenuRaw);
 export const bindPassword = once(bindPasswordRaw);
 export const bindNumber = once(bindNumberRaw);
 export const bindCombobox = once(bindComboboxRaw);
+export const bindCalendar = once(bindCalendarRaw);

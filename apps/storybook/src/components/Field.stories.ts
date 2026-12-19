@@ -153,3 +153,16 @@ export const ファイル: Story = {
   render: () =>
     frame('file', '添付ファイル', `<input id="file" class="nv-input" type="file" aria-describedby="file-h">`, 'PDF・画像、10MB まで'),
 };
+
+export const カレンダー: Story = {
+  render: () =>
+    `<div id="sb-cal" class="nv-calendar" role="group" aria-label="予約日" data-nv-value="2026-12-24" data-nv-min="2026-12-03" data-nv-max="2027-03-31"></div>`,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '月の表から日を選びます。素の HTML では中身が空の `.nv-calendar` を置くと ui-web が表を描きます。矢印で 1 日・1 週、PageUp・PageDown で 1 か月移り、月をまたぐと月も送ります。選ぶと `nv-change` が出ます。',
+      },
+    },
+  },
+};

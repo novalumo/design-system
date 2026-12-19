@@ -189,6 +189,9 @@ export const CASE = new InjectionToken<CaseName>('case');
       @case ('combobox') {
         <div nvField [label]="'都市'"><div nvCombobox [options]="cities"><input nvInput [id]="'city'" /></div></div>
       }
+      @case ('calendar') {
+        <div nvCalendar id="cal" [value]="'2026-12-19'" [today]="'2026-12-19'" [min]="'2026-12-03'"></div>
+      }
       @case ('popover') { <div nvPopover id="help">内容</div> }
       @case ('menuPopover') {
         <div nvMenu [label]="'記事の操作'" id="m" popover="auto"><button nvMenuItem>編集する</button><div nvMenuSeparator></div></div>
