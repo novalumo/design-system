@@ -17,7 +17,7 @@ const MINUS = svg('M5 12h14');
 const EYE_D = 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z';
 const EYE = svg(EYE_D);
 const EYE_OFF = svg(`${EYE_D}M4 4l16 16`);
-const LINK_X = `<div class="nv-linkgroup"><p class="nv-linkgroup__title">アプリ</p><ul class="nv-linkgroup__list"><li><a class="nv-linkgroup__link" href="/x"><span>X</span><span class="nv-linkgroup__desc">説明</span></a></li></ul></div>`;
+const LINK_X = `<div class="nv-linkgroup"><p class="nv-linkgroup__title">アプリ</p><ul class="nv-linkgroup__list"><li><a class="nv-linkgroup__link" href="/x"><span>X</span><span class="nv-linkgroup__desc">説明</span></a></li></div></div>`;
 
 export const cases = {
   /** <Button>送る</Button> */
@@ -53,9 +53,9 @@ export const cases = {
   /** <NavbarDropdown label="製品" mega><LinkGroup title="アプリ"><LinkGroupItem href="/x" description="説明">X</LinkGroupItem></LinkGroup></NavbarDropdown> */
   navbarDropdown: `<li class="nv-navbar__item"><details class="nv-dropdown nv-dropdown--mega"><summary class="nv-navbar__link">製品${CHEVRON}</summary><div class="nv-dropdown__panel nv-glass">${LINK_X}</div></details></li>`,
   /** <SocialLinks><SocialLink network="github" href="https://github.com/novalumo" /></SocialLinks> */
-  social: `<ul aria-label="SNS" class="nv-social"><li><a class="nv-social__link" aria-label="GitHub" href="https://github.com/novalumo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${socialPaths.github}" fill="currentColor"></path></svg></a></li></ul>`,
+  social: `<ul aria-label="SNS" class="nv-social"><li><a class="nv-social__link" aria-label="GitHub" href="https://github.com/novalumo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${socialPaths.github}" fill="currentColor"></path></svg></a></li></div>`,
   /** <Footer tone="ink"><FooterBrand>ロゴ</FooterBrand><FooterNav><LinkGroup title="会社"><LinkGroupItem href="/about">概要</LinkGroupItem></LinkGroup></FooterNav> 下の段: <p>© Novalumo</p></Footer> */
-  footer: `<footer class="nv-footer nv-footer--ink" data-theme="dark"><div class="nv-footer__brand">ロゴ</div><nav aria-label="フッター" class="nv-footer__nav"><div class="nv-linkgroup"><p class="nv-linkgroup__title">会社</p><ul class="nv-linkgroup__list"><li><a class="nv-linkgroup__link" href="/about"><span>概要</span></a></li></ul></div></nav><div class="nv-footer__bottom"><p>© Novalumo</p></div></footer>`,
+  footer: `<footer class="nv-footer nv-footer--ink" data-theme="dark"><div class="nv-footer__brand">ロゴ</div><nav aria-label="フッター" class="nv-footer__nav"><div class="nv-linkgroup"><p class="nv-linkgroup__title">会社</p><ul class="nv-linkgroup__list"><li><a class="nv-linkgroup__link" href="/about"><span>概要</span></a></li></div></div></nav><div class="nv-footer__bottom"><p>© Novalumo</p></div></footer>`,
   /** <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お知らせ' }]} /> */
   breadcrumb: `<nav aria-label="パンくず"><ol class="nv-breadcrumb"><li><a class="nv-link" href="/">ホーム</a></li><li aria-current="page">お知らせ</li></ol></nav>`,
   /** <Pagination current={6} total={12} href={(p) => `/p/${p}`} /> */
@@ -118,6 +118,8 @@ export const cases = {
   otp: `<div class="nv-field"><label class="nv-field__label" for="code">確認コード</label><input id="code" class="nv-input nv-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--_len: 6"></div>`,
   /** <Segmented label="表示"><Segment label="一覧" name="view" value="list" /></Segmented> */
   segmented: `<div role="radiogroup" aria-label="表示" class="nv-segmented"><label class="nv-segmented__item"><input class="nv-visually-hidden" type="radio" name="view" value="list"><span>一覧</span></label></div>`,
+  /** <Combobox label="都市" id="city" options={[{ value: 'tokyo', label: '東京' }, { value: 'osaka', label: '大阪', disabled: true }]} /> */
+  combobox: `<div class="nv-field"><label class="nv-field__label" for="city">都市</label><div class="nv-combobox"><input id="city" class="nv-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-list" autocomplete="off"><div id="city-list" role="listbox" class="nv-combobox__list" aria-label="候補" hidden=""><div id="city-opt-0" role="option" class="nv-combobox__option" data-value="tokyo" aria-selected="false">東京</div><div id="city-opt-1" role="option" class="nv-combobox__option" data-value="osaka" aria-selected="false" aria-disabled="true">大阪</div></div></div></div>`,
 } as const;
 
 export type CaseName = keyof typeof cases;

@@ -12,10 +12,11 @@ import {
   computed,
   inject,
   input,
+  model,
   signal,
   type AfterViewInit,
 } from '@angular/core';
-import { bindNumber, bindPassword } from '@novalumo/ui-core';
+import { bindCombobox, bindNumber, bindPassword } from '@novalumo/ui-core';
 import { NvIcon } from './icon.ts';
 
 let nextId = 0;
@@ -187,4 +188,51 @@ export class NvNumber {
 })
 export class NvOtp {
   readonly nvOtp = input(6, { transform: (v: unknown) => numberAttribute(v, 6) });
+}
+
+export type NvComboboxOption = { value: string; label: string; disabled?: boolean };
+
+/**
+ * コンボボックス: 入力して候補から選ぶ。`<div nvField label="都市"><div nvCombobox [options]="cities" [(value)]="city"><input nvInput></div></div>`。
+ * 打った文字を含む候補だけが出て、上下キーと Enter で選べる
+ */
+@Component({
+  selector: 'div[nvCombobox]',
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'nv-combobox', '(nv-change)': 'value.set($any($event).detail.value)' },
+  template: `<ng-content /><div [id]="listId()" role="listbox" class="nv-combobox__list" [attr.aria-label]="listLabel()" hidden>@for (o of options(); track o.value; let i = $index) {<div [id]="baseId() + '-opt-' + i" role="option" class="nv-combobox__option" [attr.data-value]="o.value" [attr.aria-selected]="o.value === value() ? 'true' : 'false'" [attr.aria-disabled]="o.disabled ? 'true' : null">{{ o.label }}</div>}</div>`,
+})
+export class NvCombobox implements AfterViewInit {
+  readonly options = input.required<NvComboboxOption[]>();
+  /** 選んでいる候補の value。入力欄には候補の文字が入る */
+  readonly value = model<string>();
+  /** 候補の一覧の読み上げ名 */
+  readonly listLabel = input('候補');
+  private readonly field = inject(NvField, { optional: true });
+  private readonly autoId = `nv-combobox-${++nextId}`;
+  protected readonly baseId = computed(() => this.field?.controlId() ?? this.autoId);
+  protected readonly listId = computed(() => `${this.baseId()}-list`);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly renderer = inject(Renderer2);
+
+  constructor() {
+    bindOnRender(bindCombobox);
+  }
+
+  // 入力欄は利用側が書くので、つなぐ属性を描いた直後に付ける（サーバーで描くときも付く）
+  ngAfterViewInit(): void {
+    const control = this.host.nativeElement.querySelector('input');
+    if (!control) return;
+    const attrs: Record<string, string> = {
+      role: 'combobox',
+      'aria-autocomplete': 'list',
+      'aria-expanded': 'false',
+      'aria-controls': this.listId(),
+      autocomplete: 'off',
+    };
+    for (const [k, v] of Object.entries(attrs)) this.renderer.setAttribute(control, k, v);
+    const selected = this.options().find((o) => o.value === this.value());
+    if (selected) this.renderer.setProperty(control, 'value', selected.label);
+  }
 }

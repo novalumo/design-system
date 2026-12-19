@@ -1,6 +1,7 @@
 import type { JSX } from '@solidjs/web';
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
+  Combobox,
   Segment,
   Segmented,
   NumberInput,
@@ -212,5 +213,15 @@ export const fixtures: Record<CaseName, () => JSX.Element> = {
     <Segmented label="表示">
       <Segment label="一覧" name="view" value="list" />
     </Segmented>
+  ),
+  combobox: () => (
+    <Combobox
+      label="都市"
+      id="city"
+      options={[
+        { value: 'tokyo', label: '東京' },
+        { value: 'osaka', label: '大阪', disabled: true },
+      ]}
+    />
   ),
 };

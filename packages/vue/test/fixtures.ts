@@ -1,6 +1,7 @@
 import { h, type VNode } from 'vue';
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
+  Combobox,
   Segment,
   Segmented,
   NumberInput,
@@ -137,4 +138,13 @@ export const fixtures: Record<CaseName, () => VNode> = {
   number: () => h(NumberInput, { label: '数量', id: 'qty', min: 1, max: 9 }),
   otp: () => h(OtpInput, { label: '確認コード', id: 'code', length: 6 }),
   segmented: () => h(Segmented, { label: '表示' }, () => h(Segment, { label: '一覧', name: 'view', value: 'list' })),
+  combobox: () =>
+    h(Combobox, {
+      label: '都市',
+      id: 'city',
+      options: [
+        { value: 'tokyo', label: '東京' },
+        { value: 'osaka', label: '大阪', disabled: true },
+      ],
+    }),
 };

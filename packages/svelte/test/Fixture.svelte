@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { CaseName } from '../../../test/parity/cases.ts';
   import {
+    Combobox,
     Segment,
     Segmented,
     NumberInput,
@@ -60,4 +61,5 @@
 {:else if name === 'number'}<NumberInput label="数量" id="qty" min={1} max={9} />
 {:else if name === 'otp'}<OtpInput label="確認コード" id="code" length={6} />
 {:else if name === 'segmented'}<Segmented label="表示"><Segment label="一覧" name="view" value="list" /></Segmented>
+{:else if name === 'combobox'}<Combobox label="都市" id="city" options={[{ value: 'tokyo', label: '東京' }, { value: 'osaka', label: '大阪', disabled: true }]} />
 {/if}

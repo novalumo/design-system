@@ -13,6 +13,7 @@ export { default as Checkbox } from './Checkbox.svelte';
 export { default as Chip } from './Chip.svelte';
 export { default as ChipGroup } from './ChipGroup.svelte';
 export { default as Choice } from './Choice.svelte';
+export { default as Combobox } from './Combobox.svelte';
 export { default as Count } from './Count.svelte';
 export { default as Dialog } from './Dialog.svelte';
 export { default as Divider } from './Divider.svelte';

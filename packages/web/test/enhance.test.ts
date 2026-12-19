@@ -207,3 +207,47 @@ describe('入力欄', () => {
     expect(input.value).toBe('8');
   });
 });
+
+describe('コンボボックス', () => {
+  const html = `<div class="nv-combobox"><input class="nv-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="c-list" autocomplete="off"><div id="c-list" role="listbox" class="nv-combobox__list" aria-label="候補" hidden><div id="c-0" role="option" class="nv-combobox__option" data-value="tokyo" aria-selected="false">東京</div><div id="c-1" role="option" class="nv-combobox__option" data-value="kyoto" aria-selected="false" aria-disabled="true">京都</div><div id="c-2" role="option" class="nv-combobox__option" data-value="higashi" aria-selected="false">東大阪</div></div></div>`;
+  const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
+
+  it('打った文字を含む候補だけを出し、上下キーと Enter で選ぶ（押せない候補は飛ばす）', () => {
+    mount(html);
+    const input = document.querySelector('input')!;
+    const list = document.querySelector<HTMLElement>('[role="listbox"]')!;
+    const picked: string[] = [];
+    document.querySelector('.nv-combobox')!.addEventListener('nv-change', (e) => picked.push((e as CustomEvent).detail.value));
+    input.value = '東';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(list.hidden).toBe(false);
+    expect(input.getAttribute('aria-expanded')).toBe('true');
+    expect(document.getElementById('c-1')!.hidden).toBe(true);
+    key(input, 'ArrowDown');
+    key(input, 'ArrowDown');
+    expect(input.getAttribute('aria-activedescendant')).toBe('c-2');
+    key(input, 'Enter');
+    expect(input.value).toBe('東大阪');
+    expect(picked).toEqual(['higashi']);
+    expect(document.getElementById('c-2')!.getAttribute('aria-selected')).toBe('true');
+    expect(list.hidden).toBe(true);
+    expect(input.hasAttribute('aria-activedescendant')).toBe(false);
+  });
+
+  it('Esc で閉じ、当てはまる候補がなければ開かない。候補を押しても選べる', () => {
+    mount(html);
+    const input = document.querySelector('input')!;
+    const list = document.querySelector<HTMLElement>('[role="listbox"]')!;
+    key(input, 'ArrowDown');
+    expect(list.hidden).toBe(false);
+    key(input, 'Escape');
+    expect(list.hidden).toBe(true);
+    input.value = '札幌';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(list.hidden).toBe(true);
+    input.value = '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    document.getElementById('c-0')!.click();
+    expect(input.value).toBe('東京');
+  });
+});

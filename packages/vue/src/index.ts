@@ -14,6 +14,7 @@ export { default as Checkbox } from './Checkbox.vue';
 export { default as Chip } from './Chip.vue';
 export { default as ChipGroup } from './ChipGroup.vue';
 export { default as Choice } from './Choice.vue';
+export { default as Combobox } from './Combobox.vue';
 export { default as Count } from './Count.vue';
 export { default as Dialog } from './Dialog.vue';
 export { default as Divider } from './Divider.vue';

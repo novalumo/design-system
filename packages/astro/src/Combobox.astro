@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+import FieldFrame from './FieldFrame.astro';
+import { fieldIds, type FieldOwn } from './field.ts';
+import type { SelectOption } from './Select.astro';
+
+/** コンボボックス: 入力して候補から選ぶ。打った文字を含む候補だけが出て、上下キーと Enter で選べる。選ぶと外側の要素に nv-change（detail.value）が出る */
+type Props = Omit<HTMLAttributes<'input'>, 'value'> & FieldOwn & { options: SelectOption[]; value?: string; listLabel?: string };
+const { label, hint, error, requiredLabel = '必須', fieldClass, id, class: className, required, options, value, listLabel = '候補', ...rest } = Astro.props;
+const f = fieldIds(id, hint, error);
+const selected = options.find((o) => o.value === value);
+---
+
+<FieldFrame {...f} label={label} required={required} requiredLabel={requiredLabel} hint={hint} error={error} class={fieldClass}><div class="nv-combobox"><input id={f.controlId} class={cx('nv-input', className)} role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls={`${f.controlId}-list`} autocomplete="off" value={selected?.label} required={required} aria-invalid={error ? 'true' : undefined} aria-describedby={f.describedBy} {...rest} /><div id={`${f.controlId}-list`} role="listbox" class="nv-combobox__list" aria-label={listLabel} hidden>{options.map((o, i) => <div id={`${f.controlId}-opt-${i}`} role="option" class="nv-combobox__option" data-value={o.value} aria-selected={o.value === value ? 'true' : 'false'} aria-disabled={o.disabled ? 'true' : undefined}>{o.label}</div>)}</div></div></FieldFrame>
+
+<script>
+  import './client.ts';
+</script>

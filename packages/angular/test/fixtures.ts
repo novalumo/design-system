@@ -186,6 +186,9 @@ export const CASE = new InjectionToken<CaseName>('case');
       @case ('segmented') {
         <div nvSegmented [label]="'表示'"><label nvSegment><input type="radio" name="view" value="list" />一覧</label></div>
       }
+      @case ('combobox') {
+        <div nvField [label]="'都市'"><div nvCombobox [options]="cities"><input nvInput [id]="'city'" /></div></div>
+      }
       @case ('popover') { <div nvPopover id="help">内容</div> }
       @case ('menuPopover') {
         <div nvMenu [label]="'記事の操作'" id="m" popover="auto"><button nvMenuItem>編集する</button><div nvMenuSeparator></div></div>
@@ -198,5 +201,9 @@ export const CASE = new InjectionToken<CaseName>('case');
 })
 export class Fixture {
   protected readonly name = inject(CASE);
+  protected readonly cities = [
+    { value: 'tokyo', label: '東京' },
+    { value: 'osaka', label: '大阪', disabled: true },
+  ];
   protected readonly toHref = (p: number) => `/p/${p}`;
 }

@@ -249,6 +249,107 @@ const bindNumberRaw = (root: HTMLElement): (() => void) => {
 };
 
 /**
+ * コンボボックス（入力して候補から選ぶ）。WAI-ARIA APG の「リストの自動補完」の形。
+ * 打った文字を含む候補だけを出し、上下キーで移り Enter で選ぶ。フォーカスは入力欄に残し、今の候補は aria-activedescendant で伝える。
+ * 選ぶと入力欄に候補の文字を入れ、手で打ったときと同じ input・change と、外側の要素に nv-change（detail.value）を出す
+ */
+const bindComboboxRaw = (root: HTMLElement): (() => void) => {
+  const input = root.querySelector<HTMLInputElement>('[role="combobox"]');
+  const list = root.querySelector<HTMLElement>('[role="listbox"]');
+  if (!input || !list) return () => {};
+  const fold = (t: string) => t.normalize('NFKC').toLowerCase().trim();
+  const options = () => [...list.querySelectorAll<HTMLElement>('[role="option"]')];
+  const visible = () => options().filter((o) => !o.hidden && o.getAttribute('aria-disabled') !== 'true');
+  let active: HTMLElement | null = null;
+  let selecting = false;
+
+  const setActive = (o: HTMLElement | null) => {
+    active?.removeAttribute('data-active');
+    active = o;
+    if (o) {
+      o.setAttribute('data-active', '');
+      input.setAttribute('aria-activedescendant', o.id);
+      o.scrollIntoView?.({ block: 'nearest' });
+    } else input.removeAttribute('aria-activedescendant');
+  };
+  const filter = () => {
+    const q = fold(input.value);
+    for (const o of options()) o.hidden = q !== '' && !fold(o.textContent ?? '').includes(q);
+  };
+  const open = () => {
+    if (visible().length === 0) return close();
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  };
+  const close = () => {
+    list.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    setActive(null);
+  };
+  const select = (o: HTMLElement) => {
+    if (o.getAttribute('aria-disabled') === 'true') return;
+    for (const x of options()) x.setAttribute('aria-selected', String(x === o));
+    selecting = true;
+    input.value = o.textContent ?? '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    selecting = false;
+    close();
+    root.dispatchEvent(new CustomEvent('nv-change', { bubbles: true, detail: { value: o.dataset.value ?? o.textContent ?? '' } }));
+  };
+
+  const onInput = () => {
+    if (selecting) return;
+    filter();
+    setActive(null);
+    open();
+  };
+  const onKeyDown = (e: KeyboardEvent) => {
+    const shown = !list.hidden;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!shown) {
+        filter();
+        open();
+        if (e.altKey) return;
+      }
+      const v = visible();
+      if (v.length === 0) return;
+      const i = active ? v.indexOf(active) : -1;
+      setActive(e.key === 'ArrowDown' ? v[(i + 1) % v.length]! : v[i <= 0 ? v.length - 1 : i - 1]!);
+    } else if (e.key === 'Enter' && shown && active) {
+      e.preventDefault();
+      select(active);
+    } else if (e.key === 'Escape' && shown) {
+      e.preventDefault();
+      close();
+    }
+  };
+  // 候補を押してもフォーカスを入力欄から外さない
+  const onPointerDown = (e: Event) => e.preventDefault();
+  const onClick = (e: MouseEvent) => {
+    const o = (e.target as Element | null)?.closest<HTMLElement>('[role="option"]');
+    if (o) select(o);
+  };
+  const onFocusOut = (e: FocusEvent) => {
+    if (!root.contains(e.relatedTarget as Node | null)) close();
+  };
+
+  input.addEventListener('input', onInput);
+  input.addEventListener('keydown', onKeyDown);
+  list.addEventListener('mousedown', onPointerDown);
+  list.addEventListener('click', onClick);
+  root.addEventListener('focusout', onFocusOut);
+  return () => {
+    input.removeEventListener('input', onInput);
+    input.removeEventListener('keydown', onKeyDown);
+    list.removeEventListener('mousedown', onPointerDown);
+    list.removeEventListener('click', onClick);
+    root.removeEventListener('focusout', onFocusOut);
+  };
+};
+
+/**
  * 同じ要素に 2 回付けない。Astro のページに React などの島があると、ページ全体の enhance と島の部品の両方が付けようとするため
  */
 const once = <T extends Element>(bind: (el: T) => () => void): ((el: T) => () => void) => {
@@ -271,3 +372,4 @@ export const bindPopover = once(bindPopoverRaw);
 export const bindMenu = once(bindMenuRaw);
 export const bindPassword = once(bindPasswordRaw);
 export const bindNumber = once(bindNumberRaw);
+export const bindCombobox = once(bindComboboxRaw);

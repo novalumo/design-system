@@ -15,6 +15,7 @@ export { default as Checkbox } from './Checkbox.astro';
 export { default as Chip } from './Chip.astro';
 export { default as ChipGroup } from './ChipGroup.astro';
 export { default as Choice } from './Choice.astro';
+export { default as Combobox } from './Combobox.astro';
 export { default as Count } from './Count.astro';
 export { default as Dialog } from './Dialog.astro';
 export { default as Divider } from './Divider.astro';

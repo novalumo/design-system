@@ -8,7 +8,7 @@ import {
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from 'react';
-import { bindNumber, bindPassword, cx } from '@novalumo/ui-core';
+import { bindCombobox, bindNumber, bindPassword, cx } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 
 type FieldOwn = {
@@ -299,6 +299,88 @@ export function OtpInput({
         style={{ '--_len': length, ...style } as CSSProperties}
         {...rest}
       />
+    </FieldFrame>
+  );
+}
+
+export type ComboboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue'> &
+  FieldOwn & {
+    options: SelectOption[];
+    /** 選んでいる候補の value。入力欄には候補の文字が入る */
+    value?: string;
+    /** 候補を選んだとき */
+    onValueChange?: (value: string) => void;
+    /** 候補の一覧の読み上げ名 */
+    listLabel?: string;
+  };
+
+/** コンボボックス: 入力して候補から選ぶ。打った文字を含む候補だけが出て、上下キーと Enter で選べる */
+export function Combobox({
+  label,
+  hint,
+  error,
+  requiredLabel = '必須',
+  fieldClassName,
+  id,
+  className,
+  required,
+  options,
+  value,
+  onValueChange,
+  listLabel = '候補',
+  ...rest
+}: ComboboxProps) {
+  const f = useField(id, hint, error);
+  const ref = useRef<HTMLDivElement>(null);
+  const handler = useRef(onValueChange);
+  useEffect(() => {
+    handler.current = onValueChange;
+  });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const off = bindCombobox(el);
+    const onChange = (e: Event) => handler.current?.((e as CustomEvent<{ value: string }>).detail.value);
+    el.addEventListener('nv-change', onChange);
+    return () => {
+      off();
+      el.removeEventListener('nv-change', onChange);
+    };
+  }, []);
+  const selected = options.find((o) => o.value === value);
+  return (
+    <FieldFrame {...f} label={label} required={required} requiredLabel={requiredLabel} hint={hint} error={error} className={fieldClassName}>
+      <div ref={ref} className="nv-combobox">
+        <input
+          id={f.controlId}
+          className={cx('nv-input', className)}
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls={`${f.controlId}-list`}
+          autoComplete="off"
+          required={required}
+          aria-invalid={error != null ? true : undefined}
+          aria-describedby={f.describedBy}
+          defaultValue={selected?.label}
+          {...rest}
+        />
+        <div id={`${f.controlId}-list`} role="listbox" className="nv-combobox__list" aria-label={listLabel} hidden>
+          {options.map((o, i) => (
+            <div
+              key={o.value}
+              id={`${f.controlId}-opt-${i}`}
+              role="option"
+              className="nv-combobox__option"
+              data-value={o.value}
+              aria-selected={o.value === value}
+              aria-disabled={o.disabled ? true : undefined}
+            >
+              {o.label}
+            </div>
+          ))}
+        </div>
+      </div>
     </FieldFrame>
   );
 }

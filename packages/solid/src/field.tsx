@@ -1,6 +1,6 @@
 import type { JSX } from '@solidjs/web';
 import { createUniqueId, For, omit, onSettled } from 'solid-js';
-import { bindNumber, bindPassword, cx } from '@novalumo/ui-core';
+import { bindCombobox, bindNumber, bindPassword, cx } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 import { withVars } from './util.ts';
 
@@ -266,6 +266,72 @@ export function OtpInput(props: OtpInputProps) {
         style={withVars({ '--_len': len() }, props.style)}
         {...rest}
       />
+    </FieldFrame>
+  );
+}
+
+export type ComboboxProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'value'> &
+  FieldOwn & {
+    options: SelectOption[];
+    /** 選んでいる候補の value。入力欄には候補の文字が入る */
+    value?: string;
+    /** 候補を選んだとき */
+    onValueChange?: (value: string) => void;
+    /** 候補の一覧の読み上げ名 */
+    listLabel?: string;
+  };
+
+/** コンボボックス: 入力して候補から選ぶ。打った文字を含む候補だけが出て、上下キーと Enter で選べる */
+export function Combobox(props: ComboboxProps) {
+  const rest = omit(props, ...OWN, 'options', 'value', 'onValueChange', 'listLabel');
+  const f = useField(props);
+  let el: HTMLDivElement | undefined;
+  onSettled(() => {
+    if (!el) return;
+    const root = el;
+    const off = bindCombobox(root);
+    const onChange = (e: Event) => props.onValueChange?.((e as CustomEvent<{ value: string }>).detail.value);
+    root.addEventListener('nv-change', onChange);
+    return () => {
+      off();
+      root.removeEventListener('nv-change', onChange);
+    };
+  });
+  const listId = () => `${f.controlId()}-list`;
+  return (
+    <FieldFrame {...props} f={f}>
+      <div ref={(d) => (el = d)} class="nv-combobox">
+        <input
+          id={f.controlId()}
+          class={cx('nv-input', props.class as string)}
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls={listId()}
+          autocomplete="off"
+          required={props.required}
+          aria-invalid={props.error != null ? 'true' : undefined}
+          aria-describedby={f.describedBy()}
+          value={props.options.find((o) => o.value === props.value)?.label}
+          {...rest}
+        />
+        <div id={listId()} role="listbox" class="nv-combobox__list" aria-label={props.listLabel ?? '候補'} hidden>
+          <For each={props.options}>
+            {(o, i) => (
+              <div
+                id={`${f.controlId()}-opt-${i()}`}
+                role="option"
+                class="nv-combobox__option"
+                data-value={o.value}
+                aria-selected={o.value === props.value ? 'true' : 'false'}
+                aria-disabled={o.disabled ? 'true' : undefined}
+              >
+                {o.label}
+              </div>
+            )}
+          </For>
+        </div>
+      </div>
     </FieldFrame>
   );
 }
