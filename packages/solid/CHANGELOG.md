@@ -1,5 +1,21 @@
 # @novalumo/ui-solid
 
+## 0.6.0
+
+### Minor Changes
+
+- 06cb62e: コンボボックス（`Combobox`、入力して候補から選ぶ）を足した。core に `bindCombobox`。
+- e317491: パスワード（表示の切り替え付き）・数値（増減ボタン付き）・ワンタイムコードの入力欄を足し、ファイルの入力欄に見た目を付けた。アイコンに `minus`・`eye`・`eye-off` を足した。
+- 84de188: セグメント（`Segmented`・`Segment`）を足した。短い選択肢から 1 つだけ選ぶ並びで、中身はネイティブのラジオ。
+
+### Patch Changes
+
+- Updated dependencies [06cb62e]
+- Updated dependencies [e317491]
+- Updated dependencies [84de188]
+  - @novalumo/ui-core@0.6.0
+  - @novalumo/ui-css@0.6.0
+
 ## 0.5.0
 
 ### Minor Changes
