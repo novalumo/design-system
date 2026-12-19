@@ -1,5 +1,17 @@
 # @novalumo/ui-core
 
+## 0.2.0
+
+### Minor Changes
+
+- 6355305: ナビのメニュー・フッターの部品を追加し、カードとナビの形を増やした。
+  
+  - カード: 画像と面の端のすき間を 8px から 12px にし、角丸を内外でそろえた。面なしの `tone="plain"` を追加
+  - ナビ: `variant`（`floating` `bar` `plain`）と `center`、`NavbarBrand`・`NavbarActions` を追加
+  - ナビのメニュー: `NavbarDropdown`（`mega` でメガメニュー）、`Drawer`（`end` `start` `bottom` `full` = 全画面メニュー）、`LinkGroup` / `LinkGroupItem`、`SocialLinks` / `SocialLink`（Simple Icons の 14 サービス）
+  - フッター: `Footer`（`columns` `simple` `centered`、面は なし・`muted`・`ink`）・`FooterBrand`・`FooterNav`
+  - アイコン: `menu` `close` `chevron`
+
 ## 0.1.1
 
 ### Patch Changes
