@@ -15,14 +15,5 @@ const titleId = `${id}-title`;
 <dialog id={id} class={cx('nv-dialog', glass && 'nv-glass', className)} aria-labelledby={titleId} {...rest}><h2 class="nv-dialog__title" id={titleId}>{title}</h2><slot />{Astro.slots.has('actions') && <div class="nv-dialog__actions"><slot name="actions" /></div>}</dialog>
 
 <script>
-  document.addEventListener('click', (e) => {
-    const target = e.target as Element | null;
-    const opener = target?.closest<HTMLElement>('[data-nv-dialog-open]');
-    if (opener) {
-      const d = document.getElementById(opener.dataset.nvDialogOpen ?? '');
-      if (d instanceof HTMLDialogElement && !d.open) d.showModal();
-      return;
-    }
-    target?.closest('[data-nv-dialog-close]')?.closest('dialog')?.close();
-  });
+  import './client.ts';
 </script>

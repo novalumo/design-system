@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type DialogHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react';
-import { cx } from '@novalumo/ui-core';
+import { buttonClass, cx, drawerClass, isBackdropClick, type DrawerPlacement } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 
 export type MenuProps = HTMLAttributes<HTMLDivElement> & { label: string; glass?: boolean };
@@ -57,5 +57,52 @@ export function Toast({ glass = true, icon = true, role = 'status', className, c
       {icon && <Icon name="check" />}
       {children}
     </div>
+  );
+}
+
+export type DrawerProps = Omit<DialogHTMLAttributes<HTMLDialogElement>, 'open' | 'title'> & {
+  open: boolean;
+  /** 閉じるボタン・Esc・背景で閉じたとき */
+  onClose: () => void;
+  title: ReactNode;
+  /** end（右から、既定）・start（左から）・bottom（下から）・full（全画面メニュー） */
+  placement?: DrawerPlacement;
+  glass?: boolean;
+  /** 閉じるボタンの読み上げ名 */
+  closeLabel?: string;
+};
+
+/** ドロワー。ネイティブの <dialog> を showModal() で開く */
+export function Drawer({ open, onClose, title, placement = 'end', glass = true, closeLabel = '閉じる', className, children, onClick, ...rest }: DrawerProps) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const titleId = `nv${useId().replace(/:/g, '')}-title`;
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+  return (
+    <dialog
+      ref={ref}
+      className={cx(drawerClass(placement, glass), className)}
+      aria-labelledby={titleId}
+      onClose={onClose}
+      onClick={(e) => {
+        onClick?.(e);
+        if (ref.current && isBackdropClick(ref.current, e.nativeEvent)) ref.current.close();
+      }}
+      {...rest}
+    >
+      <div className="nv-drawer__head">
+        <h2 className="nv-drawer__title" id={titleId}>
+          {title}
+        </h2>
+        <button type="button" className={buttonClass({ variant: 'ghost', iconOnly: true })} aria-label={closeLabel} onClick={() => ref.current?.close()}>
+          <Icon name="close" />
+        </button>
+      </div>
+      <div className="nv-drawer__body">{children}</div>
+    </dialog>
   );
 }

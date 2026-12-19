@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, footerClass, footerTheme, type FooterTone, type FooterVariant } from '@novalumo/ui-core';
+
+/**
+ * フッター。variant: columns（ブランド + 列、既定）・simple（1 段）・centered（中央ぞろえ）。
+ * tone: ''（上に細い線）・muted（淡い色面）・ink（濃い面）。中に FooterBrand・FooterNav（LinkGroup を並べる）、下の段は slot="bottom"
+ */
+type Props = HTMLAttributes<'footer'> & { variant?: FooterVariant; tone?: FooterTone };
+const { variant = 'columns', tone = '', class: className, ...rest } = Astro.props;
+---
+
+<footer class={cx(footerClass(variant, tone), className)} data-theme={footerTheme(tone)} {...rest}><slot />{Astro.slots.has('bottom') && <div class="nv-footer__bottom"><slot name="bottom" /></div>}</footer>

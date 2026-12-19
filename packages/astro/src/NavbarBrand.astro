@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** ナビの左端のロゴ・サイト名（トップへのリンク） */
+type Props = HTMLAttributes<'a'>;
+const { class: className, ...rest } = Astro.props;
+---
+
+<a class={cx('nv-navbar__brand', className)} {...rest}><slot /></a>

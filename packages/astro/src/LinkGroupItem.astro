@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** LinkGroup の 1 行。description は下に小さく添える説明 */
+type Props = HTMLAttributes<'a'> & { current?: boolean; description?: string };
+const { current = false, description, class: className, ...rest } = Astro.props;
+---
+
+<li><a class={cx('nv-linkgroup__link', className)} aria-current={current ? 'page' : undefined} {...rest}><span><slot /></span>{description && <span class="nv-linkgroup__desc">{description}</span>}</a></li>

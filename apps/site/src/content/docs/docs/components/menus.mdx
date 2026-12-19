@@ -1,0 +1,156 @@
+---
+title: ナビのメニュー
+description: ドロップダウン・メガメニュー・ドロワー・全画面メニュー・リンクのまとまり・SNS のアイコン。
+sidebar:
+  order: 9
+---
+
+import {
+  Button, Drawer, Icon, LinkGroup, LinkGroupItem, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, SocialLink, SocialLinks,
+} from '@novalumo/ui-astro';
+import Example from '../../../../components/Example.astro';
+
+ナビから開くものは、中身をどれも `LinkGroup`（見出し + リンクの並び）で組みます。同じ部品が、置き場所（ドロップダウン・ドロワー・全画面・フッター）に合わせて大きさと余白を変えます。
+
+## ドロップダウンとメガメニュー
+
+`NavbarDropdown` を `NavbarLinks` の中に置きます。`<details>` で開閉するので JS なしでも開き、JS があれば外を押す・Esc・フォーカスが外に出たときに閉じます（ひとつ開くと同じナビの他は閉じます）。`mega` を付けると、ナビの幅いっぱいに列を並べるメガメニューになります。
+
+<Example brand code={`<Navbar>
+  <NavbarBrand href="/">Novalumo</NavbarBrand>
+  <NavbarLinks>
+    <NavbarDropdown label="サービス">
+      <LinkGroup>
+        <LinkGroupItem href="/web" description="企画から運用まで">Web 制作</LinkGroupItem>
+        <LinkGroupItem href="/app">アプリ開発</LinkGroupItem>
+      </LinkGroup>
+    </NavbarDropdown>
+    <NavbarDropdown label="製品" mega>
+      <LinkGroup title="アプリ">…</LinkGroup>
+      <LinkGroup title="開発者向け">…</LinkGroup>
+    </NavbarDropdown>
+    <NavbarLink href="/company">会社</NavbarLink>
+  </NavbarLinks>
+</Navbar>`}>
+  <div class="w-full pb-72">
+    <Navbar class="static">
+      <NavbarBrand href="#">Novalumo</NavbarBrand>
+      <NavbarLinks>
+        <NavbarDropdown label="サービス">
+          <LinkGroup>
+            <LinkGroupItem href="#" description="企画から公開・運用まで">Web 制作</LinkGroupItem>
+            <LinkGroupItem href="#" description="iOS・Android・Web">アプリ開発</LinkGroupItem>
+            <LinkGroupItem href="#">技術顧問</LinkGroupItem>
+          </LinkGroup>
+        </NavbarDropdown>
+        <NavbarDropdown label="製品" mega>
+          <LinkGroup title="アプリ">
+            <LinkGroupItem href="#" description="家計と予定をひとつに">Lumo</LinkGroupItem>
+            <LinkGroupItem href="#" description="店舗の予約受付">Reserve</LinkGroupItem>
+          </LinkGroup>
+          <LinkGroup title="開発者向け">
+            <LinkGroupItem href="#">デザインシステム</LinkGroupItem>
+            <LinkGroupItem href="#">API</LinkGroupItem>
+          </LinkGroup>
+          <LinkGroup title="サポート">
+            <LinkGroupItem href="#">ヘルプ</LinkGroupItem>
+            <LinkGroupItem href="#">お問い合わせ</LinkGroupItem>
+          </LinkGroup>
+        </NavbarDropdown>
+        <NavbarLink href="#">会社</NavbarLink>
+      </NavbarLinks>
+    </Navbar>
+  </div>
+</Example>
+
+ナビのリンク先の一覧なので、ARIA の `menu` ではなく開閉（disclosure）として作っています。矢印キーでの移動はなく、Tab で順に進みます。
+
+## ドロワーと全画面メニュー
+
+`Drawer` はネイティブの `<dialog>` です。開くボタンに `data-nv-dialog-open="その id"`（Astro）を付けます。右上の閉じるボタン・Esc・背景で閉じ、開いているあいだはフォーカスを中に閉じ込めます。`placement` で出どころを変えます。
+
+- `end`（既定）・`start`: 右・左から出る面。スマホのナビのメニューに
+- `bottom`: 下から出る面（ボトムシート）
+- `full`: 全画面メニュー。不透明な面に大きなリンク
+
+<Example code={`<Button variant="ghost" iconOnly aria-label="メニュー" aria-controls="site-menu" aria-expanded="false" data-nv-dialog-open="site-menu">
+  <Icon name="menu" />
+</Button>
+<Drawer id="site-menu" title="メニュー">
+  <LinkGroup>
+    <LinkGroupItem href="/" current>トップ</LinkGroupItem>
+    <LinkGroupItem href="/services">サービス</LinkGroupItem>
+  </LinkGroup>
+  <SocialLinks>…</SocialLinks>
+</Drawer>`}>
+  <Button variant="outline" aria-controls="demo-drawer" aria-expanded="false" data-nv-dialog-open="demo-drawer">右から</Button>
+  <Button variant="outline" aria-controls="demo-drawer-bottom" aria-expanded="false" data-nv-dialog-open="demo-drawer-bottom">下から</Button>
+  <Button variant="outline" aria-controls="demo-drawer-full" aria-expanded="false" data-nv-dialog-open="demo-drawer-full">全画面</Button>
+  <Drawer id="demo-drawer" title="メニュー">
+    <LinkGroup>
+      <LinkGroupItem href="#" current>トップ</LinkGroupItem>
+      <LinkGroupItem href="#">サービス</LinkGroupItem>
+      <LinkGroupItem href="#">会社</LinkGroupItem>
+    </LinkGroup>
+    <LinkGroup title="製品">
+      <LinkGroupItem href="#" description="家計と予定をひとつに">Lumo</LinkGroupItem>
+      <LinkGroupItem href="#" description="店舗の予約受付">Reserve</LinkGroupItem>
+    </LinkGroup>
+    <SocialLinks>
+      <SocialLink network="x" href="#" />
+      <SocialLink network="github" href="#" />
+      <SocialLink network="bluesky" href="#" />
+    </SocialLinks>
+  </Drawer>
+  <Drawer id="demo-drawer-bottom" title="並べ替え" placement="bottom">
+    <LinkGroup>
+      <LinkGroupItem href="#" current>新しい順</LinkGroupItem>
+      <LinkGroupItem href="#">古い順</LinkGroupItem>
+    </LinkGroup>
+  </Drawer>
+  <Drawer id="demo-drawer-full" title="Novalumo" placement="full">
+    <LinkGroup title="サイト">
+      <LinkGroupItem href="#" current>トップ</LinkGroupItem>
+      <LinkGroupItem href="#">サービス</LinkGroupItem>
+      <LinkGroupItem href="#">会社</LinkGroupItem>
+    </LinkGroup>
+    <LinkGroup title="製品">
+      <LinkGroupItem href="#" description="家計と予定をひとつに">Lumo</LinkGroupItem>
+      <LinkGroupItem href="#" description="店舗の予約受付">Reserve</LinkGroupItem>
+    </LinkGroup>
+  </Drawer>
+</Example>
+
+React は `open` と `onClose`、Vue は `v-model:open`、Svelte は `bind:open` で開閉します。
+
+## SNS のアイコン
+
+`SocialLinks` に `SocialLink` を並べます。`network` は `x` `github` `bluesky` `facebook` `instagram` `youtube` `threads` `discord` `tiktok` `mastodon` `note` `zenn` `qiita` `rss`。読み上げ名は既定でサービス名（`label` で変えられます）。形は [Simple Icons](https://simpleicons.org/)（CC0）から取っています。
+
+<Example code={`<SocialLinks>
+  <SocialLink network="x" href="https://x.com/novalumo" />
+  <SocialLink network="github" href="https://github.com/novalumo" />
+</SocialLinks>`}>
+  <SocialLinks>
+    <SocialLink network="x" href="#" />
+    <SocialLink network="github" href="#" />
+    <SocialLink network="bluesky" href="#" />
+    <SocialLink network="facebook" href="#" />
+    <SocialLink network="instagram" href="#" />
+    <SocialLink network="youtube" href="#" />
+    <SocialLink network="note" href="#" />
+    <SocialLink network="zenn" href="#" />
+    <SocialLink network="rss" href="#" />
+  </SocialLinks>
+</Example>
+
+## 属性
+
+| 部品 | 属性 |
+| --- | --- |
+| `NavbarDropdown` | `label`・`mega` |
+| `LinkGroup` | `title` |
+| `LinkGroupItem` | `href`・`current`・`description` |
+| `Drawer` | `id`（Astro）／`open`・`onClose`（React）・`title`・`placement`（`end` `start` `bottom` `full`）・`glass`・`closeLabel`（既定「閉じる」） |
+| `SocialLinks` | `label`（既定「SNS」） |
+| `SocialLink` | `network`・`href`・`label` |

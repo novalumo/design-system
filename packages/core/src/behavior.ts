@@ -1,0 +1,55 @@
+/**
+ * ブラウザでの動き。各フレームワークの部品が mount 時に呼び、戻り値の関数で外す
+ */
+
+/**
+ * ナビのドロップダウン（<details class="nv-dropdown">）。
+ * 外を押す・Esc・フォーカスが外に出たら閉じ、ひとつ開いたら同じナビの他は閉じる
+ */
+export const bindDropdown = (details: HTMLDetailsElement): (() => void) => {
+  const doc = details.ownerDocument;
+  const close = () => {
+    details.open = false;
+  };
+  const onPointerDown = (e: PointerEvent) => {
+    if (details.open && !details.contains(e.target as Node)) close();
+  };
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key !== 'Escape' || !details.open) return;
+    close();
+    details.querySelector('summary')?.focus();
+  };
+  const onFocusOut = (e: FocusEvent) => {
+    if (details.open && e.relatedTarget instanceof Node && !details.contains(e.relatedTarget)) close();
+  };
+  const onToggle = () => {
+    if (!details.open) {
+      delete details.dataset.nvAlign;
+      return;
+    }
+    const panel = details.querySelector<HTMLElement>('.nv-dropdown__panel');
+    const view = doc.defaultView;
+    if (panel && view && !details.classList.contains('nv-dropdown--mega') && panel.getBoundingClientRect().right > view.innerWidth - 8) {
+      details.dataset.nvAlign = 'end';
+    }
+    const nav = details.closest('nav') ?? doc;
+    for (const other of nav.querySelectorAll<HTMLDetailsElement>('details.nv-dropdown[open]')) if (other !== details) other.open = false;
+  };
+  doc.addEventListener('pointerdown', onPointerDown);
+  details.addEventListener('keydown', onKeyDown);
+  details.addEventListener('focusout', onFocusOut);
+  details.addEventListener('toggle', onToggle);
+  return () => {
+    doc.removeEventListener('pointerdown', onPointerDown);
+    details.removeEventListener('keydown', onKeyDown);
+    details.removeEventListener('focusout', onFocusOut);
+    details.removeEventListener('toggle', onToggle);
+  };
+};
+
+/** ドロワーの背景（<dialog> そのもの）を押したら閉じる。中の面を押したときは閉じない */
+export const isBackdropClick = (dialog: HTMLDialogElement, e: MouseEvent): boolean => {
+  if (e.target !== dialog) return false;
+  const r = dialog.getBoundingClientRect();
+  return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+};

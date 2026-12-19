@@ -1,0 +1,39 @@
+/**
+ * Astro の部品のブラウザ側の動き（部品の <script> から読み込む。Astro が 1 回だけ読み込むようまとめる）
+ */
+import { bindDropdown, isBackdropClick } from '@novalumo/ui-core';
+
+const w = window as Window & { __nvAstroClient?: boolean };
+if (!w.__nvAstroClient) {
+  w.__nvAstroClient = true;
+
+  // ダイアログ・ドロワー: data-nv-dialog-open="id" で開き、中の data-nv-dialog-close で閉じる。ドロワーは背景を押しても閉じる
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element | null;
+    const opener = target?.closest<HTMLElement>('[data-nv-dialog-open]');
+    if (opener) {
+      const d = document.getElementById(opener.dataset.nvDialogOpen ?? '');
+      if (d instanceof HTMLDialogElement && !d.open) {
+        d.showModal();
+        opener.setAttribute('aria-expanded', 'true');
+        d.addEventListener('close', () => opener.setAttribute('aria-expanded', 'false'), { once: true });
+      }
+      return;
+    }
+    if (target instanceof HTMLDialogElement && target.classList.contains('nv-drawer') && isBackdropClick(target, e)) {
+      target.close();
+      return;
+    }
+    target?.closest('[data-nv-dialog-close]')?.closest('dialog')?.close();
+  });
+
+  // ナビのドロップダウン。ページ遷移（View Transitions）のあとにも付け直す
+  const bindAll = () => {
+    for (const d of document.querySelectorAll<HTMLDetailsElement>('details.nv-dropdown:not([data-nv-bound])')) {
+      d.dataset.nvBound = '';
+      bindDropdown(d);
+    }
+  };
+  bindAll();
+  document.addEventListener('astro:page-load', bindAll);
+}

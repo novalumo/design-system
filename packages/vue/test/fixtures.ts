@@ -1,8 +1,8 @@
 import { h, type VNode } from 'vue';
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
-  Accordion, Alert, Avatar, Breadcrumb, Button, Card, CardText, CardTitle, Checkbox, Choice, Input, ListItem,
-  Navbar, NavbarLink, NavbarLinks, Notice, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
+  Accordion, Alert, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
+  LinkGroup, LinkGroupItem, ListItem, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
 } from '../src/index.ts';
 
 /** test/parity/cases.ts と同じ組み立て */
@@ -12,6 +12,7 @@ export const fixtures: Record<CaseName, () => VNode> = {
   tag: () => h(Tag, { tone: 'mint' }, () => '公開中'),
   tagLink: () => h(Tag, { href: '/tags/astro' }, () => 'Astro'),
   card: () => h(Card, { tone: 'sky', arrow: true }, () => [h(CardTitle, { href: '/a' }, () => '見出し'), h(CardText, null, () => '本文')]),
+  cardPlain: () => h(Card, { tone: 'plain' }, () => [h(CardMedia, null, () => '画像'), h(CardTitle, { href: '/a' }, () => '見出し')]),
   alert: () => h(Alert, { variant: 'success', title: '保存しました' }, () => '内容'),
   input: () => h(Input, { id: 'email', label: 'メール', hint: '仕事用', error: '形式が違います', required: true }),
   select: () => h(Select, { id: 'region', label: '地域', options: [{ value: 'jp', label: '日本' }] }),
@@ -20,6 +21,29 @@ export const fixtures: Record<CaseName, () => VNode> = {
   switch: () => h(Switch, { 'aria-label': '通知', modelValue: true }),
   tabs: () => h(Tabs, { label: '期間', items: [{ value: 'm', label: '月' }, { value: 'y', label: '年' }], modelValue: 'y' }),
   navbar: () => h(Navbar, null, () => h(NavbarLinks, null, () => h(NavbarLink, { href: '/', current: true }, () => 'ホーム'))),
+  navbarBar: () =>
+    h(Navbar, { variant: 'bar', center: true, label: 'サイト' }, () => [
+      h(NavbarBrand, { href: '/' }, () => 'Novalumo'),
+      h(NavbarLinks, null, () => h(NavbarLink, { href: '/a' }, () => 'A')),
+      h(NavbarActions, null, () => h(Button, null, () => 'B')),
+    ]),
+  navbarDropdown: () =>
+    h(NavbarDropdown, { label: '製品', mega: true }, () =>
+      h(LinkGroup, { title: 'アプリ' }, () => h(LinkGroupItem, { href: '/x', description: '説明' }, () => 'X')),
+    ),
+  social: () => h(SocialLinks, null, () => h(SocialLink, { network: 'github', href: 'https://github.com/novalumo' })),
+  footer: () =>
+    h(
+      Footer,
+      { tone: 'ink' },
+      {
+        default: () => [
+          h(FooterBrand, null, () => 'ロゴ'),
+          h(FooterNav, null, () => h(LinkGroup, { title: '会社' }, () => h(LinkGroupItem, { href: '/about' }, () => '概要'))),
+        ],
+        bottom: () => h('p', null, '© Novalumo'),
+      },
+    ),
   breadcrumb: () => h(Breadcrumb, { items: [{ label: 'ホーム', href: '/' }, { label: 'お知らせ' }] }),
   pagination: () => h(Pagination, { current: 6, total: 12, href: (p: number) => `/p/${p}` }),
   paginationPrevNext: () => h(Pagination, { current: 1, total: 2, href: (p: number) => `/p/${p}`, prevNext: true }),

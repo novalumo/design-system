@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { buttonClass, cx, drawerClass, type DrawerPlacement } from '@novalumo/ui-core';
+import Icon from './Icon.astro';
+
+/**
+ * ドロワー。placement: end（右から、既定）・start（左から）・bottom（下から）・full（全画面メニュー）。
+ * ネイティブの <dialog> を showModal() で開く。id を付け、開くボタンに data-nv-dialog-open="その id" と aria-controls を付ける。
+ * 右上の閉じるボタン・Esc・背景で閉じる
+ */
+type Props = Omit<HTMLAttributes<'dialog'>, 'title' | 'open'> & {
+  id: string;
+  title: string;
+  placement?: DrawerPlacement;
+  glass?: boolean;
+  /** 閉じるボタンの読み上げ名 */
+  closeLabel?: string;
+};
+const { id, title, placement = 'end', glass = true, closeLabel = '閉じる', class: className, ...rest } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<dialog id={id} class={cx(drawerClass(placement, glass), className)} aria-labelledby={titleId} {...rest}><div class="nv-drawer__head"><h2 class="nv-drawer__title" id={titleId}>{title}</h2><button type="button" class={buttonClass({ variant: 'ghost', iconOnly: true })} aria-label={closeLabel} data-nv-dialog-close><Icon name="close" /></button></div><div class="nv-drawer__body"><slot /></div></dialog>
+
+<script>
+  import './client.ts';
+</script>

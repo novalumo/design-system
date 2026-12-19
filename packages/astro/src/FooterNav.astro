@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** フッターのリンクの列（LinkGroup を並べる）。label はナビの名前 */
+type Props = HTMLAttributes<'nav'> & { label?: string };
+const { label = 'フッター', class: className, ...rest } = Astro.props;
+---
+
+<nav aria-label={label} class={cx('nv-footer__nav', className)} {...rest}><slot /></nav>

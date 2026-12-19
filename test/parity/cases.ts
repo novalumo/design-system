@@ -2,11 +2,15 @@
  * フレームワーク間で同じ HTML が出ることを確かめる見本。
  * 各パッケージの test/fixtures が、ここの名前ごとに同じ部品を組み、出力をこの HTML と比べる
  */
+import { socialPaths } from '../../packages/core/src/social.ts';
+
 const svg = (d: string) =>
   `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
 const ARROW = svg('M5 12h14M13 6l6 6-6 6');
 const CHECK = svg('m5 12.5 4.5 4.5L19 7.5');
 const BANG = svg('M12 5v9M12 18.5v.01');
+const CHEVRON = svg('m6 9.5 6 6 6-6');
+const LINK_X = `<div class="nv-linkgroup"><p class="nv-linkgroup__title">アプリ</p><ul class="nv-linkgroup__list"><li><a class="nv-linkgroup__link" href="/x"><span>X</span><span class="nv-linkgroup__desc">説明</span></a></li></ul></div>`;
 
 export const cases = {
   /** <Button>送る</Button> */
@@ -19,6 +23,8 @@ export const cases = {
   tagLink: `<a class="nv-tag" href="/tags/astro"><span class="nv-dot" aria-hidden="true"></span>Astro</a>`,
   /** <Card tone="sky" arrow><CardTitle href="/a">見出し</CardTitle><CardText>本文</CardText></Card> */
   card: `<article class="nv-card nv-card--sky"><h3 class="nv-card__title"><a class="nv-card__link" href="/a">見出し</a></h3><p class="nv-card__text">本文</p><span class="nv-arrow nv-arrow--ink">${ARROW}</span></article>`,
+  /** <Card tone="plain"><CardMedia>画像</CardMedia><CardTitle href="/a">見出し</CardTitle></Card> */
+  cardPlain: `<article class="nv-card nv-card--plain"><div class="nv-card__media">画像</div><h3 class="nv-card__title"><a class="nv-card__link" href="/a">見出し</a></h3></article>`,
   /** <Alert variant="success" title="保存しました">内容</Alert> */
   alert: `<div class="nv-alert nv-alert--success" role="status">${CHECK}<p class="nv-alert__title">保存しました</p><span>内容</span></div>`,
   /** <Input id="email" label="メール" hint="仕事用" error="形式が違います" required /> */
@@ -35,6 +41,14 @@ export const cases = {
   tabs: `<div role="tablist" aria-label="期間" class="nv-tabs"><button type="button" role="tab" class="nv-tab" aria-selected="false" tabindex="-1">月</button><button type="button" role="tab" class="nv-tab" aria-selected="true" tabindex="0">年</button></div>`,
   /** <Navbar><NavbarLinks><NavbarLink href="/" current>ホーム</NavbarLink></NavbarLinks></Navbar> */
   navbar: `<nav aria-label="メイン" class="nv-navbar nv-glass"><ul class="nv-navbar__links"><li><a class="nv-navbar__link" aria-current="page" href="/">ホーム</a></li></ul></nav>`,
+  /** <Navbar variant="bar" center label="サイト"><NavbarBrand href="/">Novalumo</NavbarBrand><NavbarLinks><NavbarLink href="/a">A</NavbarLink></NavbarLinks><NavbarActions><Button>B</Button></NavbarActions></Navbar> */
+  navbarBar: `<nav aria-label="サイト" class="nv-navbar nv-navbar--bar nv-navbar--center nv-glass"><a class="nv-navbar__brand" href="/">Novalumo</a><ul class="nv-navbar__links"><li><a class="nv-navbar__link" href="/a">A</a></li></ul><div class="nv-navbar__actions"><button type="button" class="nv-button">B</button></div></nav>`,
+  /** <NavbarDropdown label="製品" mega><LinkGroup title="アプリ"><LinkGroupItem href="/x" description="説明">X</LinkGroupItem></LinkGroup></NavbarDropdown> */
+  navbarDropdown: `<li class="nv-navbar__item"><details class="nv-dropdown nv-dropdown--mega"><summary class="nv-navbar__link">製品${CHEVRON}</summary><div class="nv-dropdown__panel nv-glass">${LINK_X}</div></details></li>`,
+  /** <SocialLinks><SocialLink network="github" href="https://github.com/novalumo" /></SocialLinks> */
+  social: `<ul aria-label="SNS" class="nv-social"><li><a class="nv-social__link" aria-label="GitHub" href="https://github.com/novalumo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${socialPaths.github}" fill="currentColor"></path></svg></a></li></ul>`,
+  /** <Footer tone="ink"><FooterBrand>ロゴ</FooterBrand><FooterNav><LinkGroup title="会社"><LinkGroupItem href="/about">概要</LinkGroupItem></LinkGroup></FooterNav> 下の段: <p>© Novalumo</p></Footer> */
+  footer: `<footer class="nv-footer nv-footer--ink" data-theme="dark"><div class="nv-footer__brand">ロゴ</div><nav aria-label="フッター" class="nv-footer__nav"><div class="nv-linkgroup"><p class="nv-linkgroup__title">会社</p><ul class="nv-linkgroup__list"><li><a class="nv-linkgroup__link" href="/about"><span>概要</span></a></li></ul></div></nav><div class="nv-footer__bottom"><p>© Novalumo</p></div></footer>`,
   /** <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お知らせ' }]} /> */
   breadcrumb: `<nav aria-label="パンくず"><ol class="nv-breadcrumb"><li><a class="nv-link" href="/">ホーム</a></li><li aria-current="page">お知らせ</li></ol></nav>`,
   /** <Pagination current={6} total={12} href={(p) => `/p/${p}`} /> */

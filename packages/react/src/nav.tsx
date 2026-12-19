@@ -1,17 +1,137 @@
-import { useRef, useState, type AnchorHTMLAttributes, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
-import { cx, nextTabIndex, paginationItems, paginationSteps, stepAttrs, stepState } from '@novalumo/ui-core';
+import { useEffect, useRef, useState, type AnchorHTMLAttributes, type DetailsHTMLAttributes, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
+import {
+  bindDropdown, cx, footerClass, footerTheme, navbarClass, socialLabels, socialPaths, type FooterTone, type FooterVariant, type NavbarVariant, type SocialNetwork,
+  nextTabIndex, paginationItems, paginationSteps, stepAttrs, stepState } from '@novalumo/ui-core';
 import { Arrow, Icon } from './icon.tsx';
 
 export type NavbarProps = HTMLAttributes<HTMLElement> & {
   /** ナビの名前（aria-label）。既定は「メイン」 */
   label?: string;
-  /** すりガラスにする（既定 true） */
+  /** floating（浮いた pill、既定）・bar（画面幅の帯）・plain（面なし） */
+  variant?: NavbarVariant;
+  /** リンクを真ん中に置く */
+  center?: boolean;
+  /** すりガラスにする（省くと variant に合わせる） */
   glass?: boolean;
 };
 
-/** 浮いた pill のナビ */
-export function Navbar({ label = 'メイン', glass = true, className, ...rest }: NavbarProps) {
-  return <nav aria-label={label} className={cx('nv-navbar', glass && 'nv-glass', className)} {...rest} />;
+/** ナビ */
+export function Navbar({ label = 'メイン', variant = 'floating', center = false, glass, className, ...rest }: NavbarProps) {
+  return <nav aria-label={label} className={cx(navbarClass({ variant, center, glass }), className)} {...rest} />;
+}
+
+/** ナビの左端のロゴ・サイト名 */
+export function NavbarBrand({ className, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement>) {
+  return <a className={cx('nv-navbar__brand', className)} {...rest} />;
+}
+
+/** ナビの右端のボタン類 */
+export function NavbarActions({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
+  return <div className={cx('nv-navbar__actions', className)} {...rest} />;
+}
+
+export type NavbarDropdownProps = Omit<DetailsHTMLAttributes<HTMLDetailsElement>, 'children'> & {
+  label: ReactNode;
+  /** ナビの幅いっぱいのメガメニューにする */
+  mega?: boolean;
+  /** 中身（LinkGroup） */
+  children?: ReactNode;
+};
+
+/** ナビのドロップダウン（NavbarLinks の中に置く）。<details> で開閉し、外を押す・Esc で閉じる */
+export function NavbarDropdown({ label, mega = false, className, children, ...rest }: NavbarDropdownProps) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => (ref.current ? bindDropdown(ref.current) : undefined), []);
+  return (
+    <li className="nv-navbar__item">
+      <details ref={ref} className={cx('nv-dropdown', mega && 'nv-dropdown--mega', className)} {...rest}>
+        <summary className="nv-navbar__link">
+          {label}
+          <Icon name="chevron" />
+        </summary>
+        <div className="nv-dropdown__panel nv-glass">{children}</div>
+      </details>
+    </li>
+  );
+}
+
+export type LinkGroupProps = HTMLAttributes<HTMLDivElement> & { title?: ReactNode };
+
+/** リンクのまとまり（見出し + LinkGroupItem の並び） */
+export function LinkGroup({ title, className, children, ...rest }: LinkGroupProps) {
+  return (
+    <div className={cx('nv-linkgroup', className)} {...rest}>
+      {title != null && <p className="nv-linkgroup__title">{title}</p>}
+      <ul className="nv-linkgroup__list">{children}</ul>
+    </div>
+  );
+}
+
+export type LinkGroupItemProps = AnchorHTMLAttributes<HTMLAnchorElement> & { current?: boolean; description?: ReactNode };
+
+/** LinkGroup の 1 行。description は下に小さく添える説明 */
+export function LinkGroupItem({ current, description, className, children, ...rest }: LinkGroupItemProps) {
+  return (
+    <li>
+      <a className={cx('nv-linkgroup__link', className)} aria-current={current ? 'page' : undefined} {...rest}>
+        <span>{children}</span>
+        {description != null && <span className="nv-linkgroup__desc">{description}</span>}
+      </a>
+    </li>
+  );
+}
+
+export type SocialLinksProps = HTMLAttributes<HTMLUListElement> & { label?: string };
+
+/** SNS のアイコンの並び */
+export function SocialLinks({ label = 'SNS', className, ...rest }: SocialLinksProps) {
+  return <ul aria-label={label} className={cx('nv-social', className)} {...rest} />;
+}
+
+export type SocialLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'children'> & { network: SocialNetwork; label?: string };
+
+/** SNS のアイコンのリンク。label を省くとサービス名を読み上げる */
+export function SocialLink({ network, label, className, ...rest }: SocialLinkProps) {
+  return (
+    <li>
+      <a className={cx('nv-social__link', className)} aria-label={label ?? socialLabels[network]} {...rest}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d={socialPaths[network]} fill="currentColor" />
+        </svg>
+      </a>
+    </li>
+  );
+}
+
+export type FooterProps = HTMLAttributes<HTMLElement> & {
+  /** columns（ブランド + 列、既定）・simple（1 段）・centered（中央ぞろえ） */
+  variant?: FooterVariant;
+  /** ''（上に細い線）・muted（淡い色面）・ink（濃い面） */
+  tone?: FooterTone;
+  /** 下の段（著作権など） */
+  bottom?: ReactNode;
+};
+
+/** フッター。中に FooterBrand・FooterNav を置く */
+export function Footer({ variant = 'columns', tone = '', bottom, className, children, ...rest }: FooterProps) {
+  return (
+    <footer className={cx(footerClass(variant, tone), className)} data-theme={footerTheme(tone)} {...rest}>
+      {children}
+      {bottom != null && <div className="nv-footer__bottom">{bottom}</div>}
+    </footer>
+  );
+}
+
+/** フッターのロゴ・説明・SNS */
+export function FooterBrand({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
+  return <div className={cx('nv-footer__brand', className)} {...rest} />;
+}
+
+export type FooterNavProps = HTMLAttributes<HTMLElement> & { label?: string };
+
+/** フッターのリンクの列（LinkGroup を並べる） */
+export function FooterNav({ label = 'フッター', className, ...rest }: FooterNavProps) {
+  return <nav aria-label={label} className={cx('nv-footer__nav', className)} {...rest} />;
 }
 
 export function NavbarLinks({ className, ...rest }: HTMLAttributes<HTMLUListElement>) {
