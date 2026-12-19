@@ -1,6 +1,7 @@
 import { h, type VNode } from 'vue';
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
+  Calendar,
   Combobox,
   Segment,
   Segmented,
@@ -147,4 +148,5 @@ export const fixtures: Record<CaseName, () => VNode> = {
         { value: 'osaka', label: '大阪', disabled: true },
       ],
     }),
+  calendar: () => h(Calendar, { id: 'cal', modelValue: '2026-12-19', today: '2026-12-19', min: '2026-12-03' }),
 };

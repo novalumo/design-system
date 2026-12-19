@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useId,
   useRef,
   type ButtonHTMLAttributes,
   type CSSProperties,
@@ -7,7 +8,7 @@ import {
   type InputHTMLAttributes,
   type ReactNode,
 } from 'react';
-import { bindTooltip, clampPercent, cx, sliderPercent, syncSlider, type IconName } from '@novalumo/ui-core';
+import { bindCalendar, calendarHTML, bindTooltip, clampPercent, cx, sliderPercent, syncSlider, type IconName } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 
 export type ChipProps = ButtonHTMLAttributes<HTMLButtonElement> & { selected?: boolean };
@@ -183,5 +184,78 @@ export function Segment({ label, className, ...rest }: SegmentProps) {
       <input className="nv-visually-hidden" type="radio" {...rest} />
       <span>{label}</span>
     </label>
+  );
+}
+
+export type CalendarProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'onChange'> & {
+  /** 選んでいる日（YYYY-MM-DD） */
+  value?: string;
+  /** 最初に出す月（YYYY-MM）。省くと value か今日の月 */
+  month?: string;
+  /** 選べる最初の日・最後の日（YYYY-MM-DD） */
+  min?: string;
+  max?: string;
+  /** 今日（YYYY-MM-DD）。省くと端末の今日 */
+  today?: string;
+  /** まとまりの読み上げ名 */
+  label?: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  /** 日を選んだとき */
+  onValueChange?: (value: string) => void;
+};
+
+/** カレンダー: 月の表から日を選ぶ。矢印・Home・End・PageUp・PageDown で日を移る。中身は core が描き、月を送るときも core が描き直す */
+export function Calendar({
+  id,
+  value,
+  month,
+  min,
+  max,
+  today,
+  label = '日付',
+  prevLabel,
+  nextLabel,
+  onValueChange,
+  className,
+  ...rest
+}: CalendarProps) {
+  const auto = useId();
+  const cid = id ?? `nv${auto.replace(/:/g, '')}`;
+  const ref = useRef<HTMLDivElement>(null);
+  const handler = useRef(onValueChange);
+  useEffect(() => {
+    handler.current = onValueChange;
+  });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const off = bindCalendar(el);
+    const onChange = (e: Event) => handler.current?.((e as CustomEvent<{ value: string }>).detail.value);
+    el.addEventListener('nv-change', onChange);
+    return () => {
+      off();
+      el.removeEventListener('nv-change', onChange);
+    };
+  }, []);
+  const html = calendarHTML({ id: cid, value, month, min, max, today, prevLabel, nextLabel });
+  return (
+    <div
+      ref={ref}
+      id={cid}
+      className={cx('nv-calendar', className)}
+      role="group"
+      aria-label={label}
+      data-nv-value={value}
+      data-nv-month={month}
+      data-nv-min={min}
+      data-nv-max={max}
+      data-nv-today={today}
+      data-nv-prev-label={prevLabel}
+      data-nv-next-label={nextLabel}
+      // 中身は core が作る HTML（日付と、渡したラベルだけから作る）
+      dangerouslySetInnerHTML={{ __html: html }}
+      {...rest}
+    />
   );
 }

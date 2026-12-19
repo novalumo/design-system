@@ -3,6 +3,7 @@
  * 各パッケージの test/fixtures が、ここの名前ごとに同じ部品を組み、出力をこの HTML と比べる
  */
 import { socialPaths } from '../../packages/core/src/social.ts';
+import { calendarHTML } from '../../packages/core/src/calendar.ts';
 
 const svg = (d: string) =>
   `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
@@ -120,6 +121,8 @@ export const cases = {
   segmented: `<div role="radiogroup" aria-label="表示" class="nv-segmented"><label class="nv-segmented__item"><input class="nv-visually-hidden" type="radio" name="view" value="list"><span>一覧</span></label></div>`,
   /** <Combobox label="都市" id="city" options={[{ value: 'tokyo', label: '東京' }, { value: 'osaka', label: '大阪', disabled: true }]} /> */
   combobox: `<div class="nv-field"><label class="nv-field__label" for="city">都市</label><div class="nv-combobox"><input id="city" class="nv-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-list" autocomplete="off"><div id="city-list" role="listbox" class="nv-combobox__list" aria-label="候補" hidden=""><div id="city-opt-0" role="option" class="nv-combobox__option" data-value="tokyo" aria-selected="false">東京</div><div id="city-opt-1" role="option" class="nv-combobox__option" data-value="osaka" aria-selected="false" aria-disabled="true">大阪</div></div></div></div>`,
+  /** <Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" /> */
+  calendar: `<div id="cal" class="nv-calendar" role="group" aria-label="日付" data-nv-value="2026-12-19" data-nv-today="2026-12-19" data-nv-min="2026-12-03">${calendarHTML({ id: 'cal', value: '2026-12-19', today: '2026-12-19', min: '2026-12-03' })}</div>`,
 } as const;
 
 export type CaseName = keyof typeof cases;

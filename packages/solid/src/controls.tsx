@@ -1,6 +1,6 @@
 import type { JSX } from '@solidjs/web';
-import { omit, onSettled } from 'solid-js';
-import { bindTooltip, clampPercent, cx, sliderPercent, syncSlider, type IconName } from '@novalumo/ui-core';
+import { createUniqueId, omit, onSettled } from 'solid-js';
+import { bindCalendar, calendarHTML, bindTooltip, clampPercent, cx, sliderPercent, syncSlider, type IconName } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 import { ariaBool, callHandler, withVars } from './util.ts';
 
@@ -196,5 +196,71 @@ export function Segment(props: SegmentProps) {
       <input class="nv-visually-hidden" type="radio" {...rest} />
       <span>{props.label}</span>
     </label>
+  );
+}
+
+export type CalendarProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children' | 'onChange'> & {
+  /** 選んでいる日（YYYY-MM-DD） */
+  value?: string;
+  /** 最初に出す月（YYYY-MM）。省くと value か今日の月 */
+  month?: string;
+  /** 選べる最初の日・最後の日（YYYY-MM-DD） */
+  min?: string;
+  max?: string;
+  /** 今日（YYYY-MM-DD）。省くと端末の今日 */
+  today?: string;
+  /** まとまりの読み上げ名 */
+  label?: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  /** 日を選んだとき */
+  onValueChange?: (value: string) => void;
+};
+
+/** カレンダー: 月の表から日を選ぶ。矢印・Home・End・PageUp・PageDown で日を移る。中身は core が描き、月を送るときも core が描き直す */
+export function Calendar(props: CalendarProps) {
+  const rest = omit(props, 'id', 'value', 'month', 'min', 'max', 'today', 'label', 'prevLabel', 'nextLabel', 'onValueChange', 'class');
+  const auto = `nv${createUniqueId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const cid = () => (typeof props.id === 'string' ? props.id : auto);
+  let el: HTMLDivElement | undefined;
+  onSettled(() => {
+    if (!el) return;
+    const root = el;
+    const off = bindCalendar(root);
+    const onChange = (e: Event) => props.onValueChange?.((e as CustomEvent<{ value: string }>).detail.value);
+    root.addEventListener('nv-change', onChange);
+    return () => {
+      off();
+      root.removeEventListener('nv-change', onChange);
+    };
+  });
+  const html = () =>
+    calendarHTML({
+      id: cid(),
+      value: props.value,
+      month: props.month,
+      min: props.min,
+      max: props.max,
+      today: props.today,
+      prevLabel: props.prevLabel,
+      nextLabel: props.nextLabel,
+    });
+  return (
+    <div
+      ref={(d) => (el = d)}
+      id={cid()}
+      class={cx('nv-calendar', props.class as string)}
+      role="group"
+      aria-label={props.label ?? '日付'}
+      data-nv-value={props.value}
+      data-nv-month={props.month}
+      data-nv-min={props.min}
+      data-nv-max={props.max}
+      data-nv-today={props.today}
+      data-nv-prev-label={props.prevLabel}
+      data-nv-next-label={props.nextLabel}
+      innerHTML={html()}
+      {...rest}
+    />
   );
 }

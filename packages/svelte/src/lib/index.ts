@@ -5,6 +5,7 @@ export { default as Avatar } from './Avatar.svelte';
 export { default as AvatarGroup } from './AvatarGroup.svelte';
 export { default as Breadcrumb } from './Breadcrumb.svelte';
 export { default as Button } from './Button.svelte';
+export { default as Calendar } from './Calendar.svelte';
 export { default as Card } from './Card.svelte';
 export { default as CardMedia } from './CardMedia.svelte';
 export { default as CardText } from './CardText.svelte';

@@ -4,15 +4,19 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
+  HostAttributeToken,
+  Renderer2,
   ViewEncapsulation,
   afterNextRender,
   booleanAttribute,
   computed,
   inject,
+  effect,
   input,
+  model,
   numberAttribute,
 } from '@angular/core';
-import { bindTooltip, clampPercent, sliderPercent, syncSlider, type IconName } from '@novalumo/ui-core';
+import { bindCalendar, calendarHTML, bindTooltip, clampPercent, sliderPercent, syncSlider, type IconName } from '@novalumo/ui-core';
 import { NvIcon } from './icon.ts';
 
 /** 絞り込みのチップ（切り替えボタン）。selected で aria-pressed を付ける */
@@ -149,3 +153,62 @@ export class NvFab {
   template: `<svg nvIcon="search"></svg><ng-content />`,
 })
 export class NvSearch {}
+
+let calendarId = 0;
+
+/**
+ * カレンダー: 月の表から日を選ぶ。`<div nvCalendar [(value)]="date"></div>`。
+ * 中身は core が作る HTML で、月を送るときも core が描き直す
+ */
+@Directive({
+  selector: 'div[nvCalendar]',
+  host: {
+    class: 'nv-calendar',
+    role: 'group',
+    '[attr.id]': 'cid',
+    '[attr.aria-label]': 'label()',
+    '[attr.data-nv-value]': 'value() ?? null',
+    '[attr.data-nv-month]': 'month() ?? null',
+    '[attr.data-nv-min]': 'min() ?? null',
+    '[attr.data-nv-max]': 'max() ?? null',
+    '[attr.data-nv-today]': 'today() ?? null',
+    '[attr.data-nv-prev-label]': 'prevLabel() ?? null',
+    '[attr.data-nv-next-label]': 'nextLabel() ?? null',
+    '(nv-change)': 'value.set($any($event).detail.value)',
+  },
+})
+export class NvCalendar {
+  /** 選んでいる日（YYYY-MM-DD） */
+  readonly value = model<string>();
+  /** 最初に出す月（YYYY-MM） */
+  readonly month = input<string>();
+  readonly min = input<string>();
+  readonly max = input<string>();
+  /** 今日（YYYY-MM-DD）。省くと端末の今日 */
+  readonly today = input<string>();
+  readonly label = input('日付');
+  readonly prevLabel = input<string>();
+  readonly nextLabel = input<string>();
+  protected readonly cid = inject(new HostAttributeToken('id'), { optional: true }) ?? `nv-calendar-${++calendarId}`;
+
+  constructor() {
+    const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const renderer = inject(Renderer2);
+    // 中身は日付と渡したラベルだけから作る HTML。テンプレートの [innerHTML] はサニタイザーが data- 属性を落とすので、Renderer で入れる
+    effect(() => {
+      const html = calendarHTML({
+        id: this.cid,
+        value: this.value(),
+        month: this.month(),
+        min: this.min(),
+        max: this.max(),
+        today: this.today(),
+        prevLabel: this.prevLabel(),
+        nextLabel: this.nextLabel(),
+      });
+      renderer.setProperty(el, 'innerHTML', html);
+    });
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => destroyRef.onDestroy(bindCalendar(el)));
+  }
+}

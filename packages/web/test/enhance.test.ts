@@ -251,3 +251,47 @@ describe('コンボボックス', () => {
     expect(input.value).toBe('東京');
   });
 });
+
+describe('カレンダー', () => {
+  const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
+  const title = () => document.querySelector('.nv-calendar__title')!.textContent;
+
+  it('日を押すと選び、nv-change を出す。選べない日は押せない', () => {
+    mount(cases.calendar);
+    const root = document.querySelector<HTMLElement>('.nv-calendar')!;
+    const picked: string[] = [];
+    root.addEventListener('nv-change', (e) => picked.push((e as CustomEvent).detail.value));
+    expect(document.querySelector<HTMLButtonElement>('[data-date="2026-12-02"]')!.disabled).toBe(true);
+    document.querySelector<HTMLButtonElement>('[data-date="2026-12-24"]')!.click();
+    expect(picked).toEqual(['2026-12-24']);
+    expect(root.dataset.nvValue).toBe('2026-12-24');
+    expect(document.querySelector('[data-date="2026-12-24"]')!.getAttribute('aria-pressed')).toBe('true');
+    expect(document.querySelector('[data-date="2026-12-19"]')!.getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('矢印で日を移り、月をまたぐと月も送る。前後のボタンで月を送る', () => {
+    mount(cases.calendar);
+    const start = document.querySelector<HTMLButtonElement>('.nv-calendar__day[tabindex="0"]')!;
+    expect(start.dataset.date).toBe('2026-12-19');
+    key(start, 'ArrowDown');
+    expect(document.activeElement?.getAttribute('data-date')).toBe('2026-12-26');
+    key(document.activeElement!, 'ArrowDown');
+    expect(title()).toBe('2027年1月');
+    expect(document.activeElement?.getAttribute('data-date')).toBe('2027-01-02');
+    // 選べる最初の日（12/3）より前へは移らない
+    key(document.activeElement!, 'PageUp');
+    expect(title()).toBe('2027年1月');
+    key(document.activeElement!, 'ArrowUp');
+    expect(title()).toBe('2026年12月');
+    expect(document.activeElement?.getAttribute('data-date')).toBe('2026-12-26');
+    document.querySelector<HTMLButtonElement>('.nv-calendar__next')!.click();
+    expect(title()).toBe('2027年1月');
+    expect(document.activeElement?.className).toBe('nv-calendar__next');
+  });
+});
+
+it('カレンダーの中身が空なら描く', () => {
+  mount('<div id="c" class="nv-calendar" role="group" aria-label="日付" data-nv-value="2027-02-14" data-nv-today="2027-02-01"></div>');
+  expect(document.querySelector('.nv-calendar__title')!.textContent).toBe('2027年2月');
+  expect(document.querySelector('[data-date="2027-02-14"]')!.getAttribute('aria-pressed')).toBe('true');
+});
