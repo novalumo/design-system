@@ -1,15 +1,15 @@
-# セキュリティ
+# Security
 
-## 報告のしかた
+## How to report
 
-脆弱性を見つけたら、公開の issue には書かず、GitHub の [Security Advisories](https://github.com/novalumo/design-system/security/advisories/new) から非公開で報告してください。
+If you find a vulnerability, don't write it in a public issue. Report it privately through GitHub [Security Advisories](https://github.com/novalumo/design-system/security/advisories/new).
 
-再現の手順・影響する版・考えられる影響を書いてもらえると助かります。
+It helps to include steps to reproduce, the affected versions and the possible impact.
 
-## 対象
+## Scope
 
-npm で公開している `@novalumo/*` の最新の版を対象にします。
+The latest versions of the `@novalumo/*` packages published on npm.
 
-## 公開の仕組み
+## How packages are published
 
-パッケージは GitHub Actions から npm の Trusted Publishing（OIDC）で公開し、provenance を付けています。npm のページで、どのコミットからビルドされたかを確かめられます。
+Packages are published from GitHub Actions with npm Trusted Publishing (OIDC) and carry provenance. On npm you can check which commit each version was built from.

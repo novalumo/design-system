@@ -1,6 +1,6 @@
 # @novalumo/ui-css
 
-Novalumo デザインシステムの CSS。`nv-` クラスの部品（ボタン・入力欄・カード・ナビ・ダイアログなど）と、トークンを Tailwind のテーマにする設定が入っています。リセットは Tailwind の preflight に任せます。
+CSS for the Novalumo design system: `nv-` class components (buttons, inputs, cards, navigation, dialogs and more) and the setup that turns the tokens into a Tailwind theme. Resets are left to Tailwind's preflight.
 
 ```sh
 npm install @novalumo/ui-css tailwindcss
@@ -8,25 +8,25 @@ npm install @novalumo/ui-css tailwindcss
 
 ```css
 @import 'tailwindcss';
-@import '@novalumo/ui-css'; /* bg-surface・text-fg・rounded-lg なども使えるようになる */
+@import '@novalumo/ui-css'; /* also enables bg-surface, text-fg, rounded-lg and so on */
 ```
 
 ```html
 <body class="nv-root">
-  <button class="nv-button" type="button">相談する</button>
+  <button class="nv-button" type="button">Contact us</button>
 </body>
 ```
 
-Tailwind を使わないサイトは、preflight・トークン・部品を 1 つにした CSS を読み込みます。
+Sites without Tailwind load the CSS that bundles preflight, the tokens and the components.
 
 ```css
 @import '@novalumo/ui-css/standalone.css';
 ```
 
-テーマはライト・ダークの 2 つで、`<html data-theme="dark">` か OS の設定で切り替わります。
+There are two themes, light and dark, switched by `<html data-theme="dark">` or the OS setting.
 
-React・Vue・Svelte・Astro の部品は `@novalumo/ui-react`・`@novalumo/ui-vue`・`@novalumo/ui-svelte`・`@novalumo/ui-astro` にあります。
+Components are in `@novalumo/ui-react`, `@novalumo/ui-vue`, `@novalumo/ui-svelte`, `@novalumo/ui-solid`, `@novalumo/ui-angular` and `@novalumo/ui-astro`.
 
-ドキュメント: https://designsystem.novalumo.com ／ 部品の見本（Storybook）: https://designsystem.storybook.novalumo.dev
+Docs: https://designsystem.novalumo.com · Component samples (Storybook): https://designsystem.storybook.novalumo.dev
 
-ライセンス: MIT
+License: MIT

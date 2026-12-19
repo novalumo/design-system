@@ -1,50 +1,51 @@
 # Novalumo Design System
 
-Novalumo のサイトとプロダクトで共通に使うデザインシステムです。見た目は `@novalumo/ui-css` の `nv-` クラスが 1 か所で決めます。Astro・React・Vue・Svelte・Solid・Angular の部品は、そのクラスと ARIA 属性を付けた HTML を出すだけの薄い層です。
+The design system shared by Novalumo's sites and products. The look is decided in one place: the `nv-` classes of `@novalumo/ui-css`. The Astro, React, Vue, Svelte, Solid and Angular components are a thin layer that only outputs HTML with those classes and ARIA attributes.
 
-## 全体の形
+## The overall shape
 
-- **トークン**（`packages/tokens/src/tokens.ts`）が色・文字・形・余白の唯一の定義元です。CSS 変数・Tailwind のテーマ・JSON はここから生成します。
-- **CSS**（`packages/css/src/*.css`）が部品の見た目です。Tailwind v4 の上に載り、`@layer components` に入ります。
-- **core**（`packages/core/src`）がクラス名の組み立て（`classes.ts`）・型（`types.ts`）・アイコン（`icons.ts`）・ブラウザでの動き（`behavior.ts`）を持ちます。フレームワークに依存しません。
-- **部品**（`packages/{astro,react,vue,svelte,solid,angular}`）は core を呼んで HTML を出します。動きは core の `bind*` 関数を mount 時に呼びます。Angular はネイティブの要素に付けるディレクティブ（`<button nvButton>`）です。
-- **ui-web**（`packages/web`）はフレームワークなしのページ向けです。手で書いた nv- の HTML に core の `enhance`（`enhance.ts`）で動きを付けます。Astro の部品も同じ `enhance` を使います。
-- **同じ HTML。** `test/parity/cases.ts` の見本と同じ HTML が すべてのフレームワークから出ることを、各パッケージの parity テストで確かめます。
+- **Tokens** (`packages/tokens/src/tokens.ts`) are the single source of colour, type, shape and spacing. CSS variables, the Tailwind theme and JSON are generated from them.
+- **CSS** (`packages/css/src/*.css`) is how the components look. It sits on top of Tailwind v4, in `@layer components`.
+- **core** (`packages/core/src`) builds class names (`classes.ts`) and holds the types (`types.ts`), icons (`icons.ts`), browser behaviour (`behavior.ts`) and default labels (`messages.ts`). It depends on no framework.
+- **Components** (`packages/{astro,react,vue,svelte,solid,angular}`) call core and output HTML. Behaviour comes from core's `bind*` functions, called on mount. Angular uses directives on native elements (`<button nvButton>`).
+- **ui-web** (`packages/web`) is for pages without a framework. It adds behaviour to hand-written nv- HTML with core's `enhance` (`enhance.ts`). The Astro components use the same `enhance`.
+- **The same HTML.** Each package's parity test checks that every framework outputs the same HTML as the samples in `test/parity/cases.ts`.
 
-## まず読むもの
+## Read first
 
-1. [contributing/README.md](contributing/README.md): リポジトリの構成・進め方・マージ前の確認
-2. [contributing/components.md](contributing/components.md): 部品を足す・直すときの手順
-3. [contributing/pitfalls.md](contributing/pitfalls.md): 実際に時間を取られた落とし穴
+1. [contributing/README.md](contributing/README.md): repository layout, how to work, checks before merging
+2. [contributing/components.md](contributing/components.md): steps for adding or changing a component
+3. [contributing/pitfalls.md](contributing/pitfalls.md): pitfalls that actually cost us time
 
-## 決まり
+## Rules
 
-- **ひとつの役割にひとつの部品。** 似た部品を組み合わせて同じことを言わせません（例: タグは点＋ことば、告知は 1 行の帯、結果はアラート）。
-- **どのフレームワークでも同じ形。** 部品を足すときは CSS・core・すべてのフレームワーク・parity の見本・ドキュメントをそろえます。1 つだけ先に出しません。
-- **見た目は CSS に。** 部品に style やフレームワーク固有の見た目を書きません。状態は ARIA 属性（`aria-current`・`aria-pressed` など）で表し、CSS はそれを見ます。
-- **WCAG 2.2 AA を下回らない。** 色だけで伝えない・名前のない操作部品を作らない・フォーカスの輪を消さない。色を足したら `packages/tokens/test/contrast.test.ts` に組み合わせを足します。
-- **自前のリセットを書かない。** preflight に任せます。利用側のレイヤー外のリセットは `@layer` に勝つので、部品は `box-sizing: border-box` を前提にします。
-- **文字の位置は実測で。** Figtree は上下の余白に差があり、1 行のラベルは `--nv-text-shift` で下げています。文字や行間を変えたら、画面を撮って画素で確かめます。
-- **依存を増やす前に相談する。** 公開するパッケージに実行時の依存を足すときや、公開 API の名前や形を変えるときは、先に人に確かめます。
-- **ことばは日本語。** コメント・ドキュメント・コミットメッセージは日本語で書きます。コードの識別子は英語です。
-- **コメントは要るときだけ。** 読んだ人が誤解しそうな理由（ブラウザの癖・WCAG の決まり・トレードオフ）だけを書きます。何をしているかは書きません。
+- **One component per role.** Don't combine similar components to say the same thing (for example: a tag is a dot plus words, a notice is a one-line band, a result is an alert).
+- **The same shape in every framework.** When adding a component, line up the CSS, core, every framework, the parity samples and the docs. Never ship one framework first.
+- **The look lives in CSS.** Components carry no styles or framework-specific looks. State is expressed with ARIA attributes (`aria-current`, `aria-pressed` and so on), and the CSS reads them.
+- **Never below WCAG 2.2 AA.** Don't rely on colour alone, don't make controls without a name, don't remove the focus ring. When you add a colour, add its pairs to `packages/tokens/test/contrast.test.ts`.
+- **No reset of our own.** Leave it to preflight. A consumer's reset outside a layer beats `@layer`, so components assume `box-sizing: border-box`.
+- **Measure where text sits.** Figtree has uneven space above and below, so one-line labels are pushed down with `--nv-text-shift`. When you change type or line height, take a screenshot and check it in pixels.
+- **Default labels come from core.** Text a component shows on its own (“Required”, “Close”, landmark names…) goes in `packages/core/src/messages.ts` with English and Japanese entries, never as a literal in a component.
+- **Ask before adding dependencies.** Check with a person before adding a runtime dependency to a published package, or renaming or reshaping a public API.
+- **English.** Comments, docs, commit messages and PRs are in English, and code identifiers too. The docs site has a Japanese mirror: when you add or change a page under `apps/site/src/content/docs/docs/`, update the same page under `apps/site/src/content/docs/ja/docs/`.
+- **Comments only when needed.** Only write reasons a reader could get wrong (browser quirks, WCAG rules, trade-offs). Don't describe what the code does.
 
-## 確認するコマンド
+## Commands to check
 
 ```sh
-pnpm lint        # oxlint（警告も落とす）
-pnpm format      # oxfmt で整形（確認だけなら pnpm format:check）
-pnpm build       # トークン → CSS → 部品 → docs/mock/index.html
-pnpm test        # コントラスト・HTML の一致・操作
-pnpm typecheck   # 型（Storybook とサイトも含む）
-pnpm build:site  # ブランドページとドキュメント
-pnpm check:packages  # 公開する tarball を空の利用側に入れて確かめる（exports・型・Astro のビルド）
+pnpm lint        # oxlint (warnings fail too)
+pnpm format      # format with oxfmt (pnpm format:check to only check)
+pnpm build       # tokens → CSS → components → docs/mock/index.html
+pnpm test        # contrast, matching HTML, interaction
+pnpm typecheck   # types (Storybook and the site too)
+pnpm build:site  # brand page and docs
+pnpm check:packages  # install the published tarballs in an empty consumer (exports, types, Astro build)
 ```
 
-- `pnpm build` は `docs/mock/index.html` を作り直します。CI はこれがコミット済みかを確かめるので、変わったらコミットします。Svelte のビルドで変わる `packages/svelte/.svelte-kit` は戻します。
-- core を直したら `pnpm --filter @novalumo/ui-core build` を実行します。Astro のテストはビルド済みの core を読みます。
-- テストが落ちたら、落ちたものだけを直しながら再実行します。
+- `pnpm build` regenerates `docs/mock/index.html`. CI checks that it is committed, so commit it when it changes. Revert the changes the Svelte build makes to `packages/svelte/.svelte-kit`.
+- After changing core, run `pnpm --filter @novalumo/ui-core build`. The Astro tests read the built core.
+- When a test fails, re-run only the failing ones while you fix them.
 
-## 公開
+## Releasing
 
-パッケージはすべて同じ版で出します。部品を足す PR に `pnpm changeset` の記録を入れ、出すときは `pnpm changeset version` で版を上げて main に入れます。main で `package.json` の版が変わると Release が npm に公開します。詳しくは [contributing/releasing.md](contributing/releasing.md) にあります。
+Every package ships with the same version. A PR that adds a component includes a `pnpm changeset` entry; to release, bump the version with `pnpm changeset version` and merge it into main. When a `package.json` version changes on main, Release publishes to npm. Details are in [contributing/releasing.md](contributing/releasing.md).

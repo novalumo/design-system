@@ -1,85 +1,89 @@
 # Novalumo Design System
 
-Novalumo のサイトとプロダクトで共通に使うデザインシステムです。対象は novalumo.com・blog.novalumo.com・Novalumo アカウント・各プロダクトです。トークン・CSS（`nv-` クラス）と、Astro・React・Vue・Svelte・Solid・Angular の部品と、フレームワークなしの HTML を動かすスクリプトからなります。
+[日本語](README.ja.md)
 
-**[ドキュメント](https://designsystem.novalumo.com/docs/)** · [Storybook](https://designsystem.storybook.novalumo.dev)
+The design system shared by Novalumo's sites and products: novalumo.com, blog.novalumo.com, the Novalumo account and each product. It consists of tokens, CSS (`nv-` classes), components for Astro, React, Vue, Svelte, Solid and Angular, and a script that brings framework-free HTML to life.
 
-## 特徴
+**[Documentation](https://designsystem.novalumo.com/docs/)** · [Storybook](https://designsystem.storybook.novalumo.dev)
 
-- **見た目は CSS 1 か所。** 各フレームワークの部品はクラスと ARIA 属性を付けるだけです。どのフレームワークでも同じ HTML が出ることをテストで確かめています。
-- **WCAG 2.2 AA。** 色の組み合わせはテストで検証しています。操作部品は最小 32px で、フォーカスは 2px の輪です。色だけに頼らずに伝えます。
-- **ライトとダーク。** `data-theme` と `prefers-color-scheme` で切り替わります。ライトは温かい白、ダークは青みのある紺です。
-- **Tailwind v4 の上に載る。** リセットは Tailwind の preflight に任せます。部品は `components` レイヤーに入るので、ユーティリティで上書きできます。
+## Features
 
-## インストール
+- **The look lives in one place: CSS.** Each framework's components only add classes and ARIA attributes. Tests check that every framework outputs the same HTML.
+- **WCAG 2.2 AA.** Colour pairs are verified by tests. Controls are at least 32px and focus is a 2px ring. Nothing relies on colour alone.
+- **Light and dark.** Switched by `data-theme` and `prefers-color-scheme`. Light is a warm white, dark a bluish navy.
+- **Built on Tailwind v4.** Resets are left to Tailwind's preflight. Components live in the `components` layer, so utilities can override them.
+- **English and Japanese.** Default labels are English and switch to Japanese with one setting.
 
-部品・CSS・Tailwind を入れます。
+## Installation
+
+Install the components, the CSS and Tailwind.
 
 ```sh
 npm install @novalumo/ui-react @novalumo/ui-css tailwindcss
 ```
 
-ほかのフレームワークでは `@novalumo/ui-react` を `@novalumo/ui-vue`・`@novalumo/ui-svelte`・`@novalumo/ui-solid`・`@novalumo/ui-angular`・`@novalumo/ui-astro` に替えます。
+For other frameworks, replace `@novalumo/ui-react` with `@novalumo/ui-vue`, `@novalumo/ui-svelte`, `@novalumo/ui-solid`, `@novalumo/ui-angular` or `@novalumo/ui-astro`.
 
-CSS は 1 回だけ読み込みます。
+Load the CSS once.
 
 ```css
 @import 'tailwindcss';
 @import '@novalumo/ui-css';
 ```
 
-Tailwind を使わないサイトでは `@novalumo/ui-css/standalone.css` を読み込みます。preflight とトークンも入っています。
+Sites without Tailwind load `@novalumo/ui-css/standalone.css`, which includes preflight and the tokens.
 
-フレームワークを使わないページでは、ドキュメントの HTML をそのまま書き、`@novalumo/ui-web` を読み込むとスイッチ・タブ・ダイアログなどが動きます。
+On pages without a framework, write the HTML from the docs as is and load `@novalumo/ui-web`; switches, tabs, dialogs and so on start working.
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@novalumo/ui-web/dist/novalumo-ui.js"></script>
 ```
 
-## 例
+## Example
 
 ```tsx
 import { Button, Input, Switch } from '@novalumo/ui-react';
 
-<Input label="メールアドレス" type="email" required hint="仕事用のアドレス" />
-<Switch aria-label="通知" checked={on} onCheckedChange={setOn} />
-<Button type="submit" arrow>送信</Button>
+<Input label="Email" type="email" required hint="Your work address" />
+<Switch aria-label="Notifications" checked={on} onCheckedChange={setOn} />
+<Button type="submit" arrow>Send</Button>
 ```
 
-Vue は `v-model`、Svelte は `bind:`、Solid は React と同じ `value` / `onValueChange`、Angular はネイティブの要素に付ける属性（`<button nvSwitch [(checked)]>`）、Astro と HTML（`@novalumo/ui-web`）は属性とイベント（`nv-change`）で状態を受け渡します。書き方は[フレームワークごとのページ](https://designsystem.novalumo.com/docs/frameworks/react/)にあります。
+State is passed with `v-model` in Vue, `bind:` in Svelte, `value` / `onValueChange` in Solid (as in React), attributes on native elements in Angular (`<button nvSwitch [(checked)]>`), and attributes plus events (`nv-change`) in Astro and HTML (`@novalumo/ui-web`). See the [page for each framework](https://designsystem.novalumo.com/docs/frameworks/react/).
 
-## 導入するときの注意
+## Before you adopt it
 
-- ライトだけのサイトでは `<html data-theme="light">` を付けます。付けないと、OS がダークのときに部品だけダークになります。
-- 文字は欧文 Figtree・和文 Noto Sans JP をサイト側で読み込みます。フォント名にハッシュが付く読み込み方（Astro の fonts API、next/font）では、生成された変数を `--nv-font-latin`・`--nv-font-ja` に渡します。
-- 既存の Tailwind のサイトでは、`rounded-sm`〜`rounded-xl` と `blue-*`・`red-*`・`amber-*` がデザインシステムの値に置き換わります。
+- Light-only sites set `<html data-theme="light">`. Otherwise the components alone turn dark when the OS is in dark mode.
+- Load Figtree (Latin) and Noto Sans JP (Japanese) on the site. When font names get a hash (Astro's fonts API, next/font), pass the generated variables to `--nv-font-latin` and `--nv-font-ja`.
+- On an existing Tailwind site, `rounded-sm` to `rounded-xl` and `blue-*`, `red-*`, `amber-*` are replaced with the design system's values.
+- Japanese sites set the locale to `ja` so default labels (“必須”, “閉じる”…) are in Japanese.
 
-詳しくは[導入](https://designsystem.novalumo.com/docs/install/)を見てください。
+See [Installation](https://designsystem.novalumo.com/docs/install/) for details.
 
-## パッケージ
+## Packages
 
-| パッケージ                                   | 中身                                                              |
-| -------------------------------------------- | ----------------------------------------------------------------- |
-| [`@novalumo/design-tokens`](packages/tokens) | トークン（色・文字・形・余白）。CSS 変数・Tailwind のテーマ・JSON |
-| [`@novalumo/ui-css`](packages/css)           | 部品の CSS（`nv-` クラス）                                        |
-| [`@novalumo/ui-core`](packages/core)         | クラス名の組み立て・アイコン・キー操作などの共通処理              |
-| [`@novalumo/ui-astro`](packages/astro)       | Astro の部品                                                      |
-| [`@novalumo/ui-react`](packages/react)       | React 19 の部品                                                   |
-| [`@novalumo/ui-vue`](packages/vue)           | Vue 3.5 の部品                                                    |
-| [`@novalumo/ui-svelte`](packages/svelte)     | Svelte 5 の部品                                                   |
-| [`@novalumo/ui-solid`](packages/solid)       | Solid 2 の部品                                                    |
-| [`@novalumo/ui-angular`](packages/angular)   | Angular 21・22 の部品（ネイティブの要素に付ける）                 |
-| [`@novalumo/ui-web`](packages/web)           | フレームワークなしの nv- の HTML を動かすスクリプト               |
+| Package                                      | Contents                                                                     |
+| -------------------------------------------- | ---------------------------------------------------------------------------- |
+| [`@novalumo/design-tokens`](packages/tokens) | Tokens (colour, type, shape, spacing) as CSS variables, Tailwind theme, JSON |
+| [`@novalumo/ui-css`](packages/css)           | Component CSS (`nv-` classes)                                                |
+| [`@novalumo/ui-core`](packages/core)         | Shared logic: class names, icons, default labels, keyboard behaviour         |
+| [`@novalumo/ui-astro`](packages/astro)       | Astro components                                                             |
+| [`@novalumo/ui-react`](packages/react)       | React 19 components                                                          |
+| [`@novalumo/ui-vue`](packages/vue)           | Vue 3.5 components                                                           |
+| [`@novalumo/ui-svelte`](packages/svelte)     | Svelte 5 components                                                          |
+| [`@novalumo/ui-solid`](packages/solid)       | Solid 2 components                                                           |
+| [`@novalumo/ui-angular`](packages/angular)   | Angular 21 and 22 components (directives on native elements)                 |
+| [`@novalumo/ui-web`](packages/web)           | Script that brings framework-free nv- HTML to life                           |
 
-すべて同じ版で npm に公開しています（MIT、provenance 付き）。
+All are published to npm with the same version (MIT, with provenance).
 
-## 開発に加わる
+## Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md) から読んでください。エージェントは [AGENTS.md](AGENTS.md) を読みます。
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). Agents read [AGENTS.md](AGENTS.md).
 
-- アクセシビリティの問題の報告: [ACCESSIBILITY.md](ACCESSIBILITY.md)
-- セキュリティの問題の報告: [SECURITY.md](SECURITY.md)
+- Reporting accessibility problems: [ACCESSIBILITY.md](ACCESSIBILITY.md)
+- Reporting security problems: [SECURITY.md](SECURITY.md)
 
-## ライセンス
+## License
 
 [MIT](LICENSE)

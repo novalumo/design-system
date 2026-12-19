@@ -1,58 +1,63 @@
-# 落とし穴
+# Pitfalls
 
-実際に時間を取られたことの記録です。同じことで困ったら、ここに足してください。
+A record of things that actually cost us time. If you get stuck on something similar, add it here.
 
-## CSS とフォント
+## CSS and fonts
 
-- **利用側のリセットは `@layer` に勝つ。** レイヤーの外にある `* { box-sizing: … }` などは、レイヤーの中の部品の指定より強くなります。部品は `border-box` を前提に書きます。
-- **Figtree は文字が上に寄って見える。** 上下の余白に差があり、14px で約 1px ずれます。1 行のラベルは `--nv-text-shift`（既定 0.08em）で下げ、アイコンや矢印では打ち消します。
-- **アイコンは格子の内側に描かれている。** 24px の格子の線の外に 2〜4px の空きがあるので、ボタンに入れるとアイコン側の余白だけ広く見えます。`.nv-button > svg` は左右を `-0.15em` 詰めています。
-- **flex の部品の直下に `sr-only` の要素を置くと、Chrome は後ろの改行を項目として数え、gap がもう 1 つ付く。** ブログの Share ボタンで右だけ 8px 広くなりました。見えない文言は見える文字と一緒に 1 つの span で包みます。
-- **余白は画素で測る。** 行間の半分が最後の行の下に付くので、文字の多い部品は下の余白が広く見えます。左右・上下の余白は、画面を撮って墨の端から測ります（アラートと開閉の下はこれで詰めました）。
-- **フォント名のハッシュ。** Astro の fonts API や next/font はフォント名にハッシュを付けます。生成された変数を `--nv-font-latin`・`--nv-font-ja` に渡し、`fallbacks: []` にします。途中に `sans-serif` があると、和文がそこで OS の書体になります。
-- **サイト独自の `@theme` 変数はダークで切り替わらない。** inline でない `@theme` の変数は `:root` で解決されるので、`data-theme="dark"` の要素の中でも値が変わりません。
-- **`.nv-gradient-text` はライトで 3:1 未満。** 見出しには `.nv-gradient-mark` を使います。
+- **A consumer's reset beats `@layer`.** Rules outside a layer, such as `* { box-sizing: … }`, are stronger than the components' rules inside a layer. Components are written assuming `border-box`.
+- **Figtree looks shifted up.** It has uneven space above and below, about 1px off at 14px. One-line labels are pushed down with `--nv-text-shift` (0.08em by default), and icons and arrows cancel it.
+- **Icons are drawn inside their grid.** There are 2–4px of space outside the lines of the 24px grid, so inside a button the icon side looks wider. `.nv-button > svg` is pulled in by `-0.15em` on each side.
+- **An `sr-only` element directly inside a flex component makes Chrome count the following line break as an item, adding one more gap.** The blog's Share button ended up 8px wider on the right. Wrap the hidden text together with the visible text in one span.
+- **Measure spacing in pixels.** Half the line height sits below the last line, so text-heavy components look like they have more space at the bottom. Measure padding from the edge of the ink in a screenshot (this is how the alert and the disclosure bottoms were tightened).
+- **Hashed font names.** Astro's fonts API and next/font add a hash to font names. Pass the generated variables to `--nv-font-latin` and `--nv-font-ja`, and set `fallbacks: []`. A `sans-serif` in the middle makes Japanese fall back to the OS font there.
+- **A site's own `@theme` variables don't switch in dark mode.** Non-inline `@theme` variables resolve at `:root`, so their values don't change inside a `data-theme="dark"` element.
+- **`.nv-gradient-text` is below 3:1 in light mode.** Use `.nv-gradient-mark` for headings.
 
-## フレームワーク
+## Frameworks
 
-- **Astro のテストはビルド済みの core を読む。** core を直したら `pnpm --filter @novalumo/ui-core build` を実行します。しないと「〜 is not a function」で落ちます。
-- **Astro の JSX の三項演算子の中に HTML コメントを書くと構文エラーになる。** 説明は frontmatter に書きます。
-- **React 19 は `<img>` に preload の `<link>` を足す。** parity の見本に画像を入れると HTML が合わなくなるので、見本の中身は文字にします。
-- **Vue の `aria-pressed` などは `'true' | 'false'` の文字列で渡す。** boolean だと型が合いません。
-- **Svelte は TypeScript 6 を使う。** `@sveltejs/package` 3 の要求で、Svelte のパッケージだけ版が違います。
-- **Svelte の `tabindex` の警告。** 横にスクロールする帯のように、キーボードで動かすために `tabindex="0"` が要る場所では `svelte-ignore` を理由と一緒に書きます。
+- **The Astro tests read the built core.** After changing core, run `pnpm --filter @novalumo/ui-core build`. Otherwise they fail with “… is not a function”.
+- **An HTML comment inside a ternary in Astro's JSX is a syntax error.** Put explanations in the frontmatter.
+- **React 19 adds a preload `<link>` for `<img>`.** Images in parity samples break the HTML match, so samples use text.
+- **Vue's `aria-pressed` and similar take the strings `'true' | 'false'`.** Booleans don't type-check.
+- **Vue prop defaults can call `inject`.** Vue sets the current instance while running a default factory, so `{ label: () => useMessages().main }` works.
+- **Svelte uses TypeScript 6.** `@sveltejs/package` 3 requires it, so only the Svelte package has a different version.
+- **Svelte's `tabindex` warning.** Where `tabindex="0"` is needed for keyboard use, as in a horizontally scrolling strip, write `svelte-ignore` with the reason.
+- **Svelte parity tests must resolve `svelte` to its server build.** `@testing-library/svelte/vite` adds the browser condition, and `getContext` from the browser build throws during server rendering. Parity runs from `vitest.config.ts` without it; interaction tests run from `vitest.dom.config.ts`.
+- **Svelte's `getContext` only works while a component initialises.** Read messages with `const t = useMessages()` before `$props()` and use `t.x` as the prop's fallback.
 
-## lint と整形
+## Lint and formatting
 
-- **`.astro` と `.svelte` は oxfmt で整形しない。** 部品のテンプレートは、要素のあいだに空白が入らないよう 1 行で書いています。整形で改行が入ると、インラインの要素のあいだに空白ができて見た目が変わります。
-- **Vue のテンプレートは整形してよい。** Vue の既定（`whitespace: 'condense'`）は改行を含む空白を要素の境目で消すので、整形しても HTML は変わりません（parity テストで確かめています）。
-- **`[...el.childNodes]` を「余計な展開」と言われることがある。** 回しながら要素を消すときは、生きた NodeList を配列に写す必要があります。理由を書いて規則を切ります。
+- **`.astro` and `.svelte` are not formatted with oxfmt.** Component templates are written on one line so no whitespace appears between elements. Line breaks from formatting would create spaces between inline elements and change the look.
+- **Vue templates may be formatted.** Vue's default (`whitespace: 'condense'`) removes whitespace containing line breaks at element boundaries, so formatting doesn't change the HTML (checked by the parity tests).
+- **`[...el.childNodes]` can be flagged as a “useless spread”.** When removing elements while iterating, the live NodeList has to be copied into an array. Turn the rule off with the reason.
 
 ## Solid
 
-- **props を分割代入しない。** Solid の部品は 1 回だけ実行されるので、分割代入すると値の変化を追えなくなります。`omit(props, …)` で残りを分け、値は `props.x` で読みます。
-- **Solid 2 の型は厳しい。** `aria-*` に真偽値を渡せないので `ariaBool()` で `"true"` / `"false"` にします。`tabIndex` ではなく `tabindex`、`focusable` は型にないので広げて渡します。
-- **`Dynamic` はサーバーの HTML に `_hk`（hydration の目印）を付ける。** parity の比較では無視しています。
-- **テストは 2 通りにコンパイルする。** 見本との比較はサーバー用（`vitest.config.ts`）、操作のテストはブラウザー用（`vitest.dom.config.ts`、`*.dom.test.tsx`）です。Solid 2 は更新をまとめて反映するので、操作のあとに `flush()` を呼んでから確かめます。
+- **Don't destructure props.** Solid components run once, so destructuring loses track of changes. Split off the rest with `omit(props, …)` and read values as `props.x`.
+- **Solid 2's types are strict.** `aria-*` can't take booleans, so `ariaBool()` turns them into `"true"` / `"false"`. Use `tabindex`, not `tabIndex`. `focusable` isn't in the types, so it is spread in.
+- **`Dynamic` adds `_hk` (a hydration marker) to server HTML.** The parity comparison ignores it.
+- **Tests compile two ways.** Sample comparisons are compiled for the server (`vitest.config.ts`), interaction tests for the browser (`vitest.dom.config.ts`, `*.dom.test.tsx`). Solid 2 batches updates, so call `flush()` after an interaction before checking.
 
 ## Angular
 
-- **静的に書いた入力は属性としても残る。** `<div nvAlert variant="success">` は `variant="success"` を出します。HTML の属性と同じ名前（`title`・`id`・`name`・`hidden`）の入力は意味が変わるので作りません（`heading`・`tipId`・`avatarName`）。parity の見本では入力を `[x]="…"` で渡し、部品を選ぶ `nvXxx` 属性と Angular の `ng-` 属性は比べません。
-- **束ねた class の並びは入れ替わる。** parity の比較では class を並べ替えています。
-- **テストは ngc でコンパイルしてから動かす。** JIT ではシグナルの入力を読めません。ルートの `pnpm test` が先に `test:compile` を実行します。部分コンパイルの `@angular/common` を動かすため、テストの最初で `@angular/compiler` を読みます。
-- **oxfmt は `template:` の中の Angular のテンプレートも整形し、文字の前後に空白を入れる。** `<button>{{ label }}</button>` が `" 月 "` になり HTML が変わったので、`packages/angular` では埋め込みの整形を切っています（`.oxfmtrc.json` の overrides）。
-- **TypeScript は 6.0 系。** Angular 22 の ngc は TypeScript 6.0 だけを受け付けるので、catalog の版ではなく `~6.0.3` にしています。
+- **Statically written inputs also stay as attributes.** `<div nvAlert variant="success">` outputs `variant="success"`. Inputs named like HTML attributes (`title`, `id`, `name`, `hidden`) would change meaning, so we don't create them (`heading`, `tipId`, `avatarName`). Parity samples pass inputs with `[x]="…"`, and the `nvXxx` selector attributes and Angular's `ng-` attributes are not compared.
+- **The order of bound classes changes.** The parity comparison sorts classes.
+- **Tests run after compiling with ngc.** JIT can't read signal inputs. The root `pnpm test` runs `test:compile` first. To run the partially compiled `@angular/common`, the tests load `@angular/compiler` first.
+- **oxfmt also formats Angular templates inside `template:` and adds spaces around text.** `<button>{{ label }}</button>` became `" 月 "` and changed the HTML, so embedded formatting is off for `packages/angular` (overrides in `.oxfmtrc.json`).
+- **TypeScript is 6.0.** Angular 22's ngc only accepts TypeScript 6.0, so it is pinned to `~6.0.3` instead of the catalog version.
+- **`inject()` works in field initialisers.** Directives read default labels with `input(injectMessages().x)`.
 
-## HTML（ui-web）
+## HTML (ui-web)
 
-- **`sideEffects` に載っていないファイルの `import './x.ts'` は、Vite が消す。** `packages/web/package.json` の `sideEffects` は配る `dist` のファイルだけを挙げているので、1 ファイル版（`src/standalone.ts`）で `import './auto.ts'` と書くと起動が消えました。起動は `start()` を呼ぶ形にしています。1 ファイル版を直したら、ブラウザーで実際に読み込んで確かめます。
-- **jsdom には `showModal` と `close` がない。** ダイアログのテストでは prototype に足します。
-- **Astro の部品とフレームワークの島を同じページに置くと、クラスだけで探す動きは島の部品にも付く。** スイッチとタブは Astro の印（`[data-nv-switch]`・`[data-nv-tabs]`）だけを見るようにしています。
+- **Vite drops `import './x.ts'` for files not listed in `sideEffects`.** `sideEffects` in `packages/web/package.json` only lists the shipped `dist` files, so `import './auto.ts'` in the single-file build (`src/standalone.ts`) removed the startup. Startup is now a call to `start()`. After changing the single-file build, load it in a real browser to check.
+- **jsdom has no `showModal` or `close`.** Dialog tests add them to the prototype.
+- **With Astro components and framework islands on one page, class-based behaviour also attaches to island components.** Switches and tabs only look at Astro's markers (`[data-nv-switch]`, `[data-nv-tabs]`).
 
-## ドキュメントと道具
+## Docs and tools
 
-- **MDX の中では TypeScript の `as const` が使えない。**
-- **Storybook 11 では、サイドバーの並びは `main.ts` の `storySorts` で決める。** `preview` の `options.storySort` は効きません。themes のキーは ASCII（`light` / `dark`）にしないと、URL の globals が効きません。
-- **`docs/mock/index.html` は `pnpm build` で作り直される。** コミットし忘れると CI が落ちます。`packages/svelte/.svelte-kit` の変更は戻します。
-- **`pnpm add` は `pnpm-workspace.yaml` を書き直し、コメントを消す。** catalog に依存が足されたときは、コメントが残っているか確かめて戻します。
-- **npm への反映は数分ずれる。** 公開直後の `npm view` では前の版が出ることがあります。
+- **TypeScript's `as const` can't be used inside MDX.**
+- **In Storybook 11, the sidebar order is set by `storySorts` in `main.ts`.** `options.storySort` in `preview` has no effect. Theme keys must be ASCII (`light` / `dark`) for globals in the URL to work.
+- **`pnpm build` regenerates `docs/mock/index.html`.** Forgetting to commit it fails CI. Revert the changes to `packages/svelte/.svelte-kit`.
+- **`pnpm add` rewrites `pnpm-workspace.yaml` and drops its comments.** When a dependency is added to the catalog, check the comments are still there and restore them.
+- **npm takes a few minutes to catch up.** Right after publishing, `npm view` can still show the previous version.
+- **Starlight's root locale.** English pages are the root locale; in components, `Astro.locals.starlightRoute?.locale` is `'ja'` on Japanese pages and `undefined` on English ones. `Astro.currentLocale` is `'en'` or `'ja'`.

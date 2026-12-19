@@ -1,12 +1,12 @@
 # @novalumo/ui-astro
 
-Novalumo デザインシステムの Astro 部品。部品は見た目を持たず、`@novalumo/ui-css` の `nv-` クラスと ARIA 属性を付けるだけなので、どのフレームワークでも同じ HTML・同じ見た目になります。
+Astro components for the Novalumo design system. Components have no look of their own; they only add the `nv-` classes of `@novalumo/ui-css` and ARIA attributes, so every framework gets the same HTML and the same look.
 
 ```sh
 npm install @novalumo/ui-astro @novalumo/ui-css tailwindcss
 ```
 
-CSS はサイト全体で 1 回だけ読み込みます（Tailwind CSS v4 の上に載せます）。
+Load the CSS once for the whole site (on top of Tailwind CSS v4).
 
 ```css
 @import 'tailwindcss';
@@ -18,14 +18,14 @@ CSS はサイト全体で 1 回だけ読み込みます（Tailwind CSS v4 の上
 import { Button, Card, CardTitle, CardText } from '@novalumo/ui-astro';
 ---
 <Card tone="mint" arrow>
-  <CardTitle href="/services">サービス</CardTitle>
-  <CardText>Web とアプリの開発</CardText>
+  <CardTitle href="/services">Services</CardTitle>
+  <CardText>Web and app development</CardText>
 </Card>
-<Button href="/contact" arrow>相談する</Button>
+<Button href="/contact" arrow>Contact us</Button>
 ```
 
-JavaScript はスイッチ・タブ・ダイアログの小さな `<script>` だけです。
+The only JavaScript is small `<script>`s for switches, tabs and dialogs. Default labels follow `Astro.currentLocale` (English or Japanese).
 
-ドキュメント: https://designsystem.novalumo.com ／ 部品の見本（Storybook）: https://designsystem.storybook.novalumo.dev
+Docs: https://designsystem.novalumo.com · Component samples (Storybook): https://designsystem.storybook.novalumo.dev
 
-ライセンス: MIT
+License: MIT

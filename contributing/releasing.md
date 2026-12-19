@@ -1,33 +1,33 @@
-# 公開
+# Releasing
 
 ## npm
 
-`@novalumo/*` のパッケージはすべて同じ版で出します（Changesets の `fixed`）。
+All `@novalumo/*` packages ship with the same version (Changesets `fixed`).
 
-1. 変更を入れる PR で `pnpm changeset` を実行し、変更の種類と説明を `.changeset/` に足す
-2. 出すときは `pnpm changeset version` で版と CHANGELOG を更新する。部品を足す PR に一緒に入れてもよい
-3. main で `packages/*/package.json` の版が変わると、`.github/workflows/release.yml` が、まだ npm にない版を `scripts/publish.ts` で公開する（`pnpm pack` で `workspace:*` を実際の版にしてから `npm publish`）
+1. In the PR with the change, run `pnpm changeset` and add the kind of change and a description to `.changeset/`
+2. To release, update the versions and CHANGELOGs with `pnpm changeset version`. This can go in the same PR as the component
+3. When a version in `packages/*/package.json` changes on main, `.github/workflows/release.yml` publishes the versions not yet on npm with `scripts/publish.ts` (`pnpm pack` turns `workspace:*` into real versions, then `npm publish`)
 
-`.changeset/` に記録があるだけでは公開されません。版を上げて初めて公開されます。
+An entry in `.changeset/` alone publishes nothing. Packages are published only when the version is bumped.
 
-認証は npm の Trusted Publishing（OIDC）です。npm 側で各パッケージに、このリポジトリの `release.yml` と環境 `npm` を Trusted Publisher として登録してあり、トークンは置きません。公開物には provenance が付きます。CI では `pnpm release --dry-run` で公開物を作れることを、`pnpm check:packages` でその tarball をリポジトリの外の空の利用側に入れて使えること（exports が指すファイルがあるか・workspace: が残っていないか・Node からの import・型・Astro + Tailwind のビルド）を確かめます。files の漏れや exports の誤りは、ワークスペースのリンクで動くリポジトリの中では見つかりません。
+Authentication is npm Trusted Publishing (OIDC). On npm, each package has this repository's `release.yml` and the `npm` environment registered as its Trusted Publisher, and no token is stored. Published packages carry provenance. In CI, `pnpm release --dry-run` checks that the packages can be built, and `pnpm check:packages` installs those tarballs in an empty consumer outside the repository (do the files exports point to exist, is any `workspace:` left, import from Node, types, an Astro + Tailwind build). Missing files or wrong exports can't be found inside the repository, where workspace links make everything work.
 
-### 新しいパッケージを初めて出すとき
+### Publishing a new package for the first time
 
-npm の Trusted Publisher は、npm に既にあるパッケージにしか設定できません。新しいパッケージ（例: `@novalumo/ui-solid`）は、Release では警告を出して飛ばします。初回だけ次のどちらかで出します。
+npm's Trusted Publisher can only be set on packages that already exist on npm. Release warns about and skips a new package (for example `@novalumo/ui-solid`). The first time only, publish it one of these ways:
 
-1. **手で出す**: npm に `@novalumo` の公開権限があるアカウントでログインし、`pnpm --filter <パッケージ名> build` のあと、そのパッケージのディレクトリで `pnpm publish --access public` を実行する（provenance は付かない）
-2. **一時的なトークンで出す**: 2FA を回避できる granular token を secret `NPM_TOKEN` に入れ、`release.yml` の Publish に `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}` を渡して Release を手動で実行し、終わったらトークンを消す
+1. **By hand**: log in to npm with an account that can publish to `@novalumo`, run `pnpm --filter <package name> build`, then `pnpm publish --access public` in the package directory (no provenance)
+2. **With a temporary token**: put a granular token that can bypass 2FA in the `NPM_TOKEN` secret, pass `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}` to the Publish step in `release.yml`, run Release by hand, then delete the token
 
-公開できたら、npm のパッケージの設定で Trusted Publisher（このリポジトリの `release.yml`、環境 `npm`）を登録します。次の版からは OIDC で出ます。
+Once it is published, register the Trusted Publisher (this repository's `release.yml`, environment `npm`) in the package's settings on npm. From the next version on, it publishes through OIDC.
 
-## サイトと Storybook
+## Site and Storybook
 
-main に入ると、次の 2 つが Cloudflare Workers の静的アセットとして公開されます。
+When changes land on main, these two are deployed as static assets on Cloudflare Workers.
 
-|                              | ワークフロー           | 公開先                                      | 設定                            |
-| ---------------------------- | ---------------------- | ------------------------------------------- | ------------------------------- |
-| ブランドページとドキュメント | `deploy-site.yml`      | https://designsystem.novalumo.com           | `apps/site/wrangler.jsonc`      |
-| Storybook                    | `deploy-storybook.yml` | https://designsystem.storybook.novalumo.dev | `apps/storybook/wrangler.jsonc` |
+|                     | Workflow               | URL                                         | Config                          |
+| ------------------- | ---------------------- | ------------------------------------------- | ------------------------------- |
+| Brand page and docs | `deploy-site.yml`      | https://designsystem.novalumo.com           | `apps/site/wrangler.jsonc`      |
+| Storybook           | `deploy-storybook.yml` | https://designsystem.storybook.novalumo.dev | `apps/storybook/wrangler.jsonc` |
 
-どちらも secret `CLOUDFLARE_API_TOKEN` を使います。Workers のスクリプトと、`novalumo.dev`・`novalumo.com` のゾーンの Workers ルートと DNS を編集できる API トークンです。Actions の画面から手動でも実行できます。
+Both use the `CLOUDFLARE_API_TOKEN` secret: an API token that can edit the Workers scripts, and the Workers routes and DNS of the `novalumo.dev` and `novalumo.com` zones. They can also be run by hand from the Actions page.
