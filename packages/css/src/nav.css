@@ -288,6 +288,61 @@
     font-weight: var(--nv-font-weight-bold);
   }
 
+  /* タイムライン: 点を縦の線でつなぎ、日時・見出し・本文を並べる。<ol class="nv-timeline"><li class="nv-timeline__item">…</li></ol> */
+  .nv-timeline {
+    display: grid;
+  }
+  .nv-timeline__item {
+    --_mark: 12px;
+    --_line: calc(var(--nv-text-xs) * 1.6);
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--_mark) minmax(0, 1fr);
+    column-gap: var(--nv-space-4);
+    align-content: start;
+    padding-bottom: var(--nv-space-6);
+  }
+  /* 点は 1 行目（日時か見出し）の行の真ん中に置く */
+  .nv-timeline__item:has(> .nv-dot + .nv-timeline__title) {
+    --_line: calc(var(--nv-text-md) * var(--nv-text-md-lh));
+  }
+  .nv-timeline__item:last-child {
+    padding-bottom: 0;
+  }
+  .nv-timeline__item > * {
+    grid-column: 2;
+  }
+  .nv-timeline__item > .nv-dot {
+    grid-column: 1;
+    grid-row: 1;
+    width: var(--_mark);
+    height: var(--_mark);
+    margin-top: calc((var(--_line) - var(--_mark)) / 2);
+  }
+  .nv-timeline__item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: calc((var(--_line) + var(--_mark)) / 2 + var(--nv-space-1_5));
+    bottom: var(--nv-space-1_5);
+    left: calc(var(--_mark) / 2 - 1px);
+    border-left: 2px solid var(--nv-color-border-strong);
+  }
+  .nv-timeline__title {
+    font-size: var(--nv-text-md);
+    font-weight: var(--nv-font-weight-bold);
+    line-height: var(--nv-text-md-lh);
+    color: var(--nv-color-fg);
+  }
+  .nv-timeline__body {
+    margin-top: var(--nv-space-1);
+    font-size: var(--nv-text-sm);
+    line-height: var(--nv-text-sm-lh);
+    color: var(--nv-color-fg-muted);
+  }
+  .nv-timeline__body:empty {
+    display: none;
+  }
+
   /* 一覧: 行ごとにリンク。<ul class="nv-list"><li><a class="nv-list__row">…<span class="nv-arrow"></span></a></li></ul> */
   .nv-list {
     display: grid;

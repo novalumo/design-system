@@ -192,6 +192,9 @@ export const CASE = new InjectionToken<CaseName>('case');
       @case ('calendar') {
         <div nvCalendar id="cal" [value]="'2026-12-19'" [today]="'2026-12-19'" [min]="'2026-12-03'"></div>
       }
+      @case ('timeline') {
+        <ol nvTimeline><li nvTimelineItem [tone]="'mint'" [time]="'2026.12.19'" [datetime]="'2026-12-19'" [heading]="'0.6.0 を公開'">部品を足した</li><li nvTimelineItem [tone]="'muted'" [heading]="'次の版'"></li></ol>
+      }
       @case ('popover') { <div nvPopover id="help">内容</div> }
       @case ('menuPopover') {
         <div nvMenu [label]="'記事の操作'" id="m" popover="auto"><button nvMenuItem>編集する</button><div nvMenuSeparator></div></div>

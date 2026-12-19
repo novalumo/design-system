@@ -43,6 +43,8 @@ import {
   LinkGroup,
   LinkGroupItem,
   ListItem,
+  Timeline,
+  TimelineItem,
   Navbar,
   NavbarActions,
   NavbarBrand,
@@ -226,4 +228,12 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
     />
   ),
   calendar: () => <Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" />,
+  timeline: () => (
+    <Timeline>
+      <TimelineItem tone="mint" time="2026.12.19" dateTime="2026-12-19" title="0.6.0 を公開">
+        部品を足した
+      </TimelineItem>
+      <TimelineItem tone="muted" title="次の版" />
+    </Timeline>
+  ),
 };

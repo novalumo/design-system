@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, dotClass, type DotTone } from '@novalumo/ui-core';
+
+/** タイムラインの 1 件。点・日時・見出し・本文（slot）を縦の線でつなぐ。time は見せる日時、datetime は time 要素の値 */
+type Props = Omit<HTMLAttributes<'li'>, 'title'> & { title: string; time?: string; datetime?: string; tone?: DotTone };
+const { title, time, datetime, tone = '', class: className, ...rest } = Astro.props;
+---
+
+<li class={cx('nv-timeline__item', className)} {...rest}><span class={dotClass(tone)} aria-hidden="true"></span>{time != null && <time class="nv-meta" datetime={datetime}>{time}</time>}<p class="nv-timeline__title">{title}</p><div class="nv-timeline__body"><slot /></div></li>

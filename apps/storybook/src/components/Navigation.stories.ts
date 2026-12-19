@@ -125,6 +125,14 @@ export const 一覧: Story = {
   </ul>`,
 };
 
+export const タイムライン: Story = {
+  render: () => `<ol class="nv-timeline" style="max-width:560px">
+    <li class="nv-timeline__item"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span><time class="nv-meta" datetime="2026-12-19">2026.12.19</time><p class="nv-timeline__title">0.6.0 を公開</p><div class="nv-timeline__body">パスワード・数値・OTP・セグメント・コンボボックスを足しました。</div></li>
+    <li class="nv-timeline__item"><span class="nv-dot" aria-hidden="true"></span><time class="nv-meta" datetime="2026-12-18">2026.12.18</time><p class="nv-timeline__title">0.1.0 を公開</p><div class="nv-timeline__body"></div></li>
+    <li class="nv-timeline__item"><span class="nv-dot nv-dot--muted" aria-hidden="true"></span><p class="nv-timeline__title">次の版</p><div class="nv-timeline__body">日付選択やツリーを予定しています。</div></li>
+  </ol>`,
+};
+
 export const 開閉: Story = {
   render: () => `<div style="max-width:560px;padding:16px;border-radius:24px;background:var(--nv-color-surface-muted)">
     <details class="nv-accordion" open><summary>見積りは無料ですか？</summary><div>はい、無料です。内容をうかがってから、数日でお出しします。</div></details>

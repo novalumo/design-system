@@ -56,6 +56,7 @@ export class Settings {
 | `<OtpInput label="確認コード" length={6} />`                     | `<div nvField label="確認コード"><input nvInput nvOtp="6" /></div>`                             |
 | `<Segmented label="表示"><Segment label="一覧" … /></Segmented>` | `<div nvSegmented label="表示"><label nvSegment><input type="radio" … />一覧</label></div>`     |
 | `<Calendar value={date} onValueChange={setDate} />`              | `<div nvCalendar [(value)]="date"></div>`                                                       |
+| `<TimelineItem title="公開" time="…">本文</TimelineItem>`        | `<li nvTimelineItem heading="公開" time="…">本文</li>`                                          |
 | `<Checkbox label="同意する" />`                                  | `<label nvCheck><input type="checkbox" />同意する</label>`                                      |
 | `<NavbarLink href="/" current>`                                  | `<li><a nvNavbarLink routerLink="/" ariaCurrentWhenActive="page">`                              |
 | `<Footer bottom={…}>`                                            | `<footer nvFooter>` の最後に `<div nvFooterBottom>`                                             |

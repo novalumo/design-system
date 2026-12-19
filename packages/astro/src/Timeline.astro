@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** タイムライン。中は TimelineItem */
+type Props = HTMLAttributes<'ol'>;
+const { class: className, ...rest } = Astro.props;
+---
+
+<ol class={cx('nv-timeline', className)} {...rest}><slot /></ol>

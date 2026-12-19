@@ -34,6 +34,8 @@ export { default as LinkGroup } from './LinkGroup.vue';
 export { default as LinkGroupItem } from './LinkGroupItem.vue';
 export { default as List } from './List.vue';
 export { default as ListItem } from './ListItem.vue';
+export { default as Timeline } from './Timeline.vue';
+export { default as TimelineItem } from './TimelineItem.vue';
 export { default as Menu } from './Menu.vue';
 export { default as MenuItem } from './MenuItem.vue';
 export { default as MenuSeparator } from './MenuSeparator.vue';
