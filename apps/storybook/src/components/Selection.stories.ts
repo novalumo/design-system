@@ -75,3 +75,19 @@ export const 選択カード: Story = {
     },
   },
 };
+
+export const セグメント: Story = {
+  render: () => `<div class="nv-segmented" role="radiogroup" aria-label="表示">
+    <label class="nv-segmented__item"><input class="nv-visually-hidden" type="radio" name="view" value="list" checked><span>一覧</span></label>
+    <label class="nv-segmented__item"><input class="nv-visually-hidden" type="radio" name="view" value="grid"><span>格子</span></label>
+    <label class="nv-segmented__item"><input class="nv-visually-hidden" type="radio" name="view" value="map"><span>地図</span></label>
+  </div>`,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '短い選択肢から 1 つだけ選ぶ並び。中身は同じ name のラジオなので、矢印キーで選べます。選んだものは浮いた白い面と太字で示します。',
+      },
+    },
+  },
+};

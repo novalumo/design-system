@@ -101,6 +101,33 @@ export class NvChoice implements AfterViewInit {
   }
 }
 
+/** セグメント: 1 つだけ選ぶ短い選択肢の並び。`<div nvSegmented label="表示"><label nvSegment><input type="radio" name="view" value="list">一覧</label></div>` */
+@Directive({
+  selector: 'div[nvSegmented]',
+  host: { role: 'radiogroup', class: 'nv-segmented', '[attr.aria-label]': 'label()' },
+})
+export class NvSegmented {
+  readonly label = input.required<string>();
+}
+
+/** セグメントの 1 つ。中のネイティブのラジオを隠し、選んだものを面で示す */
+@Component({
+  selector: 'label[nvSegment]',
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'nv-segmented__item' },
+  template: `<ng-content select="input" /><span><ng-content /></span>`,
+})
+export class NvSegment implements AfterViewInit {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly renderer = inject(Renderer2);
+
+  ngAfterViewInit(): void {
+    const control = this.host.nativeElement.querySelector('input');
+    if (control) this.renderer.addClass(control, 'nv-visually-hidden');
+  }
+}
+
 /** 要素に動きを付け、部品がなくなったら外す（ブラウザーでだけ） */
 const bindOnRender = (bind: (el: HTMLElement) => () => void) => {
   const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

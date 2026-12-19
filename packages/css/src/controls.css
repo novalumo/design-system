@@ -283,6 +283,59 @@
   }
 
   /* 検索: 虫めがね付きの入力欄。<form role="search"> の中に置く */
+  /* セグメント: 1 つだけ選ぶ短い選択肢の並び（表示の切り替えなど）。中身はネイティブのラジオなので、矢印キーとフォームの送信はブラウザーが行う。
+   * 選んだものは色だけでなく、浮いた白い面と太字で示す */
+  .nv-segmented {
+    display: inline-flex;
+    gap: var(--nv-space-0_5);
+    padding: 3px;
+    border-radius: var(--nv-radius-full);
+    background: var(--nv-color-surface-muted);
+    box-shadow: inset 0 0 0 1px var(--nv-color-border);
+  }
+  .nv-segmented__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(var(--nv-control-md) - 6px);
+    padding: calc(var(--nv-text-shift, 0.08em) * 2) var(--nv-space-4) 0;
+    border-radius: var(--nv-radius-full);
+    color: var(--nv-color-fg-muted);
+    font-size: var(--nv-text-sm);
+    line-height: 1.2;
+    font-weight: var(--nv-font-weight-semibold);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--nv-duration-fast) var(--nv-ease),
+      color var(--nv-duration-fast) var(--nv-ease);
+  }
+  .nv-segmented__item:hover {
+    color: var(--nv-color-fg);
+  }
+  .nv-segmented__item:has(input:checked) {
+    background: var(--nv-color-surface);
+    color: var(--nv-color-fg);
+    font-weight: var(--nv-font-weight-bold);
+    box-shadow:
+      0 0 0 1px var(--nv-color-border-strong),
+      0 1px 3px rgb(0 0 0 / 0.12);
+  }
+  .nv-segmented__item:has(input:focus-visible) {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+  .nv-segmented__item:has(input:disabled) {
+    color: var(--nv-color-fg-subtle);
+    cursor: not-allowed;
+  }
+  @media (forced-colors: active) {
+    .nv-segmented__item:has(input:checked) {
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+
   .nv-search {
     position: relative;
     display: flex;

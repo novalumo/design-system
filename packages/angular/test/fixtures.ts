@@ -183,6 +183,9 @@ export const CASE = new InjectionToken<CaseName>('case');
       @case ('otp') {
         <div nvField [label]="'確認コード'"><input nvInput nvOtp="6" [id]="'code'" /></div>
       }
+      @case ('segmented') {
+        <div nvSegmented [label]="'表示'"><label nvSegment><input type="radio" name="view" value="list" />一覧</label></div>
+      }
       @case ('popover') { <div nvPopover id="help">内容</div> }
       @case ('menuPopover') {
         <div nvMenu [label]="'記事の操作'" id="m" popover="auto"><button nvMenuItem>編集する</button><div nvMenuSeparator></div></div>

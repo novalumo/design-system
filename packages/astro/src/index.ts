@@ -52,6 +52,8 @@ export { default as Progress } from './Progress.astro';
 export { default as Radio } from './Radio.astro';
 export { default as Ring } from './Ring.astro';
 export { default as SearchField } from './SearchField.astro';
+export { default as Segment } from './Segment.astro';
+export { default as Segmented } from './Segmented.astro';
 export { default as Select } from './Select.astro';
 export { default as Slider } from './Slider.astro';
 export { default as SocialLink } from './SocialLink.astro';

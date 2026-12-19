@@ -1,6 +1,8 @@
 import type { ReactElement } from 'react';
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
+  Segment,
+  Segmented,
   NumberInput,
   OtpInput,
   PasswordInput,
@@ -206,4 +208,9 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
   password: () => <PasswordInput label="パスワード" id="pw" autoComplete="current-password" />,
   number: () => <NumberInput label="数量" id="qty" min={1} max={9} />,
   otp: () => <OtpInput label="確認コード" id="code" length={6} />,
+  segmented: () => (
+    <Segmented label="表示">
+      <Segment label="一覧" name="view" value="list" />
+    </Segmented>
+  ),
 };

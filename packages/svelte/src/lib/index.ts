@@ -48,6 +48,8 @@ export { default as Progress } from './Progress.svelte';
 export { default as Radio } from './Radio.svelte';
 export { default as Ring } from './Ring.svelte';
 export { default as SearchField } from './SearchField.svelte';
+export { default as Segment } from './Segment.svelte';
+export { default as Segmented } from './Segmented.svelte';
 export { default as Select } from './Select.svelte';
 export { default as Slider } from './Slider.svelte';
 export { default as SocialLink } from './SocialLink.svelte';
