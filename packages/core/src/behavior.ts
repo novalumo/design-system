@@ -6,7 +6,7 @@
  * ナビのドロップダウン（<details class="nv-dropdown">）。
  * 外を押す・Esc・フォーカスが外に出たら閉じ、ひとつ開いたら同じナビの他は閉じる
  */
-export const bindDropdown = (details: HTMLDetailsElement): (() => void) => {
+const bindDropdownRaw = (details: HTMLDetailsElement): (() => void) => {
   const doc = details.ownerDocument;
   const close = () => {
     details.open = false;
@@ -65,7 +65,7 @@ export const syncSlider = (input: HTMLInputElement): void => {
 /**
  * ツールチップ（<span class="nv-tooltip">）。表示中に Esc で隠し、ポインターやフォーカスが離れたら元に戻す（WCAG 1.4.13）
  */
-export const bindTooltip = (wrap: HTMLElement): (() => void) => {
+const bindTooltipRaw = (wrap: HTMLElement): (() => void) => {
   const doc = wrap.ownerDocument;
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'Escape' && (wrap.matches(':hover') || wrap.contains(doc.activeElement))) wrap.dataset.nvDismissed = '';
@@ -87,7 +87,7 @@ export const bindTooltip = (wrap: HTMLElement): (() => void) => {
  * カルーセル（<section class="nv-carousel">）。前へ・次へのボタンで 1 画面ぶん送り、端ではボタンを押せなくする。
  * 送りは横スクロール（scroll-snap）なので、指やトラックパッド・キーボード（中にフォーカスして左右キー）でも動く
  */
-export const bindCarousel = (root: HTMLElement): (() => void) => {
+const bindCarouselRaw = (root: HTMLElement): (() => void) => {
   const track = root.querySelector<HTMLElement>('.nv-carousel__track');
   const prev = root.querySelector<HTMLButtonElement>('.nv-carousel__prev');
   const next = root.querySelector<HTMLButtonElement>('.nv-carousel__next');
@@ -113,3 +113,120 @@ export const bindCarousel = (root: HTMLElement): (() => void) => {
     view?.removeEventListener('resize', update);
   };
 };
+
+const attrValue = (s: string) => s.replace(/["\\]/g, '\\$&');
+
+/**
+ * ポップオーバー（[popover] の面）を、開くボタン（popovertarget）の下に置く。下に入らなければ上に、右にはみ出すなら右端をそろえる。
+ * 開閉・外を押す・Esc はブラウザの Popover API が行う
+ */
+const bindPopoverRaw = (pop: HTMLElement): (() => void) => {
+  const doc = pop.ownerDocument;
+  const view = doc.defaultView;
+  const gap = 8;
+  const margin = 8;
+  const place = (measure: boolean) => {
+    const invoker = pop.id ? doc.querySelector<HTMLElement>(`[popovertarget="${attrValue(pop.id)}"]`) : null;
+    if (!invoker || !view) return;
+    const r = invoker.getBoundingClientRect();
+    const p = measure ? pop.getBoundingClientRect() : { width: 0, height: 0 };
+    let top = r.bottom + gap;
+    if (measure && top + p.height > view.innerHeight - margin && r.top - gap - p.height >= margin) top = r.top - gap - p.height;
+    let left = r.left;
+    if (measure && left + p.width > view.innerWidth - margin) left = Math.max(margin, r.right - p.width);
+    pop.style.setProperty('--_x', `${Math.round(left)}px`);
+    pop.style.setProperty('--_y', `${Math.round(top)}px`);
+  };
+  const isOpen = () => {
+    try {
+      return pop.matches(':popover-open');
+    } catch {
+      return false;
+    }
+  };
+  // 開く前に大まかに置き（ちらつきを防ぐ）、開いたあとに大きさを測って直す
+  const onBefore = (e: Event) => {
+    if ((e as Event & { newState?: string }).newState === 'open') place(false);
+  };
+  const onToggle = (e: Event) => {
+    if ((e as Event & { newState?: string }).newState === 'open') place(true);
+  };
+  const onMove = () => {
+    if (isOpen()) place(true);
+  };
+  pop.addEventListener('beforetoggle', onBefore);
+  pop.addEventListener('toggle', onToggle);
+  view?.addEventListener('resize', onMove);
+  view?.addEventListener('scroll', onMove, { passive: true, capture: true });
+  return () => {
+    pop.removeEventListener('beforetoggle', onBefore);
+    pop.removeEventListener('toggle', onToggle);
+    view?.removeEventListener('resize', onMove);
+    view?.removeEventListener('scroll', onMove, { capture: true });
+  };
+};
+
+/**
+ * メニュー（role="menu"）のキー操作。上下・Home・End で項目を移り、項目を選んだらポップオーバーなら閉じる。
+ * ポップオーバーのメニューは、開いたら最初の項目にフォーカスする
+ */
+const bindMenuRaw = (menu: HTMLElement): (() => void) => {
+  const items = () => [...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')].filter((i) => !(i as HTMLButtonElement).disabled);
+  const unbindPopover = menu.hasAttribute('popover') ? bindPopover(menu) : () => {};
+  const onKeyDown = (e: KeyboardEvent) => {
+    const list = items();
+    if (list.length === 0) return;
+    const i = list.indexOf(e.target as HTMLElement);
+    const next =
+      e.key === 'ArrowDown'
+        ? (i + 1) % list.length
+        : e.key === 'ArrowUp'
+          ? (i - 1 + list.length) % list.length
+          : e.key === 'Home'
+            ? 0
+            : e.key === 'End'
+              ? list.length - 1
+              : null;
+    if (next === null) return;
+    e.preventDefault();
+    list[next]!.focus();
+  };
+  const onClick = (e: MouseEvent) => {
+    const item = (e.target as Element | null)?.closest('[role="menuitem"]');
+    if (item && menu.hasAttribute('popover') && 'hidePopover' in menu) menu.hidePopover();
+  };
+  const onToggle = (e: Event) => {
+    if ((e as Event & { newState?: string }).newState === 'open') items()[0]?.focus();
+  };
+  menu.addEventListener('keydown', onKeyDown);
+  menu.addEventListener('click', onClick);
+  menu.addEventListener('toggle', onToggle);
+  return () => {
+    unbindPopover();
+    menu.removeEventListener('keydown', onKeyDown);
+    menu.removeEventListener('click', onClick);
+    menu.removeEventListener('toggle', onToggle);
+  };
+};
+
+/**
+ * 同じ要素に 2 回付けない。Astro のページに React などの島があると、ページ全体の enhance と島の部品の両方が付けようとするため
+ */
+const once = <T extends Element>(bind: (el: T) => () => void): ((el: T) => () => void) => {
+  const bound = new WeakSet<Element>();
+  return (el) => {
+    if (bound.has(el)) return () => {};
+    bound.add(el);
+    const off = bind(el);
+    return () => {
+      bound.delete(el);
+      off();
+    };
+  };
+};
+
+export const bindDropdown = once(bindDropdownRaw);
+export const bindTooltip = once(bindTooltipRaw);
+export const bindCarousel = once(bindCarouselRaw);
+export const bindPopover = once(bindPopoverRaw);
+export const bindMenu = once(bindMenuRaw);

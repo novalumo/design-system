@@ -35,6 +35,7 @@ export { default as ListItem } from './ListItem.astro';
 export { default as Menu } from './Menu.astro';
 export { default as MenuItem } from './MenuItem.astro';
 export { default as MenuSeparator } from './MenuSeparator.astro';
+export { default as Popover } from './Popover.astro';
 export { default as Meta } from './Meta.astro';
 export { default as Navbar } from './Navbar.astro';
 export { default as NavbarActions } from './NavbarActions.astro';

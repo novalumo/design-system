@@ -1,12 +1,23 @@
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type DialogHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react';
-import { buttonClass, cx, drawerClass, isBackdropClick, type DrawerPlacement } from '@novalumo/ui-core';
+import { bindMenu, bindPopover, buttonClass, cx, drawerClass, isBackdropClick, type DrawerPlacement } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 
 export type MenuProps = HTMLAttributes<HTMLDivElement> & { label: string; glass?: boolean };
 
-/** メニュー（浮く面） */
+/** メニュー（浮く面）。上下キーで項目を移る。id と popover="auto" を付けると、popovertarget のボタンで開くメニューになる */
 export function Menu({ label, glass = true, className, ...rest }: MenuProps) {
-  return <div role="menu" aria-label={label} className={cx('nv-menu', glass && 'nv-glass', className)} {...rest} />;
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => (ref.current ? bindMenu(ref.current) : undefined), []);
+  return <div ref={ref} role="menu" aria-label={label} className={cx('nv-menu', glass && 'nv-glass', className)} {...rest} />;
+}
+
+export type PopoverProps = HTMLAttributes<HTMLDivElement> & { id: string; glass?: boolean };
+
+/** ポップオーバー。開くボタンに popoverTarget={id} を付ける。外を押す・Esc で閉じる */
+export function Popover({ id, glass = true, className, ...rest }: PopoverProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => (ref.current ? bindPopover(ref.current) : undefined), []);
+  return <div ref={ref} id={id} popover="auto" className={cx('nv-popover', glass && 'nv-glass', className)} {...rest} />;
 }
 
 export function MenuItem({ className, ...rest }: ButtonHTMLAttributes<HTMLButtonElement>) {
@@ -25,10 +36,12 @@ export type DialogProps = Omit<DialogHTMLAttributes<HTMLDialogElement>, 'open' |
   /** 下に並べるボタン */
   actions?: ReactNode;
   glass?: boolean;
+  /** 取り消せない操作の確認（role="alertdialog"） */
+  alert?: boolean;
 };
 
 /** ダイアログ。ネイティブの <dialog> を showModal() で開く（フォーカスの閉じ込めと Esc はブラウザが行う） */
-export function Dialog({ open, onClose, title, actions, glass = true, className, children, ...rest }: DialogProps) {
+export function Dialog({ open, onClose, title, actions, glass = true, alert = false, className, children, ...rest }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = `nv${useId().replace(/:/g, '')}-title`;
   useEffect(() => {
@@ -38,7 +51,14 @@ export function Dialog({ open, onClose, title, actions, glass = true, className,
     if (!open && d.open) d.close();
   }, [open]);
   return (
-    <dialog ref={ref} className={cx('nv-dialog', glass && 'nv-glass', className)} aria-labelledby={titleId} onClose={onClose} {...rest}>
+    <dialog
+      ref={ref}
+      role={alert ? 'alertdialog' : undefined}
+      className={cx('nv-dialog', glass && 'nv-glass', className)}
+      aria-labelledby={titleId}
+      onClose={onClose}
+      {...rest}
+    >
       <h2 className="nv-dialog__title" id={titleId}>
         {title}
       </h2>

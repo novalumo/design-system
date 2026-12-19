@@ -1,8 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   Directive,
   ElementRef,
+  afterNextRender,
   ViewEncapsulation,
   booleanAttribute,
   computed,
@@ -11,12 +13,22 @@ import {
   input,
   model,
 } from '@angular/core';
-import { buttonClass, drawerClass, isBackdropClick, type DrawerPlacement } from '@novalumo/ui-core';
+import { bindMenu, bindPopover, buttonClass, drawerClass, isBackdropClick, type DrawerPlacement } from '@novalumo/ui-core';
 import { NvIcon } from './icon.ts';
 
 let nextId = 0;
 
-/** メニュー（浮く面）。中に NvMenuItem・NvMenuSeparator */
+/** 要素に動きを付け、部品がなくなったら外す（ブラウザーでだけ） */
+const bindOnRender = (bind: (el: HTMLElement) => () => void) => {
+  const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  const destroyRef = inject(DestroyRef);
+  afterNextRender(() => destroyRef.onDestroy(bind(el)));
+};
+
+/**
+ * メニュー（浮く面）。中に NvMenuItem・NvMenuSeparator。上下キーで項目を移る。
+ * id と popover="auto" を付けると、popovertarget のボタンで開くメニューになる
+ */
 @Directive({
   selector: 'div[nvMenu]',
   host: { role: 'menu', '[attr.aria-label]': 'label()', '[class.nv-menu]': 'true', '[class.nv-glass]': 'glass()' },
@@ -24,6 +36,23 @@ let nextId = 0;
 export class NvMenu {
   readonly label = input.required<string>();
   readonly glass = input(true, { transform: booleanAttribute });
+
+  constructor() {
+    bindOnRender(bindMenu);
+  }
+}
+
+/** ポップオーバー。`<div nvPopover id="help">`。開くボタンに popovertarget="help" を付ける。外を押す・Esc で閉じる */
+@Directive({
+  selector: 'div[nvPopover]',
+  host: { popover: 'auto', '[class.nv-popover]': 'true', '[class.nv-glass]': 'glass()' },
+})
+export class NvPopover {
+  readonly glass = input(true, { transform: booleanAttribute });
+
+  constructor() {
+    bindOnRender(bindPopover);
+  }
 }
 
 @Directive({ selector: 'button[nvMenuItem]', host: { type: 'button', role: 'menuitem', class: 'nv-menu__item' } })
@@ -52,6 +81,7 @@ const syncDialog = (el: HTMLDialogElement, open: () => boolean) =>
   host: {
     '[class.nv-dialog]': 'true',
     '[class.nv-glass]': 'glass()',
+    '[attr.role]': 'alert() ? "alertdialog" : null',
     '[attr.aria-labelledby]': 'titleId',
     '(close)': 'open.set(false)',
   },
@@ -61,6 +91,8 @@ export class NvDialog {
   readonly open = model(false);
   readonly heading = input.required<string>();
   readonly glass = input(true, { transform: booleanAttribute });
+  /** 取り消せない操作の確認（role="alertdialog"） */
+  readonly alert = input(false, { transform: booleanAttribute });
   protected readonly titleId = `nv-dialog-${++nextId}-title`;
 
   constructor() {

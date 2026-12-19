@@ -2,7 +2,7 @@
  * 書いたままの nv- の HTML に動きを付ける。@novalumo/ui-web と Astro の部品が使う。
  * React・Vue などの部品は自分で動きを持つので、同じ要素に重ねて使わない
  */
-import { bindCarousel, bindDropdown, bindTooltip, isBackdropClick, syncSlider } from './behavior.ts';
+import { bindCarousel, bindDropdown, bindMenu, bindPopover, bindTooltip, isBackdropClick, syncSlider } from './behavior.ts';
 import { nextTabIndex } from './logic.ts';
 
 export type EnhanceOptions = {
@@ -21,6 +21,8 @@ const BINDERS: Binder[] = [
   { selector: 'details.nv-dropdown', bind: (el) => bindDropdown(el as HTMLDetailsElement) },
   { selector: '.nv-tooltip', bind: (el) => bindTooltip(el as HTMLElement) },
   { selector: '.nv-carousel', bind: (el) => bindCarousel(el as HTMLElement) },
+  { selector: '.nv-popover[popover]', bind: (el) => bindPopover(el as HTMLElement) },
+  { selector: '.nv-menu', bind: (el) => bindMenu(el as HTMLElement) },
 ];
 
 const running = new WeakMap<Document, () => void>();

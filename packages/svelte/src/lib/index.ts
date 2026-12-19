@@ -31,6 +31,7 @@ export { default as ListItem } from './ListItem.svelte';
 export { default as Menu } from './Menu.svelte';
 export { default as MenuItem } from './MenuItem.svelte';
 export { default as MenuSeparator } from './MenuSeparator.svelte';
+export { default as Popover } from './Popover.svelte';
 export { default as Meta } from './Meta.svelte';
 export { default as Navbar } from './Navbar.svelte';
 export { default as NavbarActions } from './NavbarActions.svelte';

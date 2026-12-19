@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { CaseName } from '../../../test/parity/cases.ts';
   import {
-    Accordion, Alert, Carousel, CarouselItem, IconNav, IconNavLink, Chip, ChipGroup, Divider, Fab, Progress, SearchField, Slider, Spinner, Tooltip, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
+    Accordion, Alert, Menu, MenuItem, MenuSeparator, Popover, Carousel, CarouselItem, IconNav, IconNavLink, Chip, ChipGroup, Divider, Fab, Progress, SearchField, Slider, Spinner, Tooltip, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
     LinkGroup, LinkGroupItem, ListItem, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
   } from '../src/lib/index.ts';
 
@@ -49,4 +49,6 @@
 {:else if name === 'search'}<SearchField label="記事を検索" name="q" />
 {:else if name === 'iconNav'}<IconNav label="アプリ"><IconNavLink href="/" icon="home" current>ホーム</IconNavLink></IconNav>
 {:else if name === 'carousel'}<Carousel label="特集" per={2}><CarouselItem>A</CarouselItem></Carousel>
+{:else if name === 'popover'}<Popover id="help">内容</Popover>
+{:else if name === 'menuPopover'}<Menu label="記事の操作" id="m" popover="auto"><MenuItem>編集する</MenuItem><MenuSeparator /></Menu>
 {/if}

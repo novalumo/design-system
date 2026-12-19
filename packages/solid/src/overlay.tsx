@@ -1,16 +1,42 @@
 import type { JSX } from '@solidjs/web';
-import { createEffect, createUniqueId, omit } from 'solid-js';
-import { buttonClass, cx, drawerClass, isBackdropClick, type DrawerPlacement } from '@novalumo/ui-core';
+import { createEffect, createUniqueId, omit, onSettled } from 'solid-js';
+import { bindMenu, bindPopover, buttonClass, cx, drawerClass, isBackdropClick, type DrawerPlacement } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 import { callHandler } from './util.ts';
 
 export type MenuProps = JSX.HTMLAttributes<HTMLDivElement> & { label: string; glass?: boolean };
 
-/** メニュー（浮く面） */
+/** メニュー（浮く面）。上下キーで項目を移る。id と popover="auto" を付けると、popovertarget のボタンで開くメニューになる */
 export function Menu(props: MenuProps) {
   const rest = omit(props, 'label', 'glass', 'class');
+  let el: HTMLDivElement | undefined;
+  onSettled(() => (el ? bindMenu(el) : undefined));
   return (
-    <div role="menu" aria-label={props.label} class={cx('nv-menu', (props.glass ?? true) && 'nv-glass', props.class as string)} {...rest} />
+    <div
+      ref={(d) => (el = d)}
+      role="menu"
+      aria-label={props.label}
+      class={cx('nv-menu', (props.glass ?? true) && 'nv-glass', props.class as string)}
+      {...rest}
+    />
+  );
+}
+
+export type PopoverProps = JSX.HTMLAttributes<HTMLDivElement> & { id: string; glass?: boolean };
+
+/** ポップオーバー。開くボタンに popovertarget={id} を付ける。外を押す・Esc で閉じる */
+export function Popover(props: PopoverProps) {
+  const rest = omit(props, 'id', 'glass', 'class');
+  let el: HTMLDivElement | undefined;
+  onSettled(() => (el ? bindPopover(el) : undefined));
+  return (
+    <div
+      ref={(d) => (el = d)}
+      id={props.id}
+      popover="auto"
+      class={cx('nv-popover', (props.glass ?? true) && 'nv-glass', props.class as string)}
+      {...rest}
+    />
   );
 }
 
@@ -43,11 +69,13 @@ export type DialogProps = Omit<JSX.DialogHtmlAttributes<HTMLDialogElement>, 'ope
   /** 下に並べるボタン */
   actions?: JSX.Element;
   glass?: boolean;
+  /** 取り消せない操作の確認（role="alertdialog"） */
+  alert?: boolean;
 };
 
 /** ダイアログ。ネイティブの <dialog> を showModal() で開く（フォーカスの閉じ込めと Esc はブラウザが行う） */
 export function Dialog(props: DialogProps) {
-  const rest = omit(props, 'open', 'onClose', 'title', 'actions', 'glass', 'class', 'children');
+  const rest = omit(props, 'open', 'onClose', 'title', 'actions', 'glass', 'alert', 'class', 'children');
   let el: HTMLDialogElement | undefined;
   const titleId = titleIdOf();
   syncOpen(
@@ -57,6 +85,7 @@ export function Dialog(props: DialogProps) {
   return (
     <dialog
       ref={(d) => (el = d)}
+      role={props.alert ? 'alertdialog' : undefined}
       class={cx('nv-dialog', (props.glass ?? true) && 'nv-glass', props.class as string)}
       aria-labelledby={titleId}
       onClose={() => props.onClose()}

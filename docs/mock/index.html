@@ -1759,6 +1759,32 @@
     background: var(--nv-color-border);
   }
 
+  .nv-popover {
+    width: max-content;
+    max-width: min(100vw - 16px, 360px);
+    padding: var(--nv-space-4);
+    border-radius: var(--nv-radius-lg);
+    color: var(--nv-color-fg);
+    font-size: var(--nv-text-sm);
+    line-height: var(--nv-text-sm-lh);
+  }
+
+  .nv-popover[popover], .nv-menu[popover] {
+    inset: auto;
+    top: var(--_y, 50%);
+    left: var(--_x, 50%);
+    max-height: calc(100vh - var(--_y, 50%) - 8px);
+    margin: 0;
+    position: fixed;
+    overflow: auto;
+  }
+
+  .nv-popover[popover]:not(.nv-glass), .nv-menu[popover]:not(.nv-glass) {
+    border: 1px solid var(--nv-color-border);
+    background: var(--nv-color-surface);
+    box-shadow: var(--nv-shadow-overlay);
+  }
+
   .nv-navbar__item {
     position: relative;
   }
