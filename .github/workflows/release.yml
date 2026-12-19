@@ -59,5 +59,9 @@ jobs:
       - name: Test
         run: pnpm test
 
+      # npm にまだないパッケージの初回だけトークンを使う（Trusted Publisher は既存のパッケージにしか設定できない）。
+      # secret NPM_TOKEN を消せば、すべて OIDC に戻る
       - name: Publish
         run: pnpm release
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
