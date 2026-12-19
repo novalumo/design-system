@@ -1,6 +1,7 @@
 /**
  * ブラウザでの動き。各フレームワークの部品が mount 時に呼び、戻り値の関数で外す
  */
+import { nextTabIndex } from './logic.ts';
 import { addMonths, calendarHTML, calendarKeyTarget, calendarOptionsFrom, calendarState } from './calendar.ts';
 
 /**
@@ -207,6 +208,47 @@ const bindMenuRaw = (menu: HTMLElement): (() => void) => {
     menu.removeEventListener('keydown', onKeyDown);
     menu.removeEventListener('click', onClick);
     menu.removeEventListener('toggle', onToggle);
+  };
+};
+
+/**
+ * ツールバー: Tab で入るのは 1 つだけにし、中は矢印キー・Home・End で移る（WAI-ARIA の toolbar）。
+ * 文字の入力欄では左右キーをカーソル移動に残す
+ */
+const bindToolbarRaw = (root: HTMLElement): (() => void) => {
+  const items = () =>
+    [...root.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea')].filter(
+      (el) => !(el as HTMLButtonElement).disabled && !el.closest('[hidden]'),
+    );
+  const setCurrent = (current: HTMLElement) => {
+    for (const el of items()) el.tabIndex = el === current ? 0 : -1;
+  };
+  const first = items();
+  if (first.length > 0) setCurrent(first.find((el) => el.getAttribute('tabindex') === '0') ?? first[0]!);
+  const onKeyDown = (e: KeyboardEvent) => {
+    const all = items();
+    const i = all.indexOf(e.target as HTMLElement);
+    if (i < 0) return;
+    const key = e.key;
+    const typing =
+      e.target instanceof HTMLTextAreaElement ||
+      (e.target instanceof HTMLInputElement && !['button', 'checkbox', 'radio', 'range'].includes(e.target.type));
+    if (typing && (key === 'ArrowLeft' || key === 'ArrowRight' || key === 'Home' || key === 'End')) return;
+    const next = nextTabIndex(key, i, all.length);
+    if (next === null) return;
+    e.preventDefault();
+    setCurrent(all[next]!);
+    all[next]!.focus();
+  };
+  const onFocusIn = (e: FocusEvent) => {
+    const el = e.target as HTMLElement;
+    if (items().includes(el)) setCurrent(el);
+  };
+  root.addEventListener('keydown', onKeyDown);
+  root.addEventListener('focusin', onFocusIn);
+  return () => {
+    root.removeEventListener('keydown', onKeyDown);
+    root.removeEventListener('focusin', onFocusIn);
   };
 };
 
@@ -431,3 +473,4 @@ export const bindPassword = once(bindPasswordRaw);
 export const bindNumber = once(bindNumberRaw);
 export const bindCombobox = once(bindComboboxRaw);
 export const bindCalendar = once(bindCalendarRaw);
+export const bindToolbar = once(bindToolbarRaw);

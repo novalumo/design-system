@@ -1,6 +1,16 @@
 import type { JSX } from '@solidjs/web';
 import { createUniqueId, omit, onSettled } from 'solid-js';
-import { bindCalendar, calendarHTML, bindTooltip, clampPercent, cx, sliderPercent, syncSlider, type IconName } from '@novalumo/ui-core';
+import {
+  bindCalendar,
+  bindToolbar,
+  calendarHTML,
+  bindTooltip,
+  clampPercent,
+  cx,
+  sliderPercent,
+  syncSlider,
+  type IconName,
+} from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 import { ariaBool, callHandler, withVars } from './util.ts';
 
@@ -216,6 +226,23 @@ export type CalendarProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children' 
   /** 日を選んだとき */
   onValueChange?: (value: string) => void;
 };
+
+export type ToolbarProps = JSX.HTMLAttributes<HTMLDivElement> & { label: string };
+
+/** ツールバー: 操作ボタンの帯。Tab で入るのは 1 つで、中は左右・Home・End で移る。中は Button と ToolbarSeparator */
+export function Toolbar(props: ToolbarProps) {
+  const rest = omit(props, 'label', 'class');
+  let el: HTMLDivElement | undefined;
+  onSettled(() => {
+    if (el) return bindToolbar(el);
+  });
+  return <div ref={(d) => (el = d)} role="toolbar" aria-label={props.label} class={cx('nv-toolbar', props.class as string)} {...rest} />;
+}
+
+/** ツールバーの区切り */
+export function ToolbarSeparator(props: { class?: string }) {
+  return <div role="separator" aria-orientation="vertical" class={cx('nv-toolbar__sep', props.class)} />;
+}
 
 /** カレンダー: 月の表から日を選ぶ。矢印・Home・End・PageUp・PageDown で日を移る。中身は core が描き、月を送るときも core が描き直す */
 export function Calendar(props: CalendarProps) {

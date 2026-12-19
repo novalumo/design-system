@@ -16,8 +16,33 @@ import {
   model,
   numberAttribute,
 } from '@angular/core';
-import { bindCalendar, calendarHTML, bindTooltip, clampPercent, sliderPercent, syncSlider, type IconName } from '@novalumo/ui-core';
+import {
+  bindCalendar,
+  bindToolbar,
+  calendarHTML,
+  bindTooltip,
+  clampPercent,
+  sliderPercent,
+  syncSlider,
+  type IconName,
+} from '@novalumo/ui-core';
 import { NvIcon } from './icon.ts';
+
+/** ツールバー: 操作ボタンの帯。`<div nvToolbar label="書式"><button nvButton variant="ghost">…</button><div nvToolbarSeparator></div></div>`。中は左右・Home・End で移る */
+@Directive({ selector: 'div[nvToolbar]', host: { role: 'toolbar', class: 'nv-toolbar', '[attr.aria-label]': 'label()' } })
+export class NvToolbar {
+  readonly label = input.required<string>();
+
+  constructor() {
+    const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => destroyRef.onDestroy(bindToolbar(el)));
+  }
+}
+
+/** ツールバーの区切り */
+@Directive({ selector: 'div[nvToolbarSeparator]', host: { role: 'separator', 'aria-orientation': 'vertical', class: 'nv-toolbar__sep' } })
+export class NvToolbarSeparator {}
 
 /** 絞り込みのチップ（切り替えボタン）。selected で aria-pressed を付ける */
 @Directive({

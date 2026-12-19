@@ -336,6 +336,42 @@
     }
   }
 
+  /* ツールバー: 操作ボタンの帯。Tab で入るのは 1 つで、中は左右キーで移る。押したままの切り替えは aria-pressed */
+  .nv-toolbar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nv-space-0_5);
+    padding: 3px;
+    border-radius: var(--nv-radius-full);
+    background: var(--nv-color-surface-muted);
+    box-shadow: inset 0 0 0 1px var(--nv-color-border);
+  }
+  .nv-toolbar > .nv-button {
+    --_h: calc(var(--nv-control-md) - 6px);
+  }
+  .nv-toolbar > .nv-button[aria-pressed='true'] {
+    --_bg: var(--nv-color-surface);
+    box-shadow:
+      0 0 0 1px var(--nv-color-border-strong),
+      0 1px 3px rgb(0 0 0 / 0.12);
+  }
+  .nv-toolbar__sep {
+    align-self: stretch;
+    width: 1px;
+    margin: var(--nv-space-1_5) var(--nv-space-1);
+    background: var(--nv-color-border-strong);
+  }
+  @media (forced-colors: active) {
+    .nv-toolbar > .nv-button[aria-pressed='true'] {
+      background: Highlight;
+      color: HighlightText;
+    }
+    .nv-toolbar__sep {
+      background: CanvasText;
+    }
+  }
+
   /* カレンダー: 月の表。今日は下の点、選んだ日は主色の丸と白い文字（色だけでなく塗りの形で示す） */
   .nv-calendar {
     display: inline-grid;

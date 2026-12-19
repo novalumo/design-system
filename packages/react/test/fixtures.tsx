@@ -44,6 +44,8 @@ import {
   LinkGroupItem,
   ListItem,
   Timeline,
+  Toolbar,
+  ToolbarSeparator,
   TimelineItem,
   Navbar,
   NavbarActions,
@@ -228,6 +230,15 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
     />
   ),
   calendar: () => <Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" />,
+  toolbar: () => (
+    <Toolbar label="書式">
+      <Button variant="ghost" aria-pressed="true">
+        太字
+      </Button>
+      <ToolbarSeparator />
+      <Button variant="ghost">リンク</Button>
+    </Toolbar>
+  ),
   timeline: () => (
     <Timeline>
       <TimelineItem tone="mint" time="2026.12.19" dateTime="2026-12-19" title="0.6.0 を公開">

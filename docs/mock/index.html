@@ -2923,6 +2923,44 @@
     }
   }
 
+  .nv-toolbar {
+    align-items: center;
+    gap: var(--nv-space-0_5);
+    border-radius: var(--nv-radius-full);
+    background: var(--nv-color-surface-muted);
+    box-shadow: inset 0 0 0 1px var(--nv-color-border);
+    flex-wrap: wrap;
+    padding: 3px;
+    display: inline-flex;
+  }
+
+  .nv-toolbar > .nv-button {
+    --_h: calc(var(--nv-control-md) - 6px);
+  }
+
+  .nv-toolbar > .nv-button[aria-pressed="true"] {
+    --_bg: var(--nv-color-surface);
+    box-shadow: 0 0 0 1px var(--nv-color-border-strong), 0 1px 3px #0000001f;
+  }
+
+  .nv-toolbar__sep {
+    width: 1px;
+    margin: var(--nv-space-1_5) var(--nv-space-1);
+    background: var(--nv-color-border-strong);
+    align-self: stretch;
+  }
+
+  @media (forced-colors: active) {
+    .nv-toolbar > .nv-button[aria-pressed="true"] {
+      color: highlighttext;
+      background: highlight;
+    }
+
+    .nv-toolbar__sep {
+      background: canvastext;
+    }
+  }
+
   .nv-calendar {
     gap: var(--nv-space-2);
     padding: var(--nv-space-4);

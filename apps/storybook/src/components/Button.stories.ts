@@ -78,3 +78,17 @@ export const アイコンだけ: Story = {
     docs: { description: { story: '名前は `aria-label` で付けます。' } },
   },
 };
+
+export const ツールバー: Story = {
+  render: () => `<div role="toolbar" aria-label="書式" class="nv-toolbar">
+    <button class="nv-button nv-button--ghost" type="button" aria-pressed="true">太字</button>
+    <button class="nv-button nv-button--ghost" type="button" aria-pressed="false">斜体</button>
+    <div role="separator" aria-orientation="vertical" class="nv-toolbar__sep"></div>
+    <button class="nv-button nv-button--ghost" type="button">リンク</button>
+    <button class="nv-button nv-button--ghost" type="button">元に戻す</button>
+  </div>`,
+  parameters: {
+    controls: { disable: true },
+    docs: { description: { story: 'ui-web かフレームワークの部品を読み込むと、中を左右キーで移れます。' } },
+  },
+};

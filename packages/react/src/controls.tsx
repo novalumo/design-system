@@ -8,7 +8,17 @@ import {
   type InputHTMLAttributes,
   type ReactNode,
 } from 'react';
-import { bindCalendar, calendarHTML, bindTooltip, clampPercent, cx, sliderPercent, syncSlider, type IconName } from '@novalumo/ui-core';
+import {
+  bindCalendar,
+  bindToolbar,
+  calendarHTML,
+  bindTooltip,
+  clampPercent,
+  cx,
+  sliderPercent,
+  syncSlider,
+  type IconName,
+} from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 
 export type ChipProps = ButtonHTMLAttributes<HTMLButtonElement> & { selected?: boolean };
@@ -204,6 +214,20 @@ export type CalendarProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'o
   /** 日を選んだとき */
   onValueChange?: (value: string) => void;
 };
+
+export type ToolbarProps = HTMLAttributes<HTMLDivElement> & { label: string };
+
+/** ツールバー: 操作ボタンの帯。Tab で入るのは 1 つで、中は左右・Home・End で移る。中は Button と ToolbarSeparator */
+export function Toolbar({ label, className, ...rest }: ToolbarProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => (ref.current ? bindToolbar(ref.current) : undefined), []);
+  return <div ref={ref} role="toolbar" aria-label={label} className={cx('nv-toolbar', className)} {...rest} />;
+}
+
+/** ツールバーの区切り */
+export function ToolbarSeparator({ className }: { className?: string }) {
+  return <div role="separator" aria-orientation="vertical" className={cx('nv-toolbar__sep', className)} />;
+}
 
 /** カレンダー: 月の表から日を選ぶ。矢印・Home・End・PageUp・PageDown で日を移る。中身は core が描き、月を送るときも core が描き直す */
 export function Calendar({

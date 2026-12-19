@@ -252,6 +252,41 @@ describe('コンボボックス', () => {
   });
 });
 
+describe('ツールバー', () => {
+  const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
+
+  it('Tab で入るのは 1 つだけで、左右・Home・End で移る', () => {
+    mount(cases.toolbar);
+    const [bold, link] = document.querySelectorAll<HTMLButtonElement>('.nv-toolbar button');
+    expect([bold!.tabIndex, link!.tabIndex]).toEqual([0, -1]);
+    bold!.focus();
+    key(bold!, 'ArrowRight');
+    expect(document.activeElement).toBe(link);
+    expect([bold!.tabIndex, link!.tabIndex]).toEqual([-1, 0]);
+    key(link!, 'ArrowRight');
+    expect(document.activeElement).toBe(bold);
+    key(bold!, 'End');
+    expect(document.activeElement).toBe(link);
+    key(link!, 'Home');
+    expect(document.activeElement).toBe(bold);
+  });
+
+  it('押して移ったボタンが次に Tab で入る場所になる。押せないボタンは飛ばす', () => {
+    mount(
+      cases.toolbar.replace(
+        '>リンク<',
+        '>リンク</button><button type="button" class="nv-button" disabled>消す</button><button type="button" class="nv-button">戻す<',
+      ),
+    );
+    const [bold, link, , undo] = document.querySelectorAll<HTMLButtonElement>('.nv-toolbar button');
+    link!.focus();
+    expect(link!.tabIndex).toBe(0);
+    key(link!, 'ArrowRight');
+    expect(document.activeElement).toBe(undo);
+    expect(bold!.tabIndex).toBe(-1);
+  });
+});
+
 describe('カレンダー', () => {
   const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
   const title = () => document.querySelector('.nv-calendar__title')!.textContent;

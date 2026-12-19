@@ -45,6 +45,7 @@ import '@novalumo/ui-web/auto';
 | パスワード           | `.nv-password` の `.nv-password__toggle` で `type` と `aria-pressed` を切り替える                                                                                                                                                      |
 | 数値                 | `.nv-number` の `.nv-number__dec`・`.nv-number__inc` で増減し、`input`・`change` を出す                                                                                                                                                |
 | カレンダー           | 中身が空の `<div class="nv-calendar" role="group" aria-label="日付" id="…" data-nv-value="2026-12-24">` に表を描く（`data-nv-min`・`data-nv-max` も読む）。日を押す・矢印などで移る・前後のボタンで月を送る。選ぶと `nv-change` を出す |
+| ツールバー           | `<div class="nv-toolbar" role="toolbar" aria-label="…">` の中のボタンを Tab で 1 つだけ入れ、左右・Home・End で移す                                                                                                                    |
 | ポップオーバー       | `popovertarget` のボタンの下に置く（開閉はブラウザーの Popover API）                                                                                                                                                                   |
 
 アコーディオン（`<details>`）や入力欄は、ブラウザーの動きだけで動くのでスクリプトは要りません。
