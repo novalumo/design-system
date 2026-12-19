@@ -3,6 +3,7 @@
  *
  * - `pnpm pack` で workspace:* を実際の版に置き換えた tarball を作り、`npm publish` で出す
  *   （npm CLI 11.5.1 以上なら Trusted Publishing（OIDC）で認証する。NODE_AUTH_TOKEN があればそれも使える）
+ *   provenance（どのコミットからビルドしたかの証明）を付ける。公開リポジトリの GitHub Actions でだけ付けられる
  * - 依存する順（トークン → コア → CSS → 各フレームワーク）に出す
  * - `--dry-run` を付けると、出す予定のものを表示して tarball を作るところまで
  */
@@ -51,7 +52,7 @@ for (const dir of order) {
     console.log(`dry-run ${id} → ${tarball}（tag: ${tag}）`);
     continue;
   }
-  execFileSync('npm', ['publish', tarball, '--access', 'public', '--tag', tag], { stdio: 'inherit' });
+  execFileSync('npm', ['publish', tarball, '--access', 'public', '--tag', tag, '--provenance'], { stdio: 'inherit' });
   console.log(`published ${id}`);
   published += 1;
 }

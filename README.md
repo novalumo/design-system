@@ -162,7 +162,7 @@ PR では `.github/workflows/ci.yml` がビルド・テスト・型の検査・S
 2. 出すときは `pnpm changeset version` で版と CHANGELOG を更新し、その PR を main に入れる
 3. main に入ると `.github/workflows/release.yml` が、まだ npm にない版を `scripts/publish.ts` で公開する（`pnpm pack` で `workspace:*` を実際の版にしてから `npm publish`）
 
-認証は npm の Trusted Publishing（OIDC）で、npm 側で各パッケージにこのリポジトリの `release.yml`・環境 `npm` を Trusted Publisher として登録してある。トークンは置かない。CI では `pnpm release --dry-run` で、公開物を作れることだけを確かめる。
+認証は npm の Trusted Publishing（OIDC）で、npm 側で各パッケージにこのリポジトリの `release.yml`・環境 `npm` を Trusted Publisher として登録してある。トークンは置かない。公開物には provenance（どのコミットからビルドしたかの証明）が付く。CI では `pnpm release --dry-run` で、公開物を作れることだけを確かめる。
 
 ### 依存パッケージ
 
