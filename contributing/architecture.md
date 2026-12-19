@@ -31,18 +31,20 @@
 | `icons.ts`    | 線のアイコンの path。`social.ts` は SNS のロゴ（Simple Icons、CC0）                                          |
 | `logic.ts`    | ページ送りの番号・割合などの計算                                                                             |
 | `behavior.ts` | ブラウザでの動き（`bindDropdown`・`bindTooltip`・`bindCarousel` など）。要素を受け取り、外すための関数を返す |
+| `enhance.ts`  | 書いたままの HTML に動きを付ける `enhance`。文書へのイベントの委譲と、足された要素を MutationObserver で拾う |
 
 ## 部品
 
 各フレームワークの部品は、どれも core を呼んで同じ HTML を出します。
 
-|        | 状態の受け渡し                                     | 動き                                                                                                                    |
-| ------ | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Astro  | 属性と `nv-change` イベント                        | `src/client.ts` を `<script>` で読み、`[data-nv-*]` やクラスで要素を探して `bind*` を呼ぶ。`astro:page-load` で付け直す |
-| React  | `value` / `onValueChange` など（`default*` も可）  | `useEffect` で `bind*` を呼び、返った関数で外す                                                                         |
-| Vue    | `v-model`                                          | `onMounted` で `bind*`、`onBeforeUnmount` で外す                                                                        |
-| Svelte | `bind:`                                            | `$effect` で `bind*` を呼ぶ                                                                                             |
-| Solid  | `value` / `onValueChange` など（React と同じ名前） | `onSettled` で `bind*` を呼び、返った関数で外す                                                                         |
+|        | 状態の受け渡し                                     | 動き                                                                                                                             |
+| ------ | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Astro  | 属性と `nv-change` イベント                        | `src/client.ts` を `<script>` で読み、core の `enhance` を呼ぶ。スイッチとタブは `[data-nv-switch]`・`[data-nv-tabs]` だけを見る |
+| React  | `value` / `onValueChange` など（`default*` も可）  | `useEffect` で `bind*` を呼び、返った関数で外す                                                                                  |
+| Vue    | `v-model`                                          | `onMounted` で `bind*`、`onBeforeUnmount` で外す                                                                                 |
+| Svelte | `bind:`                                            | `$effect` で `bind*` を呼ぶ                                                                                                      |
+| Solid  | `value` / `onValueChange` など（React と同じ名前） | `onSettled` で `bind*` を呼び、返った関数で外す                                                                                  |
+| HTML   | 属性と `nv-change` イベント                        | `@novalumo/ui-web` が core の `enhance` を呼ぶ。クラスと role（`.nv-switch[role="switch"]` など）で要素を探す                    |
 
 ## 同じ HTML を保つ
 

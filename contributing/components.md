@@ -4,7 +4,7 @@
 
 1. **CSS**: `packages/css/src/` の該当するファイル（なければ新しいファイルを作り `index.css` で読み込む）に `nv-` クラスを書く
 2. **core**: クラス名を組み立てる関数・型・アイコン・動き（`bind*`）を足し、`pnpm --filter @novalumo/ui-core build`
-3. **Astro**: `packages/astro/src/<Name>.astro` を作り、`src/index.ts` から出す。動きがあれば `src/client.ts` に足す
+3. **Astro と HTML**: `packages/astro/src/<Name>.astro` を作り、`src/index.ts` から出す。動きがあれば core の `enhance.ts` に足す（Astro と `@novalumo/ui-web` の両方に効く）。`packages/web/test` に操作のテストを足す
 4. **React**: `packages/react/src/` の該当するファイルに足す（新しいファイルなら `index.ts` から出す）
 5. **Vue**: `packages/vue/src/<Name>.vue` を作り、`index.ts` から出す
 6. **Svelte**: `packages/svelte/src/lib/<Name>.svelte` を作り、`index.ts` から出す

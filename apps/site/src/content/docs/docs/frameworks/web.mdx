@@ -1,0 +1,75 @@
+---
+title: HTML（フレームワークなし）
+description: '@novalumo/ui-web の使い方。'
+sidebar:
+  order: 6
+---
+
+フレームワークを使わないページ向けです。部品のページにある HTML をそのまま書き、`@novalumo/ui-web` を読み込むと、スイッチ・タブ・ダイアログなどが動きます。独自のタグ（`<nv-switch>` など）は使いません。
+
+## 読み込む
+
+バンドラーを使わないページでは、1 ファイル版を読み込みます。CSS は Tailwind なしで使える `standalone.css` です。
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@novalumo/ui-css/dist/standalone.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/@novalumo/ui-web/dist/novalumo-ui.js"></script>
+```
+
+本番では `@novalumo/ui-web@0.5.0` のように版を固定します。
+
+バンドラー（Vite など）を使うページでは、npm から入れて 1 回だけ読み込みます。
+
+```sh
+pnpm add @novalumo/ui-web @novalumo/ui-css
+```
+
+```ts
+import '@novalumo/ui-web/auto';
+```
+
+読み込むと文書全体に動きが付きます。あとから足した HTML（Ajax やページの差し替え）にも付きます。
+
+## 動くもの
+
+| 部品                 | 書き方                                                                                                             |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| スイッチ             | `<button type="button" role="switch" aria-checked="false" class="nv-switch">`。押すと `aria-checked` が変わる      |
+| タブ                 | `.nv-tabs[role="tablist"]` の中の `role="tab"`。クリックと左右・Home・End キー。`aria-controls` のパネルを出し入れ |
+| ダイアログ・ドロワー | 開くボタンに `data-nv-dialog-open="dialog の id"`、閉じるボタンに `data-nv-dialog-close`。ドロワーは背景でも閉じる |
+| スライダー           | `<input type="range" class="nv-slider">` の塗りを値に合わせる                                                      |
+| ナビのドロップダウン | 外を押す・Esc・フォーカスが外れると閉じる                                                                          |
+| ツールチップ         | Esc で隠す                                                                                                         |
+| カルーセル           | 前へ・次へのボタンで送り、端ではボタンを押せなくする                                                               |
+
+アコーディオン（`<details>`）や入力欄は、ブラウザーの動きだけで動くのでスクリプトは要りません。
+
+## 状態を受け取る
+
+スイッチとタブは、変わると `nv-change` イベントを出します（泡立つので、親や `document` で受け取れます）。
+
+```ts
+document.addEventListener('nv-change', (e) => {
+  const { checked, value } = (e as CustomEvent<{ checked?: boolean; value?: string }>).detail;
+});
+```
+
+タブの `value` は、タブのボタンに付けた `data-value` です。
+
+## 自分で呼ぶ
+
+付ける範囲や時を決めたいときは、`auto` の代わりに `enhance` を呼びます。戻り値の関数で外せます。
+
+```ts
+import { enhance } from '@novalumo/ui-web';
+
+const stop = enhance(document, {
+  // 動かすスイッチとタブを絞る（既定はクラスと role で探す）
+  switch: '.nv-switch[data-live]',
+});
+```
+
+## 気を付けること
+
+- React・Vue・Svelte・Solid の部品と同じ要素には使いません。部品が自分で動きを持つので、二重に切り替わります。同じページに島として置くときは、`switch` と `tabs` に印の属性を渡して範囲を絞ります。
+- Astro の部品は中で同じ仕組みを使っています。Astro のサイトに `@novalumo/ui-web` を足す必要はありません。

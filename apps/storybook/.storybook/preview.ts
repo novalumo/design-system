@@ -5,6 +5,8 @@ import { withThemeByDataAttribute } from '@storybook/addon-themes';
 import './tailwind.css';
 import './preview.css';
 import { svgDefs } from '../src/lib/icons.ts';
+// 見本の HTML をそのまま動かす（スイッチ・タブ・ダイアログなど）。フレームワークなしのページと同じ読み込み方
+import '@novalumo/ui-web/auto';
 
 // 部品が前提にする土台（.nv-root）と、円の飾りが使うグラデーションの定義を 1 回だけ入れる
 document.body.classList.add('nv-root');

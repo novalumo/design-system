@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "@novalumo/design-tokens": "workspace:*",
-    "@novalumo/ui-css": "workspace:*"
+    "@novalumo/ui-css": "workspace:*",
+    "@novalumo/ui-web": "workspace:*"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "^11.0.5",

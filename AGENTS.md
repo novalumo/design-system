@@ -8,6 +8,7 @@ Novalumo のサイトとプロダクトで共通に使うデザインシステ�
 - **CSS**（`packages/css/src/*.css`）が部品の見た目です。Tailwind v4 の上に載り、`@layer components` に入ります。
 - **core**（`packages/core/src`）がクラス名の組み立て（`classes.ts`）・型（`types.ts`）・アイコン（`icons.ts`）・ブラウザでの動き（`behavior.ts`）を持ちます。フレームワークに依存しません。
 - **部品**（`packages/{astro,react,vue,svelte,solid}`）は core を呼んで HTML を出します。動きは core の `bind*` 関数を mount 時に呼びます。
+- **ui-web**（`packages/web`）はフレームワークなしのページ向けです。手で書いた nv- の HTML に core の `enhance`（`enhance.ts`）で動きを付けます。Astro の部品も同じ `enhance` を使います。
 - **同じ HTML。** `test/parity/cases.ts` の見本と同じ HTML が すべてのフレームワークから出ることを、各パッケージの parity テストで確かめます。
 
 ## まず読むもの

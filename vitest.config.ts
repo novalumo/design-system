@@ -10,6 +10,7 @@ export default defineConfig({
       'packages/svelte',
       'packages/solid/vitest.config.ts',
       'packages/solid/vitest.dom.config.ts',
+      'packages/web',
       'packages/astro',
     ],
   },
