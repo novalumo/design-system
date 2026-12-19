@@ -1,5 +1,17 @@
 # @novalumo/ui-astro
 
+## 0.4.0
+
+### Minor Changes
+
+- 第 3 弾の部品: アイコン付きのナビ IconNav / IconNavLink（画面下のバーと左のレール）、カルーセル Carousel / CarouselItem（自動送りなし）、日付・時刻の入力欄の調整。アイコンに home・user・bell・calendar を追加。
+
+### Patch Changes
+
+- Updated dependencies
+  - @novalumo/ui-css@0.4.0
+  - @novalumo/ui-core@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes

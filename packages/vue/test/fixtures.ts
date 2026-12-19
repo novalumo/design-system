@@ -1,7 +1,7 @@
 import { h, type VNode } from 'vue';
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
-  Accordion, Alert, Chip, ChipGroup, Divider, Fab, Progress, SearchField, Slider, Spinner, Tooltip, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
+  Accordion, Alert, Carousel, CarouselItem, IconNav, IconNavLink, Chip, ChipGroup, Divider, Fab, Progress, SearchField, Slider, Spinner, Tooltip, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
   LinkGroup, LinkGroupItem, ListItem, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
 } from '../src/index.ts';
 
@@ -64,4 +64,6 @@ export const fixtures: Record<CaseName, () => VNode> = {
   divider: () => h(Divider, { label: 'または' }),
   fab: () => h(Fab, { label: '新規作成', extended: true }),
   search: () => h(SearchField, { label: '記事を検索', name: 'q' }),
+  iconNav: () => h(IconNav, { label: 'アプリ' }, () => h(IconNavLink, { href: '/', icon: 'home', current: true }, () => 'ホーム')),
+  carousel: () => h(Carousel, { label: '特集', per: 2 }, () => h(CarouselItem, null, () => 'A')),
 };

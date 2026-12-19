@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
-  Accordion, Alert, Chip, ChipGroup, Divider, Fab, Progress, SearchField, Slider, Spinner, Tooltip, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
+  Accordion, Alert, Carousel, CarouselItem, IconNav, IconNavLink, Chip, ChipGroup, Divider, Fab, Progress, SearchField, Slider, Spinner, Tooltip, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
   LinkGroup, LinkGroupItem, ListItem, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
 } from '../src/index.ts';
 
@@ -101,4 +101,16 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
   divider: () => <Divider label="または" />,
   fab: () => <Fab label="新規作成" extended />,
   search: () => <SearchField label="記事を検索" name="q" />,
+  iconNav: () => (
+    <IconNav label="アプリ">
+      <IconNavLink href="/" icon="home" current>
+        ホーム
+      </IconNavLink>
+    </IconNav>
+  ),
+  carousel: () => (
+    <Carousel label="特集" per={2}>
+      <CarouselItem>A</CarouselItem>
+    </Carousel>
+  ),
 };

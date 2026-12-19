@@ -58,11 +58,15 @@ export { default as Tag } from './Tag.vue';
 export { default as Textarea } from './Textarea.vue';
 export { default as Toast } from './Toast.vue';
 export { default as Tooltip } from './Tooltip.vue';
+export { default as Carousel } from './Carousel.vue';
+export { default as CarouselItem } from './CarouselItem.vue';
+export { default as IconNav } from './IconNav.vue';
+export { default as IconNavLink } from './IconNavLink.vue';
 export type { SelectOption } from './Select.vue';
 export type { TabItem } from './Tabs.vue';
 export type { BreadcrumbItem } from './Breadcrumb.vue';
 export type { StepItem } from './Steps.vue';
 export type {
-  AlertVariant, ArrowVariant, AvatarTone, ButtonVariant, CardTone, ControlSize, DotTone, DrawerPlacement, FooterTone, FooterVariant, IconName, NavbarVariant,
+  AlertVariant, ArrowVariant, AvatarTone, ButtonVariant, CardTone, ControlSize, DotTone, DrawerPlacement, FooterTone, FooterVariant, IconName, IconNavVariant, NavbarVariant,
   SocialNetwork,
 } from '@novalumo/ui-core';

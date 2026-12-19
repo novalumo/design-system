@@ -7,7 +7,8 @@ export * from './switch.tsx';
 export * from './nav.tsx';
 export * from './overlay.tsx';
 export * from './controls.tsx';
+export * from './layout.tsx';
 export type {
-  AlertVariant, ArrowVariant, AvatarTone, ButtonVariant, CardTone, ControlSize, DotTone, DrawerPlacement, FooterTone, FooterVariant, IconName, NavbarVariant,
+  AlertVariant, ArrowVariant, AvatarTone, ButtonVariant, CardTone, ControlSize, DotTone, DrawerPlacement, FooterTone, FooterVariant, IconName, IconNavVariant, NavbarVariant,
   SocialNetwork,
 } from '@novalumo/ui-core';

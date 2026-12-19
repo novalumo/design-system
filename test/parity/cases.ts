@@ -11,6 +11,7 @@ const CHECK = svg('m5 12.5 4.5 4.5L19 7.5');
 const BANG = svg('M12 5v9M12 18.5v.01');
 const CHEVRON = svg('m6 9.5 6 6 6-6');
 const PLUS = svg('M12 5v14M5 12h14');
+const HOME = svg('M4.5 11 12 4.5l7.5 6.5v8.5h-5v-5h-5v5h-5z');
 const SEARCH = svg('M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4.5-4.5');
 const LINK_X = `<div class="nv-linkgroup"><p class="nv-linkgroup__title">アプリ</p><ul class="nv-linkgroup__list"><li><a class="nv-linkgroup__link" href="/x"><span>X</span><span class="nv-linkgroup__desc">説明</span></a></li></ul></div>`;
 
@@ -97,6 +98,10 @@ export const cases = {
   fab: `<button type="button" class="nv-fab nv-fab--extended">${PLUS}<span>新規作成</span></button>`,
   /** <SearchField label="記事を検索" name="q" /> */
   search: `<div class="nv-search">${SEARCH}<input type="search" class="nv-input" aria-label="記事を検索" name="q"></div>`,
+  /** <IconNav label="アプリ"><IconNavLink href="/" icon="home" current>ホーム</IconNavLink></IconNav> */
+  iconNav: `<nav aria-label="アプリ" class="nv-iconnav nv-iconnav--bottom nv-glass"><ul><li><a class="nv-iconnav__link" aria-current="page" href="/">${HOME}<span>ホーム</span></a></li></ul></nav>`,
+  /** <Carousel label="特集" per={2}><CarouselItem>A</CarouselItem></Carousel> */
+  carousel: `<section class="nv-carousel" aria-roledescription="カルーセル" aria-label="特集" style="--_per: 2"><div class="nv-carousel__controls"><button type="button" class="nv-carousel__prev" aria-label="前へ">${ARROW}</button><button type="button" class="nv-carousel__next" aria-label="次へ">${ARROW}</button></div><div class="nv-carousel__track" tabindex="0"><div class="nv-carousel__item">A</div></div></section>`,
 } as const;
 
 export type CaseName = keyof typeof cases;

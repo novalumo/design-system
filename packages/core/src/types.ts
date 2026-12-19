@@ -16,3 +16,5 @@ export type DrawerPlacement = 'end' | 'start' | 'bottom' | 'full';
 export type FooterVariant = 'columns' | 'simple' | 'centered';
 /** フッターの面。'' は面なし（上に細い線）、muted は淡い色面、ink は濃い面（中は暗い地向けの色） */
 export type FooterTone = '' | 'muted' | 'ink';
+/** アイコン付きのナビ。bottom は画面下のバー（スマホ）、rail は画面左の縦の列（タブレット・PC） */
+export type IconNavVariant = 'bottom' | 'rail';
