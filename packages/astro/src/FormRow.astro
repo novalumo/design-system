@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** フォームの 1 行に入力欄を横に並べる（置いた場所が 32rem 以上のとき） */
+type Props = HTMLAttributes<'div'>;
+const { class: className, ...rest } = Astro.props;
+---
+
+<div class={cx('nv-form__row', className)} {...rest}><slot /></div>

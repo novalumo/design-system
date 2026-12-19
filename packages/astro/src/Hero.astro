@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, dotClass, heroClass, type DotTone, type HeroAlign } from '@novalumo/ui-core';
+
+/**
+ * ヒーロー: ラベル（点＋ことば）・h1・補足文。slot はそのあとに横に並ぶボタン。
+ * 見出しの一部を強めるときは slot="title" に <span class="nv-gradient-mark"> を混ぜて渡す。decor でまるとドットの飾りを付ける
+ */
+type Props = Omit<HTMLAttributes<'section'>, 'title'> & {
+  title?: string;
+  eyebrow?: string;
+  tone?: DotTone;
+  lead?: string;
+  align?: HeroAlign;
+  decor?: boolean;
+};
+const { title, eyebrow, tone = 'mint', lead, align = 'start', decor = false, class: className, ...rest } = Astro.props;
+---
+
+<section class={cx(heroClass({ align, decor }), className)} {...rest}><div class="nv-hero__text">{eyebrow != null && <span class="nv-tag"><span class={dotClass(tone)} aria-hidden="true"></span>{eyebrow}</span>}<h1 class="nv-heading nv-hero__title">{Astro.slots.has('title') ? <slot name="title" /> : title}</h1>{lead != null && <p class="nv-hero__lead">{lead}</p>}</div><slot /></section>

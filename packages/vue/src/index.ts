@@ -16,6 +16,13 @@ export { default as PageHeader } from './PageHeader.vue';
 export { default as SectionHeader } from './SectionHeader.vue';
 export { default as DescriptionList } from './DescriptionList.vue';
 export { default as DescriptionItem } from './DescriptionItem.vue';
+export { default as Hero } from './Hero.vue';
+export { default as Cta } from './Cta.vue';
+export { default as Feature } from './Feature.vue';
+export { default as FeatureGrid } from './FeatureGrid.vue';
+export { default as Form } from './Form.vue';
+export { default as FormRow } from './FormRow.vue';
+export { default as FormActions } from './FormActions.vue';
 export { default as CommandPalette } from './CommandPalette.vue';
 export { default as Card } from './Card.vue';
 export { default as CardMedia } from './CardMedia.vue';
@@ -92,6 +99,9 @@ export type {
   AvatarTone,
   ButtonVariant,
   CardTone,
+  CtaTone,
+  FeatureTone,
+  HeroAlign,
   ControlSize,
   DotTone,
   DrawerPlacement,

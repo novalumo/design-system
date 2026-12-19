@@ -9,11 +9,14 @@ import type {
   AvatarTone,
   ButtonVariant,
   CardTone,
+  CtaTone,
   ControlSize,
   DotTone,
   DrawerPlacement,
+  FeatureTone,
   FooterTone,
   FooterVariant,
+  HeroAlign,
   NavbarVariant,
 } from './types.ts';
 
@@ -62,3 +65,10 @@ export const footerClass = (variant: FooterVariant = 'columns', tone: FooterTone
 
 /** 濃いフッターは中の部品を暗い地向けにする */
 export const footerTheme = (tone: FooterTone = ''): 'dark' | undefined => (tone === 'ink' ? 'dark' : undefined);
+
+export const heroClass = (o: { align?: HeroAlign; decor?: boolean } = {}): string =>
+  cx('nv-hero', o.align === 'center' && 'nv-hero--center', o.decor && 'nv-hero--decor');
+
+export const ctaClass = (tone: CtaTone = ''): string => cx('nv-cta', tone && `nv-cta--${tone}`);
+
+export const featureIconClass = (tone: FeatureTone = ''): string => cx('nv-feature__icon', tone && `nv-feature__icon--${tone}`);

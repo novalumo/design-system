@@ -206,6 +206,21 @@ export const CASE = new InjectionToken<CaseName>('case');
       @case ('descriptionList') {
         <dl nvDescriptionList><div nvDescriptionItem [term]="'資本金'">100 万円</div><div nvDescriptionItem [term]="'設立'">2024年</div></dl>
       }
+      @case ('hero') {
+        <section nvHero [eyebrow]="'Novalumo'" [heading]="'技術で、よろこびを'" [lead]="'説明'" [decor]="true"><a nvButton href="/contact">相談する</a></section>
+      }
+      @case ('heroCenter') { <section nvHero [align]="'center'" [heading]="'見出し'"></section> }
+      @case ('cta') {
+        <section nvCta [heading]="'ご相談ください'" [lead]="'説明'"><a nvButton href="/contact">お問い合わせ</a></section>
+      }
+      @case ('ctaTone') { <section nvCta [level]="3" [tone]="'sky'" [heading]="'小さな帯'"></section> }
+      @case ('feature') {
+        <div nvFeatureGrid><div nvFeature [heading]="'設計'" [icon]="'home'" [tone]="'mint'">説明</div></div>
+      }
+      @case ('featurePlain') { <div nvFeature [level]="4" [heading]="'既定'"></div> }
+      @case ('form') {
+        <form nvForm action="/send" method="post"><div nvFormRow><p>姓</p><p>名</p></div><div nvFormActions><button nvButton type="submit">送信</button></div></form>
+      }
       @case ('prose') { <div nvProse [size]="'lg'"><p>本文</p></div> }
       @case ('toc') { <nav nvToc [label]="'目次'" [heading]="'Contents'" [items]="tocItems"></nav> }
       @case ('tocCollapsible') { <nav nvToc [label]="'目次'" [items]="tocItems" [collapsible]="true"></nav> }
