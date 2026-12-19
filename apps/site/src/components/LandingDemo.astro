@@ -1,0 +1,50 @@
+---
+/** ヒーロー・CTA・特長・フォームの見本（MDX に直接書くと、整形で行が分かれて段落が増えるため Astro に置く） */
+import { Button, Cta, Feature, FeatureGrid, Form, FormActions, FormRow, Hero, Input, Textarea } from '@novalumo/ui-astro';
+
+type Props = { which: 'hero' | 'heroCenter' | 'cta' | 'ctaTone' | 'feature' | 'form' };
+const { which } = Astro.props;
+---
+
+{which === 'hero' && (
+  <Hero eyebrow="Novalumo" lead="新しい光で、人を笑顔にするプロダクトをつくっています。" decor class="w-full px-8">
+    <Fragment slot="title">技術で、<span class="nv-gradient-mark">よろこび</span>を。</Fragment>
+    <Button href="#" arrow>相談する</Button>
+    <Button href="#" variant="outline">事業を見る</Button>
+  </Hero>
+)}
+{which === 'heroCenter' && (
+  <Hero align="center" eyebrow="Service" title="一緒につくる" lead="企画から運用まで、小さなチームで伴走します。" class="w-full px-8" data-theme="dark">
+    <Button href="#">お問い合わせ</Button>
+  </Hero>
+)}
+{which === 'cta' && (
+  <Cta title="まずはお気軽にご相談ください" lead="企画の段階でも大丈夫です。2 営業日以内にお返事します。" class="w-full">
+    <Button href="#" arrow>お問い合わせ</Button>
+  </Cta>
+)}
+{which === 'ctaTone' && (
+  <Cta tone="sky" level={3} title="採用情報" lead="一緒に働く仲間を探しています。" class="w-full">
+    <Button href="#" variant="outline">募集を見る</Button>
+  </Cta>
+)}
+{which === 'feature' && (
+  <FeatureGrid class="w-full">
+    <Feature title="Web サービス" icon="home">自社の Web サービスを企画・開発・運営しています。</Feature>
+    <Feature title="受託開発" icon="user" tone="mint">業務システムやサイトを、要件定義から運用までお手伝いします。</Feature>
+    <Feature title="技術支援" icon="search" tone="sky">設計のレビューや開発体制づくりを、チームの一員として支えます。</Feature>
+  </FeatureGrid>
+)}
+{which === 'form' && (
+  <Form class="w-full" action="#" method="post">
+    <FormRow>
+      <Input label="お名前" name="name" autocomplete="name" required />
+      <Input label="会社名" name="company" autocomplete="organization" />
+    </FormRow>
+    <Input label="メールアドレス" name="email" type="email" autocomplete="email" required hint="返信先になります" />
+    <Textarea label="お問い合わせ内容" name="message" required />
+    <FormActions>
+      <Button type="submit" arrow>送信する</Button>
+    </FormActions>
+  </Form>
+)}

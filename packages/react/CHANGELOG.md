@@ -1,5 +1,17 @@
 # @novalumo/ui-react
 
+## 0.10.0
+
+### Minor Changes
+
+- コーポレートサイトや製品の紹介ページ向けに、ヒーロー（Hero）・CTA の帯（Cta）・特長（Feature・FeatureGrid）・フォームの組み方（Form・FormRow・FormActions）を足す。Astro の Button が `type="submit"` などの type を出さず、常に `type="button"` になっていたのを直す。SNS のアイコンに LINE（`line`）と LinkedIn（`linkedin`）を足す。
+
+### Patch Changes
+
+- Updated dependencies
+  - @novalumo/ui-css@0.10.0
+  - @novalumo/ui-core@0.10.0
+
 ## 0.9.1
 
 ### Patch Changes

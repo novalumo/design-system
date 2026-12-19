@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, ctaClass, type CtaTone } from '@novalumo/ui-core';
+
+/** CTA の帯: 見出し・補足文。slot は右（狭い幅では下）に置くボタン。tone を省くとブランドのグラデーション */
+type Props = Omit<HTMLAttributes<'section'>, 'title'> & { title: string; lead?: string; level?: 2 | 3; tone?: CtaTone };
+const { title, lead, level = 2, tone = '', class: className, ...rest } = Astro.props;
+const H = level === 3 ? 'h3' : 'h2';
+---
+
+<section class={cx(ctaClass(tone), className)} {...rest}><div class="nv-cta__text"><H class="nv-heading nv-cta__title">{title}</H>{lead != null && <p class="nv-cta__lead">{lead}</p>}</div><slot /></section>

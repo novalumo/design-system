@@ -1,0 +1,229 @@
+/*
+ * サイトの顔になる部品（コーポレートサイト・製品の紹介ページ）: ヒーロー・CTA の帯・特長の一覧・フォームの組み方
+ */
+@layer components {
+  /*
+   * ヒーロー: <section class="nv-hero"><div class="nv-hero__text">ラベル・h1・補足</div>ボタン…</section>。
+   * 文字のまとまりのあとに置いたボタンは横に並び、狭い幅では折り返す。
+   * 地は canvas なので、data-theme="dark" を付ければ暗い帯になる
+   */
+  .nv-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nv-space-8) var(--nv-space-3);
+    padding-block: clamp(64px, 10vw, 128px);
+    overflow: hidden;
+    background: var(--nv-color-canvas);
+    color: var(--nv-color-fg);
+  }
+  .nv-hero__text {
+    display: flex;
+    flex: 1 0 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--nv-space-5);
+  }
+  .nv-hero__title {
+    max-width: 18em;
+    margin: 0;
+    color: var(--nv-color-fg);
+    font-size: clamp(40px, 7vw, 80px);
+    line-height: 1.12;
+  }
+  .nv-hero__lead {
+    max-width: 36rem;
+    margin: 0;
+    color: var(--nv-color-fg-muted);
+    font-size: clamp(16px, 1.6vw, 20px);
+    line-height: 1.8;
+  }
+  .nv-hero--center {
+    justify-content: center;
+    text-align: center;
+  }
+  .nv-hero--center > .nv-hero__text {
+    align-items: center;
+  }
+  /* まるとドット: 右にブランドの大きな円と墨の小さな点を置く。文字の後ろに回るので、円は淡くして文字の読みやすさを変えない */
+  .nv-hero--decor::before,
+  .nv-hero--decor::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    right: -12%;
+    width: min(64%, 560px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+  .nv-hero--decor::before {
+    background: var(--nv-brand-gradient);
+    opacity: 0.28;
+  }
+  /* 点は円と同じ箱に描き、円の上の縁に載せる（文字から離すため、左寄りの縁は避ける） */
+  .nv-hero--decor::after {
+    background: radial-gradient(circle at 32% 7%, var(--nv-color-fg) 0 7px, transparent 7.5px);
+  }
+  /* 狭い幅では点が文字に重なるので、円だけにする */
+  @media (max-width: 48rem) {
+    .nv-hero--decor::after {
+      display: none;
+    }
+  }
+
+  /*
+   * CTA の帯: <section class="nv-cta"><div class="nv-cta__text">h2・補足</div>ボタン…</section>。
+   * 置いた場所の幅が広ければ文字の右にボタン、狭ければ下に回る。
+   * 既定はブランドのグラデーション。上に載る文字・主ボタン・フォーカスの輪は ink にそろえる（両端とも 4.5:1 以上）
+   */
+  .nv-cta {
+    --nv-color-fg: var(--nv-brand-ink);
+    --nv-color-fg-muted: var(--nv-brand-ink);
+    --nv-color-surface-inverse: var(--nv-brand-ink);
+    --nv-color-fg-inverse: #fff;
+    --nv-color-focus: var(--nv-brand-ink);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nv-space-6) var(--nv-space-3);
+    padding: clamp(32px, 5vw, 56px);
+    border-radius: var(--nv-radius-xl);
+    background: var(--nv-brand-gradient);
+    color: var(--nv-color-fg);
+  }
+  .nv-cta__text {
+    display: flex;
+    flex: 1 1 24rem;
+    flex-direction: column;
+    gap: var(--nv-space-3);
+  }
+  .nv-cta__title {
+    margin: 0;
+    color: var(--nv-color-fg);
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.35;
+  }
+  .nv-cta__lead {
+    max-width: 40em;
+    margin: 0;
+    color: var(--nv-color-fg-muted);
+    line-height: 1.8;
+  }
+  /* 色面の帯: テーマの文字色に戻す */
+  .nv-cta:is(.nv-cta--mint, .nv-cta--sky, .nv-cta--peach, .nv-cta--muted) {
+    --nv-color-fg: inherit;
+    --nv-color-fg-muted: inherit;
+    --nv-color-surface-inverse: inherit;
+    --nv-color-fg-inverse: inherit;
+    --nv-color-focus: inherit;
+  }
+  .nv-cta--mint {
+    background: var(--nv-color-tint-mint);
+  }
+  .nv-cta--sky {
+    background: var(--nv-color-tint-sky);
+  }
+  .nv-cta--peach {
+    background: var(--nv-color-tint-peach);
+  }
+  .nv-cta--muted {
+    background: var(--nv-color-surface-muted);
+  }
+
+  /*
+   * 特長: 丸いアイコン・見出し・説明。サービスや製品の紹介で並べる。
+   * 並べるときは .nv-feature-grid に入れる（置いた場所の幅に合わせて列の数が変わる）
+   */
+  .nv-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--nv-feature-min, 15rem)), 1fr));
+    gap: var(--nv-space-10) var(--nv-space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nv-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--nv-space-3);
+  }
+  .nv-feature__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 52px;
+    height: 52px;
+    margin-bottom: var(--nv-space-2);
+    border-radius: 50%;
+    background: var(--nv-brand-gradient);
+    color: var(--nv-brand-ink);
+  }
+  .nv-feature__icon > svg {
+    width: 24px;
+    height: 24px;
+  }
+  .nv-feature__icon--mint {
+    background: var(--nv-color-tint-mint);
+    color: var(--nv-color-fg);
+  }
+  .nv-feature__icon--sky {
+    background: var(--nv-color-tint-sky);
+    color: var(--nv-color-fg);
+  }
+  .nv-feature__icon--peach {
+    background: var(--nv-color-tint-peach);
+    color: var(--nv-color-fg);
+  }
+  .nv-feature__title {
+    margin: 0;
+    color: var(--nv-color-fg);
+    font-size: var(--nv-text-xl);
+    line-height: 1.45;
+  }
+  .nv-feature__text {
+    color: var(--nv-color-fg-muted);
+    line-height: 1.8;
+  }
+  .nv-feature__text > :first-child {
+    margin-top: 0;
+  }
+  .nv-feature__text > :last-child {
+    margin-bottom: 0;
+  }
+
+  /*
+   * フォームの組み方: <form class="nv-form">に .nv-field を縦に積む。
+   * .nv-form__row は置いた場所が 32rem 以上なら中の欄を横に並べる（姓と名・郵便番号と都道府県など）。
+   * .nv-form__actions は送信ボタンなど。幅の狭いフォームでも 1 行目に主の操作が来るよう、並びは HTML の順
+   */
+  .nv-form {
+    container-type: inline-size;
+    display: grid;
+    gap: var(--nv-space-6);
+    margin: 0;
+  }
+  .nv-form__row {
+    display: grid;
+    gap: var(--nv-space-6);
+  }
+  @container (min-width: 32rem) {
+    .nv-form__row {
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    }
+  }
+  .nv-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nv-space-3);
+    margin-top: var(--nv-space-2);
+  }
+}

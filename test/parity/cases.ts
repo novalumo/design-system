@@ -164,6 +164,20 @@ export const cases = {
   sectionHeaderPlain: `<div class="nv-section-header"><div class="nv-section-header__text"><h3 class="nv-heading nv-section-header__title">小見出し</h3></div></div>`,
   /** <DescriptionList><DescriptionItem term="資本金">100 万円</DescriptionItem></DescriptionList> */
   descriptionList: `<dl class="nv-dl"><div class="nv-dl__row"><dt class="nv-dl__term">資本金</dt><dd class="nv-dl__desc">100 万円</dd></div><div class="nv-dl__row"><dt class="nv-dl__term">設立</dt><dd class="nv-dl__desc">2024年</dd></div></dl>`,
+  /** <Hero eyebrow="Novalumo" title="技術で、よろこびを" lead="説明" decor><Button href="/contact">相談する</Button></Hero> */
+  hero: `<section class="nv-hero nv-hero--decor"><div class="nv-hero__text"><span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>Novalumo</span><h1 class="nv-heading nv-hero__title">技術で、よろこびを</h1><p class="nv-hero__lead">説明</p></div><a class="nv-button" href="/contact">相談する</a></section>`,
+  /** <Hero align="center" title="見出し" /> */
+  heroCenter: `<section class="nv-hero nv-hero--center"><div class="nv-hero__text"><h1 class="nv-heading nv-hero__title">見出し</h1></div></section>`,
+  /** <Cta title="ご相談ください" lead="説明"><Button href="/contact">お問い合わせ</Button></Cta> */
+  cta: `<section class="nv-cta"><div class="nv-cta__text"><h2 class="nv-heading nv-cta__title">ご相談ください</h2><p class="nv-cta__lead">説明</p></div><a class="nv-button" href="/contact">お問い合わせ</a></section>`,
+  /** <Cta level={3} tone="sky" title="小さな帯" /> */
+  ctaTone: `<section class="nv-cta nv-cta--sky"><div class="nv-cta__text"><h3 class="nv-heading nv-cta__title">小さな帯</h3></div></section>`,
+  /** <FeatureGrid><Feature title="設計" icon="home" tone="mint">説明</Feature></FeatureGrid> */
+  feature: `<div class="nv-feature-grid"><div class="nv-feature"><span class="nv-feature__icon nv-feature__icon--mint">${HOME}</span><h3 class="nv-heading nv-feature__title">設計</h3><div class="nv-feature__text">説明</div></div></div>`,
+  /** <Feature level={4} title="既定" /> */
+  featurePlain: `<div class="nv-feature"><span class="nv-feature__icon">${CHECK}</span><h4 class="nv-heading nv-feature__title">既定</h4><div class="nv-feature__text"></div></div>`,
+  /** <Form action="/send" method="post"><FormRow><p>姓</p><p>名</p></FormRow><FormActions><Button type="submit">送信</Button></FormActions></Form> */
+  form: `<form class="nv-form" action="/send" method="post"><div class="nv-form__row"><p>姓</p><p>名</p></div><div class="nv-form__actions"><button type="submit" class="nv-button">送信</button></div></form>`,
   /** <Prose size="lg"><p>本文</p></Prose> */
   prose: `<div class="nv-prose nv-prose--lg"><p>本文</p></div>`,
   /** <Toc label="目次" title="Contents" items={tocItems} /> */

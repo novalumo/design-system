@@ -10,12 +10,16 @@ export * from './controls.tsx';
 export * from './layout.tsx';
 export * from './prose.tsx';
 export * from './section.tsx';
+export * from './landing.tsx';
 export type {
   AlertVariant,
   ArrowVariant,
   AvatarTone,
   ButtonVariant,
   CardTone,
+  CtaTone,
+  FeatureTone,
+  HeroAlign,
   ControlSize,
   DotTone,
   DrawerPlacement,

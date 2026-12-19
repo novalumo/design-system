@@ -18,3 +18,9 @@ export type FooterVariant = 'columns' | 'simple' | 'centered';
 export type FooterTone = '' | 'muted' | 'ink';
 /** アイコン付きのナビ。bottom は画面下のバー（スマホ）、rail は画面左の縦の列（タブレット・PC） */
 export type IconNavVariant = 'bottom' | 'rail';
+/** ヒーローの並び */
+export type HeroAlign = 'start' | 'center';
+/** CTA の帯の地。'' はブランドのグラデーション */
+export type CtaTone = '' | 'mint' | 'sky' | 'peach' | 'muted';
+/** 特長のアイコンの丸の色。'' はブランドのグラデーション */
+export type FeatureTone = '' | 'mint' | 'sky' | 'peach';

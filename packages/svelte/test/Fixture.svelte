@@ -9,7 +9,7 @@
     OtpInput,
     PasswordInput,
     Accordion, Alert, Menu, MenuItem, MenuSeparator, Popover, Carousel, CarouselItem, IconNav, IconNavLink, Chip, ChipGroup, Divider, Fab, Progress, SearchField, Slider, Spinner, Tooltip, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
-    LinkGroup, LinkGroupItem, ListItem, Timeline, TimelineItem, Toolbar, ToolbarSeparator, Tree, Prose, Toc, PageHeader, SectionHeader, DescriptionList, DescriptionItem, CommandPalette, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
+    LinkGroup, LinkGroupItem, ListItem, Timeline, TimelineItem, Toolbar, ToolbarSeparator, Tree, Prose, Toc, PageHeader, SectionHeader, DescriptionList, DescriptionItem, Hero, Cta, Feature, FeatureGrid, Form, FormRow, FormActions, CommandPalette, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
   } from '../src/lib/index.ts';
 
   /** test/parity/cases.ts と同じ組み立て */
@@ -70,6 +70,13 @@
 {:else if name === 'sectionHeader'}<SectionHeader title="新着" lead="説明"><Button href="/all" variant="tint" arrow>すべて</Button></SectionHeader>
 {:else if name === 'sectionHeaderPlain'}<SectionHeader level={3} title="小見出し" />
 {:else if name === 'descriptionList'}<DescriptionList><DescriptionItem term="資本金">100 万円</DescriptionItem><DescriptionItem term="設立">2024年</DescriptionItem></DescriptionList>
+{:else if name === 'hero'}<Hero eyebrow="Novalumo" title="技術で、よろこびを" lead="説明" decor><Button href="/contact">相談する</Button></Hero>
+{:else if name === 'heroCenter'}<Hero align="center" title="見出し" />
+{:else if name === 'cta'}<Cta title="ご相談ください" lead="説明"><Button href="/contact">お問い合わせ</Button></Cta>
+{:else if name === 'ctaTone'}<Cta level={3} tone="sky" title="小さな帯" />
+{:else if name === 'feature'}<FeatureGrid><Feature title="設計" icon="home" tone="mint">説明</Feature></FeatureGrid>
+{:else if name === 'featurePlain'}<Feature level={4} title="既定" />
+{:else if name === 'form'}<Form action="/send" method="post"><FormRow><p>姓</p><p>名</p></FormRow><FormActions><Button type="submit">送信</Button></FormActions></Form>
 {:else if name === 'prose'}<Prose size="lg"><p>本文</p></Prose>
 {:else if name === 'toc'}<Toc label="目次" title="Contents" items={tocItems} />
 {:else if name === 'tocCollapsible'}<Toc label="目次" items={tocItems} collapsible />

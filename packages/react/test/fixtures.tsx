@@ -53,6 +53,13 @@ import {
   SectionHeader,
   DescriptionList,
   DescriptionItem,
+  Hero,
+  Cta,
+  Feature,
+  FeatureGrid,
+  Form,
+  FormRow,
+  FormActions,
   CommandPalette,
   TimelineItem,
   Navbar,
@@ -254,6 +261,37 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
       <DescriptionItem term="資本金">100 万円</DescriptionItem>
       <DescriptionItem term="設立">2024年</DescriptionItem>
     </DescriptionList>
+  ),
+  hero: () => (
+    <Hero eyebrow="Novalumo" title="技術で、よろこびを" lead="説明" decor>
+      <Button href="/contact">相談する</Button>
+    </Hero>
+  ),
+  heroCenter: () => <Hero align="center" title="見出し" />,
+  cta: () => (
+    <Cta title="ご相談ください" lead="説明">
+      <Button href="/contact">お問い合わせ</Button>
+    </Cta>
+  ),
+  ctaTone: () => <Cta level={3} tone="sky" title="小さな帯" />,
+  feature: () => (
+    <FeatureGrid>
+      <Feature title="設計" icon="home" tone="mint">
+        説明
+      </Feature>
+    </FeatureGrid>
+  ),
+  featurePlain: () => <Feature level={4} title="既定" />,
+  form: () => (
+    <Form action="/send" method="post">
+      <FormRow>
+        <p>姓</p>
+        <p>名</p>
+      </FormRow>
+      <FormActions>
+        <Button type="submit">送信</Button>
+      </FormActions>
+    </Form>
   ),
   prose: () => (
     <Prose size="lg">
