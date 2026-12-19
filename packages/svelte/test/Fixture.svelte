@@ -1,6 +1,8 @@
 <script lang="ts">
   import type { CaseName } from '../../../test/parity/cases.ts';
   import {
+    Segment,
+    Segmented,
     NumberInput,
     OtpInput,
     PasswordInput,
@@ -57,4 +59,5 @@
 {:else if name === 'password'}<PasswordInput label="パスワード" id="pw" autocomplete="current-password" />
 {:else if name === 'number'}<NumberInput label="数量" id="qty" min={1} max={9} />
 {:else if name === 'otp'}<OtpInput label="確認コード" id="code" length={6} />
+{:else if name === 'segmented'}<Segmented label="表示"><Segment label="一覧" name="view" value="list" /></Segmented>
 {/if}

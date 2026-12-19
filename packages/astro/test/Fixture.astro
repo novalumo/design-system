@@ -1,6 +1,8 @@
 ---
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
+  Segment,
+  Segmented,
   NumberInput,
   OtpInput,
   PasswordInput,
@@ -57,4 +59,5 @@ const { name } = Astro.props;
 {name === 'password' && <PasswordInput label="パスワード" id="pw" autocomplete="current-password" />}
 {name === 'number' && <NumberInput label="数量" id="qty" min={1} max={9} />}
 {name === 'otp' && <OtpInput label="確認コード" id="code" length={6} />}
+{name === 'segmented' && <Segmented label="表示"><Segment label="一覧" name="view" value="list" /></Segmented>}
 {name === 'menuPopover' && <Menu label="記事の操作" id="m" popover="auto"><MenuItem>編集する</MenuItem><MenuSeparator /></Menu>}

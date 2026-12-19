@@ -177,3 +177,24 @@ export function SearchField(props: SearchFieldProps) {
     </div>
   );
 }
+
+export type SegmentedProps = JSX.HTMLAttributes<HTMLDivElement> & { label: string };
+
+/** セグメント: 1 つだけ選ぶ短い選択肢の並び。中に Segment を置き、同じ name で束ねる（矢印キーで選べる） */
+export function Segmented(props: SegmentedProps) {
+  const rest = omit(props, 'label', 'class');
+  return <div role="radiogroup" aria-label={props.label} class={cx('nv-segmented', props.class as string)} {...rest} />;
+}
+
+export type SegmentProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'type'> & { label: JSX.Element };
+
+/** セグメントの 1 つ（ネイティブのラジオ） */
+export function Segment(props: SegmentProps) {
+  const rest = omit(props, 'label', 'class');
+  return (
+    <label class={cx('nv-segmented__item', props.class as string)}>
+      <input class="nv-visually-hidden" type="radio" {...rest} />
+      <span>{props.label}</span>
+    </label>
+  );
+}

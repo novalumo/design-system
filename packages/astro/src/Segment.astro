@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** セグメントの 1 つ（ネイティブのラジオ） */
+type Props = Omit<HTMLAttributes<'input'>, 'type'> & { label: string };
+const { label, class: className, ...rest } = Astro.props;
+---
+
+<label class={cx('nv-segmented__item', className)}><input class="nv-visually-hidden" type="radio" {...rest} /><span>{label}</span></label>

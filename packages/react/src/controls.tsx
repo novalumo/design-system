@@ -166,3 +166,22 @@ export function SearchField({ label, className, ...rest }: SearchFieldProps) {
     </div>
   );
 }
+
+export type SegmentedProps = HTMLAttributes<HTMLDivElement> & { label: string };
+
+/** セグメント: 1 つだけ選ぶ短い選択肢の並び。中に Segment を置き、同じ name で束ねる（矢印キーで選べる） */
+export function Segmented({ label, className, ...rest }: SegmentedProps) {
+  return <div role="radiogroup" aria-label={label} className={cx('nv-segmented', className)} {...rest} />;
+}
+
+export type SegmentProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & { label: ReactNode };
+
+/** セグメントの 1 つ（ネイティブのラジオ） */
+export function Segment({ label, className, ...rest }: SegmentProps) {
+  return (
+    <label className={cx('nv-segmented__item', className)}>
+      <input className="nv-visually-hidden" type="radio" {...rest} />
+      <span>{label}</span>
+    </label>
+  );
+}

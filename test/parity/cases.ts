@@ -116,6 +116,8 @@ export const cases = {
   number: `<div class="nv-field"><label class="nv-field__label" for="qty">数量</label><div class="nv-number"><button type="button" class="nv-number__dec" tabindex="-1" aria-label="減らす" aria-controls="qty">${MINUS}</button><input id="qty" class="nv-input" type="number" min="1" max="9"><button type="button" class="nv-number__inc" tabindex="-1" aria-label="増やす" aria-controls="qty">${PLUS}</button></div></div>`,
   /** <OtpInput label="確認コード" id="code" length={6} /> */
   otp: `<div class="nv-field"><label class="nv-field__label" for="code">確認コード</label><input id="code" class="nv-input nv-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--_len: 6"></div>`,
+  /** <Segmented label="表示"><Segment label="一覧" name="view" value="list" /></Segmented> */
+  segmented: `<div role="radiogroup" aria-label="表示" class="nv-segmented"><label class="nv-segmented__item"><input class="nv-visually-hidden" type="radio" name="view" value="list"><span>一覧</span></label></div>`,
 } as const;
 
 export type CaseName = keyof typeof cases;

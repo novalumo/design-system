@@ -49,6 +49,8 @@ export { default as Progress } from './Progress.vue';
 export { default as Radio } from './Radio.vue';
 export { default as Ring } from './Ring.vue';
 export { default as SearchField } from './SearchField.vue';
+export { default as Segment } from './Segment.vue';
+export { default as Segmented } from './Segmented.vue';
 export { default as Select } from './Select.vue';
 export { default as Slider } from './Slider.vue';
 export { default as SocialLink } from './SocialLink.vue';
