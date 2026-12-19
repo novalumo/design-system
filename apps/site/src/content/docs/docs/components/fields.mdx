@@ -1,6 +1,6 @@
 ---
-title: 入力欄
-description: ラベル付きの入力欄。補足とエラーは aria でつなぐ。
+title: Inputs
+description: Labeled inputs. Hints and errors are connected with ARIA.
 sidebar:
   order: 4
 ---
@@ -10,101 +10,104 @@ import Example from '../../../../components/Example.astro';
 
 <Example
   stack
-  code={`<Input label="お名前" required autocomplete="name" />
-<Input label="メールアドレス" type="email" required value="hello@"
-  error="「@」のあとにドメインを入力してください" />
-<Select label="ご相談の種類" options={[{ value: 'web', label: 'Web 制作' }, { value: 'app', label: 'アプリ開発' }]} />
-<Textarea label="ご相談の内容" hint="決まっていない部分は空欄のままで大丈夫です。" />`}
+  code={`<Input label="Name" required requiredLabel="Required" autocomplete="name" />
+<Input label="Email" type="email" required requiredLabel="Required" value="hello@"
+  error="Enter a domain after the “@”" />
+<Select label="Topic" options={[{ value: 'web', label: 'Web production' }, { value: 'app', label: 'App development' }]} />
+<Textarea label="Details" hint="It is fine to leave anything undecided blank." />`}
 >
-  <Input id="f-name" label="お名前" required autocomplete="name" />
-  <Input id="f-mail" label="メールアドレス" type="email" required value="hello@" error="「@」のあとにドメインを入力してください" />
+  <Input id="f-name" label="Name" required requiredLabel="Required" autocomplete="name" />
+  <Input id="f-mail" label="Email" type="email" required requiredLabel="Required" value="hello@" error="Enter a domain after the “@”" />
   <Select
     id="f-kind"
-    label="ご相談の種類"
+    label="Topic"
     options={[
-      { value: 'web', label: 'Web 制作' },
-      { value: 'app', label: 'アプリ開発' },
+      { value: 'web', label: 'Web production' },
+      { value: 'app', label: 'App development' },
     ]}
   />
-  <Textarea id="f-body" label="ご相談の内容" hint="決まっていない部分は空欄のままで大丈夫です。" />
+  <Textarea id="f-body" label="Details" hint="It is fine to leave anything undecided blank." />
 </Example>
 
-## パスワード・数値・ワンタイムコード・ファイル
+## Password, number, one-time code and file
 
 <Example
   stack
-  code={`<PasswordInput label="パスワード" autocomplete="current-password" />
-<NumberInput label="人数" min={1} max={20} value="2" />
-<OtpInput label="確認コード" length={6} hint="SMS で届いた 6 桁の数字" />
-<Input label="添付ファイル" type="file" hint="PDF・画像、10MB まで" />`}
+  code={`<PasswordInput label="Password" showLabel="Show password" autocomplete="current-password" />
+<NumberInput label="Guests" decrementLabel="Decrease" incrementLabel="Increase" min={1} max={20} value="2" />
+<OtpInput label="Verification code" length={6} hint="The 6 digits sent by SMS" />
+<Input label="Attachment" type="file" hint="PDF or image, up to 10MB" />`}
 >
-  <PasswordInput id="f-pw" label="パスワード" autocomplete="current-password" />
-  <NumberInput id="f-qty" label="人数" min={1} max={20} value="2" />
-  <OtpInput id="f-otp" label="確認コード" length={6} hint="SMS で届いた 6 桁の数字" />
-  <Input id="f-file" label="添付ファイル" type="file" hint="PDF・画像、10MB まで" />
+  <PasswordInput id="f-pw" label="Password" showLabel="Show password" autocomplete="current-password" />
+  <NumberInput id="f-qty" label="Guests" decrementLabel="Decrease" incrementLabel="Increase" min={1} max={20} value="2" />
+  <OtpInput id="f-otp" label="Verification code" length={6} hint="The 6 digits sent by SMS" />
+  <Input id="f-file" label="Attachment" type="file" hint="PDF or image, up to 10MB" />
 </Example>
 
-- `PasswordInput` は表示を切り替えるボタンを足します。ボタンの名前（`showLabel`、既定「パスワードを表示」）は変えず、表示中かどうかを `aria-pressed` で伝えます
-- `NumberInput` は両端に増減ボタン（`decrementLabel`・`incrementLabel`）を置きます。ボタンは Tab で止まらず、キーボードでは上下キーで増減します。押すと手で打ったときと同じ `input`・`change` が出ます
-- `OtpInput` は 1 つの入力欄に桁ごとの下線を引きます（`length`、既定 6）。欄を分けないので、貼り付けと SMS の自動入力がそのまま効き、読み上げも 1 つの欄として読みます
-- ファイルは `Input` に `type="file"` を付けるだけです。「ファイルを選択」のボタンが小さい pill になります
+- `PasswordInput` adds a button that toggles visibility. The button's name (`showLabel`) stays the same; whether the password is shown is conveyed with `aria-pressed`
+- `NumberInput` puts step buttons at both ends (`decrementLabel`, `incrementLabel`). The buttons are not Tab stops; on the keyboard, Up and Down step the value. A press fires the same `input` and `change` events as typing
+- `OtpInput` draws an underline per digit in a single input (`length`, 6 by default). Because it is not split into separate inputs, pasting and SMS autofill just work, and screen readers read it as one field
+- For files, just add `type="file"` to `Input`. The “Choose file” button becomes a small pill
 
-## コンボボックス
+## Combobox
 
-候補が多く、打って絞り込みたいときに使います。打った文字を含む候補だけが下に出て、上下キーで移り、Enter か押して選びます。フォーカスは入力欄に残り、今の候補は `aria-activedescendant` で読み上げに伝えます。候補が 10 個ほどまでなら `Select` にします。
+Use it when there are many options and typing should narrow them down. Only options containing the typed text appear below; Up and Down move between them, and Enter or a press chooses one. Focus stays in the input, and the current option is conveyed to screen readers with `aria-activedescendant`. With about 10 options or fewer, use `Select` instead.
 
 <Example
   stack
-  code={`<Combobox label="都道府県" options={[
-  { value: 'tokyo', label: '東京都' },
-  { value: 'kanagawa', label: '神奈川県' },
+  code={`<Combobox label="Country" listLabel="Suggestions" options={[
+  { value: 'jp', label: 'Japan' },
+  { value: 'kr', label: 'South Korea' },
   …
 ]} />`}
 >
   <div style="min-height: 300px">
     <Combobox
       id="f-pref"
-      label="都道府県"
-      hint="打つと候補が絞り込まれます"
+      label="Country"
+      listLabel="Suggestions"
+      hint="Type to narrow the options"
       options={[
-        { value: 'hokkaido', label: '北海道' },
-        { value: 'miyagi', label: '宮城県' },
-        { value: 'tokyo', label: '東京都' },
-        { value: 'kanagawa', label: '神奈川県' },
-        { value: 'aichi', label: '愛知県' },
-        { value: 'kyoto', label: '京都府' },
-        { value: 'osaka', label: '大阪府' },
-        { value: 'fukuoka', label: '福岡県' },
-        { value: 'okinawa', label: '沖縄県' },
+        { value: 'au', label: 'Australia' },
+        { value: 'ca', label: 'Canada' },
+        { value: 'fr', label: 'France' },
+        { value: 'de', label: 'Germany' },
+        { value: 'jp', label: 'Japan' },
+        { value: 'sg', label: 'Singapore' },
+        { value: 'kr', label: 'South Korea' },
+        { value: 'gb', label: 'United Kingdom' },
+        { value: 'us', label: 'United States' },
       ]}
     />
   </div>
 </Example>
 
-- 選んだ候補の `value` は、React・Solid は `onValueChange`、Vue は `v-model`、Svelte は `bind:value`、Angular は `[(value)]` で受け取ります。素の HTML と Astro では外側の `.nv-combobox` に `nv-change`（`detail.value`）が出ます
-- フォームで送られるのは入力欄の文字です。`value` を送るときは、受け取った値を隠しの入力欄に入れます
-- `listLabel`（既定「候補」）は候補の一覧の読み上げ名です
+- Receive the chosen option's `value` with `onValueChange` in React and Solid, `v-model` in Vue, `bind:value` in Svelte and `[(value)]` in Angular. In plain HTML and Astro, the outer `.nv-combobox` fires `nv-change` (`detail.value`)
+- A form submits the text of the input. To submit the `value`, put the received value in a hidden input
+- `listLabel` is the screen-reader name of the option list
 
-## 決まりごと
+## Rules
 
-- `label` は必須です。入力例（placeholder）をラベルの代わりにしません
-- `hint` と `error` を渡すと、`aria-describedby` でつながり、エラーのときは `aria-invalid` が付きます
-- エラーは色だけでなく、アイコンと文言で示します。何をすれば直るかを書きます
-- `required` を付けると「必須」の印が出ます（文言は `requiredLabel` で変えられます）
+- `label` is required. Do not use a placeholder in place of a label
+- Passing `hint` and `error` connects them with `aria-describedby`, and an error adds `aria-invalid`
+- Show errors with an icon and text, not color alone. Say what to do to fix it
+- `required` shows a “required” mark (change its text with `requiredLabel`)
 
-## 属性
+## Props
 
-| 属性                               | 内容                                              |
-| ---------------------------------- | ------------------------------------------------- |
-| `label`                            | ラベル（必須）                                    |
-| `hint`                             | 補足                                              |
-| `error`                            | エラーの文言                                      |
-| `requiredLabel`                    | 「必須」の印の文言                                |
-| `fieldClass`                       | 外側の `.nv-field` に付けるクラス                 |
-| `options`                          | `Select` の選択肢（`value`・`label`・`disabled`） |
-| `showLabel`                        | `PasswordInput` の切り替えボタンの名前            |
-| `decrementLabel`・`incrementLabel` | `NumberInput` の増減ボタンの名前                  |
-| `length`                           | `OtpInput` の桁数                                 |
-| `options`・`listLabel`             | `Combobox` の候補と、候補の一覧の読み上げ名       |
+| Prop                               | Contents                                                                         |
+| ---------------------------------- | -------------------------------------------------------------------------------- |
+| `label`                            | The label (required)                                                             |
+| `hint`                             | A hint                                                                           |
+| `error`                            | The error message                                                                |
+| `requiredLabel`                    | Text of the “required” mark (default `必須`)                                     |
+| `fieldClass`                       | Class for the outer `.nv-field`                                                  |
+| `options`                          | Options of a `Select` (`value`, `label`, `disabled`)                             |
+| `showLabel`                        | Name of the `PasswordInput` toggle (default `パスワードを表示`)                  |
+| `decrementLabel`, `incrementLabel` | Names of the `NumberInput` step buttons (default `減らす`, `増やす`)             |
+| `length`                           | Number of digits of an `OtpInput`                                                |
+| `options`, `listLabel`             | Options of a `Combobox`, and the screen-reader name of its list (default `候補`) |
 
-そのほかの属性（`type`・`name`・`autocomplete` など）は入力欄そのものに付きます。
+Other attributes (`type`, `name`, `autocomplete` and so on) go on the input itself.
+
+Default labels are currently in Japanese. On English pages, pass the label props above.

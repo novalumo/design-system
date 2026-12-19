@@ -4,14 +4,23 @@ import { Button, DescriptionItem, DescriptionList, PageHeader, SectionHeader } f
 
 type Props = { which: 'page' | 'section' | 'dl' };
 const { which } = Astro.props;
+const ja = Astro.locals.starlightRoute?.locale === 'ja';
 ---
 
-{which === 'page' && <PageHeader eyebrow="会社情報" title="Company" lead="Novalumo は、新しい光で人を笑顔にするプロダクトをつくっています。" />}
-{which === 'section' && <SectionHeader title="お知らせ" lead="新しい順に 3 件を出しています。" class="w-full"><Button href="#" variant="tint" arrow>すべて見る</Button></SectionHeader>}
-{which === 'dl' && (
+{which === 'page' && (ja
+  ? <PageHeader eyebrow="会社情報" title="Company" lead="Novalumo は、新しい光で人を笑顔にするプロダクトをつくっています。" />
+  : <PageHeader eyebrow="About us" title="Company" lead="Novalumo builds products that make people smile with a new light." />)}
+{which === 'section' && <SectionHeader title={ja ? 'お知らせ' : 'News'} lead={ja ? '新しい順に 3 件を出しています。' : 'The three latest posts.'} class="w-full"><Button href="#" variant="tint" arrow>{ja ? 'すべて見る' : 'See all'}</Button></SectionHeader>}
+{which === 'dl' && (ja ? (
   <DescriptionList class="w-full">
     <DescriptionItem term="会社名">ノバルーモ合同会社（Novalumo LLC）</DescriptionItem>
     <DescriptionItem term="設立">2024年</DescriptionItem>
     <DescriptionItem term="事業内容">Web サービスの開発・運営、受託開発、技術支援</DescriptionItem>
   </DescriptionList>
-)}
+) : (
+  <DescriptionList class="w-full">
+    <DescriptionItem term="Company name">Novalumo LLC</DescriptionItem>
+    <DescriptionItem term="Founded">2024</DescriptionItem>
+    <DescriptionItem term="Business">Development and operation of web services, contract development, technical support</DescriptionItem>
+  </DescriptionList>
+))}

@@ -1,8 +1,10 @@
 ---
 /** ライト・ダークの切り替え。ドキュメント（Starlight）と同じ localStorage の値を使う */
+type Props = { label: string };
+const { label } = Astro.props;
 ---
 
-<button type="button" class="nv-button nv-button--ghost nv-button--icon" data-theme-toggle aria-label="ダークモード" aria-pressed="false">
+<button type="button" class="nv-button nv-button--ghost nv-button--icon" data-theme-toggle aria-label={label} aria-pressed="false">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="3" /><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" /></svg>
 </button>
 

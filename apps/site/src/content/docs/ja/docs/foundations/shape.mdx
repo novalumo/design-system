@@ -1,0 +1,66 @@
+---
+title: 形と余白
+description: 角丸・余白・操作部品の高さ・影。
+sidebar:
+  order: 3
+---
+
+import { radius, space, controlSize, shadow } from '@novalumo/design-tokens';
+
+## 角丸
+
+操作部品（ボタン・1 行の入力欄・タグ）は `full`（pill）、面は `xl`、面の中の面は `lg`、複数行の入力欄は `md`。
+
+<div class="not-content my-6 flex flex-wrap gap-4">
+  {Object.entries(radius).map(([k, v]) => (
+    <div class="grid justify-items-center gap-2 text-xs">
+      <div class="size-20 bg-tint-sky" style={`border-radius:${v}`}></div>
+      <code class="font-mono">{k}</code>
+      <span class="text-fg-muted">{v}</span>
+    </div>
+  ))}
+</div>
+
+## 余白
+
+4px の格子です。
+
+<div class="not-content my-6 grid gap-1.5">
+  {Object.entries(space)
+    .filter(([k]) => k !== '0')
+    .map(([k, v]) => (
+      <div class="flex items-center gap-3 text-xs">
+        <code class="w-10 font-mono">{k}</code>
+        <span class="h-3 rounded-full bg-primary" style={`width:${v}`}></span>
+        <span class="text-fg-muted">{v}</span>
+      </div>
+    ))}
+</div>
+
+## 操作部品の高さ
+
+最小でも 32px（WCAG 2.2 の 2.5.8 の 24px を上回る）。
+
+<div class="not-content my-6 flex flex-wrap items-end gap-4">
+  {Object.entries(controlSize).map(([k, v]) => (
+    <div class="grid justify-items-center gap-2 text-xs">
+      <div class="w-24 rounded-full bg-surface-inverse" style={`height:${v}`}></div>
+      <code class="font-mono">{k}</code>
+      <span class="text-fg-muted">{v}</span>
+    </div>
+  ))}
+</div>
+
+## 影
+
+フラットが基本です。影は浮いている面（メニュー・ダイアログ・トースト）にだけ付けます。
+
+<div class="not-content my-6 flex flex-wrap gap-6 rounded-lg bg-surface-muted p-8">
+  {Object.entries(shadow)
+    .filter(([k]) => k !== 'none')
+    .map(([k, v]) => (
+      <div class="grid size-32 place-items-center rounded-lg bg-surface text-sm" style={`box-shadow:${v}`}>
+        <code class="font-mono">{k}</code>
+      </div>
+    ))}
+</div>

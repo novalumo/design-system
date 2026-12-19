@@ -1,6 +1,6 @@
 ---
-title: 本文と目次
-description: 記事・お知らせ・規約の本文と、ページ内の目次。
+title: Prose and table of contents
+description: Body text for articles, announcements and terms, and an in-page table of contents.
 sidebar:
   order: 13
 ---
@@ -9,18 +9,18 @@ import { Toc } from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
 import ProseDemo from '../../../../components/ProseDemo.astro';
 
-ブログの記事やコーポレートサイトのお知らせ・規約のように、CMS が出す素の HTML をそのまま組むための部品です。
+Components for typesetting the plain HTML a CMS outputs as it is, such as blog posts and the announcements and terms of the corporate site.
 
-## 本文
+## Prose
 
-`Prose` の中の見出し（h2〜h4）・段落・リスト・リンク・引用・コード・表・画像・埋め込みを組みます。中の要素の詳細度は 0 なので、中に置いた部品（`Card` など）や Tailwind のクラスがそのまま勝ちます。本文の組み方から外したい箇所は `.nv-not-prose` で囲みます。`size="lg"` は記事向けの 18px です。
+`Prose` styles the headings (h2 to h4), paragraphs, lists, links, quotes, code, tables, images and embeds inside it. Its inner selectors have zero specificity, so components placed inside (such as `Card`) and Tailwind classes win as they are. Wrap anything you want to exclude from prose styling in `.nv-not-prose`. `size="lg"` is 18px, for articles.
 
 <Example
   code={`<Prose size="lg">
-  <h2 id="setup">入れ方<a class="nv-prose__anchor" href="#setup" aria-hidden="true" tabindex="-1">#</a></h2>
-  <p>パッケージを入れて、<a href="/docs/start">はじめに</a> の手順で CSS を読み込みます。</p>
-  <ul><li>Tailwind v4 の上に載せる</li><li>Tailwind なしなら standalone.css</li></ul>
-  <blockquote><p>引用は斜体にせず、色の面で分けます。</p></blockquote>
+  <h2 id="setup">Setup<a class="nv-prose__anchor" href="#setup" aria-hidden="true" tabindex="-1">#</a></h2>
+  <p>Install the package and load the CSS as described in <a href="/docs/install/">Installation</a>.</p>
+  <ul><li>Sits on top of Tailwind v4</li><li>Without Tailwind, use standalone.css</li></ul>
+  <blockquote><p>Quotes are set apart by a color field, not italics.</p></blockquote>
   <pre><code>pnpm add @novalumo/ui-css</code></pre>
   <div><table>…</table></div>
 </Prose>`}
@@ -28,56 +28,56 @@ import ProseDemo from '../../../../components/ProseDemo.astro';
   <ProseDemo />
 </Example>
 
-- 見出しに `id` を付けると、固定したナビに隠れないよう `scroll-margin-top`（既定は 6.5rem）で止まります。ナビの高さが違うサイトは `--nv-prose-scroll-margin` で変えます。
-- 見出しの横の `#` は `.nv-prose__anchor` です。見出しに載せたときだけ出ます。
-- 表だけを入れた `div` は、はみ出した分を横にスクロールします（CMS が出す表の包みをそのまま使えます）。
-- 横にスクロールする `pre` には、キーボードで届くよう `tabindex="0"` を付けます。
+- Headings with an `id` stop at `scroll-margin-top` (6.5rem by default) so a fixed navbar does not cover them. Sites with a different navbar height change it with `--nv-prose-scroll-margin`.
+- The `#` next to a heading is `.nv-prose__anchor`. It appears only while the heading is hovered.
+- A `div` that holds only a table scrolls sideways when the table overflows (so the table wrappers a CMS outputs work as they are).
+- Give a horizontally scrolling `pre` `tabindex="0"` so the keyboard can reach it.
 
-## 目次
+## Table of contents
 
-`Toc` はページ内の見出しへのリンクです。スクロールに合わせて、いまの見出しのリンクに `aria-current="location"` を付け、太字と点で示します。見出しの段（`depth`）がいちばん浅い段より深い項目は字下げします。高さを決めると中がスクロールし、いまの項目が見える位置まで目次の中だけが動きます。
+`Toc` links to the headings on the page. As you scroll, it sets `aria-current="location"` on the link for the current heading and shows it in bold with a dot. Items deeper than the shallowest heading level (`depth`) are indented. Give it a height and its contents scroll; only the table of contents moves, just enough to keep the current item in view.
 
 <Example
   code={`<Toc
-  label="目次"
+  label="Table of contents"
   title="Contents"
   items={[
-    { id: '本文', label: '本文', depth: 2 },
-    { id: '目次', label: '目次', depth: 2 },
-    { id: '開け閉めできる形', label: '開け閉めできる形', depth: 3 },
+    { id: 'prose', label: 'Prose', depth: 2 },
+    { id: 'table-of-contents', label: 'Table of contents', depth: 2 },
+    { id: 'collapsible', label: 'Collapsible', depth: 3 },
   ]}
 />`}
 >
   <Toc
-    label="この見本の目次"
+    label="Table of contents of this example"
     title="Contents"
     class="w-60"
     items={[
-      { id: '本文', label: '本文', depth: 2 },
-      { id: '目次', label: '目次', depth: 2 },
-      { id: '開け閉めできる形', label: '開け閉めできる形', depth: 3 },
+      { id: 'prose', label: 'Prose', depth: 2 },
+      { id: 'table-of-contents', label: 'Table of contents', depth: 2 },
+      { id: 'collapsible', label: 'Collapsible', depth: 3 },
     ]}
   />
 </Example>
 
-PC の幅では本文の横に置き、`sticky` で追いかけさせます（`class="sticky top-28 max-h-[calc(100vh-9rem)]"` など）。目次はそれ自体が `nav` なので、`aside` で包みません。
+On desktop widths, place it next to the body and let it follow with `sticky` (for example `class="sticky top-28 max-h-[calc(100vh-9rem)]"`). The table of contents is a `nav` itself, so do not wrap it in an `aside`.
 
-### 開け閉めできる形
+### Collapsible
 
-`collapsible` は開閉（`Accordion`）の形です。狭い画面で本文の前に置くときに使います。題は `title`、なければ `label` です。最初から閉じておくなら `open={false}` です。
+`collapsible` renders it as a disclosure (`Accordion`). Use it before the body on narrow screens. The summary is `title`, or `label` when there is none. To start closed, pass `open={false}`.
 
-<Example code={`<Toc label="目次" title="Contents" items={headings} collapsible />`}>
+<Example code={`<Toc label="Table of contents" title="Contents" items={headings} collapsible />`}>
   <Toc
-    label="開け閉めできる目次の見本"
+    label="Example of a collapsible table of contents"
     title="Contents"
     collapsible
     class="w-80"
     items={[
-      { id: '本文', label: '本文', depth: 2 },
-      { id: '目次', label: '目次', depth: 2 },
-      { id: '開け閉めできる形', label: '開け閉めできる形', depth: 3 },
+      { id: 'prose', label: 'Prose', depth: 2 },
+      { id: 'table-of-contents', label: 'Table of contents', depth: 2 },
+      { id: 'collapsible', label: 'Collapsible', depth: 3 },
     ]}
   />
 </Example>
 
-React・Solid・Vue・Svelte も同じ名前と props です。Angular は `<nav nvToc label="目次" heading="Contents" [items]="headings"></nav>` と `<div nvProse size="lg">` です。Astro 以外のページでは、`@novalumo/ui-web` の `tocHTML` で中身を作って `nav.nv-toc` に入れると動きます。
+React, Solid, Vue and Svelte use the same names and props. In Angular they are `<nav nvToc label="Table of contents" heading="Contents" [items]="headings"></nav>` and `<div nvProse size="lg">`. On pages without Astro, build the contents with `tocHTML` from `@novalumo/ui-web` and put them in `nav.nv-toc` to make it work.

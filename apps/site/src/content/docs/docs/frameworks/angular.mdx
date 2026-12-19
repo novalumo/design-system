@@ -1,11 +1,11 @@
 ---
 title: Angular
-description: '@novalumo/ui-angular の使い方。'
+description: 'How to use @novalumo/ui-angular.'
 sidebar:
   order: 6
 ---
 
-Angular 21・22 の部品です。ほかのフレームワークと違い、**ネイティブの要素に付ける**形です（`<button nvButton>`・`<input nvInput>`）。独自のタグで包まないので、出る HTML はほかのフレームワークと同じになり、`routerLink`・`ngModel`・リアクティブフォームもそのまま要素に付けられます。
+Components for Angular 21 and 22. Unlike the other frameworks, they are **attached to native elements** (`<button nvButton>`, `<input nvInput>`). Nothing is wrapped in a custom tag, so the HTML is the same as in the other frameworks, and `routerLink`, `ngModel` and reactive forms go straight on the element.
 
 ```sh
 pnpm add @novalumo/ui-angular @novalumo/ui-css
@@ -21,12 +21,12 @@ import { NvButton, NvField, NvInput, NvSwitch, NvTabs } from '@novalumo/ui-angul
   imports: [FormsModule, NvButton, NvField, NvInput, NvSwitch, NvTabs],
   template: `
     <form>
-      <div nvField label="メールアドレス" hint="仕事用のアドレス">
+      <div nvField label="Email" hint="Your work address">
         <input nvInput type="email" name="email" required [(ngModel)]="email" />
       </div>
-      <button nvSwitch aria-label="通知" [(checked)]="on"></button>
-      <div nvTabs label="期間" [items]="ranges" [(value)]="range"></div>
-      <button nvButton type="submit" arrow>保存する</button>
+      <button nvSwitch aria-label="Notifications" [(checked)]="on"></button>
+      <div nvTabs label="Period" [items]="ranges" [(value)]="range"></div>
+      <button nvButton type="submit" arrow>Save</button>
     </form>
   `,
 })
@@ -35,56 +35,56 @@ export class Settings {
   readonly on = signal(true);
   readonly range = signal('w');
   readonly ranges = [
-    { value: 'd', label: '日' },
-    { value: 'w', label: '週' },
+    { value: 'd', label: 'Day' },
+    { value: 'w', label: 'Week' },
   ];
 }
 ```
 
-すべての部品をまとめて使うときは `imports: [NV_COMPONENTS]` と書きます。
+To use every component at once, write `imports: [NV_COMPONENTS]`.
 
-## 名前の対応
+## Name mapping
 
-部品の名前は React の名前の前に `nv` を付けた属性です（`Button` → `nvButton`、クラスは `NvButton`）。リンクや入力欄のように中の要素を使う部品は、その要素を自分で書きます。
+Each component is an attribute named after its React name with an `nv` prefix (`Button` → `nvButton`, class `NvButton`). For components built on an inner element, such as links and inputs, you write that element yourself.
 
-| React                                                                                    | Angular                                                                                                       |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `<Button href="/next">`                                                                  | `<a nvButton href="/next">`                                                                                   |
-| `<Input label="メール" hint="…" />`                                                      | `<div nvField label="メール" hint="…"><input nvInput /></div>`                                                |
-| `<PasswordInput label="パスワード" />`                                                   | `<div nvField label="パスワード"><div nvPassword><input nvInput type="password" /></div></div>`               |
-| `<NumberInput label="数量" />`                                                           | `<div nvField label="数量"><div nvNumber><input nvInput type="number" /></div></div>`                         |
-| `<OtpInput label="確認コード" length={6} />`                                             | `<div nvField label="確認コード"><input nvInput nvOtp="6" /></div>`                                           |
-| `<Segmented label="表示"><Segment label="一覧" … /></Segmented>`                         | `<div nvSegmented label="表示"><label nvSegment><input type="radio" … />一覧</label></div>`                   |
-| `<Calendar value={date} onValueChange={setDate} />`                                      | `<div nvCalendar [(value)]="date"></div>`                                                                     |
-| `<TimelineItem title="公開" time="…">本文</TimelineItem>`                                | `<li nvTimelineItem heading="公開" time="…">本文</li>`                                                        |
-| `<Toolbar label="書式"><Button variant="ghost">…</Button><ToolbarSeparator /></Toolbar>` | `<div nvToolbar label="書式"><button nvButton variant="ghost">…</button><div nvToolbarSeparator></div></div>` |
-| `<Tree label="ファイル" items={items} value={path} onValueChange={setPath} />`           | `<div nvTree label="ファイル" [items]="items" [(value)]="path"></div>`                                        |
-| `<CommandPalette items={items} open={open} onClose={…} onValueChange={run} />`           | `<dialog nvCommandPalette [items]="items" [(open)]="open" (valueChange)="run($event)"></dialog>`              |
-| `<Prose size="lg">本文</Prose>`                                                          | `<div nvProse size="lg">本文</div>`                                                                           |
-| `<Toc label="目次" title="Contents" items={headings} />`                                 | `<nav nvToc label="目次" heading="Contents" [items]="headings"></nav>`                                        |
-| `<PageHeader title="Company" eyebrow="会社情報" />`                                      | `<header nvPageHeader heading="Company" eyebrow="会社情報"></header>`                                         |
-| `<SectionHeader title="お知らせ">…</SectionHeader>`                                      | `<div nvSectionHeader heading="お知らせ">…</div>`                                                             |
-| `<DescriptionItem term="設立">2024年</DescriptionItem>`                                  | `<div nvDescriptionItem term="設立">2024年</div>`（外側は `<dl nvDescriptionList>`）                          |
-| `<Checkbox label="同意する" />`                                                          | `<label nvCheck><input type="checkbox" />同意する</label>`                                                    |
-| `<NavbarLink href="/" current>`                                                          | `<li><a nvNavbarLink routerLink="/" ariaCurrentWhenActive="page">`                                            |
-| `<Footer bottom={…}>`                                                                    | `<footer nvFooter>` の最後に `<div nvFooterBottom>`                                                           |
-| `<Dialog title="確認" actions={…}>`                                                      | `<dialog nvDialog heading="確認">` の中に `<div nvDialogActions>`                                             |
-| `<Tooltip id="tip" text="コピー">`                                                       | `<span nvTooltip tipId="tip" text="コピー">`                                                                  |
-| `<Icon name="check" />`                                                                  | `<svg nvIcon="check"></svg>`                                                                                  |
+| React                                                                                      | Angular                                                                                                         |
+| ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `<Button href="/next">`                                                                    | `<a nvButton href="/next">`                                                                                     |
+| `<Input label="Email" hint="…" />`                                                         | `<div nvField label="Email" hint="…"><input nvInput /></div>`                                                   |
+| `<PasswordInput label="Password" />`                                                       | `<div nvField label="Password"><div nvPassword><input nvInput type="password" /></div></div>`                   |
+| `<NumberInput label="Quantity" />`                                                         | `<div nvField label="Quantity"><div nvNumber><input nvInput type="number" /></div></div>`                       |
+| `<OtpInput label="Verification code" length={6} />`                                        | `<div nvField label="Verification code"><input nvInput nvOtp="6" /></div>`                                      |
+| `<Segmented label="View"><Segment label="List" … /></Segmented>`                           | `<div nvSegmented label="View"><label nvSegment><input type="radio" … />List</label></div>`                     |
+| `<Calendar value={date} onValueChange={setDate} />`                                        | `<div nvCalendar [(value)]="date"></div>`                                                                       |
+| `<TimelineItem title="Published" time="…">Body</TimelineItem>`                             | `<li nvTimelineItem heading="Published" time="…">Body</li>`                                                     |
+| `<Toolbar label="Format"><Button variant="ghost">…</Button><ToolbarSeparator /></Toolbar>` | `<div nvToolbar label="Format"><button nvButton variant="ghost">…</button><div nvToolbarSeparator></div></div>` |
+| `<Tree label="Files" items={items} value={path} onValueChange={setPath} />`                | `<div nvTree label="Files" [items]="items" [(value)]="path"></div>`                                             |
+| `<CommandPalette items={items} open={open} onClose={…} onValueChange={run} />`             | `<dialog nvCommandPalette [items]="items" [(open)]="open" (valueChange)="run($event)"></dialog>`                |
+| `<Prose size="lg">Body</Prose>`                                                            | `<div nvProse size="lg">Body</div>`                                                                             |
+| `<Toc label="Table of contents" title="Contents" items={headings} />`                      | `<nav nvToc label="Table of contents" heading="Contents" [items]="headings"></nav>`                             |
+| `<PageHeader title="Company" eyebrow="About us" />`                                        | `<header nvPageHeader heading="Company" eyebrow="About us"></header>`                                           |
+| `<SectionHeader title="News">…</SectionHeader>`                                            | `<div nvSectionHeader heading="News">…</div>`                                                                   |
+| `<DescriptionItem term="Founded">2024</DescriptionItem>`                                   | `<div nvDescriptionItem term="Founded">2024</div>` (wrapped in `<dl nvDescriptionList>`)                        |
+| `<Checkbox label="I agree" />`                                                             | `<label nvCheck><input type="checkbox" />I agree</label>`                                                       |
+| `<NavbarLink href="/" current>`                                                            | `<li><a nvNavbarLink routerLink="/" ariaCurrentWhenActive="page">`                                              |
+| `<Footer bottom={…}>`                                                                      | `<div nvFooterBottom>` at the end of `<footer nvFooter>`                                                        |
+| `<Dialog title="Confirm" actions={…}>`                                                     | `<div nvDialogActions>` inside `<dialog nvDialog heading="Confirm">`                                            |
+| `<Tooltip id="tip" text="Copy">`                                                           | `<span nvTooltip tipId="tip" text="Copy">`                                                                      |
+| `<Icon name="check" />`                                                                    | `<svg nvIcon="check"></svg>`                                                                                    |
 
-HTML の属性と重なる名前は変えています（見出しは `title` ではなく `heading`、ツールチップの id は `tipId`、アバターの名前は `avatarName`）。
+Names that clash with HTML attributes are changed: headings use `heading` instead of `title`, the tooltip id is `tipId`, and the avatar name is `avatarName`.
 
-## 状態を持つ部品
+## Stateful components
 
-| 部品                   | 書き方                                                        |
-| ---------------------- | ------------------------------------------------------------- |
-| `nvSwitch`             | `[(checked)]`                                                 |
-| `nvTabs`               | `[(value)]`                                                   |
-| `nvDialog`・`nvDrawer` | `[(open)]`。Esc・閉じるボタン・背景で閉じると `false` に戻る  |
-| 入力欄                 | `ngModel` やリアクティブフォームを `<input nvInput>` に付ける |
+| Component              | How to use                                                                             |
+| ---------------------- | -------------------------------------------------------------------------------------- |
+| `nvSwitch`             | `[(checked)]`                                                                          |
+| `nvTabs`               | `[(value)]`                                                                            |
+| `nvDialog`, `nvDrawer` | `[(open)]`. Closing with Esc, the close button or the backdrop sets it back to `false` |
+| Inputs                 | Put `ngModel` or a reactive form on `<input nvInput>`                                  |
 
-## 気を付けること
+## Things to note
 
-- 部品の入力を `label="…"` のように静的に書くと、Angular はその属性も要素に残します（見た目と読み上げには影響しません）。気になるときは `[label]="'…'"` と書きます。
-- 入力欄に `id` を書かなければ `nvField` が作ります。`required` は `<input nvInput required>` に書くと、ラベルに「必須」の印が付きます。
-- サーバーで描いても同じ HTML が出ます（ダイアログの開閉や、ドロップダウン・カルーセルの動きはブラウザーでだけ付きます）。
+- When you write a component input statically, like `label="…"`, Angular also leaves that attribute on the element (this affects neither the look nor screen readers). If it bothers you, write `[label]="'…'"`.
+- If you do not set an `id` on the input, `nvField` creates one. Put `required` on `<input nvInput required>` and the label gets a “required” mark.
+- Server rendering produces the same HTML (opening and closing dialogs, and the behavior of dropdowns and carousels, are attached only in the browser).

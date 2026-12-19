@@ -1,6 +1,6 @@
 ---
-title: チップ・進み具合・そのほか
-description: 絞り込みのチップ・進み具合（線とくるくる）・スライダー・ツールチップ・区切り線・バッジ・ツールバー・FAB・検索欄。
+title: Chips, progress and more
+description: Filter chips, progress (bar and spinner), sliders, tooltips, dividers, badges, toolbars, FABs and search fields.
 sidebar:
   order: 11
 ---
@@ -24,82 +24,82 @@ import {
 } from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
 
-## チップ
+## Chip
 
-絞り込みの切り替えに使います。`selected` を渡すと `aria-pressed` で選んだ状態を示し、塗りと ✓ が付きます（色だけに頼りません）。記事の分類のようなリンクには [タグ](/docs/components/marks/) を使います。
+Use chips to toggle filters. Passing `selected` shows the selected state with `aria-pressed`, adding a fill and a ✓ (not color alone). For links such as post categories, use [tags](/docs/components/marks/).
 
 <Example
-  code={`<ChipGroup label="絞り込み">
+  code={`<ChipGroup label="Filters">
   <Chip selected>Astro</Chip>
   <Chip>Vue</Chip>
 </ChipGroup>`}
 >
-  <ChipGroup label="絞り込み">
-    <Chip selected>すべて</Chip>
+  <ChipGroup label="Filters">
+    <Chip selected>All</Chip>
     <Chip>Astro</Chip>
     <Chip selected>Cloudflare</Chip>
-    <Chip>セキュリティ</Chip>
-    <Chip disabled>アーカイブ</Chip>
+    <Chip>Security</Chip>
+    <Chip disabled>Archive</Chip>
   </ChipGroup>
 </Example>
 
-## 進み具合
+## Progress
 
-`Progress` は線、`Spinner` はくるくるです。`value`（0〜100）を省くと、終わりの見えない読み込みとして帯が流れます。数値を見せたいときは [輪（Ring）](/docs/components/marks/) を使います。
+`Progress` is a bar and `Spinner` spins. Leave out `value` (0 to 100) and a band flows across, for loading with no known end. To show a number, use the [ring (Ring)](/docs/components/marks/).
 
 <Example
   stack
-  code={`<Progress value={40} label="アップロード" />
-<Progress label="読み込み中" />
-<Spinner />`}
+  code={`<Progress value={40} label="Upload" />
+<Progress label="Loading" />
+<Spinner label="Loading" />`}
 >
-  <Progress value={40} label="アップロード" class="w-full" />
-  <Progress label="読み込み中" class="w-full" />
-  <Spinner />
+  <Progress value={40} label="Upload" class="w-full" />
+  <Progress label="Loading" class="w-full" />
+  <Spinner label="Loading" />
 </Example>
 
-## スライダー
+## Slider
 
-ネイティブの `<input type="range">` です。キーボード（矢印・Home・End・PageUp/Down）はブラウザが受け持ちます。名前は `aria-label` か外の `<label for>` で付けます。
+A native `<input type="range">`. The browser handles the keyboard (arrows, Home, End, PageUp/Down). Name it with `aria-label` or an outer `<label for>`.
 
-<Example code={`<Slider aria-label="音量" value={30} />`}>
-  <Slider aria-label="音量" value={30} class="max-w-sm" />
+<Example code={`<Slider aria-label="Volume" value={30} />`}>
+  <Slider aria-label="Volume" value={30} class="max-w-sm" />
 </Example>
 
-## ツールチップ
+## Tooltip
 
-押せるものの補足です。ポインターかフォーカスで出て、Esc で隠せます。中のボタンに `aria-describedby` で同じ id を付けます。名前（`aria-label`）の代わりにはしません。
+Extra information for something pressable. It appears on pointer hover or focus and hides on Esc. Give the button inside the same id with `aria-describedby`. Do not use it in place of a name (`aria-label`).
 
 <Example
-  code={`<Tooltip id="copy-tip" text="クリップボードにコピー">
-  <Button variant="outline" aria-describedby="copy-tip">コピー</Button>
+  code={`<Tooltip id="copy-tip" text="Copy to clipboard">
+  <Button variant="outline" aria-describedby="copy-tip">Copy</Button>
 </Tooltip>`}
 >
   <div class="pt-10">
-    <Tooltip id="copy-tip" text="クリップボードにコピー">
+    <Tooltip id="copy-tip" text="Copy to clipboard">
       <Button variant="outline" aria-describedby="copy-tip">
-        コピー
+        Copy
       </Button>
     </Tooltip>
   </div>
 </Example>
 
-## 区切り線とバッジ
+## Divider and badge
 
-`Divider` は細い線、`label` を渡すと真ん中に文字。バッジは部品ではなく、`.nv-badged` の中に `Count` か `Dot` を置くと右上に重なります。
+`Divider` is a thin line; pass `label` for text in the middle. A badge is not a component: put a `Count` or `Dot` inside `.nv-badged` and it overlaps the top right.
 
 <Example
   stack
-  code={`<Divider label="または" />
+  code={`<Divider label="or" />
 <span class="nv-badged">
-  <Button variant="ghost" iconOnly aria-label="お知らせ 3 件">…</Button>
+  <Button variant="ghost" iconOnly aria-label="3 notifications">…</Button>
   <Count brand aria-hidden="true">3</Count>
 </span>`}
 >
-  <Divider label="または" class="w-full" />
+  <Divider label="or" class="w-full" />
   <div class="flex gap-6">
     <span class="nv-badged">
-      <Button variant="tint" iconOnly aria-label="お知らせ 3 件">
+      <Button variant="tint" iconOnly aria-label="3 notifications">
         <Icon name="info" />
       </Button>
       <Count brand aria-hidden="true">
@@ -107,7 +107,7 @@ import Example from '../../../../components/Example.astro';
       </Count>
     </span>
     <span class="nv-badged">
-      <Button variant="tint" iconOnly aria-label="メニュー（新しい項目あり）">
+      <Button variant="tint" iconOnly aria-label="Menu (new items)">
         <Icon name="menu" />
       </Button>
       <Dot tone="danger" />
@@ -115,68 +115,68 @@ import Example from '../../../../components/Example.astro';
   </div>
 </Example>
 
-## ツールバー
+## Toolbar
 
-編集画面の書式ボタンのように、関係する操作をひとまとめにします。Tab で入るのは 1 つだけで、中は左右・Home・End で移ります（押せないボタンは飛ばします）。押したままの切り替えは `aria-pressed` で示し、白い面が浮きます。`label` で帯の名前を付けます。
+Groups related actions, like the formatting buttons of an editor. Only one button is a Tab stop; inside, Left/Right, Home and End move between buttons (disabled ones are skipped). Toggles that stay pressed are shown with `aria-pressed` and a raised white surface. Name the bar with `label`.
 
 <Example
-  code={`<Toolbar label="書式">
-  <Button variant="ghost" aria-pressed="true">太字</Button>
-  <Button variant="ghost" aria-pressed="false">斜体</Button>
+  code={`<Toolbar label="Format">
+  <Button variant="ghost" aria-pressed="true">Bold</Button>
+  <Button variant="ghost" aria-pressed="false">Italic</Button>
   <ToolbarSeparator />
-  <Button variant="ghost">リンク</Button>
-  <Button variant="ghost">元に戻す</Button>
+  <Button variant="ghost">Link</Button>
+  <Button variant="ghost">Undo</Button>
 </Toolbar>`}
 >
-  <Toolbar label="書式">
+  <Toolbar label="Format">
     <Button variant="ghost" aria-pressed="true">
-      太字
+      Bold
     </Button>
     <Button variant="ghost" aria-pressed="false">
-      斜体
+      Italic
     </Button>
     <ToolbarSeparator />
-    <Button variant="ghost">リンク</Button>
-    <Button variant="ghost">元に戻す</Button>
+    <Button variant="ghost">Link</Button>
+    <Button variant="ghost">Undo</Button>
   </Toolbar>
 </Example>
 
 ## FAB
 
-画面でいちばん大事な操作をひとつだけ置きます。ブランドのグラデーションの丸い四角です。`extended` で文字も見せます。
+Place only the single most important action of a screen. It is a rounded square in the brand gradient. `extended` shows text too.
 
 <Example
-  code={`<Fab label="新規作成" />
-<Fab label="記事を書く" icon="plus" extended />`}
+  code={`<Fab label="Create" />
+<Fab label="Write a post" icon="plus" extended />`}
 >
-  <Fab label="新規作成" />
-  <Fab label="記事を書く" extended />
+  <Fab label="Create" />
+  <Fab label="Write a post" extended />
 </Example>
 
-## 検索欄
+## Search field
 
-虫めがね付きの入力欄です。`<form role="search">` の中に置きます。
+An input with a magnifying glass. Put it inside `<form role="search">`.
 
 <Example
   code={`<form role="search" action="/search">
-  <SearchField label="記事を検索" name="q" placeholder="キーワード" />
+  <SearchField label="Search posts" name="q" placeholder="Keywords" />
 </form>`}
 >
   <form role="search" class="w-full max-w-md">
-    <SearchField label="記事を検索" name="q" placeholder="キーワード" />
+    <SearchField label="Search posts" name="q" placeholder="Keywords" />
   </form>
 </Example>
 
-## 属性
+## Props
 
-| 部品          | 属性                                                              |
-| ------------- | ----------------------------------------------------------------- |
-| `Chip`        | `selected`                                                        |
-| `ChipGroup`   | `label`                                                           |
-| `Progress`    | `value`・`label`                                                  |
-| `Spinner`     | `label`（既定「読み込み中」）                                     |
-| `Slider`      | `value`・`min`・`max`（Vue は `v-model`、Svelte は `bind:value`） |
-| `Tooltip`     | `id`・`text`                                                      |
-| `Divider`     | `label`                                                           |
-| `Fab`         | `label`・`icon`・`extended`・`href`                               |
-| `SearchField` | `label`（ほかの属性は input に渡る）                              |
+| Component     | Props                                                            |
+| ------------- | ---------------------------------------------------------------- |
+| `Chip`        | `selected`                                                       |
+| `ChipGroup`   | `label`                                                          |
+| `Progress`    | `value`, `label`                                                 |
+| `Spinner`     | `label` (default `読み込み中`, “Loading”)                        |
+| `Slider`      | `value`, `min`, `max` (`v-model` in Vue, `bind:value` in Svelte) |
+| `Tooltip`     | `id`, `text`                                                     |
+| `Divider`     | `label`                                                          |
+| `Fab`         | `label`, `icon`, `extended`, `href`                              |
+| `SearchField` | `label` (other attributes go to the input)                       |

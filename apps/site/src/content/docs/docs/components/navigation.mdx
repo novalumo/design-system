@@ -1,6 +1,6 @@
 ---
-title: 移動
-description: ナビ・タブ・パンくず・ページ送り・手順・一覧・タイムライン・開閉。
+title: Navigation
+description: Navbars, tabs, breadcrumbs, pagination, steps, lists, timelines and disclosures.
 sidebar:
   order: 6
 ---
@@ -25,195 +25,209 @@ import {
 } from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
 
-いまの場所は、色だけでなく太さ・点・塗りの形でも示します。
+The current location is shown not only by color but by weight, a dot or the shape of a fill.
 
-## ナビ
+## Navbar
 
-浮いた pill のナビ。すりガラスで、`position: sticky` で上に留めて使います。
+A floating pill navbar with frosted glass. Keep it at the top with `position: sticky`.
 
 <Example
   brand
-  code={`<Navbar>
-  <a href="/">ロゴ</a>
+  code={`<Navbar label="Main">
+  <a href="/">Logo</a>
   <NavbarLinks>
-    <NavbarLink href="/" current>トップ</NavbarLink>
-    <NavbarLink href="/services">サービス</NavbarLink>
+    <NavbarLink href="/" current>Home</NavbarLink>
+    <NavbarLink href="/services">Services</NavbarLink>
   </NavbarLinks>
-  <Button href="/contact" arrow>お問い合わせ</Button>
+  <Button href="/contact" arrow>Contact</Button>
 </Navbar>`}
 >
-  <Navbar class="w-full">
+  <Navbar label="Main" class="w-full">
     <strong class="px-2">Novalumo</strong>
     <NavbarLinks>
       <NavbarLink href="#" current>
-        トップ
+        Home
       </NavbarLink>
-      <NavbarLink href="#">サービス</NavbarLink>
+      <NavbarLink href="#">Services</NavbarLink>
     </NavbarLinks>
     <Button href="#" arrow>
-      お問い合わせ
+      Contact
     </Button>
   </Navbar>
 </Example>
 
-### 形
+### Variants
 
-`variant` で形を変えます。
+Change the shape with `variant`.
 
-- `floating`（既定）: 浮いた pill。すりガラス
-- `bar`: 画面幅の帯。上に貼り付き、下に細い線。中身はページの横幅（`--nv-navbar-max`、既定 76rem）にそろえます。ページの一番外に置きます
-- `plain`: 面なし。ヒーローの上などに置き、貼り付きません
+- `floating` (default): a floating pill with frosted glass
+- `bar`: a full-width band that sticks to the top with a thin line below. Its contents align to the page width (`--nv-navbar-max`, 76rem by default). Place it at the outermost level of the page
+- `plain`: no surface. For use over a hero and the like; it does not stick
 
-`center` を付けると、ロゴ・リンク・ボタンの 3 つに分け、リンクを真ん中に置きます。ロゴは `NavbarBrand`、右端のボタン類は `NavbarActions` に入れます。
+`center` splits it into three parts (logo, links, buttons) and centers the links. Put the logo in `NavbarBrand` and the buttons at the right end in `NavbarActions`.
 
 <Example
   stack
-  code={`<Navbar variant="bar" center>
+  code={`<Navbar variant="bar" center label="Main">
   <NavbarBrand href="/">Novalumo</NavbarBrand>
   <NavbarLinks>…</NavbarLinks>
   <NavbarActions>
-    <Button variant="ghost" iconOnly aria-label="メニュー"><Icon name="menu" /></Button>
+    <Button variant="ghost" iconOnly aria-label="Menu"><Icon name="menu" /></Button>
   </NavbarActions>
 </Navbar>`}
 >
-  <Navbar variant="bar" center class="static w-full">
+  <Navbar variant="bar" center label="Main" class="static w-full">
     <NavbarBrand href="#">Novalumo</NavbarBrand>
     <NavbarLinks>
       <NavbarLink href="#" current>
-        トップ
+        Home
       </NavbarLink>
-      <NavbarLink href="#">サービス</NavbarLink>
-      <NavbarLink href="#">会社</NavbarLink>
+      <NavbarLink href="#">Services</NavbarLink>
+      <NavbarLink href="#">Company</NavbarLink>
     </NavbarLinks>
     <NavbarActions>
       <Button size="sm" href="#">
-        お問い合わせ
+        Contact
       </Button>
     </NavbarActions>
   </Navbar>
-  <Navbar variant="plain" class="w-full">
+  <Navbar variant="plain" label="Sub" class="w-full">
     <NavbarBrand href="#">Novalumo</NavbarBrand>
     <NavbarLinks>
       <NavbarLink href="#" current>
-        トップ
+        Home
       </NavbarLink>
-      <NavbarLink href="#">サービス</NavbarLink>
+      <NavbarLink href="#">Services</NavbarLink>
     </NavbarLinks>
     <NavbarActions>
-      <Button variant="ghost" iconOnly aria-label="メニュー">
+      <Button variant="ghost" iconOnly aria-label="Menu">
         <Icon name="menu" />
       </Button>
     </NavbarActions>
   </Navbar>
 </Example>
 
-ドロップダウン・メガメニュー・ドロワー・全画面メニューは「[ナビのメニュー](/docs/components/menus/)」を参照してください。
+For dropdowns, mega menus, drawers and full-screen menus, see [Navbar menus](/docs/components/menus/).
 
-| 部品                           | 属性                                                                                                                   |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| `Navbar`                       | `variant`（`floating` `bar` `plain`）・`center`・`label`（既定「メイン」）・`glass`（省くと `plain` 以外ですりガラス） |
-| `NavbarBrand`                  | `href`                                                                                                                 |
-| `NavbarLinks`・`NavbarActions` | なし                                                                                                                   |
-| `NavbarLink`                   | `href`・`current`                                                                                                      |
+| Component                      | Props                                                                                                                              |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `Navbar`                       | `variant` (`floating` `bar` `plain`), `center`, `label` (default `メイン`, “Main”), `glass` (when omitted, frosted except `plain`) |
+| `NavbarBrand`                  | `href`                                                                                                                             |
+| `NavbarLinks`, `NavbarActions` | None                                                                                                                               |
+| `NavbarLink`                   | `href`, `current`                                                                                                                  |
 
-## タブ
+## Tabs
 
 <Example
-  code={`<Tabs label="期間" items={[{ value: 'd', label: '日' }, { value: 'w', label: '週' }, { value: 'm', label: '月' }]} value="w" />`}
+  code={`<Tabs label="Period" items={[{ value: 'd', label: 'Day' }, { value: 'w', label: 'Week' }, { value: 'm', label: 'Month' }]} value="w" />`}
 >
   <Tabs
-    label="期間"
+    label="Period"
     items={[
-      { value: 'd', label: '日' },
-      { value: 'w', label: '週' },
-      { value: 'm', label: '月' },
+      { value: 'd', label: 'Day' },
+      { value: 'w', label: 'Week' },
+      { value: 'm', label: 'Month' },
     ]}
     value="w"
   />
 </Example>
 
-クリックと左右・Home・End キーで選びます。`controls` にパネルの id を渡すと、選んでいないパネルを隠します。
+Choose with a click or Left/Right, Home and End. Pass panel ids to `controls` to hide the panels that are not selected.
 
-## パンくずとページ送り
+## Breadcrumb and pagination
 
 <Example
   stack
-  code={`<Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お知らせ', href: '/news' }, { label: '年末年始の休業' }]} />
-<Pagination current={6} total={12} href={(p) => '/news/page/' + p} />`}
+  code={`<Breadcrumb label="Breadcrumb" items={[{ label: 'Home', href: '/' }, { label: 'News', href: '/news' }, { label: 'New Year holidays' }]} />
+<Pagination label="Pagination" pageLabel={(p) => 'Page ' + p} current={6} total={12} href={(p) => '/news/page/' + p} />`}
 >
-  <Breadcrumb items={[{ label: 'ホーム', href: '#' }, { label: 'お知らせ', href: '#' }, { label: '年末年始の休業' }]} />
-  <Pagination current={6} total={12} href={(p) => '#' + p} />
+  <Breadcrumb label="Breadcrumb" items={[{ label: 'Home', href: '#' }, { label: 'News', href: '#' }, { label: 'New Year holidays' }]} />
+  <Pagination label="Pagination" pageLabel={(p) => 'Page ' + p} current={6} total={12} href={(p) => '#' + p} />
 </Example>
 
-`prevNext` を付けると、両端に「前へ」「次へ」の矢印が付きます。最初と最後のページでは薄くして押せなくします（読み上げでは飛ばします）。文言は `prevLabel` / `nextLabel` で変えられます。
+`prevNext` adds previous and next arrows at both ends. On the first and last pages they are dimmed and cannot be pressed (screen readers skip them). Change their names with `prevLabel` / `nextLabel`.
 
-<Example stack code={`<Pagination current={1} total={12} href={(p) => '/news/page/' + p} prevNext />`}>
-  <Pagination current={1} total={12} href={(p) => '#' + p} prevNext />
+<Example
+  stack
+  code={`<Pagination current={1} total={12} href={(p) => '/news/page/' + p} prevNext prevLabel="Previous page" nextLabel="Next page" />`}
+>
+  <Pagination
+    label="Pagination with arrows"
+    pageLabel={(p) => 'Page ' + p}
+    current={1}
+    total={12}
+    href={(p) => '#' + p}
+    prevNext
+    prevLabel="Previous page"
+    nextLabel="Next page"
+  />
 </Example>
 
-## 手順
+The default labels (`ページ送り`, `前のページ`, `次のページ`, `3 ページ`) are currently in Japanese. On English pages, pass `label`, `prevLabel`, `nextLabel` and `pageLabel`.
 
-<Example stack code={`<Steps current={2} items={[{ title: '入力' }, { title: '確認' }, { title: '完了' }]} />`}>
-  <Steps current={2} items={[{ title: '入力' }, { title: '確認' }, { title: '完了' }]} />
+## Steps
+
+<Example stack code={`<Steps current={2} items={[{ title: 'Details' }, { title: 'Review' }, { title: 'Done' }]} />`}>
+  <Steps current={2} items={[{ title: 'Details' }, { title: 'Review' }, { title: 'Done' }]} />
 </Example>
 
-## 一覧
+## List
 
-行全体がリンクで、右に丸い矢印が付きます。
+Each whole row is a link, with a round arrow on the right.
 
 <Example
   stack
   code={`<List>
-  <ListItem href="/news/1" title="年末年始の休業のお知らせ" meta="2026.12.18" />
-  <ListItem href="/news/2" title="デザインシステムを公開しました" meta="2026.12.18" />
+  <ListItem href="/news/1" title="Closed over the New Year holidays" meta="2026.12.18" />
+  <ListItem href="/news/2" title="We published our design system" meta="2026.12.18" />
 </List>`}
 >
   <List>
-    <ListItem href="#" title="年末年始の休業のお知らせ" meta="2026.12.18" />
-    <ListItem href="#" title="デザインシステムを公開しました" meta="2026.12.18" />
+    <ListItem href="#" title="Closed over the New Year holidays" meta="2026.12.18" />
+    <ListItem href="#" title="We published our design system" meta="2026.12.18" />
   </List>
 </Example>
 
-## タイムライン
+## Timeline
 
-出来事を新しい順か古い順に並べ、点を縦の線でつなぎます。点の色は `tone`（Dot と同じ）で、色だけに意味を持たせず見出しでも伝えます。`time` は見せる日時、`datetime` は機械が読む値です。本文は中に書き、なければ出しません。
+Lists events newest or oldest first, connecting dots with a vertical line. The dot color is `tone` (the same as Dot); color never carries meaning alone, so the title says it too. `time` is the displayed date and time, `datetime` the machine-readable value. Body text goes inside and is omitted when empty.
 
 <Example
   stack
   code={`<Timeline>
-  <TimelineItem tone="mint" time="2026.12.19" datetime="2026-12-19" title="0.6.0 を公開">
-    パスワード・数値・OTP・セグメント・コンボボックスを足しました。
+  <TimelineItem tone="mint" time="2026.12.19" datetime="2026-12-19" title="Released 0.6.0">
+    Added password, number, OTP, segmented and combobox inputs.
   </TimelineItem>
-  <TimelineItem time="2026.12.18" datetime="2026-12-18" title="0.1.0 を公開" />
-  <TimelineItem tone="muted" title="次の版">日付選択やツリーを予定しています。</TimelineItem>
+  <TimelineItem time="2026.12.18" datetime="2026-12-18" title="Released 0.1.0" />
+  <TimelineItem tone="muted" title="Next release">A date picker and a tree are planned.</TimelineItem>
 </Timeline>`}
 >
   <Timeline>
-    <TimelineItem tone="mint" time="2026.12.19" datetime="2026-12-19" title="0.6.0 を公開">
-      パスワード・数値・OTP・セグメント・コンボボックスを足しました。
+    <TimelineItem tone="mint" time="2026.12.19" datetime="2026-12-19" title="Released 0.6.0">
+      Added password, number, OTP, segmented and combobox inputs.
     </TimelineItem>
-    <TimelineItem time="2026.12.18" datetime="2026-12-18" title="0.1.0 を公開" />
-    <TimelineItem tone="muted" title="次の版">
-      日付選択やツリーを予定しています。
+    <TimelineItem time="2026.12.18" datetime="2026-12-18" title="Released 0.1.0" />
+    <TimelineItem tone="muted" title="Next release">
+      A date picker and a tree are planned.
     </TimelineItem>
   </Timeline>
 </Example>
 
-React では `datetime` を `dateTime` と書きます。
+In React, write `datetime` as `dateTime`.
 
-## 開閉
+## Disclosure
 
-`<details>` と `<summary>` だけで動きます。
+Works with just `<details>` and `<summary>`.
 
 <Example
   stack
-  code={`<Accordion summary="見積りは無料ですか？" open>はい、無料です。</Accordion>
-<Accordion summary="遠方でも依頼できますか？">オンラインで対応しています。</Accordion>`}
+  code={`<Accordion summary="Are estimates free?" open>Yes, they are free.</Accordion>
+<Accordion summary="Can you work with clients far away?">We work online.</Accordion>`}
 >
   <div>
-    <Accordion summary="見積りは無料ですか？" open>
-      はい、無料です。内容をうかがってから、数日でお出しします。
+    <Accordion summary="Are estimates free?" open>
+      Yes, they are free. We send one within a few days of hearing about your project.
     </Accordion>
-    <Accordion summary="遠方でも依頼できますか？">オンラインでの打ち合わせに対応しています。</Accordion>
+    <Accordion summary="Can you work with clients far away?">We hold meetings online.</Accordion>
   </div>
 </Example>

@@ -1,6 +1,6 @@
 ---
-title: タグ・点・件数・アバター
-description: 小さなしるし。分類と状態は「点とことば」のタグで示す。
+title: Tags, dots, counts and avatars
+description: Small marks. Categories and states are shown with “dot and word” tags.
 sidebar:
   order: 2
 ---
@@ -8,27 +8,27 @@ sidebar:
 import { Avatar, AvatarGroup, Count, Dot, Ring, Stat, Tag } from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
 
-## タグ
+## Tag
 
-分類と状態は、点とことばのタグだけで示します。色は必ず文字と一緒に使います。
+Categories and states are shown only with dot-and-word tags. Always use color together with text.
 
 <Example
-  code={`<Tag>お知らせ</Tag>
-<Tag tone="mint">公開中</Tag>
-<Tag tone="success">完了</Tag>
-<Tag tone="warning">確認待ち</Tag>
-<Tag tone="danger">停止中</Tag>
-<Tag tone="muted">下書き</Tag>`}
+  code={`<Tag>News</Tag>
+<Tag tone="mint">Live</Tag>
+<Tag tone="success">Done</Tag>
+<Tag tone="warning">In review</Tag>
+<Tag tone="danger">Stopped</Tag>
+<Tag tone="muted">Draft</Tag>`}
 >
-  <Tag>お知らせ</Tag>
-  <Tag tone="mint">公開中</Tag>
-  <Tag tone="success">完了</Tag>
-  <Tag tone="warning">確認待ち</Tag>
-  <Tag tone="danger">停止中</Tag>
-  <Tag tone="muted">下書き</Tag>
+  <Tag>News</Tag>
+  <Tag tone="mint">Live</Tag>
+  <Tag tone="success">Done</Tag>
+  <Tag tone="warning">In review</Tag>
+  <Tag tone="danger">Stopped</Tag>
+  <Tag tone="muted">Draft</Tag>
 </Example>
 
-`href` を渡すとリンクになります（記事のタグからタグの一覧へ、など）。押せることは下線で示します。
+Passing `href` makes it a link (from a post's tag to the tag's list, for example). An underline shows that it can be pressed.
 
 <Example
   code={`<Tag href="/tags/astro" tone="muted">Astro</Tag>
@@ -42,9 +42,9 @@ import Example from '../../../../components/Example.astro';
   </Tag>
 </Example>
 
-## 件数
+## Count
 
-件数や NEW の小さな塗りです。分類には使いません。
+A small filled mark for counts or NEW. Do not use it for categories.
 
 <Example
   code={`<Count>3</Count>
@@ -54,48 +54,48 @@ import Example from '../../../../components/Example.astro';
   <Count brand>NEW</Count>
 </Example>
 
-## アバター
+## Avatar
 
-画像がなければ頭文字を出します。頭文字だけのときは `name` が読み上げられます。
+Without an image, it shows initials. When only initials are shown, `name` is read out.
 
 <Example
   code={`<AvatarGroup>
-  <Avatar name="ノバ">ノ</Avatar>
-  <Avatar tone="peach" name="ルモ">ル</Avatar>
-  <Avatar tone="ink" name="ほか 3 人">+3</Avatar>
+  <Avatar name="Nova">N</Avatar>
+  <Avatar tone="peach" name="Lumo">L</Avatar>
+  <Avatar tone="ink" name="3 more">+3</Avatar>
 </AvatarGroup>
-<Avatar size={56} name="ノバ">ノ</Avatar>`}
+<Avatar size={56} name="Nova">N</Avatar>`}
 >
   <AvatarGroup>
-    <Avatar name="ノバ">ノ</Avatar>
-    <Avatar tone="peach" name="ルモ">
-      ル
+    <Avatar name="Nova">N</Avatar>
+    <Avatar tone="peach" name="Lumo">
+      L
     </Avatar>
-    <Avatar tone="ink" name="ほか 3 人">
+    <Avatar tone="ink" name="3 more">
       +3
     </Avatar>
   </AvatarGroup>
-  <Avatar size={56} name="ノバ">
-    ノ
+  <Avatar size={56} name="Nova">
+    N
   </Avatar>
 </Example>
 
-## 進み具合と数字
+## Progress and figures
 
 <Example
   code={`<Ring value={72} />
-<Stat value={98} unit="%" label="満足度" />`}
+<Stat value={98} unit="%" label="Satisfaction" />`}
 >
   <Ring value={72} />
-  <Stat value={98} unit="%" label="満足度" />
+  <Stat value={98} unit="%" label="Satisfaction" />
 </Example>
 
-輪の数値は中の文字でも示し、`label` を渡さなければ「72 パーセント」と読み上げます。
+The ring's value is also shown as text inside it. Without a `label`, it is read out as “72 percent”.
 
-## 点
+## Dot
 
 <Example code={`<Dot /> <Dot tone="mint" /> <Dot tone="danger" />`}>
   <Dot /> <Dot tone="mint" /> <Dot tone="danger" />
 </Example>
 
-点は飾りとして扱い（`aria-hidden`）、意味は隣の文字で伝えます。
+Dots are decorative (`aria-hidden`); the meaning comes from the text next to them.

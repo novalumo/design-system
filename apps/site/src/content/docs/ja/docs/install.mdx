@@ -1,0 +1,200 @@
+---
+title: 導入
+description: Tailwind v4 のサイト、Tailwind を使わないサイト、各フレームワークでの読み込み方。
+sidebar:
+  order: 1
+---
+
+import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+
+## パッケージを入れる
+
+npm で公開しています（MIT ライセンス）。使うフレームワークの部品と、CSS と Tailwind を入れます。
+
+<Tabs syncKey="framework">
+  <TabItem label="React">
+
+```sh
+npm install @novalumo/ui-react @novalumo/ui-css tailwindcss
+```
+
+  </TabItem>
+  <TabItem label="Vue">
+
+```sh
+npm install @novalumo/ui-vue @novalumo/ui-css tailwindcss
+```
+
+  </TabItem>
+  <TabItem label="Svelte">
+
+```sh
+npm install @novalumo/ui-svelte @novalumo/ui-css tailwindcss
+```
+
+  </TabItem>
+  <TabItem label="Astro">
+
+```sh
+npm install @novalumo/ui-astro @novalumo/ui-css tailwindcss
+```
+
+  </TabItem>
+  <TabItem label="CSS だけ">
+
+```sh
+npm install @novalumo/ui-css
+```
+
+  </TabItem>
+</Tabs>
+
+トークンだけを TypeScript や JSON で使うときは `@novalumo/design-tokens` を入れます。
+
+<Aside type="tip">
+  pnpm の `minimumReleaseAge` で新しい版を待たせているリポジトリでは、`@novalumo/*` を `minimumReleaseAgeExclude`
+  に足すと公開直後の版を入れられます。どの版も GitHub Actions から provenance（どのコミットからビルドしたかの証明）付きで公開しています。
+</Aside>
+
+## CSS を読み込む
+
+CSS はどの場合も 1 回だけ読み込みます。
+
+<Tabs syncKey="css">
+  <TabItem label="Tailwind v4 のサイト">
+
+```css
+@import 'tailwindcss';
+@import '@novalumo/ui-css';
+```
+
+トークンが Tailwind のテーマにもなるので、`bg-surface`・`text-fg-muted`・`rounded-xl`・`font-display` のようなクラスが使えます。部品は Tailwind の `base` と `components` レイヤーに入るので、ユーティリティで上書きできます。
+
+既にあるサイトに入れるときは、Tailwind の既定の値が一部変わることに気を付けてください。角丸の `rounded-sm`〜`rounded-xl` はデザインシステムの値（12〜32px）に、色の `blue-*`・`red-*`・`amber-*` はデザインシステムのパレットに置き換わります。文字の大きさ（`text-xs`〜`text-6xl`）は同じで、行間だけ日本語向けに広くなります。
+
+  </TabItem>
+  <TabItem label="Tailwind を使わないサイト">
+
+```css
+@import '@novalumo/ui-css/standalone.css';
+```
+
+Tailwind の preflight（リセット）・トークン・部品を 1 つにした CSS です。ユーティリティは入っていません。
+
+  </TabItem>
+</Tabs>
+
+<Aside type="note">
+  部品の CSS は自前のリセットを持たず、`box-sizing`・余白・リストの印・ボタンや入力欄の文字の継承などを preflight に任せています。preflight
+  を外しているサイトでは崩れることがあります。
+</Aside>
+
+## 土台のクラスとテーマ
+
+`<body>` に `nv-root` を付けると、文字・行間・禁則・地の色・フォーカスの輪がそろいます。テーマは `<html data-theme="light">` か `data-theme="dark"` で切り替え、指定がなければ OS の設定に従います。
+
+```html
+<html lang="ja" data-theme="light">
+  <body class="nv-root">
+    …
+  </body>
+</html>
+```
+
+文字は欧文 Figtree・和文 Noto Sans JP です。サイトで読み込んでください（Google Fonts の例）。
+
+```html
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap"
+/>
+```
+
+Astro の fonts API や next/font のように、フォント名にハッシュを付けて読み込む場合は、生成された CSS 変数を欧文 `--nv-font-latin`・和文 `--nv-font-ja` に渡します。続けて並べるので、総称（`sans-serif`）は付けない設定にします（途中に総称があると、和文がそこで止まって OS の書体になります）。
+
+```js
+// astro.config.mjs
+fonts: [
+  { cssVariable: '--font-figtree', name: 'Figtree', provider: fontProviders.google(), weights: ['400 800'], fallbacks: [] },
+  { cssVariable: '--font-noto-sans-jp', name: 'Noto Sans JP', provider: fontProviders.google(), weights: ['400 800'], fallbacks: [] },
+],
+```
+
+```css
+:root {
+  --nv-font-latin: var(--font-figtree);
+  --nv-font-ja: var(--font-noto-sans-jp);
+}
+```
+
+<Aside type="note">
+ライトだけのサイトは `<html data-theme="light">` を付けてください。付けないと、OS がダークのときに部品だけダークの色になります。暗い帯の中だけ部品をダークにしたいときは、その要素に `data-theme="dark"` を付けます。
+</Aside>
+
+## 部品を使う
+
+<Tabs syncKey="fw">
+  <TabItem label="Astro">
+
+```astro
+---
+import { Button } from '@novalumo/ui-astro';
+---
+<Button href="/contact" arrow>相談する</Button>
+```
+
+  </TabItem>
+  <TabItem label="React">
+
+```tsx
+import { Button } from '@novalumo/ui-react';
+
+<Button href="/contact" arrow>
+  相談する
+</Button>;
+```
+
+  </TabItem>
+  <TabItem label="Vue">
+
+```vue
+<script setup lang="ts">
+import { Button } from '@novalumo/ui-vue';
+</script>
+
+<template>
+  <Button href="/contact" arrow>相談する</Button>
+</template>
+```
+
+  </TabItem>
+  <TabItem label="Svelte">
+
+```svelte
+<script lang="ts">
+  import { Button } from '@novalumo/ui-svelte';
+</script>
+
+<Button href="/contact" arrow>相談する</Button>
+```
+
+  </TabItem>
+  <TabItem label="HTML">
+
+```html
+<a class="nv-button" href="/contact"
+  >相談する<span class="nv-arrow"
+    ><svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M5 12h14M13 6l6 6-6 6"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      /></svg></span
+></a>
+```
+
+  </TabItem>
+</Tabs>

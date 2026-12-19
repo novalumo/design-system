@@ -1,0 +1,52 @@
+---
+title: Novalumo デザインシステム
+description: ロゴの「o」の正円をしるしにした、色面と丸でつくる Novalumo の部品のひとそろい。
+sidebar:
+  label: 概要
+  order: 0
+---
+
+import { Button, Card, CardText, CardTitle, Tag } from '@novalumo/ui-astro';
+import Example from '../../../../components/Example.astro';
+
+Novalumo のコーポレートサイト・ブログ・Novalumo アカウント・各プロダクトで同じ見た目と同じ使いやすさを届けるための、トークン・CSS・部品のひとそろいです。
+
+<Example>
+  <Tag tone="mint">公開中</Tag>
+  <Button arrow>相談する</Button>
+  <Button variant="tint">資料を見る</Button>
+</Example>
+
+## 方針
+
+- **フラットで角が取れた形**: 操作部品は pill、面は大きな角丸。区切りは枠や影ではなく色面で付けます。
+- **透明感は浮く面だけ**: ナビ・メニュー・ダイアログ・トーストだけがすりガラスと影を持ちます。
+- **WCAG 2.2 AA を最低限に**: 文字は 4.5:1、部品の輪郭とフォーカスは 3:1 以上。色だけに頼らず、形と文言でも伝えます。
+- **ひとつの役割にひとつの部品**: 分類は「点とことば」のタグ、告知は 1 行の帯、操作の結果はアラート。同じ情報を重ねて出しません。
+
+## パッケージ
+
+| パッケージ                | 中身                                                                                      |
+| ------------------------- | ----------------------------------------------------------------------------------------- |
+| `@novalumo/design-tokens` | 色・文字・形・余白のトークン。CSS 変数と Tailwind v4 のテーマになる                       |
+| `@novalumo/ui-css`        | 部品の CSS（`nv-` で始まるクラス）。Tailwind v4 の上に載せ、リセットは preflight に任せる |
+| `@novalumo/ui-astro`      | Astro の部品                                                                              |
+| `@novalumo/ui-react`      | React 19 の部品                                                                           |
+| `@novalumo/ui-vue`        | Vue 3.5 の部品                                                                            |
+| `@novalumo/ui-svelte`     | Svelte 5 の部品                                                                           |
+| `@novalumo/ui-solid`      | Solid 2 の部品                                                                            |
+| `@novalumo/ui-angular`    | Angular のディレクティブ                                                                  |
+| `@novalumo/ui-web`        | フレームワークなしで、手書きの `nv-` の HTML に動きを付ける                               |
+
+フレームワークの部品は見た目を持たず、`@novalumo/ui-css` のクラスと ARIA 属性を付けるだけです。見た目は CSS 1 か所で決まるので、どのフレームワークでも同じになります。同じ HTML が出ることはテストで確かめています。
+
+<div class="not-content mt-8 grid gap-4 sm:grid-cols-2">
+  <Card tone="mint" arrow>
+    <CardTitle href="/ja/docs/install/">導入する</CardTitle>
+    <CardText>Tailwind v4 のサイトなら 2 行で使えます。</CardText>
+  </Card>
+  <Card tone="sky" arrow>
+    <CardTitle href="https://designsystem.storybook.novalumo.dev">Storybook を見る</CardTitle>
+    <CardText>部品ごとの見本と、アクセシビリティの検査結果。</CardText>
+  </Card>
+</div>

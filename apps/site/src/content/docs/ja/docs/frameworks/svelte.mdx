@@ -1,0 +1,42 @@
+---
+title: Svelte
+description: '@novalumo/ui-svelte の使い方。'
+sidebar:
+  order: 4
+---
+
+Svelte 5（runes）の部品です。値の受け渡しは `bind:` です。
+
+```sh
+pnpm add @novalumo/ui-svelte @novalumo/ui-css
+```
+
+```svelte
+<script lang="ts">
+  import { Button, Dialog, Input, Switch } from '@novalumo/ui-svelte';
+
+  let email = $state('');
+  let on = $state(true);
+  let open = $state(false);
+</script>
+
+<Input bind:value={email} label="メールアドレス" type="email" required />
+<Switch bind:checked={on} aria-label="通知" />
+<Button variant="danger" onclick={() => (open = true)}>削除する</Button>
+<Dialog bind:open title="記事を削除しますか？">
+  <p>削除すると元に戻せません。</p>
+  {#snippet actions()}
+    <Button variant="ghost" onclick={() => (open = false)}>やめる</Button>
+  {/snippet}
+</Dialog>
+```
+
+## 状態を持つ部品
+
+| 部品                 | 書き方                                         |
+| -------------------- | ---------------------------------------------- |
+| `Switch`・`Checkbox` | `bind:checked`                                 |
+| `Radio`              | `bind:group`                                   |
+| `Tabs`               | `bind:value`（`onValueChange` も可）           |
+| `Dialog`             | `bind:open`、下のボタンは `actions` の snippet |
+| 入力欄               | `bind:value`                                   |

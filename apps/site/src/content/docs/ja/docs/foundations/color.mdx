@@ -1,0 +1,50 @@
+---
+title: 色
+description: ブランドのグラデーションと、役割ごとの色。ライトとダークの値とコントラスト比。
+sidebar:
+  order: 1
+---
+
+import ColorTable from '../../../../../components/ColorTable.astro';
+import Example from '../../../../../components/Example.astro';
+
+ライトは白を地に、少し温かいニュートラル（sand）で明るく。ダークは青みのあるニュートラル（slate）でクールに。色は役割の名前で使い、値を直接書きません。
+
+## ブランドのグラデーション
+
+ミントからスカイへ。ライトは `#5fe8b9 → #38b6f8`、ダークは `#29d3c0 → #3d84ff`。上に載せる文字は `--nv-brand-ink`（`#0b1220`）だけにします。
+
+<Example brand>
+  <strong style="color:var(--nv-brand-ink);font-size:24px">ミント → スカイ</strong>
+</Example>
+
+```css
+background: var(--nv-brand-gradient);
+```
+
+## 地と面
+
+<ColorTable keys={['canvas', 'surface', 'surface-muted', 'surface-strong', 'surface-inverse', 'tint-mint', 'tint-sky', 'tint-peach']} />
+
+区切りは枠ではなく色面で付けます。色面（`tint-*`）に載せる文字は `fg` と `fg-muted` だけです。
+
+## 文字
+
+数字は `surface` の上でのコントラスト比です。
+
+<ColorTable keys={['fg', 'fg-muted', 'fg-subtle', 'link', 'primary-subtle-fg']} on="surface" />
+
+## 操作と状態
+
+<ColorTable keys={['primary', 'primary-hover', 'focus', 'border', 'border-strong', 'success', 'warning', 'danger', 'info']} />
+
+`border-strong` と `focus` は部品の輪郭に使うので、3:1 以上を保っています。`border` は飾りの区切り線です。
+
+## Tailwind で使う
+
+役割の名前がそのまま Tailwind の色になります。
+
+```html
+<div class="bg-surface text-fg-muted border-border">…</div>
+<p class="text-danger-fg bg-danger-subtle">…</p>
+```

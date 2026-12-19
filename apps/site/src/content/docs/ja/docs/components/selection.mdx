@@ -1,0 +1,117 @@
+---
+title: 選ぶ部品
+description: チェックボックス・ラジオ・選択カード・セグメント・スイッチ・ツリー。
+sidebar:
+  order: 5
+---
+
+import { Checkbox, Choice, Radio, Segment, Segmented, Switch, Tree } from '@novalumo/ui-astro';
+
+export const files = [
+  {
+    label: 'src',
+    children: [
+      { label: 'index.ts', value: 'src/index.ts' },
+      { label: 'tree.ts', value: 'src/tree.ts' },
+    ],
+  },
+  { label: 'docs', children: [{ label: 'README.md', value: 'docs/README.md' }] },
+  { label: 'LICENSE', value: 'LICENSE', disabled: true },
+];
+import Example from '../../../../../components/Example.astro';
+
+選んだ状態は主色の青と白い印で示します。
+
+## チェックボックスとラジオ
+
+<Example
+  code={`<Checkbox label="お知らせを受け取る" checked />
+<fieldset>
+  <legend>お支払い</legend>
+  <Radio name="pay" value="card" label="カード" checked />
+  <Radio name="pay" value="bank" label="振込" />
+</fieldset>`}
+>
+  <Checkbox label="お知らせを受け取る" checked />
+  <fieldset class="flex gap-5">
+    <legend class="sr-only">お支払い</legend>
+    <Radio name="pay" value="card" label="カード" checked />
+    <Radio name="pay" value="bank" label="振込" />
+  </fieldset>
+</Example>
+
+## 選択カード
+
+説明を添えて選ばせるときに使います。中身はラジオ（`type="checkbox"` も可）です。
+
+<Example
+  stack
+  code={`<fieldset>
+  <legend>プラン</legend>
+  <Choice name="plan" value="m" title="月額" description="毎月お支払い" checked />
+  <Choice name="plan" value="y" title="年額" description="2 か月分お得" />
+</fieldset>`}
+>
+  <fieldset class="grid gap-2.5 sm:grid-cols-2">
+    <legend class="sr-only">プラン</legend>
+    <Choice name="plan" value="m" title="月額" description="毎月お支払い" checked />
+    <Choice name="plan" value="y" title="年額" description="2 か月分お得" />
+  </fieldset>
+</Example>
+
+## セグメント
+
+表示の切り替え（一覧・格子）や期間（日・週・月）のように、短い選択肢から 1 つだけ選ぶときに使います。中身は同じ `name` のラジオなので、矢印キーで選べ、フォームでもそのまま送れます。パネルを出し入れするならタブ、いくつでも選べる絞り込みならチップにします。
+
+<Example
+  code={`<Segmented label="表示">
+  <Segment name="view" value="list" label="一覧" checked />
+  <Segment name="view" value="grid" label="格子" />
+  <Segment name="view" value="map" label="地図" />
+</Segmented>`}
+>
+  <Segmented label="表示">
+    <Segment name="view" value="list" label="一覧" checked />
+    <Segment name="view" value="grid" label="格子" />
+    <Segment name="view" value="map" label="地図" />
+  </Segmented>
+</Example>
+
+選んだものは色だけでなく、浮いた白い面と太字で示します。
+
+## スイッチ
+
+押すとすぐ反映される設定に使います。送信ボタンを押してから反映されるものはチェックボックスにします。
+
+<Example
+  code={`<span id="sw-mail">メールで通知する</span>
+<Switch aria-labelledby="sw-mail" checked />`}
+>
+  <span id="sw-mail">メールで通知する</span>
+  <Switch aria-labelledby="sw-mail" checked />
+</Example>
+
+名前は `aria-label` か `aria-labelledby` で付けます。状態の受け渡しは[フレームワークごと](/ja/docs/frameworks/astro/)に違います。
+
+## ツリー
+
+ファイルや分類のような入れ子の一覧から 1 つを選びます。上下で見えている項目を移り、右で開く（開いていれば子へ）、左で閉じる（閉じていれば親へ）、Home・End で端へ移ります。子を持つ項目は開け閉めだけで、ほかの項目を押すか Enter・Space で選ぶと `nv-change`（`detail.value`）が出ます。選んだ項目は淡い主色の地と太字で示し、その上の段は最初から開きます。
+
+<Example
+  code={`<Tree
+  label="ファイル"
+  value="src/tree.ts"
+  items={[
+    { label: 'src', children: [
+      { label: 'index.ts', value: 'src/index.ts' },
+      { label: 'tree.ts', value: 'src/tree.ts' },
+    ] },
+    { label: 'docs', children: [{ label: 'README.md', value: 'docs/README.md' }] },
+    { label: 'LICENSE', value: 'LICENSE', disabled: true },
+  ]}
+/>`}
+>
+  <Tree label="ファイル" value="src/tree.ts" items={files} class="w-full max-w-xs" />
+</Example>
+
+中身は core の `treeHTML` が作ります。React・Solid は `onValueChange`、Vue は `v-model`、Svelte は `bind:value`、Angular は `[(value)]` で選んだ値を受け取ります。開け閉めは画面の上に任せるので、値が変わっても開いた段は閉じません。

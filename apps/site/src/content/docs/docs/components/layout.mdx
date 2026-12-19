@@ -1,6 +1,6 @@
 ---
-title: 下のバー・レール・カルーセル・日付
-description: アプリの主な移動先を出すアイコン付きのナビ（画面下のバーと左のレール）、カルーセル、日付と時刻の入力欄、カレンダー。
+title: Bottom bar, rail, carousel and dates
+description: Icon navigation for an app's main destinations (a bar at the bottom of the screen and a rail on the left), carousels, date and time inputs, and the calendar.
 sidebar:
   order: 12
 ---
@@ -8,107 +8,108 @@ sidebar:
 import { Calendar, Card, CardText, CardTitle, Carousel, CarouselItem, Fab, IconNav, IconNavLink, Input } from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
 
-## 下のバー
+## Bottom bar
 
-スマホのアプリで、主な移動先（3〜5 個）を画面の下に出します。浮く面なので既定ですりガラスになり、`position: fixed` で下に留まります。いまのページは `current` で `aria-current="page"` を付け、アイコンを墨色のピルで囲みます（色だけに頼りません）。ことばは省かず、短くします。
+In phone apps, shows the main destinations (3 to 5) at the bottom of the screen. It floats, so it uses frosted glass by default and stays at the bottom with `position: fixed`. The current page gets `aria-current="page"` via `current`, and its icon is wrapped in an ink pill (not color alone). Keep the words, and keep them short.
 
 <Example
-  code={`<IconNav label="アプリ">
-  <IconNavLink href="/" icon="home" current>ホーム</IconNavLink>
-  <IconNavLink href="/search" icon="search">さがす</IconNavLink>
-  <IconNavLink href="/inbox" icon="bell">お知らせ</IconNavLink>
-  <IconNavLink href="/me" icon="user">マイページ</IconNavLink>
+  code={`<IconNav label="App">
+  <IconNavLink href="/" icon="home" current>Home</IconNavLink>
+  <IconNavLink href="/search" icon="search">Search</IconNavLink>
+  <IconNavLink href="/inbox" icon="bell">Inbox</IconNavLink>
+  <IconNavLink href="/me" icon="user">Me</IconNavLink>
 </IconNav>`}
 >
-  <IconNav label="見本のアプリ" class="static w-full max-w-md">
+  <IconNav label="Example app" class="static w-full max-w-md">
     <IconNavLink href="#" icon="home" current>
-      ホーム
+      Home
     </IconNavLink>
     <IconNavLink href="#" icon="search">
-      さがす
+      Search
     </IconNavLink>
     <IconNavLink href="#" icon="bell">
-      お知らせ
+      Inbox
     </IconNavLink>
     <IconNavLink href="#" icon="user">
-      マイページ
+      Me
     </IconNavLink>
   </IconNav>
 </Example>
 
-ページの最後の要素がバーに隠れないよう、`<main>` の下に余白（バーの高さ＋ 24px ほど）を取ってください。
+So that the last element of the page is not hidden behind the bar, add space below `<main>` (the bar's height plus about 24px).
 
-## レール
+## Rail
 
-タブレットや PC では、同じ移動先を画面の左に縦に並べます。`variant="rail"` で、上に FAB などを置くときは `slot="lead"` に入れます。画面の幅で下のバーと出し分けるのは利用側の CSS（例: `md:hidden` / `max-md:hidden`）で行います。
+On tablets and desktops, the same destinations stand vertically on the left of the screen. Use `variant="rail"`; to put a FAB or similar on top, place it in `slot="lead"`. Switching between the bottom bar and the rail by screen width is up to your CSS (for example `md:hidden` / `max-md:hidden`).
 
 <Example
-  code={`<IconNav variant="rail" label="アプリ">
-  <Fab slot="lead" label="新規作成" />
-  <IconNavLink href="/" icon="home" current>ホーム</IconNavLink>
-  <IconNavLink href="/calendar" icon="calendar">予定</IconNavLink>
-  <IconNavLink href="/me" icon="user">マイページ</IconNavLink>
+  code={`<IconNav variant="rail" label="App">
+  <Fab slot="lead" label="Create" />
+  <IconNavLink href="/" icon="home" current>Home</IconNavLink>
+  <IconNavLink href="/calendar" icon="calendar">Schedule</IconNavLink>
+  <IconNavLink href="/me" icon="user">Me</IconNavLink>
 </IconNav>`}
 >
-  <IconNav variant="rail" label="見本のレール">
-    <Fab slot="lead" label="新規作成" />
+  <IconNav variant="rail" label="Example rail">
+    <Fab slot="lead" label="Create" />
     <IconNavLink href="#" icon="home" current>
-      ホーム
+      Home
     </IconNavLink>
     <IconNavLink href="#" icon="calendar">
-      予定
+      Schedule
     </IconNavLink>
     <IconNavLink href="#" icon="user">
-      マイページ
+      Me
     </IconNavLink>
   </IconNav>
 </Example>
 
-## カルーセル
+## Carousel
 
-横に並べたカードを、前へ・次へのボタンか横スクロールで送ります。帯にフォーカスすれば左右キーでも動きます。**自動では送りません**（読んでいる途中で動くと読めないため）。`per` は 1 画面に見せる数で、40rem より狭い画面では 1 枚と次の端を見せます。端まで来るとボタンは押せなくなります。
+Scrolls a row of cards with previous and next buttons or by swiping sideways. Focus the strip and Left/Right move it too. **It never advances on its own** (moving while someone reads makes it unreadable). `per` is how many to show per screen; below 40rem, one card and the edge of the next are shown. At either end, the button is disabled.
 
 <Example
-  code={`<Carousel label="特集" per={3}>
+  code={`<Carousel label="Features" per={3} prevLabel="Previous" nextLabel="Next">
   <CarouselItem><Card tone="mint">…</Card></CarouselItem>
   <CarouselItem><Card tone="sky">…</Card></CarouselItem>
 </Carousel>`}
 >
-  <Carousel label="見本の特集" per={3} class="w-full">
+  <Carousel label="Example features" per={3} prevLabel="Previous" nextLabel="Next" class="w-full">
     {['mint', 'sky', 'peach', 'mint', 'sky'].map((tone, i) => (
       <CarouselItem>
         <Card tone={tone} arrow>
-          <CardTitle href="#">特集 {i + 1}</CardTitle>
-          <CardText>横に送って続きを見ます。</CardText>
+          <CardTitle href="#">Feature {i + 1}</CardTitle>
+          <CardText>Scroll sideways to see more.</CardText>
         </Card>
       </CarouselItem>
     ))}
   </Carousel>
 </Example>
 
-## 日付と時刻
+## Date and time
 
-日付・時刻は [入力欄](/docs/components/fields/) の `type="date"` / `"time"` / `"datetime-local"` を使います。選ぶ画面（カレンダー）はブラウザのものなので、キーボード操作や読み上げ、各地の表記はブラウザが受け持ちます。数字は等幅にしてあります。
+For dates and times, use `type="date"` / `"time"` / `"datetime-local"` on an [input](/docs/components/fields/). The picker (calendar) is the browser's, so the browser handles keyboard use, screen readers and local formats. Digits are tabular.
 
 <Example
   stack
-  code={`<Input label="予約日" type="date" />
-<Input label="時刻" type="time" step="900" />`}
+  code={`<Input label="Booking date" type="date" />
+<Input label="Time" type="time" step="900" />`}
 >
-  <Input id="d-date" label="予約日" type="date" value="2026-12-24" />
-  <Input id="d-time" label="時刻" type="time" step="900" value="14:30" />
+  <Input id="d-date" label="Booking date" type="date" value="2026-12-24" />
+  <Input id="d-time" label="Time" type="time" step="900" value="14:30" />
 </Example>
 
-## カレンダー
+## Calendar
 
-予約の空き日のように、月を見渡して日を選んでほしいときは `Calendar` を使います。入力欄に打つ日付で足りるなら、上の `type="date"` にします。
+When people should survey a month to choose a day, such as open booking dates, use `Calendar`. If typing a date into an input is enough, use `type="date"` above.
 
-<Example code={`<Calendar value="2026-12-24" min="2026-12-03" max="2027-03-31" />`}>
-  <Calendar id="d-cal" value="2026-12-24" min="2026-12-03" max="2027-03-31" />
+<Example code={`<Calendar label="Date" value="2026-12-24" min="2026-12-03" max="2027-03-31" />`}>
+  <Calendar id="d-cal" label="Date" value="2026-12-24" min="2026-12-03" max="2027-03-31" />
 </Example>
 
-- 矢印で 1 日・1 週、Home・End で週の端、PageUp・PageDown で 1 か月（Shift で 1 年）移ります。月をまたぐと月も送ります。Tab で入るのは選んだ日（なければ今日）だけです
-- 今日は数字の下の点、選んだ日は主色の丸と白い文字、選べない日（`min`・`max` の外）は取り消し線で示します
-- 選んだ日（YYYY-MM-DD）は、React・Solid は `onValueChange`、Vue は `v-model`、Svelte は `bind:value`、Angular は `[(value)]` で受け取ります。素の HTML と Astro では要素に `nv-change`（`detail.value`）が出ます
-- 中身の HTML は `@novalumo/ui-core` の `calendarHTML` が作り、月を送るときの描き直しも core が行います。どのフレームワークでも同じ表になります
-- 入力欄の横に出すときは、`Popover` の中に置きます
+- The arrow keys move by a day or a week, Home and End to the ends of the week, PageUp and PageDown by a month (a year with Shift). Crossing into another month turns the month too. Only the chosen day (or today, if none) is a Tab stop
+- Today has a dot under its number, the chosen day a primary circle with white text, and days that cannot be chosen (outside `min` and `max`) are struck through
+- Receive the chosen day (YYYY-MM-DD) with `onValueChange` in React and Solid, `v-model` in Vue, `bind:value` in Svelte and `[(value)]` in Angular. In plain HTML and Astro, the element fires `nv-change` (`detail.value`)
+- The HTML is built by `calendarHTML` in `@novalumo/ui-core`, and core also redraws it when the month changes. The grid is the same in every framework
+- To show it next to an input, put it inside a `Popover`
+- The month title and weekday names are currently in Japanese. The button names can be changed with `prevLabel` and `nextLabel`
