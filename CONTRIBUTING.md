@@ -1,6 +1,6 @@
-# 開発に加わる
+# Contributing
 
-- **不具合や要望:** [issue](https://github.com/novalumo/design-system/issues) を立ててください。
-- **セキュリティ:** [SECURITY.md](SECURITY.md) に従ってください。公開の issue には書かないでください。
-- **アクセシビリティ:** [ACCESSIBILITY.md](ACCESSIBILITY.md) に報告のしかたがあります。
-- **コード:** [contributing/README.md](contributing/README.md) に、リポジトリの構成・進め方・PR の前に通す確認があります。公開 API を変える・部品を足す・依存を足すときは、先に issue で相談してください。
+- **Bugs and requests:** open an [issue](https://github.com/novalumo/design-system/issues).
+- **Security:** follow [SECURITY.md](SECURITY.md). Don't write it in a public issue.
+- **Accessibility:** [ACCESSIBILITY.md](ACCESSIBILITY.md) explains how to report.
+- **Code:** [contributing/README.md](contributing/README.md) covers the repository layout, how to work and the checks to pass before a PR. Before changing a public API, adding a component or adding a dependency, discuss it in an issue first.

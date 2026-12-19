@@ -1,32 +1,33 @@
-# 部品を足す・直す
+# Adding or changing a component
 
-## 足す順番
+## Order
 
-1. **CSS**: `packages/css/src/` の該当するファイル（なければ新しいファイルを作り `index.css` で読み込む）に `nv-` クラスを書く
-2. **core**: クラス名を組み立てる関数・型・アイコン・動き（`bind*`）を足し、`pnpm --filter @novalumo/ui-core build`
-3. **Astro と HTML**: `packages/astro/src/<Name>.astro` を作り、`src/index.ts` から出す。動きがあれば core の `enhance.ts` に足す（Astro と `@novalumo/ui-web` の両方に効く）。`packages/web/test` に操作のテストを足す
-4. **React**: `packages/react/src/` の該当するファイルに足す（新しいファイルなら `index.ts` から出す）
-5. **Vue**: `packages/vue/src/<Name>.vue` を作り、`index.ts` から出す
-6. **Svelte**: `packages/svelte/src/lib/<Name>.svelte` を作り、`index.ts` から出す
-7. **Solid**: `packages/solid/src/` の該当するファイルに足す（React と同じ名前・同じ引数）
-8. **Angular**: `packages/angular/src/` の該当するファイルに、ネイティブの要素に付ける `nvXxx` を足し、`src/all.ts` の `NV_COMPONENTS` にも足す
-9. **見本**: `test/parity/cases.ts` に HTML を足し、すべての fixtures に同じ組み立て方を足す
-10. **ドキュメント**: `apps/site/src/content/docs/docs/components/` の MDX に見本と説明を足す
-11. **記録**: `pnpm changeset` で変更を記録する（すべてのパッケージで同じ種類）
+1. **CSS**: write the `nv-` classes in the matching file under `packages/css/src/` (or create a file and import it from `index.css`)
+2. **core**: add the class-name function, types, icons, behaviour (`bind*`) and any default labels (`messages.ts`, English and Japanese), then run `pnpm --filter @novalumo/ui-core build`
+3. **Astro and HTML**: create `packages/astro/src/<Name>.astro` and export it from `src/index.ts`. Add behaviour to core's `enhance.ts` (it serves both Astro and `@novalumo/ui-web`). Add interaction tests in `packages/web/test`
+4. **React**: add it to the matching file in `packages/react/src/` (export a new file from `index.ts`)
+5. **Vue**: create `packages/vue/src/<Name>.vue` and export it from `index.ts`
+6. **Svelte**: create `packages/svelte/src/lib/<Name>.svelte` and export it from `index.ts`
+7. **Solid**: add it to the matching file in `packages/solid/src/` (same names and arguments as React)
+8. **Angular**: add an `nvXxx` directive for the native element to the matching file in `packages/angular/src/`, and add it to `NV_COMPONENTS` in `src/all.ts`
+9. **Samples**: add the HTML to `test/parity/cases.ts`, and the same build to every fixture
+10. **Docs**: add a sample and an explanation to the MDX in `apps/site/src/content/docs/docs/components/`, and the Japanese version in `apps/site/src/content/docs/ja/docs/components/`
+11. **Record**: run `pnpm changeset` (the same bump for every package)
 
-型（`types.ts` の新しい型）は 各フレームワークの index の `export type { … }` にも足します。
+New types in `types.ts` also go in each framework index's `export type { … }`.
 
-## 名前と引数
+## Names and arguments
 
-- 部品の名前は すべてのフレームワークで同じにします。子の部品は親の名前を前に付けます（`Navbar` → `NavbarLink`）。
-- 名前が要る部品は `label` を必須にします。アイコンだけのボタンは `aria-label` を必ず付けます。
-- 見た目の種類は `variant`、色の種類は `tone`、大きさは `size` にします。
-- アイコンは `icon`（core のアイコン名）で受け、差し替えは Astro と Vue では slot、React と Solid では `iconNode`、Svelte では `iconSnippet`、Angular では中に置いた `<svg>` で受けます。
+- A component has the same name in every framework. Child components take the parent's name as a prefix (`Navbar` → `NavbarLink`).
+- Components that need a name make `label` required. Icon-only buttons always get an `aria-label`.
+- Visual variants are `variant`, colour variants `tone`, size `size`.
+- Icons come in as `icon` (a core icon name). Replacements come through slots in Astro and Vue, `iconNode` in React and Solid, `iconSnippet` in Svelte, and an `<svg>` placed inside in Angular.
+- Text the component shows by itself takes its default from core's messages (`useMessages()` / `injectMessages()` / `messagesFor(Astro)`), and a prop overrides it.
 
-## 確かめること
+## What to check
 
-- `pnpm test` と `pnpm typecheck` が通る
-- ドキュメントのプレビューで、ライト・ダーク・幅 390px の見た目を撮って見る
-- キーボードだけで操作できる。フォーカスの輪が見える
-- 文字の位置（1 行のラベルの上下）と行間を画素で確かめる
-- `pnpm build` のあと `docs/mock/index.html` をコミットする
+- `pnpm test` and `pnpm typecheck` pass
+- In the docs preview, screenshot light, dark and a 390px width
+- Everything works with the keyboard alone, and the focus ring is visible
+- Check where text sits (above and below one-line labels) and the line height in pixels
+- After `pnpm build`, commit `docs/mock/index.html`

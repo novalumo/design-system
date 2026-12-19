@@ -1,15 +1,15 @@
 # @novalumo/ui-angular
 
-Novalumo デザインシステムの Angular 21・22 の部品です。ネイティブの要素に付ける形で、ほかのフレームワークと同じ HTML を出します。
+Angular 21 and 22 components for the Novalumo design system. They are directives on native elements and output the same HTML as the other frameworks.
 
 ```sh
 pnpm add @novalumo/ui-angular @novalumo/ui-css
 ```
 
 ```html
-<div nvField label="メールアドレス"><input nvInput type="email" required [(ngModel)]="email" /></div>
-<button nvSwitch aria-label="通知" [(checked)]="on"></button>
-<button nvButton type="submit" arrow>保存する</button>
+<div nvField label="Email"><input nvInput type="email" required [(ngModel)]="email" /></div>
+<button nvSwitch aria-label="Notifications" [(checked)]="on"></button>
+<button nvButton type="submit" arrow>Save</button>
 ```
 
-使い方は [ドキュメント](https://designsystem.novalumo.com/docs/frameworks/angular/) にあります。
+Default labels follow `LOCALE_ID`, or `provideNvLocale('ja')`. See the [docs](https://designsystem.novalumo.com/docs/frameworks/angular/).
