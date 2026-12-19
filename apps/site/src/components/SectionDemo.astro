@@ -1,0 +1,17 @@
+---
+/** 見出しと一覧の見本（MDX に直接書くと、整形で行が分かれて段落が増えるため Astro に置く） */
+import { Button, DescriptionItem, DescriptionList, PageHeader, SectionHeader } from '@novalumo/ui-astro';
+
+type Props = { which: 'page' | 'section' | 'dl' };
+const { which } = Astro.props;
+---
+
+{which === 'page' && <PageHeader eyebrow="会社情報" title="Company" lead="Novalumo は、新しい光で人を笑顔にするプロダクトをつくっています。" />}
+{which === 'section' && <SectionHeader title="お知らせ" lead="新しい順に 3 件を出しています。" class="w-full"><Button href="#" variant="tint" arrow>すべて見る</Button></SectionHeader>}
+{which === 'dl' && (
+  <DescriptionList class="w-full">
+    <DescriptionItem term="会社名">ノバルーモ合同会社（Novalumo LLC）</DescriptionItem>
+    <DescriptionItem term="設立">2024年</DescriptionItem>
+    <DescriptionItem term="事業内容">Web サービスの開発・運営、受託開発、技術支援</DescriptionItem>
+  </DescriptionList>
+)}

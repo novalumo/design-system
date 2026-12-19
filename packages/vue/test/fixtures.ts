@@ -49,6 +49,10 @@ import {
   Tree,
   Prose,
   Toc,
+  PageHeader,
+  SectionHeader,
+  DescriptionList,
+  DescriptionItem,
   CommandPalette,
   TimelineItem,
   Navbar,
@@ -159,6 +163,15 @@ export const fixtures: Record<CaseName, () => VNode> = {
   calendar: () => h(Calendar, { id: 'cal', modelValue: '2026-12-19', today: '2026-12-19', min: '2026-12-03' }),
   commandPalette: () => h(CommandPalette, { id: 'cmd', items: commandItems, placeholder: '何をしますか', hotkey: 'k' }),
   tree: () => h(Tree, { label: 'ファイル', items: treeItems, modelValue: 'src/tree.ts' }),
+  pageHeader: () => h(PageHeader, { eyebrow: '会社情報', title: 'Company', lead: '説明' }),
+  sectionHeader: () =>
+    h(SectionHeader, { title: '新着', lead: '説明' }, () => [h(Button, { href: '/all', variant: 'tint', arrow: true }, () => 'すべて')]),
+  sectionHeaderPlain: () => h(SectionHeader, { level: 3, title: '小見出し' }),
+  descriptionList: () =>
+    h(DescriptionList, null, () => [
+      h(DescriptionItem, { term: '資本金' }, () => '100 万円'),
+      h(DescriptionItem, { term: '設立' }, () => '2024年'),
+    ]),
   prose: () => h(Prose, { size: 'lg' }, () => [h('p', '本文')]),
   toc: () => h(Toc, { label: '目次', title: 'Contents', items: tocItems }),
   tocCollapsible: () => h(Toc, { label: '目次', items: tocItems, collapsible: true }),

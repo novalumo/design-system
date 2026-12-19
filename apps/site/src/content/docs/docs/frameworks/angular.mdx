@@ -62,6 +62,9 @@ export class Settings {
 | `<CommandPalette items={items} open={open} onClose={…} onValueChange={run} />`           | `<dialog nvCommandPalette [items]="items" [(open)]="open" (valueChange)="run($event)"></dialog>`              |
 | `<Prose size="lg">本文</Prose>`                                                          | `<div nvProse size="lg">本文</div>`                                                                           |
 | `<Toc label="目次" title="Contents" items={headings} />`                                 | `<nav nvToc label="目次" heading="Contents" [items]="headings"></nav>`                                        |
+| `<PageHeader title="Company" eyebrow="会社情報" />`                                      | `<header nvPageHeader heading="Company" eyebrow="会社情報"></header>`                                         |
+| `<SectionHeader title="お知らせ">…</SectionHeader>`                                      | `<div nvSectionHeader heading="お知らせ">…</div>`                                                             |
+| `<DescriptionItem term="設立">2024年</DescriptionItem>`                                  | `<div nvDescriptionItem term="設立">2024年</div>`（外側は `<dl nvDescriptionList>`）                          |
 | `<Checkbox label="同意する" />`                                                          | `<label nvCheck><input type="checkbox" />同意する</label>`                                                    |
 | `<NavbarLink href="/" current>`                                                          | `<li><a nvNavbarLink routerLink="/" ariaCurrentWhenActive="page">`                                            |
 | `<Footer bottom={…}>`                                                                    | `<footer nvFooter>` の最後に `<div nvFooterBottom>`                                                           |

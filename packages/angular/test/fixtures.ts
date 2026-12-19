@@ -198,6 +198,14 @@ export const CASE = new InjectionToken<CaseName>('case');
       @case ('tree') {
         <div nvTree [label]="'ファイル'" [items]="treeItems" [value]="'src/tree.ts'"></div>
       }
+      @case ('pageHeader') { <header nvPageHeader [eyebrow]="'会社情報'" [heading]="'Company'" [lead]="'説明'"></header> }
+      @case ('sectionHeader') {
+        <div nvSectionHeader [heading]="'新着'" [lead]="'説明'"><a nvButton href="/all" [variant]="'tint'" [arrow]="true">すべて</a></div>
+      }
+      @case ('sectionHeaderPlain') { <div nvSectionHeader [level]="3" [heading]="'小見出し'"></div> }
+      @case ('descriptionList') {
+        <dl nvDescriptionList><div nvDescriptionItem [term]="'資本金'">100 万円</div><div nvDescriptionItem [term]="'設立'">2024年</div></dl>
+      }
       @case ('prose') { <div nvProse [size]="'lg'"><p>本文</p></div> }
       @case ('toc') { <nav nvToc [label]="'目次'" [heading]="'Contents'" [items]="tocItems"></nav> }
       @case ('tocCollapsible') { <nav nvToc [label]="'目次'" [items]="tocItems" [collapsible]="true"></nav> }

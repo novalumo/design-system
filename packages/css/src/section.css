@@ -1,0 +1,80 @@
+/*
+ * ページとセクションの見出し・項目と内容の一覧（会社概要・募集要項など）
+ */
+@layer components {
+  /* ページの見出し: 点＋ことばのラベル・h1・補足文。補足のあとに検索欄などを置ける */
+  .nv-page-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--nv-space-4);
+  }
+  .nv-page-header__title {
+    margin: 0;
+    color: var(--nv-color-fg);
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.15;
+  }
+  .nv-page-header__lead {
+    max-width: 42rem;
+    margin: 0;
+    color: var(--nv-color-fg-muted);
+    font-size: var(--nv-text-lg);
+    line-height: 1.8;
+  }
+
+  /* セクションの見出し: 見出し・補足文と、右に寄せる操作（「すべて見る」など）。狭い幅では操作が下に回る */
+  .nv-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--nv-space-4);
+    margin-bottom: var(--nv-space-8);
+  }
+  .nv-section-header__title {
+    margin: 0;
+    color: var(--nv-color-fg);
+    font-size: clamp(26px, 3.2vw, 38px);
+    line-height: 1.3;
+  }
+  .nv-section-header__lead {
+    max-width: 40em;
+    margin: var(--nv-space-3) 0 0;
+    color: var(--nv-color-fg-muted);
+    line-height: 1.8;
+  }
+
+  /*
+   * 項目と内容の一覧: <dl class="nv-dl"><div class="nv-dl__row"><dt class="nv-dl__term">…</dt><dd class="nv-dl__desc">…</dd></div></dl>。
+   * 置いた場所の幅が 36rem 以上なら項目と内容を横に並べる（画面の幅ではなく、置いた場所の幅で決める）
+   */
+  .nv-dl {
+    container-type: inline-size;
+    margin: 0;
+  }
+  .nv-dl__row {
+    display: grid;
+    gap: var(--nv-space-1);
+    padding: var(--nv-space-5) 0;
+    border-bottom: 1px solid var(--nv-color-border);
+    line-height: 1.9;
+  }
+  .nv-dl__row:first-child {
+    border-top: 1px solid var(--nv-color-border);
+  }
+  .nv-dl__term {
+    color: var(--nv-color-fg-muted);
+    font-weight: var(--nv-font-weight-bold);
+  }
+  .nv-dl__desc {
+    margin: 0;
+    color: var(--nv-color-fg);
+  }
+  @container (min-width: 36rem) {
+    .nv-dl__row {
+      grid-template-columns: var(--nv-dl-term, 14rem) minmax(0, 1fr);
+      gap: var(--nv-space-6);
+    }
+  }
+}

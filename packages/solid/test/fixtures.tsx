@@ -49,6 +49,10 @@ import {
   Tree,
   Prose,
   Toc,
+  PageHeader,
+  SectionHeader,
+  DescriptionList,
+  DescriptionItem,
   CommandPalette,
   TimelineItem,
   Navbar,
@@ -236,6 +240,21 @@ export const fixtures: Record<CaseName, () => JSX.Element> = {
   calendar: () => <Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" />,
   commandPalette: () => <CommandPalette id="cmd" items={commandItems} placeholder="何をしますか" hotkey="k" />,
   tree: () => <Tree label="ファイル" items={treeItems} value="src/tree.ts" />,
+  pageHeader: () => <PageHeader eyebrow="会社情報" title="Company" lead="説明" />,
+  sectionHeader: () => (
+    <SectionHeader title="新着" lead="説明">
+      <Button href="/all" variant="tint" arrow>
+        すべて
+      </Button>
+    </SectionHeader>
+  ),
+  sectionHeaderPlain: () => <SectionHeader level={3} title="小見出し" />,
+  descriptionList: () => (
+    <DescriptionList>
+      <DescriptionItem term="資本金">100 万円</DescriptionItem>
+      <DescriptionItem term="設立">2024年</DescriptionItem>
+    </DescriptionList>
+  ),
   prose: () => (
     <Prose size="lg">
       <p>本文</p>
