@@ -1,5 +1,11 @@
 # @novalumo/ui-core
 
+## 0.8.0
+
+### Minor Changes
+
+- c0c5425: 本文（Prose・`nv-prose`）と目次（Toc・`nv-toc`）を足す。本文は CMS が出す素の HTML（見出し・リスト・引用・コード・表・画像・埋め込み）を組み、目次はスクロールに合わせていまの見出しに aria-current="location" を付ける（core の bindToc）。目次には開け閉めできる形（collapsible）もある。
+
 ## 0.7.0
 
 ### Minor Changes
