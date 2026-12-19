@@ -19,15 +19,18 @@
     "deploy:storybook": "pnpm --filter @novalumo/storybook deploy",
     "changeset": "changeset",
     "release": "node --experimental-strip-types scripts/publish.ts",
-    "check:packages": "node --experimental-strip-types scripts/check-packages.ts"
+    "check:packages": "node --experimental-strip-types scripts/check-packages.ts",
+    "check:a11y": "node --experimental-strip-types scripts/a11y.ts"
   },
   "devDependencies": {
+    "@axe-core/playwright": "catalog:",
     "@changesets/cli": "^3.1.0",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^22.10.0",
     "jsdom": "catalog:",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
+    "playwright": "catalog:",
     "typescript": "catalog:",
     "vitest": "^5.1.2"
   },

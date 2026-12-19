@@ -21,11 +21,13 @@ catalogMode: prefer
 cleanupUnusedCatalogs: true
 catalog:
   '@astrojs/check': ^0.9.12
+  '@axe-core/playwright': ^4.14.1
   '@solidjs/vite-plugin': ^3.0.1
   '@solidjs/web': ^2.0.5
   '@tailwindcss/vite': ^4.3.5
   astro: ^7.5.1
   jsdom: ^31.2.0
+  playwright: ^1.66.0
   solid-js: ^2.0.5
   tailwindcss: ^4.3.5
   typescript: ^5.9.3
