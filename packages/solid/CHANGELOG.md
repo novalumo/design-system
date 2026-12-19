@@ -1,5 +1,17 @@
 # @novalumo/ui-solid
 
+## 0.9.0
+
+### Minor Changes
+
+- 140360e: ページの見出し（PageHeader）・セクションの見出し（SectionHeader）・項目と内容の一覧（DescriptionList・DescriptionItem）を足す。一覧は置いた場所の幅（コンテナクエリ）で横並びと縦積みを切り替える。
+
+### Patch Changes
+
+- Updated dependencies [140360e]
+  - @novalumo/ui-css@0.9.0
+  - @novalumo/ui-core@0.9.0
+
 ## 0.8.0
 
 ### Minor Changes
