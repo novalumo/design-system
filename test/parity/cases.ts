@@ -102,6 +102,10 @@ export const cases = {
   iconNav: `<nav aria-label="アプリ" class="nv-iconnav nv-iconnav--bottom nv-glass"><ul><li><a class="nv-iconnav__link" aria-current="page" href="/">${HOME}<span>ホーム</span></a></li></ul></nav>`,
   /** <Carousel label="特集" per={2}><CarouselItem>A</CarouselItem></Carousel> */
   carousel: `<section class="nv-carousel" aria-roledescription="カルーセル" aria-label="特集" style="--_per: 2"><div class="nv-carousel__controls"><button type="button" class="nv-carousel__prev" aria-label="前へ">${ARROW}</button><button type="button" class="nv-carousel__next" aria-label="次へ">${ARROW}</button></div><div class="nv-carousel__track" tabindex="0"><div class="nv-carousel__item">A</div></div></section>`,
+  /** <Popover id="help">内容</Popover> */
+  popover: `<div id="help" popover="auto" class="nv-popover nv-glass">内容</div>`,
+  /** <Menu label="記事の操作" id="m" popover="auto"><MenuItem>編集する</MenuItem><MenuSeparator /></Menu> */
+  menuPopover: `<div role="menu" aria-label="記事の操作" class="nv-menu nv-glass" id="m" popover="auto"><button type="button" role="menuitem" class="nv-menu__item">編集する</button><div role="separator" class="nv-menu__sep"></div></div>`,
 } as const;
 
 export type CaseName = keyof typeof cases;

@@ -27,7 +27,7 @@ import {
   NvListItem,
   NvAccordion,
 } from './nav.ts';
-import { NvMenu, NvMenuItem, NvMenuSeparator, NvDialog, NvDialogActions, NvToast, NvDrawer } from './overlay.ts';
+import { NvMenu, NvPopover, NvMenuItem, NvMenuSeparator, NvDialog, NvDialogActions, NvToast, NvDrawer } from './overlay.ts';
 import { NvChip, NvChipGroup, NvProgress, NvSpinner, NvSlider, NvTooltip, NvDivider, NvFab, NvSearch } from './controls.ts';
 import { NvIconNav, NvIconNavLink, NvCarousel, NvCarouselItem } from './layout.ts';
 
@@ -77,6 +77,7 @@ export const NV_COMPONENTS = [
   NvListItem,
   NvAccordion,
   NvMenu,
+  NvPopover,
   NvMenuItem,
   NvMenuSeparator,
   NvDialog,

@@ -174,6 +174,10 @@ export const CASE = new InjectionToken<CaseName>('case');
           <li><a nvIconNavLink href="/" [icon]="'home'" [current]="true">ホーム</a></li>
         </nav>
       }
+      @case ('popover') { <div nvPopover id="help">内容</div> }
+      @case ('menuPopover') {
+        <div nvMenu [label]="'記事の操作'" id="m" popover="auto"><button nvMenuItem>編集する</button><div nvMenuSeparator></div></div>
+      }
       @case ('carousel') {
         <section nvCarousel [label]="'特集'" [per]="2"><div nvCarouselItem>A</div></section>
       }

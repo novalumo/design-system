@@ -32,6 +32,7 @@ export { default as ListItem } from './ListItem.vue';
 export { default as Menu } from './Menu.vue';
 export { default as MenuItem } from './MenuItem.vue';
 export { default as MenuSeparator } from './MenuSeparator.vue';
+export { default as Popover } from './Popover.vue';
 export { default as Meta } from './Meta.vue';
 export { default as Navbar } from './Navbar.vue';
 export { default as NavbarActions } from './NavbarActions.vue';

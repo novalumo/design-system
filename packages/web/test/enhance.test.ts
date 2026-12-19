@@ -113,3 +113,67 @@ describe('enhance', () => {
     expect(b!.getAttribute('aria-checked')).toBe('true');
   });
 });
+
+describe('ポップオーバーとメニュー', () => {
+  // jsdom には Popover API がない
+  const stubPopover = () => {
+    const proto = HTMLElement.prototype as HTMLElement & { _open?: boolean };
+    proto.showPopover = function (this: HTMLElement) {
+      this.dataset.testOpen = '';
+      const e = new Event('toggle') as Event & { newState: string };
+      e.newState = 'open';
+      this.dispatchEvent(e);
+    };
+    proto.hidePopover = function (this: HTMLElement) {
+      delete this.dataset.testOpen;
+    };
+  };
+
+  it('メニューは上下・Home・End で項目を移り、押せない項目は飛ばす', () => {
+    mount(
+      `<div role="menu" aria-label="操作" class="nv-menu"><button type="button" role="menuitem" class="nv-menu__item">編集</button><button type="button" role="menuitem" class="nv-menu__item" disabled>複製</button><button type="button" role="menuitem" class="nv-menu__item">削除</button></div>`,
+    );
+    const [edit, , del] = document.querySelectorAll<HTMLButtonElement>('[role="menuitem"]');
+    edit!.focus();
+    edit!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    expect(document.activeElement).toBe(del);
+    del!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    expect(document.activeElement).toBe(edit);
+    edit!.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+    expect(document.activeElement).toBe(del);
+  });
+
+  it('ポップオーバーのメニューは開くと最初の項目にフォーカスし、項目を選ぶと閉じる', () => {
+    stubPopover();
+    mount(cases.menuPopover);
+    const menu = document.querySelector<HTMLElement>('.nv-menu')!;
+    const item = document.querySelector<HTMLButtonElement>('[role="menuitem"]')!;
+    // jsdom は閉じた [popover] の中にフォーカスを移さないので、呼ばれたかで確かめる
+    const focus = vi.spyOn(item, 'focus');
+    menu.showPopover();
+    expect(focus).toHaveBeenCalled();
+    item.click();
+    expect(menu.dataset.testOpen).toBeUndefined();
+  });
+
+  it('ポップオーバーは開くボタンの下に置く', () => {
+    stubPopover();
+    mount(`<button type="button" popovertarget="help">?</button>${cases.popover}`);
+    const button = document.querySelector('button')!;
+    button.getBoundingClientRect = () => ({
+      top: 10,
+      bottom: 42,
+      left: 20,
+      right: 52,
+      width: 32,
+      height: 32,
+      x: 20,
+      y: 10,
+      toJSON: () => ({}),
+    });
+    const pop = document.querySelector<HTMLElement>('.nv-popover')!;
+    pop.showPopover();
+    expect(pop.style.getPropertyValue('--_y')).toBe('50px');
+    expect(pop.style.getPropertyValue('--_x')).toBe('20px');
+  });
+});

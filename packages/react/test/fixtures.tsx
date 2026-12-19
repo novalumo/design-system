@@ -1,6 +1,10 @@
 import type { ReactElement } from 'react';
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
+  Menu,
+  MenuItem,
+  MenuSeparator,
+  Popover,
   Accordion,
   Alert,
   Carousel,
@@ -188,5 +192,12 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
     <Carousel label="特集" per={2}>
       <CarouselItem>A</CarouselItem>
     </Carousel>
+  ),
+  popover: () => <Popover id="help">内容</Popover>,
+  menuPopover: () => (
+    <Menu label="記事の操作" id="m" popover="auto">
+      <MenuItem>編集する</MenuItem>
+      <MenuSeparator />
+    </Menu>
   ),
 };

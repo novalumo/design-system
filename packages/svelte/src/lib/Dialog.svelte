@@ -10,9 +10,11 @@
     /** 下に並べるボタン */
     actions?: Snippet;
     glass?: boolean;
+    /** 取り消せない操作の確認（role="alertdialog"） */
+    alert?: boolean;
   };
   /** ダイアログ。ネイティブの <dialog> を showModal() で開く（フォーカスの閉じ込めと Esc はブラウザが行う） */
-  let { open = $bindable(false), title, actions, glass = true, class: className, children, onclose, ...rest }: Props = $props();
+  let { open = $bindable(false), title, actions, glass = true, alert = false, class: className, children, onclose, ...rest }: Props = $props();
   let el: HTMLDialogElement | undefined = $state();
   const uid = $props.id();
   const titleId = `nv-${uid}-title`;
@@ -25,6 +27,7 @@
 
 <dialog
   bind:this={el}
+  role={alert ? 'alertdialog' : undefined}
   class={cx('nv-dialog', glass && 'nv-glass', className as string)}
   aria-labelledby={titleId}
   onclose={(e) => {

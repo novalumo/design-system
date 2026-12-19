@@ -1,6 +1,10 @@
 import { h, type VNode } from 'vue';
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
+  Menu,
+  MenuItem,
+  MenuSeparator,
+  Popover,
   Accordion,
   Alert,
   Carousel,
@@ -121,4 +125,7 @@ export const fixtures: Record<CaseName, () => VNode> = {
   search: () => h(SearchField, { label: '記事を検索', name: 'q' }),
   iconNav: () => h(IconNav, { label: 'アプリ' }, () => h(IconNavLink, { href: '/', icon: 'home', current: true }, () => 'ホーム')),
   carousel: () => h(Carousel, { label: '特集', per: 2 }, () => h(CarouselItem, null, () => 'A')),
+  popover: () => h(Popover, { id: 'help' }, () => '内容'),
+  menuPopover: () =>
+    h(Menu, { label: '記事の操作', id: 'm', popover: 'auto' }, () => [h(MenuItem, null, () => '編集する'), h(MenuSeparator)]),
 };

@@ -7,7 +7,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'メニュー・ダイアログ・トースト・ナビだけが影とすりガラスを持ちます。すりガラスの面の上の文字も 4.5:1 以上を保ち、「透明度を下げる」設定では不透明になります。',
+          'メニュー・ポップオーバー・ダイアログ・トースト・ナビだけが影とすりガラスを持ちます。すりガラスの面の上の文字も 4.5:1 以上を保ち、「透明度を下げる」設定では不透明になります。',
       },
     },
   },
@@ -27,13 +27,50 @@ export const メニュー: Story = {
   </div>`,
 };
 
+export const 開くメニュー: Story = {
+  render: () => `<div style="min-height:240px">
+    <button class="nv-button nv-button--outline" type="button" popovertarget="account-menu" aria-haspopup="menu">アカウント</button>
+    <div class="nv-menu nv-glass" role="menu" aria-label="アカウント" id="account-menu" popover="auto">
+      <button class="nv-menu__item" role="menuitem" type="button">プロフィール</button>
+      <button class="nv-menu__item" role="menuitem" type="button">セキュリティ</button>
+      <div class="nv-menu__sep" role="separator"></div>
+      <button class="nv-menu__item" role="menuitem" type="button">ログアウト</button>
+    </div>
+  </div>`,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'メニューに `id` と `popover="auto"` を付け、開くボタンに `popovertarget` を付けます。開くと最初の項目にフォーカスし、上下キーで移ります。外を押す・Esc・項目を選ぶと閉じます。',
+      },
+    },
+  },
+};
+
+export const ポップオーバー: Story = {
+  render: () => `<div style="min-height:200px">
+    <button class="nv-button nv-button--ghost nv-button--icon" type="button" popovertarget="help" aria-label="パスキーとは">?</button>
+    <div class="nv-popover nv-glass" id="help" popover="auto">
+      <p style="margin:0 0 8px;font-weight:700">パスキーとは</p>
+      <p style="margin:0">指紋や顔で、パスワードなしでログインできるしくみです。</p>
+    </div>
+  </div>`,
+  parameters: {
+    docs: {
+      description: {
+        story: 'ネイティブの Popover API を使います。開くボタンの下に置き、下に入らなければ上に出します。外を押す・Esc で閉じます。',
+      },
+    },
+  },
+};
+
 type DialogArgs = { title: string; body: string; confirm: string };
 
 export const ダイアログ: StoryObj<DialogArgs> = {
   render: (a) => {
     const root = el(`<div>
       <button class="nv-button" type="button">ダイアログを開く</button>
-      <dialog class="nv-dialog nv-glass" aria-labelledby="dlg-title">
+      <dialog class="nv-dialog nv-glass" role="alertdialog" aria-labelledby="dlg-title">
         <h2 class="nv-dialog__title" id="dlg-title">${a.title}</h2>
         <p style="margin:0;color:var(--nv-color-fg-muted);font-size:15px">${a.body}</p>
         <form method="dialog" class="nv-dialog__actions">
@@ -53,6 +90,11 @@ export const ダイアログ: StoryObj<DialogArgs> = {
   },
   argTypes: { title: { name: '見出し' }, body: { name: '本文' }, confirm: { name: '確定ボタン' } },
   parameters: {
-    docs: { description: { story: 'ネイティブの `<dialog>` を `showModal()` で開きます。Esc で閉じ、フォーカスは中に閉じ込められます。' } },
+    docs: {
+      description: {
+        story:
+          'ネイティブの `<dialog>` を `showModal()` で開きます。Esc で閉じ、フォーカスは中に閉じ込められます。取り消せない操作の確認は `role="alertdialog"`（部品では `alert`）にします。',
+      },
+    },
   },
 };
