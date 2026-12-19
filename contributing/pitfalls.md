@@ -25,9 +25,17 @@
 - **Vue のテンプレートは整形してよい。** Vue の既定（`whitespace: 'condense'`）は改行を含む空白を要素の境目で消すので、整形しても HTML は変わりません（parity テストで確かめています）。
 - **`[...el.childNodes]` を「余計な展開」と言われることがある。** 回しながら要素を消すときは、生きた NodeList を配列に写す必要があります。理由を書いて規則を切ります。
 
+## Solid
+
+- **props を分割代入しない。** Solid の部品は 1 回だけ実行されるので、分割代入すると値の変化を追えなくなります。`omit(props, …)` で残りを分け、値は `props.x` で読みます。
+- **Solid 2 の型は厳しい。** `aria-*` に真偽値を渡せないので `ariaBool()` で `"true"` / `"false"` にします。`tabIndex` ではなく `tabindex`、`focusable` は型にないので広げて渡します。
+- **`Dynamic` はサーバーの HTML に `_hk`（hydration の目印）を付ける。** parity の比較では無視しています。
+- **テストは 2 通りにコンパイルする。** 見本との比較はサーバー用（`vitest.config.ts`）、操作のテストはブラウザー用（`vitest.dom.config.ts`、`*.dom.test.tsx`）です。Solid 2 は更新をまとめて反映するので、操作のあとに `flush()` を呼んでから確かめます。
+
 ## ドキュメントと道具
 
 - **MDX の中では TypeScript の `as const` が使えない。**
 - **Storybook 11 では、サイドバーの並びは `main.ts` の `storySorts` で決める。** `preview` の `options.storySort` は効きません。themes のキーは ASCII（`light` / `dark`）にしないと、URL の globals が効きません。
 - **`docs/mock/index.html` は `pnpm build` で作り直される。** コミットし忘れると CI が落ちます。`packages/svelte/.svelte-kit` の変更は戻します。
+- **`pnpm add` は `pnpm-workspace.yaml` を書き直し、コメントを消す。** catalog に依存が足されたときは、コメントが残っているか確かめて戻します。
 - **npm への反映は数分ずれる。** 公開直後の `npm view` では前の版が出ることがあります。

@@ -1,6 +1,6 @@
 # Novalumo Design System
 
-Novalumo のサイトとプロダクトで共通に使うデザインシステムです。対象は novalumo.com・blog.novalumo.com・Novalumo アカウント・各プロダクトです。トークン・CSS（`nv-` クラス）と、Astro・React・Vue・Svelte の部品からなります。
+Novalumo のサイトとプロダクトで共通に使うデザインシステムです。対象は novalumo.com・blog.novalumo.com・Novalumo アカウント・各プロダクトです。トークン・CSS（`nv-` クラス）と、Astro・React・Vue・Svelte・Solid の部品からなります。
 
 **[ドキュメント](https://designsystem.novalumo.com/docs/)** · [Storybook](https://designsystem.storybook.novalumo.dev)
 
@@ -19,7 +19,7 @@ Novalumo のサイトとプロダクトで共通に使うデザインシステ�
 npm install @novalumo/ui-react @novalumo/ui-css tailwindcss
 ```
 
-ほかのフレームワークでは `@novalumo/ui-react` を `@novalumo/ui-vue`・`@novalumo/ui-svelte`・`@novalumo/ui-astro` に替えます。
+ほかのフレームワークでは `@novalumo/ui-react` を `@novalumo/ui-vue`・`@novalumo/ui-svelte`・`@novalumo/ui-solid`・`@novalumo/ui-astro` に替えます。
 
 CSS は 1 回だけ読み込みます。
 
@@ -40,7 +40,7 @@ import { Button, Input, Switch } from '@novalumo/ui-react';
 <Button type="submit" arrow>送信</Button>
 ```
 
-Vue は `v-model`、Svelte は `bind:`、Astro は属性とイベント（`nv-change`）で状態を受け渡します。書き方は[フレームワークごとのページ](https://designsystem.novalumo.com/docs/frameworks/react/)にあります。
+Vue は `v-model`、Svelte は `bind:`、Solid は React と同じ `value` / `onValueChange`、Astro は属性とイベント（`nv-change`）で状態を受け渡します。書き方は[フレームワークごとのページ](https://designsystem.novalumo.com/docs/frameworks/react/)にあります。
 
 ## 導入するときの注意
 
@@ -61,8 +61,9 @@ Vue は `v-model`、Svelte は `bind:`、Astro は属性とイベント（`nv-ch
 | [`@novalumo/ui-react`](packages/react)       | React 19 の部品                                                   |
 | [`@novalumo/ui-vue`](packages/vue)           | Vue 3.5 の部品                                                    |
 | [`@novalumo/ui-svelte`](packages/svelte)     | Svelte 5 の部品                                                   |
+| [`@novalumo/ui-solid`](packages/solid)       | Solid 2 の部品                                                    |
 
-7 つとも同じ版で npm に公開しています（MIT、provenance 付き）。
+すべて同じ版で npm に公開しています（MIT、provenance 付き）。
 
 ## 開発に加わる
 

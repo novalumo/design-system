@@ -6,6 +6,8 @@
  *   provenance（どのコミットからビルドしたかの証明）を付ける。公開リポジトリの GitHub Actions でだけ付けられる
  * - 依存する順（トークン → コア → CSS → 各フレームワーク）に出す
  * - `--dry-run` を付けると、出す予定のものを表示して tarball を作るところまで
+ * - npm にまだないパッケージは Trusted Publisher を設定できないので、トークン（NODE_AUTH_TOKEN）がなければ飛ばして警告する。
+ *   初回だけ手で公開し、npm で Trusted Publisher を設定する（contributing/releasing.md）
  */
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, readdirSync } from 'node:fs';
@@ -14,13 +16,13 @@ import { join } from 'node:path';
 
 const dryRun = process.argv.includes('--dry-run');
 const root = join(import.meta.dirname, '..');
-const order = ['tokens', 'core', 'css', 'react', 'vue', 'svelte', 'astro'];
+const order = ['tokens', 'core', 'css', 'react', 'vue', 'svelte', 'solid', 'astro'];
 
 type Manifest = { name: string; version: string; private?: boolean };
 
-const isPublished = (name: string, version: string): boolean => {
+const exists = (spec: string): boolean => {
   try {
-    const out = execFileSync('npm', ['view', `${name}@${version}`, 'version', '--json'], {
+    const out = execFileSync('npm', ['view', spec, 'version', '--json'], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
     });
@@ -31,6 +33,11 @@ const isPublished = (name: string, version: string): boolean => {
     throw error;
   }
 };
+
+const isPublished = (name: string, version: string): boolean => exists(`${name}@${version}`);
+const isNewPackage = (name: string): boolean => !exists(name);
+// actions/setup-node は registry-url を渡すと NODE_AUTH_TOKEN に仮の値を入れるので、それはトークンとみなさない
+const hasToken = Boolean(process.env.NODE_AUTH_TOKEN) && process.env.NODE_AUTH_TOKEN !== 'XXXXX-XXXXX-XXXXX-XXXXX';
 
 const dirs = readdirSync(join(root, 'packages'));
 const unknown = dirs.filter((d) => !order.includes(d));
@@ -47,6 +54,10 @@ for (const dir of order) {
   const id = `${pkg.name}@${pkg.version}`;
   if (isPublished(pkg.name, pkg.version)) {
     console.log(`skip ${id}（公開済み）`);
+    continue;
+  }
+  if (!dryRun && !hasToken && isNewPackage(pkg.name)) {
+    console.log(`::warning::${pkg.name} はまだ npm にないので飛ばした。初回は手で公開し、Trusted Publisher を設定する`);
     continue;
   }
   const packed = execFileSync('pnpm', ['pack', '--pack-destination', out, '--json'], { cwd, encoding: 'utf8' });

@@ -26,5 +26,12 @@
     "unicorn/no-array-sort": "off",
     "unicorn/no-array-reverse": "off"
   },
+  "overrides": [
+    {
+      // Solid の部品は 1 回だけ実行され、ref で受けた要素を変数に入れるのが決まった書き方。React の規則は合わない
+      "files": ["packages/solid/**"],
+      "rules": { "react/immutability": "off" }
+    }
+  ],
   "ignorePatterns": ["**/dist/**", "docs/mock/**", "packages/svelte/.svelte-kit/**", "**/storybook-static/**", "**/.astro/**"]
 }
