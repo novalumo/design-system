@@ -43,12 +43,16 @@ import {
 } from './overlay.ts';
 import { NvChip, NvChipGroup, NvProgress, NvSpinner, NvSlider, NvTooltip, NvDivider, NvFab, NvSearch } from './controls.ts';
 import { NvIconNav, NvIconNavLink, NvCarousel, NvCarouselItem } from './layout.ts';
-import { NvProse, NvToc } from './prose.ts';
+import { NvProse, NvToc, NvPageHeader, NvSectionHeader, NvDescriptionList, NvDescriptionItem } from './prose.ts';
 
 /** すべての部品。コンポーネントの imports に `[NV_COMPONENTS]` と書くとまとめて使える */
 export const NV_COMPONENTS = [
   NvProse,
   NvToc,
+  NvPageHeader,
+  NvSectionHeader,
+  NvDescriptionList,
+  NvDescriptionItem,
   NvCalendar,
   NvToolbar,
   NvToolbarSeparator,

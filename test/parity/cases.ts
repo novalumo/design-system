@@ -156,6 +156,14 @@ export const cases = {
   timeline: `<ol class="nv-timeline"><li class="nv-timeline__item"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span><time class="nv-meta" datetime="2026-12-19">2026.12.19</time><p class="nv-timeline__title">0.6.0 を公開</p><div class="nv-timeline__body">部品を足した</div></li><li class="nv-timeline__item"><span class="nv-dot nv-dot--muted" aria-hidden="true"></span><p class="nv-timeline__title">次の版</p><div class="nv-timeline__body"></div></li></ol>`,
   /** <Toolbar label="書式"><Button variant="ghost" aria-pressed="true">太字</Button><ToolbarSeparator /><Button variant="ghost">リンク</Button></Toolbar> */
   toolbar: `<div role="toolbar" aria-label="書式" class="nv-toolbar"><button type="button" class="nv-button nv-button--ghost" aria-pressed="true">太字</button><div role="separator" aria-orientation="vertical" class="nv-toolbar__sep"></div><button type="button" class="nv-button nv-button--ghost">リンク</button></div>`,
+  /** <PageHeader eyebrow="会社情報" title="Company" lead="説明" /> */
+  pageHeader: `<header class="nv-page-header"><span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>会社情報</span><h1 class="nv-heading nv-page-header__title">Company</h1><p class="nv-page-header__lead">説明</p></header>`,
+  /** <SectionHeader title="新着" lead="説明"><Button href="/all" variant="tint" arrow>すべて</Button></SectionHeader> */
+  sectionHeader: `<div class="nv-section-header"><div class="nv-section-header__text"><h2 class="nv-heading nv-section-header__title">新着</h2><p class="nv-section-header__lead">説明</p></div><a class="nv-button nv-button--tint" href="/all">すべて<span class="nv-arrow">${ARROW}</span></a></div>`,
+  /** <SectionHeader level={3} title="小見出し" /> */
+  sectionHeaderPlain: `<div class="nv-section-header"><div class="nv-section-header__text"><h3 class="nv-heading nv-section-header__title">小見出し</h3></div></div>`,
+  /** <DescriptionList><DescriptionItem term="資本金">100 万円</DescriptionItem></DescriptionList> */
+  descriptionList: `<dl class="nv-dl"><div class="nv-dl__row"><dt class="nv-dl__term">資本金</dt><dd class="nv-dl__desc">100 万円</dd></div><div class="nv-dl__row"><dt class="nv-dl__term">設立</dt><dd class="nv-dl__desc">2024年</dd></div></dl>`,
   /** <Prose size="lg"><p>本文</p></Prose> */
   prose: `<div class="nv-prose nv-prose--lg"><p>本文</p></div>`,
   /** <Toc label="目次" title="Contents" items={tocItems} /> */

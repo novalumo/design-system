@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** 一覧の 1 行。term が項目、slot が内容 */
+type Props = HTMLAttributes<'div'> & { term: string };
+const { term, class: className, ...rest } = Astro.props;
+---
+
+<div class={cx('nv-dl__row', className)} {...rest}><dt class="nv-dl__term">{term}</dt><dd class="nv-dl__desc"><slot /></dd></div>

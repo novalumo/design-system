@@ -9,6 +9,7 @@ export * from './overlay.tsx';
 export * from './controls.tsx';
 export * from './layout.tsx';
 export * from './prose.tsx';
+export * from './section.tsx';
 export type {
   AlertVariant,
   ArrowVariant,

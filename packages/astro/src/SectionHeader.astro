@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** セクションの見出し: 見出し・補足文。slot は右に寄せる操作（「すべて見る」の Button など）。level は見出しの段（既定は 2） */
+type Props = Omit<HTMLAttributes<'div'>, 'title'> & { title: string; level?: 2 | 3; lead?: string };
+const { title, level = 2, lead, class: className, ...rest } = Astro.props;
+const H = level === 3 ? 'h3' : 'h2';
+---
+
+<div class={cx('nv-section-header', className)} {...rest}><div class="nv-section-header__text"><H class="nv-heading nv-section-header__title">{title}</H>{lead != null && <p class="nv-section-header__lead">{lead}</p>}</div><slot /></div>

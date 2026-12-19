@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** 項目と内容の一覧（会社概要・募集要項など）。中は DescriptionItem。置いた場所が広ければ横に並ぶ */
+type Props = HTMLAttributes<'dl'>;
+const { class: className, ...rest } = Astro.props;
+---
+
+<dl class={cx('nv-dl', className)} {...rest}><slot /></dl>
