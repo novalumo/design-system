@@ -53,6 +53,13 @@ import {
   SectionHeader,
   DescriptionList,
   DescriptionItem,
+  Hero,
+  Cta,
+  Feature,
+  FeatureGrid,
+  Form,
+  FormRow,
+  FormActions,
   CommandPalette,
   TimelineItem,
   Navbar,
@@ -171,6 +178,20 @@ export const fixtures: Record<CaseName, () => VNode> = {
     h(DescriptionList, null, () => [
       h(DescriptionItem, { term: '資本金' }, () => '100 万円'),
       h(DescriptionItem, { term: '設立' }, () => '2024年'),
+    ]),
+  hero: () =>
+    h(Hero, { eyebrow: 'Novalumo', title: '技術で、よろこびを', lead: '説明', decor: true }, () => [
+      h(Button, { href: '/contact' }, () => '相談する'),
+    ]),
+  heroCenter: () => h(Hero, { align: 'center', title: '見出し' }),
+  cta: () => h(Cta, { title: 'ご相談ください', lead: '説明' }, () => [h(Button, { href: '/contact' }, () => 'お問い合わせ')]),
+  ctaTone: () => h(Cta, { level: 3, tone: 'sky', title: '小さな帯' }),
+  feature: () => h(FeatureGrid, null, () => [h(Feature, { title: '設計', icon: 'home', tone: 'mint' }, () => '説明')]),
+  featurePlain: () => h(Feature, { level: 4, title: '既定' }),
+  form: () =>
+    h(Form, { action: '/send', method: 'post' }, () => [
+      h(FormRow, null, () => [h('p', '姓'), h('p', '名')]),
+      h(FormActions, null, () => [h(Button, { type: 'submit' }, () => '送信')]),
     ]),
   prose: () => h(Prose, { size: 'lg' }, () => [h('p', '本文')]),
   toc: () => h(Toc, { label: '目次', title: 'Contents', items: tocItems }),

@@ -47,30 +47,34 @@ export class Settings {
 
 部品の名前は React の名前の前に `nv` を付けた属性です（`Button` → `nvButton`、クラスは `NvButton`）。リンクや入力欄のように中の要素を使う部品は、その要素を自分で書きます。
 
-| React                                                                                    | Angular                                                                                                       |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `<Button href="/next">`                                                                  | `<a nvButton href="/next">`                                                                                   |
-| `<Input label="メール" hint="…" />`                                                      | `<div nvField label="メール" hint="…"><input nvInput /></div>`                                                |
-| `<PasswordInput label="パスワード" />`                                                   | `<div nvField label="パスワード"><div nvPassword><input nvInput type="password" /></div></div>`               |
-| `<NumberInput label="数量" />`                                                           | `<div nvField label="数量"><div nvNumber><input nvInput type="number" /></div></div>`                         |
-| `<OtpInput label="確認コード" length={6} />`                                             | `<div nvField label="確認コード"><input nvInput nvOtp="6" /></div>`                                           |
-| `<Segmented label="表示"><Segment label="一覧" … /></Segmented>`                         | `<div nvSegmented label="表示"><label nvSegment><input type="radio" … />一覧</label></div>`                   |
-| `<Calendar value={date} onValueChange={setDate} />`                                      | `<div nvCalendar [(value)]="date"></div>`                                                                     |
-| `<TimelineItem title="公開" time="…">本文</TimelineItem>`                                | `<li nvTimelineItem heading="公開" time="…">本文</li>`                                                        |
-| `<Toolbar label="書式"><Button variant="ghost">…</Button><ToolbarSeparator /></Toolbar>` | `<div nvToolbar label="書式"><button nvButton variant="ghost">…</button><div nvToolbarSeparator></div></div>` |
-| `<Tree label="ファイル" items={items} value={path} onValueChange={setPath} />`           | `<div nvTree label="ファイル" [items]="items" [(value)]="path"></div>`                                        |
-| `<CommandPalette items={items} open={open} onClose={…} onValueChange={run} />`           | `<dialog nvCommandPalette [items]="items" [(open)]="open" (valueChange)="run($event)"></dialog>`              |
-| `<Prose size="lg">本文</Prose>`                                                          | `<div nvProse size="lg">本文</div>`                                                                           |
-| `<Toc label="目次" title="Contents" items={headings} />`                                 | `<nav nvToc label="目次" heading="Contents" [items]="headings"></nav>`                                        |
-| `<PageHeader title="Company" eyebrow="会社情報" />`                                      | `<header nvPageHeader heading="Company" eyebrow="会社情報"></header>`                                         |
-| `<SectionHeader title="お知らせ">…</SectionHeader>`                                      | `<div nvSectionHeader heading="お知らせ">…</div>`                                                             |
-| `<DescriptionItem term="設立">2024年</DescriptionItem>`                                  | `<div nvDescriptionItem term="設立">2024年</div>`（外側は `<dl nvDescriptionList>`）                          |
-| `<Checkbox label="同意する" />`                                                          | `<label nvCheck><input type="checkbox" />同意する</label>`                                                    |
-| `<NavbarLink href="/" current>`                                                          | `<li><a nvNavbarLink routerLink="/" ariaCurrentWhenActive="page">`                                            |
-| `<Footer bottom={…}>`                                                                    | `<footer nvFooter>` の最後に `<div nvFooterBottom>`                                                           |
-| `<Dialog title="確認" actions={…}>`                                                      | `<dialog nvDialog heading="確認">` の中に `<div nvDialogActions>`                                             |
-| `<Tooltip id="tip" text="コピー">`                                                       | `<span nvTooltip tipId="tip" text="コピー">`                                                                  |
-| `<Icon name="check" />`                                                                  | `<svg nvIcon="check"></svg>`                                                                                  |
+| React                                                                                    | Angular                                                                                                                |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `<Button href="/next">`                                                                  | `<a nvButton href="/next">`                                                                                            |
+| `<Input label="メール" hint="…" />`                                                      | `<div nvField label="メール" hint="…"><input nvInput /></div>`                                                         |
+| `<PasswordInput label="パスワード" />`                                                   | `<div nvField label="パスワード"><div nvPassword><input nvInput type="password" /></div></div>`                        |
+| `<NumberInput label="数量" />`                                                           | `<div nvField label="数量"><div nvNumber><input nvInput type="number" /></div></div>`                                  |
+| `<OtpInput label="確認コード" length={6} />`                                             | `<div nvField label="確認コード"><input nvInput nvOtp="6" /></div>`                                                    |
+| `<Segmented label="表示"><Segment label="一覧" … /></Segmented>`                         | `<div nvSegmented label="表示"><label nvSegment><input type="radio" … />一覧</label></div>`                            |
+| `<Calendar value={date} onValueChange={setDate} />`                                      | `<div nvCalendar [(value)]="date"></div>`                                                                              |
+| `<TimelineItem title="公開" time="…">本文</TimelineItem>`                                | `<li nvTimelineItem heading="公開" time="…">本文</li>`                                                                 |
+| `<Toolbar label="書式"><Button variant="ghost">…</Button><ToolbarSeparator /></Toolbar>` | `<div nvToolbar label="書式"><button nvButton variant="ghost">…</button><div nvToolbarSeparator></div></div>`          |
+| `<Tree label="ファイル" items={items} value={path} onValueChange={setPath} />`           | `<div nvTree label="ファイル" [items]="items" [(value)]="path"></div>`                                                 |
+| `<CommandPalette items={items} open={open} onClose={…} onValueChange={run} />`           | `<dialog nvCommandPalette [items]="items" [(open)]="open" (valueChange)="run($event)"></dialog>`                       |
+| `<Prose size="lg">本文</Prose>`                                                          | `<div nvProse size="lg">本文</div>`                                                                                    |
+| `<Toc label="目次" title="Contents" items={headings} />`                                 | `<nav nvToc label="目次" heading="Contents" [items]="headings"></nav>`                                                 |
+| `<PageHeader title="Company" eyebrow="会社情報" />`                                      | `<header nvPageHeader heading="Company" eyebrow="会社情報"></header>`                                                  |
+| `<SectionHeader title="お知らせ">…</SectionHeader>`                                      | `<div nvSectionHeader heading="お知らせ">…</div>`                                                                      |
+| `<DescriptionItem term="設立">2024年</DescriptionItem>`                                  | `<div nvDescriptionItem term="設立">2024年</div>`（外側は `<dl nvDescriptionList>`）                                   |
+| `<Hero title="…" eyebrow="Novalumo">…</Hero>`                                            | `<section nvHero heading="…" eyebrow="Novalumo">…</section>`（見出しを差し替えるときは `ngProjectAs="[nvHeroTitle]"`） |
+| `<Cta title="ご相談ください">…</Cta>`                                                    | `<section nvCta heading="ご相談ください">…</section>`                                                                  |
+| `<Feature title="設計" icon="home">…</Feature>`                                          | `<div nvFeature heading="設計" icon="home">…</div>`（外側は `<div nvFeatureGrid>`）                                    |
+| `<Form><FormRow>…</FormRow><FormActions>…</FormActions></Form>`                          | `<form nvForm><div nvFormRow>…</div><div nvFormActions>…</div></form>`                                                 |
+| `<Checkbox label="同意する" />`                                                          | `<label nvCheck><input type="checkbox" />同意する</label>`                                                             |
+| `<NavbarLink href="/" current>`                                                          | `<li><a nvNavbarLink routerLink="/" ariaCurrentWhenActive="page">`                                                     |
+| `<Footer bottom={…}>`                                                                    | `<footer nvFooter>` の最後に `<div nvFooterBottom>`                                                                    |
+| `<Dialog title="確認" actions={…}>`                                                      | `<dialog nvDialog heading="確認">` の中に `<div nvDialogActions>`                                                      |
+| `<Tooltip id="tip" text="コピー">`                                                       | `<span nvTooltip tipId="tip" text="コピー">`                                                                           |
+| `<Icon name="check" />`                                                                  | `<svg nvIcon="check"></svg>`                                                                                           |
 
 HTML の属性と重なる名前は変えています（見出しは `title` ではなく `heading`、ツールチップの id は `tipId`、アバターの名前は `avatarName`）。
 

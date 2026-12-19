@@ -1,0 +1,107 @@
+---
+title: ヒーローと CTA
+description: サイトの顔になる部品。ヒーロー・CTA の帯・特長の一覧・フォームの組み方。
+sidebar:
+  order: 15
+---
+
+import Example from '../../../../../components/Example.astro';
+import LandingDemo from '../../../../../components/LandingDemo.astro';
+
+コーポレートサイトや製品の紹介ページで、トップの大きな見出し・問い合わせへの誘導・サービスの紹介・問い合わせフォームを組むための部品です。
+
+## ヒーロー
+
+`Hero` はページのいちばん上に 1 つ置く h1 です。上に点＋ことばのラベル（`eyebrow`）、下に補足文（`lead`）を置き、中に書いたボタンはそのあとに横に並びます（狭い幅では折り返します）。
+
+- 見出しの一部を強めるときは `slot="title"` で渡し、強める語を `<span class="nv-gradient-mark">` で包みます。文字の色は変えずに下へブランドの線を引くので、どちらのテーマでもコントラストは変わりません（`nv-gradient-text` はライトの地で 3:1 に届きません）。
+- `decor` で右にまる（ブランドの円）とドットの飾りを付けます。円は淡くして文字の後ろに回すので、上に載る文字の読みやすさは変わりません。狭い幅では点を消します。
+- `align="center"` で中央にそろえます。地は `canvas` なので、`data-theme="dark"` を付ければ暗い帯になります。
+
+<Example
+  stack
+  code={`<Hero eyebrow="Novalumo" lead="新しい光で、人を笑顔にするプロダクトをつくっています。" decor>
+  <Fragment slot="title">技術で、<span class="nv-gradient-mark">よろこび</span>を。</Fragment>
+  <Button href="/contact" arrow>相談する</Button>
+  <Button href="/service" variant="outline">事業を見る</Button>
+</Hero>`}
+>
+  <LandingDemo which="hero" />
+</Example>
+
+<Example
+  stack
+  code={`<Hero align="center" eyebrow="Service" title="一緒につくる" lead="企画から運用まで、小さなチームで伴走します。" data-theme="dark">
+  <Button href="/contact">お問い合わせ</Button>
+</Hero>`}
+>
+  <LandingDemo which="heroCenter" />
+</Example>
+
+## CTA の帯
+
+`Cta` はページの終わりなどで次の行動（問い合わせ・資料請求・採用への応募）に誘う帯です。見出し（既定は h2、`level={3}` で h3）と補足文の右にボタンを置き、置いた場所が狭いとボタンが下に回ります。
+
+既定の地はブランドのグラデーションで、上の文字・主ボタン・フォーカスの輪は ink（#0b1220）にそろえます（グラデーションの両端とも 4.5:1 以上）。`tone` で `mint`・`sky`・`peach`・`muted` の色面にもできます。1 ページに置くのは 1 つか 2 つまでにします。
+
+<Example
+  stack
+  code={`<Cta title="まずはお気軽にご相談ください" lead="企画の段階でも大丈夫です。2 営業日以内にお返事します。">
+  <Button href="/contact" arrow>お問い合わせ</Button>
+</Cta>`}
+>
+  <LandingDemo which="cta" />
+</Example>
+
+<Example
+  stack
+  code={`<Cta tone="sky" level={3} title="採用情報" lead="一緒に働く仲間を探しています。">
+  <Button href="/careers" variant="outline">募集を見る</Button>
+</Cta>`}
+>
+  <LandingDemo which="ctaTone" />
+</Example>
+
+## 特長
+
+`Feature` はサービスや製品の特長を、丸いアイコン・見出し（既定は h3）・説明で示します。アイコンは `icon`（core のアイコン名）か `slot="icon"` で差し替え、丸の色は `tone`（省くとブランドのグラデーション）です。並べるときは `FeatureGrid` に入れると、置いた場所の幅に合わせて列の数が変わります（1 列の最小幅は `--nv-feature-min`、既定は 15rem）。
+
+カードと違って面を持たないので、カードの一覧と同じ段に混ぜないでください。押せる項目の一覧には `Card` を使います。
+
+<Example
+  stack
+  code={`<FeatureGrid>
+  <Feature title="Web サービス" icon="home">自社の Web サービスを企画・開発・運営しています。</Feature>
+  <Feature title="受託開発" icon="user" tone="mint">業務システムやサイトを、要件定義から運用までお手伝いします。</Feature>
+  <Feature title="技術支援" icon="search" tone="sky">設計のレビューや開発体制づくりを、チームの一員として支えます。</Feature>
+</FeatureGrid>`}
+>
+  <LandingDemo which="feature" />
+</Example>
+
+## フォームの組み方
+
+`Form` は入力欄（[入力](/ja/docs/components/fields/) の `Input`・`Textarea`・`Select` など）を縦に積みます。`FormRow` に入れた欄は、フォームの幅が 32rem 以上なら横に並びます（画面の幅ではなく、フォームの幅で決めます）。送信ボタンは `FormActions` に入れます。
+
+- 必須の欄には `required` を付けます。ラベルの横に「必須」の印が出ます。
+- エラーは欄ごとに `error` で出し、色だけでなく文言とアイコンで伝えます。
+- Astro の `Button` は `type="submit"` をそのまま出します（省くと `type="button"`）。
+
+<Example
+  stack
+  code={`<Form action="/api/contact" method="post">
+  <FormRow>
+    <Input label="お名前" name="name" autocomplete="name" required />
+    <Input label="会社名" name="company" autocomplete="organization" />
+  </FormRow>
+  <Input label="メールアドレス" name="email" type="email" autocomplete="email" required hint="返信先になります" />
+  <Textarea label="お問い合わせ内容" name="message" required />
+  <FormActions>
+    <Button type="submit" arrow>送信する</Button>
+  </FormActions>
+</Form>`}
+>
+  <LandingDemo which="form" />
+</Example>
+
+React・Solid・Vue・Svelte も同じ名前と props です（見出しの差し替えは React・Solid は `title` に要素を、Vue は `title` の slot、Svelte は `titleSnippet`）。Angular は `<section nvHero heading="…">`・`<section nvCta heading="…">`・`<div nvFeatureGrid><div nvFeature heading="…">`・`<form nvForm><div nvFormRow>…<div nvFormActions>` です。

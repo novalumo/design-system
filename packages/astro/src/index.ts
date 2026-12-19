@@ -15,6 +15,13 @@ export { default as PageHeader } from './PageHeader.astro';
 export { default as SectionHeader } from './SectionHeader.astro';
 export { default as DescriptionList } from './DescriptionList.astro';
 export { default as DescriptionItem } from './DescriptionItem.astro';
+export { default as Hero } from './Hero.astro';
+export { default as Cta } from './Cta.astro';
+export { default as Feature } from './Feature.astro';
+export { default as FeatureGrid } from './FeatureGrid.astro';
+export { default as Form } from './Form.astro';
+export { default as FormRow } from './FormRow.astro';
+export { default as FormActions } from './FormActions.astro';
 export { default as CommandPalette } from './CommandPalette.astro';
 export { default as Card } from './Card.astro';
 export { default as CardMedia } from './CardMedia.astro';
@@ -91,6 +98,9 @@ export type {
   AvatarTone,
   ButtonVariant,
   CardTone,
+  CtaTone,
+  FeatureTone,
+  HeroAlign,
   ControlSize,
   DotTone,
   DrawerPlacement,

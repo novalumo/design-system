@@ -19,4 +19,4 @@ const cls = cx(buttonClass({ variant, size, block, iconOnly }), className);
 const isLink = typeof rest.href === 'string';
 ---
 
-{isLink ? <a class={cls} {...rest as HTMLAttributes<'a'>}><slot />{arrow && <Arrow />}</a> : <button type="button" class={cls} {...rest as HTMLAttributes<'button'>}><slot />{arrow && <Arrow />}</button>}
+{isLink ? <a class={cls} {...rest as HTMLAttributes<'a'>}><slot />{arrow && <Arrow />}</a> : <button class={cls} {...rest as HTMLAttributes<'button'>} type={(rest as HTMLAttributes<'button'>).type ?? 'button'}><slot />{arrow && <Arrow />}</button>}

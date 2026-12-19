@@ -1,0 +1,107 @@
+---
+title: Hero and CTA
+description: The components that become a site's face. Heroes, CTA bands, feature lists and form layout.
+sidebar:
+  order: 15
+---
+
+import Example from '../../../../components/Example.astro';
+import LandingDemo from '../../../../components/LandingDemo.astro';
+
+Components for the large headline at the top of corporate and product pages, the nudge toward contact, the introduction of services, and contact forms.
+
+## Hero
+
+`Hero` is the single h1 at the very top of a page. It can have a dot-and-word label above (`eyebrow`) and a lead below (`lead`); buttons written inside line up after them (wrapping on narrow widths).
+
+- To emphasize part of the heading, pass it with `slot="title"` and wrap the emphasized word in `<span class="nv-gradient-mark">`. It draws a brand line underneath without changing the text color, so contrast is the same in both themes (`nv-gradient-text` does not reach 3:1 on the light background).
+- `decor` adds circle (brand circle) and dot decorations on the right. The circle is pale and sits behind the text, so the text on top stays just as readable. On narrow widths the dots are removed.
+- `align="center"` centers it. The background is `canvas`, so adding `data-theme="dark"` makes it a dark band.
+
+<Example
+  stack
+  code={`<Hero eyebrow="Novalumo" lead="We build products that make people smile with a new light." decor>
+  <Fragment slot="title">Bringing <span class="nv-gradient-mark">joy</span> through technology.</Fragment>
+  <Button href="/contact" arrow>Contact us</Button>
+  <Button href="/service" variant="outline">Our business</Button>
+</Hero>`}
+>
+  <LandingDemo which="hero" />
+</Example>
+
+<Example
+  stack
+  code={`<Hero align="center" eyebrow="Service" title="Build it together" lead="A small team at your side, from planning to operation." data-theme="dark">
+  <Button href="/contact">Contact</Button>
+</Hero>`}
+>
+  <LandingDemo which="heroCenter" />
+</Example>
+
+## CTA band
+
+`Cta` is a band that invites the next action (contact, requesting materials, applying for a job), at the end of a page and the like. Buttons sit to the right of the heading (h2 by default, h3 with `level={3}`) and lead, and move below when the container is narrow.
+
+The default background is the brand gradient, and the text, main button and focus ring on it use ink (#0b1220) (4.5:1 or more at both ends of the gradient). `tone` can also make it a `mint`, `sky`, `peach` or `muted` color field. Use at most one or two per page.
+
+<Example
+  stack
+  code={`<Cta title="Feel free to get in touch" lead="Even at the idea stage. We reply within two business days.">
+  <Button href="/contact" arrow>Contact</Button>
+</Cta>`}
+>
+  <LandingDemo which="cta" />
+</Example>
+
+<Example
+  stack
+  code={`<Cta tone="sky" level={3} title="Careers" lead="We are looking for people to work with.">
+  <Button href="/careers" variant="outline">See openings</Button>
+</Cta>`}
+>
+  <LandingDemo which="ctaTone" />
+</Example>
+
+## Feature
+
+`Feature` presents a feature of a service or product with a round icon, a heading (h3 by default) and a description. Replace the icon with `icon` (a core icon name) or `slot="icon"`; the circle's color is `tone` (the brand gradient when omitted). To line them up, put them in `FeatureGrid`, which changes the number of columns to fit its container (the minimum column width is `--nv-feature-min`, 15rem by default).
+
+Unlike cards, features have no surface, so do not mix them into the same row as a list of cards. For lists of pressable items, use `Card`.
+
+<Example
+  stack
+  code={`<FeatureGrid>
+  <Feature title="Web services" icon="home">We plan, build and run our own web services.</Feature>
+  <Feature title="Contract development" icon="user" tone="mint">Business systems and sites, from requirements to operation.</Feature>
+  <Feature title="Technical support" icon="search" tone="sky">Design reviews and team building, as part of your team.</Feature>
+</FeatureGrid>`}
+>
+  <LandingDemo which="feature" />
+</Example>
+
+## Form layout
+
+`Form` stacks inputs (`Input`, `Textarea`, `Select` and others from [Inputs](/docs/components/fields/)). Fields inside a `FormRow` sit side by side when the form is 32rem or wider (decided by the form's width, not the screen's). Put the submit button in `FormActions`.
+
+- Add `required` to required fields. A “required” mark appears next to the label.
+- Show errors per field with `error`, conveyed by text and an icon, not color alone.
+- The Astro `Button` renders `type="submit"` as given (`type="button"` when omitted).
+
+<Example
+  stack
+  code={`<Form action="/api/contact" method="post">
+  <FormRow>
+    <Input label="Name" name="name" autocomplete="name" required requiredLabel="Required" />
+    <Input label="Company" name="company" autocomplete="organization" />
+  </FormRow>
+  <Input label="Email" name="email" type="email" autocomplete="email" required requiredLabel="Required" hint="We will reply to this address" />
+  <Textarea label="Message" name="message" required requiredLabel="Required" />
+  <FormActions>
+    <Button type="submit" arrow>Send</Button>
+  </FormActions>
+</Form>`}
+>
+  <LandingDemo which="form" />
+</Example>
+
+React, Solid, Vue and Svelte use the same names and props (to replace the heading, pass an element to `title` in React and Solid, use the `title` slot in Vue, and `titleSnippet` in Svelte). In Angular they are `<section nvHero heading="…">`, `<section nvCta heading="…">`, `<div nvFeatureGrid><div nvFeature heading="…">` and `<form nvForm><div nvFormRow>…<div nvFormActions>`.
