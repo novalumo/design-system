@@ -1,6 +1,9 @@
 import type { JSX } from '@solidjs/web';
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
+  NumberInput,
+  OtpInput,
+  PasswordInput,
   Menu,
   MenuItem,
   MenuSeparator,
@@ -200,4 +203,7 @@ export const fixtures: Record<CaseName, () => JSX.Element> = {
       <MenuSeparator />
     </Menu>
   ),
+  password: () => <PasswordInput label="パスワード" id="pw" autocomplete="current-password" />,
+  number: () => <NumberInput label="数量" id="qty" min={1} max={9} />,
+  otp: () => <OtpInput label="確認コード" id="code" length={6} />,
 };

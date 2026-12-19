@@ -1,7 +1,8 @@
 import type { JSX } from '@solidjs/web';
-import { createUniqueId, For, omit } from 'solid-js';
-import { cx } from '@novalumo/ui-core';
+import { createUniqueId, For, omit, onSettled } from 'solid-js';
+import { bindNumber, bindPassword, cx } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
+import { withVars } from './util.ts';
 
 type FieldOwn = {
   /** ラベル。入力例（placeholder）をラベルの代わりにしない */
@@ -161,5 +162,110 @@ export function Choice(props: ChoiceProps) {
       <strong>{props.title}</strong>
       {props.description != null && <span>{props.description}</span>}
     </label>
+  );
+}
+
+export type PasswordInputProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'type'> & FieldOwn & { showLabel?: string };
+
+/** パスワードの入力欄。表示を切り替えるボタン付き（ボタンの名前は showLabel、状態は aria-pressed） */
+export function PasswordInput(props: PasswordInputProps) {
+  const rest = omit(props, ...OWN, 'showLabel');
+  const f = useField(props);
+  let el: HTMLDivElement | undefined;
+  onSettled(() => (el ? bindPassword(el) : undefined));
+  return (
+    <FieldFrame {...props} f={f}>
+      <div ref={(d) => (el = d)} class="nv-password">
+        <input
+          id={f.controlId()}
+          class={cx('nv-input', props.class as string)}
+          type="password"
+          required={props.required}
+          aria-invalid={props.error != null ? 'true' : undefined}
+          aria-describedby={f.describedBy()}
+          {...rest}
+        />
+        <button
+          type="button"
+          class="nv-password__toggle"
+          aria-label={props.showLabel ?? 'パスワードを表示'}
+          aria-pressed="false"
+          aria-controls={f.controlId()}
+        >
+          <Icon name="eye" />
+          <Icon name="eye-off" />
+        </button>
+      </div>
+    </FieldFrame>
+  );
+}
+
+export type NumberInputProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'type'> &
+  FieldOwn & { decrementLabel?: string; incrementLabel?: string };
+
+/** 数値の入力欄。両端に増減ボタン（Tab では止まらない。キーボードでは上下キーで増減する） */
+export function NumberInput(props: NumberInputProps) {
+  const rest = omit(props, ...OWN, 'decrementLabel', 'incrementLabel');
+  const f = useField(props);
+  let el: HTMLDivElement | undefined;
+  onSettled(() => (el ? bindNumber(el) : undefined));
+  return (
+    <FieldFrame {...props} f={f}>
+      <div ref={(d) => (el = d)} class="nv-number">
+        <button
+          type="button"
+          class="nv-number__dec"
+          tabindex={-1}
+          aria-label={props.decrementLabel ?? '減らす'}
+          aria-controls={f.controlId()}
+        >
+          <Icon name="minus" />
+        </button>
+        <input
+          id={f.controlId()}
+          class={cx('nv-input', props.class as string)}
+          type="number"
+          required={props.required}
+          aria-invalid={props.error != null ? 'true' : undefined}
+          aria-describedby={f.describedBy()}
+          {...rest}
+        />
+        <button
+          type="button"
+          class="nv-number__inc"
+          tabindex={-1}
+          aria-label={props.incrementLabel ?? '増やす'}
+          aria-controls={f.controlId()}
+        >
+          <Icon name="plus" />
+        </button>
+      </div>
+    </FieldFrame>
+  );
+}
+
+export type OtpInputProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'type' | 'maxlength'> & FieldOwn & { length?: number };
+
+/** ワンタイムコードの入力欄。1 つの入力欄なので、貼り付けと SMS の自動入力がそのまま効く */
+export function OtpInput(props: OtpInputProps) {
+  const rest = omit(props, ...OWN, 'length', 'style');
+  const f = useField(props);
+  const len = () => props.length ?? 6;
+  return (
+    <FieldFrame {...props} f={f}>
+      <input
+        id={f.controlId()}
+        class={cx('nv-input nv-otp', props.class as string)}
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        maxlength={len()}
+        pattern="[0-9]*"
+        required={props.required}
+        aria-invalid={props.error != null ? 'true' : undefined}
+        aria-describedby={f.describedBy()}
+        style={withVars({ '--_len': len() }, props.style)}
+        {...rest}
+      />
+    </FieldFrame>
   );
 }

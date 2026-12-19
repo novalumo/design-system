@@ -177,3 +177,33 @@ describe('ポップオーバーとメニュー', () => {
     expect(pop.style.getPropertyValue('--_x')).toBe('20px');
   });
 });
+
+describe('入力欄', () => {
+  it('パスワードの表示を切り替え、aria-pressed で状態を伝える', () => {
+    mount(cases.password);
+    const input = document.querySelector('input')!;
+    const toggle = document.querySelector<HTMLButtonElement>('.nv-password__toggle')!;
+    toggle.click();
+    expect(input.type).toBe('text');
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    expect(toggle.getAttribute('aria-label')).toBe('パスワードを表示');
+    toggle.click();
+    expect(input.type).toBe('password');
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('数値の増減ボタンは min・max を守り、input と change を出す', () => {
+    mount(cases.number);
+    const input = document.querySelector('input')!;
+    input.value = '8';
+    const changes: string[] = [];
+    input.addEventListener('change', () => changes.push(input.value));
+    const inc = document.querySelector<HTMLButtonElement>('.nv-number__inc')!;
+    inc.click();
+    inc.click();
+    expect(input.value).toBe('9');
+    expect(changes).toEqual(['9']);
+    document.querySelector<HTMLButtonElement>('.nv-number__dec')!.click();
+    expect(input.value).toBe('8');
+  });
+});
