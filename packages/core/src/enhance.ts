@@ -4,6 +4,7 @@
  */
 import {
   bindCarousel,
+  bindCombobox,
   bindDropdown,
   bindMenu,
   bindNumber,
@@ -35,6 +36,7 @@ const BINDERS: Binder[] = [
   { selector: '.nv-menu', bind: (el) => bindMenu(el as HTMLElement) },
   { selector: '.nv-password', bind: (el) => bindPassword(el as HTMLElement) },
   { selector: '.nv-number', bind: (el) => bindNumber(el as HTMLElement) },
+  { selector: '.nv-combobox', bind: (el) => bindCombobox(el as HTMLElement) },
 ];
 
 const running = new WeakMap<Document, () => void>();

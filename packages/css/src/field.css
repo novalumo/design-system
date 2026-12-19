@@ -208,6 +208,65 @@
     background-position: var(--nv-space-5) calc(100% - var(--nv-space-2));
   }
 
+  /* コンボボックス: 入力欄の下に候補の一覧を浮かせる。今の候補（上下キー）は面の色、選んだものは太字とチェックで示す */
+  .nv-combobox {
+    position: relative;
+  }
+  .nv-combobox__list {
+    position: absolute;
+    z-index: 30;
+    inset-inline: 0;
+    top: calc(100% + var(--nv-space-1));
+    display: grid;
+    max-height: min(280px, 50vh);
+    padding: var(--nv-space-2);
+    overflow: auto;
+    border: 1px solid var(--nv-color-border);
+    border-radius: var(--nv-radius-lg);
+    background: var(--nv-color-surface);
+    box-shadow: var(--nv-shadow-overlay);
+  }
+  .nv-combobox__list[hidden],
+  .nv-combobox__option[hidden] {
+    display: none;
+  }
+  .nv-combobox__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nv-space-2);
+    min-height: var(--nv-control-md);
+    padding: calc(var(--nv-text-shift, 0.08em) * 2) var(--nv-space-4) 0;
+    border-radius: var(--nv-radius-full);
+    color: var(--nv-color-fg);
+    font-size: var(--nv-text-sm);
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  .nv-combobox__option:hover,
+  .nv-combobox__option[data-active] {
+    background: var(--nv-color-surface-muted);
+  }
+  .nv-combobox__option[data-active] {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: -2px;
+  }
+  .nv-combobox__option[aria-selected='true'] {
+    font-weight: var(--nv-font-weight-bold);
+  }
+  .nv-combobox__option[aria-selected='true']::after {
+    content: '';
+    flex: none;
+    width: 12px;
+    height: 12px;
+    background: currentColor;
+    clip-path: polygon(14% 52%, 0 66%, 40% 100%, 100% 22%, 86% 8%, 38% 68%);
+  }
+  .nv-combobox__option[aria-disabled='true'] {
+    color: var(--nv-color-fg-subtle);
+    cursor: not-allowed;
+  }
+
   /* チェックボックス・ラジオ。ネイティブ要素を描き直す。ラジオは円の中の円、チェックは丸い角の中にチェック */
   .nv-check {
     display: inline-flex;

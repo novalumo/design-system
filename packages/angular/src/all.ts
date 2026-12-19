@@ -2,7 +2,7 @@ import { NvIcon, NvArrow } from './icon.ts';
 import { NvButton } from './button.ts';
 import { NvDot, NvTag, NvCount, NvAvatar, NvAvatarGroup, NvRing, NvStat } from './marks.ts';
 import { NvCard, NvCardTitle, NvCardText, NvCardMedia, NvMeta, NvNotice, NvAlert } from './surface.ts';
-import { NvField, NvInput, NvCheck, NvChoice, NvPassword, NvNumber, NvOtp, NvSegmented, NvSegment } from './field.ts';
+import { NvField, NvInput, NvCheck, NvChoice, NvPassword, NvNumber, NvOtp, NvSegmented, NvSegment, NvCombobox } from './field.ts';
 import { NvSwitch } from './switch.ts';
 import {
   NvNavbar,
@@ -59,6 +59,7 @@ export const NV_COMPONENTS = [
   NvOtp,
   NvSegmented,
   NvSegment,
+  NvCombobox,
   NvSwitch,
   NvNavbar,
   NvNavbarBrand,
