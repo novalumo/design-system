@@ -5,5 +5,6 @@ export * from './icons.ts';
 export * from './logic.ts';
 export * from './social.ts';
 export * from './calendar.ts';
+export * from './tree.ts';
 export * from './behavior.ts';
 export * from './enhance.ts';

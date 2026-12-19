@@ -2,6 +2,7 @@
  * ブラウザでの動き。各フレームワークの部品が mount 時に呼び、戻り値の関数で外す
  */
 import { nextTabIndex } from './logic.ts';
+import { focusTreeItem, setTreeValue, visibleTreeItems } from './tree.ts';
 import { addMonths, calendarHTML, calendarKeyTarget, calendarOptionsFrom, calendarState } from './calendar.ts';
 
 /**
@@ -253,6 +254,76 @@ const bindToolbarRaw = (root: HTMLElement): (() => void) => {
 };
 
 /**
+ * ツリー: 上下で見えている項目を移り、右で開く・子へ、左で閉じる・親へ。Enter・Space・クリックで、子を持つ項目は開け閉め、ほかは選ぶ。
+ * 選ぶと要素に nv-change（detail.value）を出す
+ */
+const bindTreeRaw = (root: HTMLElement): (() => void) => {
+  const parentOf = (item: Element) => item.parentElement?.closest<HTMLElement>('[role="treeitem"]') ?? null;
+  const activate = (item: HTMLElement) => {
+    if (item.getAttribute('aria-disabled') === 'true') return;
+    if (item.hasAttribute('aria-expanded')) {
+      item.setAttribute('aria-expanded', String(item.getAttribute('aria-expanded') !== 'true'));
+      return;
+    }
+    const value = item.dataset.value;
+    if (value == null) return;
+    setTreeValue(root, value);
+    root.dispatchEvent(new CustomEvent('nv-change', { detail: { value }, bubbles: true }));
+  };
+  const onClick = (e: MouseEvent) => {
+    const label = (e.target as Element | null)?.closest('.nv-tree__label');
+    const item = label?.closest<HTMLElement>('[role="treeitem"]');
+    if (!item || !root.contains(item)) return;
+    focusTreeItem(root, item);
+    activate(item);
+  };
+  const onKeyDown = (e: KeyboardEvent) => {
+    const item = e.target as HTMLElement;
+    if (item.getAttribute('role') !== 'treeitem' || !root.contains(item)) return;
+    const list = visibleTreeItems(root);
+    const i = list.indexOf(item);
+    const expanded = item.getAttribute('aria-expanded');
+    let target: HTMLElement | null | undefined;
+    switch (e.key) {
+      case 'ArrowDown':
+        target = list[i + 1];
+        break;
+      case 'ArrowUp':
+        target = list[i - 1];
+        break;
+      case 'Home':
+        target = list[0];
+        break;
+      case 'End':
+        target = list.at(-1);
+        break;
+      case 'ArrowRight':
+        if (expanded === 'false') item.setAttribute('aria-expanded', 'true');
+        else if (expanded === 'true') target = item.querySelector<HTMLElement>('[role="treeitem"]');
+        break;
+      case 'ArrowLeft':
+        if (expanded === 'true') item.setAttribute('aria-expanded', 'false');
+        else target = parentOf(item);
+        break;
+      case 'Enter':
+      case ' ':
+        activate(item);
+        break;
+      default:
+        return;
+    }
+    e.preventDefault();
+    if (target) focusTreeItem(root, target);
+  };
+  root.addEventListener('click', onClick);
+  root.addEventListener('keydown', onKeyDown);
+  return () => {
+    root.removeEventListener('click', onClick);
+    root.removeEventListener('keydown', onKeyDown);
+  };
+};
+
+/**
  * パスワードの表示切り替え。ボタンの名前は変えず、aria-pressed で今の状態を伝える
  */
 const bindPasswordRaw = (root: HTMLElement): (() => void) => {
@@ -474,3 +545,4 @@ export const bindNumber = once(bindNumberRaw);
 export const bindCombobox = once(bindComboboxRaw);
 export const bindCalendar = once(bindCalendarRaw);
 export const bindToolbar = once(bindToolbarRaw);
+export const bindTree = once(bindTreeRaw);

@@ -1,11 +1,23 @@
 ---
 title: 選ぶ部品
-description: チェックボックス・ラジオ・選択カード・セグメント・スイッチ。
+description: チェックボックス・ラジオ・選択カード・セグメント・スイッチ・ツリー。
 sidebar:
   order: 5
 ---
 
-import { Checkbox, Choice, Radio, Segment, Segmented, Switch } from '@novalumo/ui-astro';
+import { Checkbox, Choice, Radio, Segment, Segmented, Switch, Tree } from '@novalumo/ui-astro';
+
+export const files = [
+  {
+    label: 'src',
+    children: [
+      { label: 'index.ts', value: 'src/index.ts' },
+      { label: 'tree.ts', value: 'src/tree.ts' },
+    ],
+  },
+  { label: 'docs', children: [{ label: 'README.md', value: 'docs/README.md' }] },
+  { label: 'LICENSE', value: 'LICENSE', disabled: true },
+];
 import Example from '../../../../components/Example.astro';
 
 選んだ状態は主色の青と白い印で示します。
@@ -80,3 +92,26 @@ import Example from '../../../../components/Example.astro';
 </Example>
 
 名前は `aria-label` か `aria-labelledby` で付けます。状態の受け渡しは[フレームワークごと](/docs/frameworks/astro/)に違います。
+
+## ツリー
+
+ファイルや分類のような入れ子の一覧から 1 つを選びます。上下で見えている項目を移り、右で開く（開いていれば子へ）、左で閉じる（閉じていれば親へ）、Home・End で端へ移ります。子を持つ項目は開け閉めだけで、ほかの項目を押すか Enter・Space で選ぶと `nv-change`（`detail.value`）が出ます。選んだ項目は淡い主色の地と太字で示し、その上の段は最初から開きます。
+
+<Example
+  code={`<Tree
+  label="ファイル"
+  value="src/tree.ts"
+  items={[
+    { label: 'src', children: [
+      { label: 'index.ts', value: 'src/index.ts' },
+      { label: 'tree.ts', value: 'src/tree.ts' },
+    ] },
+    { label: 'docs', children: [{ label: 'README.md', value: 'docs/README.md' }] },
+    { label: 'LICENSE', value: 'LICENSE', disabled: true },
+  ]}
+/>`}
+>
+  <Tree label="ファイル" value="src/tree.ts" items={files} class="w-full max-w-xs" />
+</Example>
+
+中身は core の `treeHTML` が作ります。React・Solid は `onValueChange`、Vue は `v-model`、Svelte は `bind:value`、Angular は `[(value)]` で選んだ値を受け取ります。開け閉めは画面の上に任せるので、値が変わっても開いた段は閉じません。

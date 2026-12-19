@@ -12,6 +12,7 @@ import {
   computed,
   inject,
   effect,
+  untracked,
   input,
   model,
   numberAttribute,
@@ -19,7 +20,11 @@ import {
 import {
   bindCalendar,
   bindToolbar,
+  bindTree,
   calendarHTML,
+  setTreeValue,
+  treeHTML,
+  type TreeNode,
   bindTooltip,
   clampPercent,
   sliderPercent,
@@ -43,6 +48,40 @@ export class NvToolbar {
 /** ツールバーの区切り */
 @Directive({ selector: 'div[nvToolbarSeparator]', host: { role: 'separator', 'aria-orientation': 'vertical', class: 'nv-toolbar__sep' } })
 export class NvToolbarSeparator {}
+
+/**
+ * ツリー: 入れ子の一覧から 1 つを選ぶ。`<div nvTree label="ファイル" [items]="items" [(value)]="path"></div>`。
+ * 上下で移り、右で開く・左で閉じる。子を持つ項目は開け閉めだけ。中身は core が描き、value が変わっても描き直さずに合わせる
+ */
+@Directive({
+  selector: 'div[nvTree]',
+  host: {
+    role: 'tree',
+    class: 'nv-tree',
+    '[attr.aria-label]': 'label()',
+    '[attr.data-nv-value]': 'value() ?? null',
+    '(nv-change)': 'value.set($any($event).detail.value)',
+  },
+})
+export class NvTree {
+  readonly items = input.required<TreeNode[]>();
+  readonly label = input.required<string>();
+  /** 選んでいる項目の value */
+  readonly value = model<string>();
+
+  constructor() {
+    const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const renderer = inject(Renderer2);
+    // 開け閉めを保つため、描き直すのは items が変わったときだけ。テンプレートの [innerHTML] はサニタイザーが属性を落とすので Renderer で入れる
+    effect(() => {
+      const items = this.items();
+      renderer.setProperty(el, 'innerHTML', treeHTML(items, untracked(this.value)));
+    });
+    effect(() => setTreeValue(el, this.value()));
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => destroyRef.onDestroy(bindTree(el)));
+  }
+}
 
 /** 絞り込みのチップ（切り替えボタン）。selected で aria-pressed を付ける */
 @Directive({

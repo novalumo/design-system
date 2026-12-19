@@ -1,5 +1,5 @@
 import { Component, InjectionToken, inject } from '@angular/core';
-import type { CaseName } from '../../../test/parity/cases.ts';
+import { treeItems, type CaseName } from '../../../test/parity/cases.ts';
 import { NV_COMPONENTS } from '../src/index.ts';
 
 export const CASE = new InjectionToken<CaseName>('case');
@@ -192,6 +192,9 @@ export const CASE = new InjectionToken<CaseName>('case');
       @case ('calendar') {
         <div nvCalendar id="cal" [value]="'2026-12-19'" [today]="'2026-12-19'" [min]="'2026-12-03'"></div>
       }
+      @case ('tree') {
+        <div nvTree [label]="'ファイル'" [items]="treeItems" [value]="'src/tree.ts'"></div>
+      }
       @case ('toolbar') {
         <div nvToolbar [label]="'書式'"><button nvButton [variant]="'ghost'" aria-pressed="true">太字</button><div nvToolbarSeparator></div><button nvButton [variant]="'ghost'">リンク</button></div>
       }
@@ -215,4 +218,5 @@ export class Fixture {
     { value: 'osaka', label: '大阪', disabled: true },
   ];
   protected readonly toHref = (p: number) => `/p/${p}`;
+  protected readonly treeItems = treeItems;
 }

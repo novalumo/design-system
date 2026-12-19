@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { CaseName } from '../../../test/parity/cases.ts';
+  import { treeItems, type CaseName } from '../../../test/parity/cases.ts';
   import {
     Calendar,
     Combobox,
@@ -9,7 +9,7 @@
     OtpInput,
     PasswordInput,
     Accordion, Alert, Menu, MenuItem, MenuSeparator, Popover, Carousel, CarouselItem, IconNav, IconNavLink, Chip, ChipGroup, Divider, Fab, Progress, SearchField, Slider, Spinner, Tooltip, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
-    LinkGroup, LinkGroupItem, ListItem, Timeline, TimelineItem, Toolbar, ToolbarSeparator, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
+    LinkGroup, LinkGroupItem, ListItem, Timeline, TimelineItem, Toolbar, ToolbarSeparator, Tree, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
   } from '../src/lib/index.ts';
 
   /** test/parity/cases.ts と同じ組み立て */
@@ -64,6 +64,7 @@
 {:else if name === 'segmented'}<Segmented label="表示"><Segment label="一覧" name="view" value="list" /></Segmented>
 {:else if name === 'combobox'}<Combobox label="都市" id="city" options={[{ value: 'tokyo', label: '東京' }, { value: 'osaka', label: '大阪', disabled: true }]} />
 {:else if name === 'calendar'}<Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" />
+{:else if name === 'tree'}<Tree label="ファイル" items={treeItems} value="src/tree.ts" />
 {:else if name === 'toolbar'}<Toolbar label="書式"><Button variant="ghost" aria-pressed="true">太字</Button><ToolbarSeparator /><Button variant="ghost">リンク</Button></Toolbar>
 {:else if name === 'timeline'}<Timeline><TimelineItem tone="mint" time="2026.12.19" datetime="2026-12-19" title="0.6.0 を公開">部品を足した</TimelineItem><TimelineItem tone="muted" title="次の版" /></Timeline>
 {/if}

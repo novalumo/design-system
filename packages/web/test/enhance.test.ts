@@ -287,6 +287,52 @@ describe('ツールバー', () => {
   });
 });
 
+describe('ツリー', () => {
+  const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
+  const item = (label: string) =>
+    [...document.querySelectorAll<HTMLElement>('[role="treeitem"]')].find(
+      (el) => el.querySelector('.nv-tree__label')!.textContent === label,
+    )!;
+
+  it('上下で見えている項目を移り、右で開いて子へ、左で親へ戻って閉じる', () => {
+    mount(cases.tree);
+    const start = document.querySelector<HTMLElement>('[role="treeitem"][tabindex="0"]')!;
+    expect(start).toBe(item('tree.ts'));
+    start.focus();
+    key(start, 'ArrowDown');
+    expect(document.activeElement).toBe(item('docs'));
+    // 閉じている docs の中の README.md は飛ばす
+    key(item('docs'), 'ArrowDown');
+    expect(document.activeElement).toBe(item('LICENSE'));
+    key(item('LICENSE'), 'ArrowUp');
+    key(item('docs'), 'ArrowRight');
+    expect(item('docs').getAttribute('aria-expanded')).toBe('true');
+    key(item('docs'), 'ArrowRight');
+    expect(document.activeElement).toBe(item('README.md'));
+    key(item('README.md'), 'ArrowLeft');
+    expect(document.activeElement).toBe(item('docs'));
+    key(item('docs'), 'ArrowLeft');
+    expect(item('docs').getAttribute('aria-expanded')).toBe('false');
+    expect(document.querySelectorAll('[role="treeitem"][tabindex="0"]')).toHaveLength(1);
+  });
+
+  it('葉を押す・Enter で選び nv-change を出す。子を持つ項目は開け閉めだけ。使えない項目は選ばない', () => {
+    mount(cases.tree);
+    const root = document.querySelector<HTMLElement>('.nv-tree')!;
+    const picked: string[] = [];
+    root.addEventListener('nv-change', (e) => picked.push((e as CustomEvent).detail.value));
+    item('index.ts').querySelector<HTMLElement>('.nv-tree__label')!.click();
+    expect(picked).toEqual(['src/index.ts']);
+    expect(item('index.ts').getAttribute('aria-selected')).toBe('true');
+    expect(item('tree.ts').getAttribute('aria-selected')).toBe('false');
+    item('src').querySelector<HTMLElement>(':scope > .nv-tree__label')!.click();
+    expect(item('src').getAttribute('aria-expanded')).toBe('false');
+    key(item('LICENSE'), 'Enter');
+    expect(picked).toEqual(['src/index.ts']);
+    expect(root.dataset.nvValue).toBe('src/index.ts');
+  });
+});
+
 describe('カレンダー', () => {
   const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
   const title = () => document.querySelector('.nv-calendar__title')!.textContent;

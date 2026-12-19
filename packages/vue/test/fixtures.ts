@@ -1,5 +1,5 @@
 import { h, type VNode } from 'vue';
-import type { CaseName } from '../../../test/parity/cases.ts';
+import { treeItems, type CaseName } from '../../../test/parity/cases.ts';
 import {
   Calendar,
   Combobox,
@@ -46,6 +46,7 @@ import {
   Timeline,
   Toolbar,
   ToolbarSeparator,
+  Tree,
   TimelineItem,
   Navbar,
   NavbarActions,
@@ -153,6 +154,7 @@ export const fixtures: Record<CaseName, () => VNode> = {
       ],
     }),
   calendar: () => h(Calendar, { id: 'cal', modelValue: '2026-12-19', today: '2026-12-19', min: '2026-12-03' }),
+  tree: () => h(Tree, { label: 'ファイル', items: treeItems, modelValue: 'src/tree.ts' }),
   toolbar: () =>
     h(Toolbar, { label: '書式' }, () => [
       h(Button, { variant: 'ghost', 'aria-pressed': 'true' }, () => '太字'),

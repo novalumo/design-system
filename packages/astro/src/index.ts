@@ -8,6 +8,7 @@ export { default as Button } from './Button.astro';
 export { default as Calendar } from './Calendar.astro';
 export { default as Toolbar } from './Toolbar.astro';
 export { default as ToolbarSeparator } from './ToolbarSeparator.astro';
+export { default as Tree } from './Tree.astro';
 export { default as Card } from './Card.astro';
 export { default as CardMedia } from './CardMedia.astro';
 export { default as CardText } from './CardText.astro';
@@ -92,4 +93,5 @@ export type {
   IconNavVariant,
   NavbarVariant,
   SocialNetwork,
+  TreeNode,
 } from '@novalumo/ui-core';
