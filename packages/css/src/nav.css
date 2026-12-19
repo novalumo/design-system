@@ -51,9 +51,11 @@
   }
 
   /* ロゴ・サイト名 */
+  /* 狭い画面で links を隠しても、右のボタン類が右端に寄るように、ブランドの右を空ける */
   .nv-navbar__brand {
     display: inline-flex;
     flex: none;
+    margin-inline-end: auto;
     align-items: center;
     gap: var(--nv-space-2);
     border-radius: var(--nv-radius-sm);
@@ -359,8 +361,9 @@
     border-radius: var(--nv-radius-md);
     color: var(--nv-color-fg);
   }
+  /* 1 行目から始める。説明など 2 つ目の行を後ろに足しても、矢印が下にずれない */
   .nv-list__row > .nv-arrow {
-    grid-row: span 2;
+    grid-row: 1 / span 2;
     grid-column: 2;
     --_bg: transparent;
     --_fg: var(--nv-color-fg);
@@ -400,7 +403,7 @@
     justify-content: space-between;
     gap: var(--nv-space-4);
     min-height: 60px;
-    padding: var(--nv-space-3) var(--nv-space-4) var(--nv-space-3) var(--nv-space-6);
+    padding: calc(var(--nv-space-3) + var(--nv-text-shift, 0.08em) * 2) var(--nv-space-4) var(--nv-space-3) var(--nv-space-6);
     border-radius: inherit;
     font-weight: var(--nv-font-weight-bold);
     line-height: 1.5;
@@ -415,6 +418,7 @@
     flex: none;
     width: 32px;
     height: 32px;
+    margin-block-start: calc(var(--nv-text-shift, 0.08em) * -2);
     border-radius: 50%;
     background:
       linear-gradient(var(--nv-color-fg), var(--nv-color-fg)) center / 12px 2px no-repeat,
@@ -432,8 +436,9 @@
     outline: 2px solid var(--nv-color-focus);
     outline-offset: 2px;
   }
+  /* 下は行間の半分だけ詰め、文字から下端までを題の文字から上端までとそろえる */
   .nv-accordion > :not(summary) {
-    padding: 0 var(--nv-space-6) var(--nv-space-5);
+    padding: 0 var(--nv-space-6) var(--nv-space-4);
     font-size: var(--nv-text-sm);
     line-height: var(--nv-text-sm-lh);
     color: var(--nv-color-fg-muted);

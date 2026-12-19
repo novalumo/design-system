@@ -54,6 +54,10 @@
     height: 1.15em;
     flex: none;
   }
+  /* アイコンは 24px の格子の内側に描かれていて、線の外に 2〜4px の空きがある。そのままだとアイコン側の余白だけ広く見えるので、左右を詰める */
+  .nv-button:not(.nv-button--icon) > svg {
+    margin-inline: -0.15em;
+  }
   /* 文字のために足した上の余白を、アイコンと矢印では打ち消す */
   .nv-button > :where(svg, .nv-arrow) {
     margin-block-start: calc(var(--nv-text-shift, 0.08em) * -2);

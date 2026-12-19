@@ -516,6 +516,10 @@
     height: 1.15em;
   }
 
+  .nv-button:not(.nv-button--icon) > svg {
+    margin-inline: -.15em;
+  }
+
   .nv-button > :where(svg, .nv-arrow) {
     margin-block-start: calc(var(--nv-text-shift, .08em) * -2);
   }
@@ -1285,7 +1289,7 @@
     --_fg: var(--nv-color-info-fg);
     --_accent: var(--nv-color-info);
     gap: 0 var(--nv-space-3);
-    padding: var(--nv-space-4) var(--nv-space-5) var(--nv-space-4) var(--nv-space-4);
+    padding: var(--nv-space-4) var(--nv-space-5) var(--nv-space-3) var(--nv-space-4);
     border-radius: var(--nv-radius-lg);
     background: var(--_bg);
     color: var(--_fg);
@@ -1303,6 +1307,7 @@
     color: var(--nv-color-fg-inverse);
     border-radius: 50%;
     grid-row: span 2;
+    margin-block-end: var(--nv-space-1);
     padding: 7px;
   }
 
@@ -1497,6 +1502,7 @@
     color: var(--nv-color-fg);
     font-weight: var(--nv-font-weight-extrabold);
     flex: none;
+    margin-inline-end: auto;
     text-decoration: none;
     display: inline-flex;
   }
@@ -1827,7 +1833,7 @@
     --_fg: var(--nv-color-fg);
     box-shadow: inset 0 0 0 1.5px var(--nv-color-border-strong);
     transition: background-color var(--nv-duration-fast) var(--nv-ease);
-    grid-area: span 2 / 2;
+    grid-area: 1 / 2 / span 2;
   }
 
   a.nv-list__row:hover > .nv-arrow {
@@ -1866,7 +1872,7 @@
     align-items: center;
     gap: var(--nv-space-4);
     min-height: 60px;
-    padding: var(--nv-space-3) var(--nv-space-4) var(--nv-space-3) var(--nv-space-6);
+    padding: calc(var(--nv-space-3) + var(--nv-text-shift, .08em) * 2) var(--nv-space-4) var(--nv-space-3) var(--nv-space-6);
     border-radius: inherit;
     font-weight: var(--nv-font-weight-bold);
     cursor: pointer;
@@ -1887,6 +1893,7 @@
     transition: rotate var(--nv-duration-base) var(--nv-ease);
     border-radius: 50%;
     flex: none;
+    margin-block-start: calc(var(--nv-text-shift, .08em) * -2);
   }
 
   .nv-accordion[open] > summary:after {
@@ -1900,7 +1907,7 @@
   }
 
   .nv-accordion > :not(summary) {
-    padding: 0 var(--nv-space-6) var(--nv-space-5);
+    padding: 0 var(--nv-space-6) var(--nv-space-4);
     font-size: var(--nv-text-sm);
     line-height: var(--nv-text-sm-lh);
     color: var(--nv-color-fg-muted);
@@ -2726,7 +2733,6 @@
     border-color: var(--nv-color-primary);
     background: var(--nv-color-primary);
     color: var(--nv-color-primary-fg);
-    padding-inline-start: var(--nv-space-3);
   }
 
   .nv-chip[aria-pressed="true"]:before {
