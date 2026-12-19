@@ -66,6 +66,18 @@ export type { TabItem } from './Tabs.astro';
 export type { BreadcrumbItem } from './Breadcrumb.astro';
 export type { StepItem } from './Steps.astro';
 export type {
-  AlertVariant, ArrowVariant, AvatarTone, ButtonVariant, CardTone, ControlSize, DotTone, DrawerPlacement, FooterTone, FooterVariant, IconName, IconNavVariant, NavbarVariant,
+  AlertVariant,
+  ArrowVariant,
+  AvatarTone,
+  ButtonVariant,
+  CardTone,
+  ControlSize,
+  DotTone,
+  DrawerPlacement,
+  FooterTone,
+  FooterVariant,
+  IconName,
+  IconNavVariant,
+  NavbarVariant,
   SocialNetwork,
 } from '@novalumo/ui-core';

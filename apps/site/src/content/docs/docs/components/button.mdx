@@ -8,11 +8,13 @@ sidebar:
 import { Button, Icon } from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
 
-<Example code={`<Button arrow>相談する</Button>
+<Example
+  code={`<Button arrow>相談する</Button>
 <Button variant="tint">資料を見る</Button>
 <Button variant="outline">あとで</Button>
 <Button variant="ghost">キャンセル</Button>
-<Button variant="danger">削除する</Button>`}>
+<Button variant="danger">削除する</Button>`}
+>
   <Button arrow>相談する</Button>
   <Button variant="tint">資料を見る</Button>
   <Button variant="outline">あとで</Button>
@@ -22,14 +24,20 @@ import Example from '../../../../components/Example.astro';
 
 ## 大きさ
 
-<Example code={`<Button size="sm">小</Button>
+<Example
+  code={`<Button size="sm">小</Button>
 <Button>中</Button>
 <Button size="lg" arrow>大</Button>
-<Button iconOnly aria-label="追加"><Icon name="plus" /></Button>`}>
+<Button iconOnly aria-label="追加"><Icon name="plus" /></Button>`}
+>
   <Button size="sm">小</Button>
   <Button>中</Button>
-  <Button size="lg" arrow>大</Button>
-  <Button iconOnly aria-label="追加"><Icon name="plus" /></Button>
+  <Button size="lg" arrow>
+    大
+  </Button>
+  <Button iconOnly aria-label="追加">
+    <Icon name="plus" />
+  </Button>
 </Example>
 
 高さは 32・40・48px。アイコンだけのボタンには必ず `aria-label` を付けます。
@@ -43,13 +51,13 @@ import Example from '../../../../components/Example.astro';
 
 ## 属性
 
-| 属性 | 値 | 既定 |
-| --- | --- | --- |
-| `variant` | `primary` `tint` `outline` `ghost` `danger` | `primary` |
-| `size` | `sm` `md` `lg` | `md` |
-| `arrow` | 末尾に丸い矢印 | `false` |
-| `iconOnly` | アイコンだけの丸いボタン | `false` |
-| `block` | 横幅いっぱい | `false` |
-| `href` | 渡すと `<a>` になる | — |
+| 属性       | 値                                          | 既定      |
+| ---------- | ------------------------------------------- | --------- |
+| `variant`  | `primary` `tint` `outline` `ghost` `danger` | `primary` |
+| `size`     | `sm` `md` `lg`                              | `md`      |
+| `arrow`    | 末尾に丸い矢印                              | `false`   |
+| `iconOnly` | アイコンだけの丸いボタン                    | `false`   |
+| `block`    | 横幅いっぱい                                | `false`   |
+| `href`     | 渡すと `<a>` になる                         | —         |
 
 CSS だけで使うときのクラス: `nv-button` `nv-button--tint` `nv-button--sm` `nv-button--icon` `nv-button--block`

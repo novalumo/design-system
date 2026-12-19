@@ -3,32 +3,32 @@
   "version": "0.4.0",
   "description": "Novalumo デザインシステムの各フレームワーク部品が共通で使うクラス名の組み立てとキー操作の計算",
   "keywords": [
-    "novalumo",
-    "design-system"
+    "design-system",
+    "novalumo"
   ],
   "homepage": "https://designsystem.novalumo.com",
+  "license": "MIT",
+  "author": "Novalumo",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/novalumo/design-system.git",
     "directory": "packages/core"
   },
-  "license": "MIT",
-  "author": "Novalumo",
+  "files": [
+    "dist"
+  ],
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     }
   },
-  "files": [
-    "dist"
-  ],
-  "sideEffects": false,
-  "scripts": {
-    "build": "tsc -p tsconfig.build.json"
-  },
   "publishConfig": {
     "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
   }
 }

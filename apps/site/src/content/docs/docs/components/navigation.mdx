@@ -6,7 +6,20 @@ sidebar:
 ---
 
 import {
-  Accordion, Breadcrumb, Button, Icon, List, ListItem, Navbar, NavbarActions, NavbarBrand, NavbarLink, NavbarLinks, Pagination, Steps, Tabs,
+  Accordion,
+  Breadcrumb,
+  Button,
+  Icon,
+  List,
+  ListItem,
+  Navbar,
+  NavbarActions,
+  NavbarBrand,
+  NavbarLink,
+  NavbarLinks,
+  Pagination,
+  Steps,
+  Tabs,
 } from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
 
@@ -16,21 +29,28 @@ import Example from '../../../../components/Example.astro';
 
 浮いた pill のナビ。すりガラスで、`position: sticky` で上に留めて使います。
 
-<Example brand code={`<Navbar>
+<Example
+  brand
+  code={`<Navbar>
   <a href="/">ロゴ</a>
   <NavbarLinks>
     <NavbarLink href="/" current>トップ</NavbarLink>
     <NavbarLink href="/services">サービス</NavbarLink>
   </NavbarLinks>
   <Button href="/contact" arrow>お問い合わせ</Button>
-</Navbar>`}>
+</Navbar>`}
+>
   <Navbar class="w-full">
     <strong class="px-2">Novalumo</strong>
     <NavbarLinks>
-      <NavbarLink href="#" current>トップ</NavbarLink>
+      <NavbarLink href="#" current>
+        トップ
+      </NavbarLink>
       <NavbarLink href="#">サービス</NavbarLink>
     </NavbarLinks>
-    <Button href="#" arrow>お問い合わせ</Button>
+    <Button href="#" arrow>
+      お問い合わせ
+    </Button>
   </Navbar>
 </Example>
 
@@ -44,57 +64,81 @@ import Example from '../../../../components/Example.astro';
 
 `center` を付けると、ロゴ・リンク・ボタンの 3 つに分け、リンクを真ん中に置きます。ロゴは `NavbarBrand`、右端のボタン類は `NavbarActions` に入れます。
 
-<Example stack code={`<Navbar variant="bar" center>
+<Example
+  stack
+  code={`<Navbar variant="bar" center>
   <NavbarBrand href="/">Novalumo</NavbarBrand>
   <NavbarLinks>…</NavbarLinks>
   <NavbarActions>
     <Button variant="ghost" iconOnly aria-label="メニュー"><Icon name="menu" /></Button>
   </NavbarActions>
-</Navbar>`}>
+</Navbar>`}
+>
   <Navbar variant="bar" center class="static w-full">
     <NavbarBrand href="#">Novalumo</NavbarBrand>
     <NavbarLinks>
-      <NavbarLink href="#" current>トップ</NavbarLink>
+      <NavbarLink href="#" current>
+        トップ
+      </NavbarLink>
       <NavbarLink href="#">サービス</NavbarLink>
       <NavbarLink href="#">会社</NavbarLink>
     </NavbarLinks>
     <NavbarActions>
-      <Button size="sm" href="#">お問い合わせ</Button>
+      <Button size="sm" href="#">
+        お問い合わせ
+      </Button>
     </NavbarActions>
   </Navbar>
   <Navbar variant="plain" class="w-full">
     <NavbarBrand href="#">Novalumo</NavbarBrand>
     <NavbarLinks>
-      <NavbarLink href="#" current>トップ</NavbarLink>
+      <NavbarLink href="#" current>
+        トップ
+      </NavbarLink>
       <NavbarLink href="#">サービス</NavbarLink>
     </NavbarLinks>
     <NavbarActions>
-      <Button variant="ghost" iconOnly aria-label="メニュー"><Icon name="menu" /></Button>
+      <Button variant="ghost" iconOnly aria-label="メニュー">
+        <Icon name="menu" />
+      </Button>
     </NavbarActions>
   </Navbar>
 </Example>
 
 ドロップダウン・メガメニュー・ドロワー・全画面メニューは「[ナビのメニュー](/docs/components/menus/)」を参照してください。
 
-| 部品 | 属性 |
-| --- | --- |
-| `Navbar` | `variant`（`floating` `bar` `plain`）・`center`・`label`（既定「メイン」）・`glass`（省くと `plain` 以外ですりガラス） |
-| `NavbarBrand` | `href` |
-| `NavbarLinks`・`NavbarActions` | なし |
-| `NavbarLink` | `href`・`current` |
+| 部品                           | 属性                                                                                                                   |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| `Navbar`                       | `variant`（`floating` `bar` `plain`）・`center`・`label`（既定「メイン」）・`glass`（省くと `plain` 以外ですりガラス） |
+| `NavbarBrand`                  | `href`                                                                                                                 |
+| `NavbarLinks`・`NavbarActions` | なし                                                                                                                   |
+| `NavbarLink`                   | `href`・`current`                                                                                                      |
 
 ## タブ
 
-<Example code={`<Tabs label="期間" items={[{ value: 'd', label: '日' }, { value: 'w', label: '週' }, { value: 'm', label: '月' }]} value="w" />`}>
-  <Tabs label="期間" items={[{ value: 'd', label: '日' }, { value: 'w', label: '週' }, { value: 'm', label: '月' }]} value="w" />
+<Example
+  code={`<Tabs label="期間" items={[{ value: 'd', label: '日' }, { value: 'w', label: '週' }, { value: 'm', label: '月' }]} value="w" />`}
+>
+  <Tabs
+    label="期間"
+    items={[
+      { value: 'd', label: '日' },
+      { value: 'w', label: '週' },
+      { value: 'm', label: '月' },
+    ]}
+    value="w"
+  />
 </Example>
 
 クリックと左右・Home・End キーで選びます。`controls` にパネルの id を渡すと、選んでいないパネルを隠します。
 
 ## パンくずとページ送り
 
-<Example stack code={`<Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お知らせ', href: '/news' }, { label: '年末年始の休業' }]} />
-<Pagination current={6} total={12} href={(p) => '/news/page/' + p} />`}>
+<Example
+  stack
+  code={`<Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お知らせ', href: '/news' }, { label: '年末年始の休業' }]} />
+<Pagination current={6} total={12} href={(p) => '/news/page/' + p} />`}
+>
   <Breadcrumb items={[{ label: 'ホーム', href: '#' }, { label: 'お知らせ', href: '#' }, { label: '年末年始の休業' }]} />
   <Pagination current={6} total={12} href={(p) => '#' + p} />
 </Example>
@@ -115,10 +159,13 @@ import Example from '../../../../components/Example.astro';
 
 行全体がリンクで、右に丸い矢印が付きます。
 
-<Example stack code={`<List>
+<Example
+  stack
+  code={`<List>
   <ListItem href="/news/1" title="年末年始の休業のお知らせ" meta="2026.12.18" />
   <ListItem href="/news/2" title="デザインシステムを公開しました" meta="2026.12.18" />
-</List>`}>
+</List>`}
+>
   <List>
     <ListItem href="#" title="年末年始の休業のお知らせ" meta="2026.12.18" />
     <ListItem href="#" title="デザインシステムを公開しました" meta="2026.12.18" />
@@ -129,10 +176,15 @@ import Example from '../../../../components/Example.astro';
 
 `<details>` と `<summary>` だけで動きます。
 
-<Example stack code={`<Accordion summary="見積りは無料ですか？" open>はい、無料です。</Accordion>
-<Accordion summary="遠方でも依頼できますか？">オンラインで対応しています。</Accordion>`}>
+<Example
+  stack
+  code={`<Accordion summary="見積りは無料ですか？" open>はい、無料です。</Accordion>
+<Accordion summary="遠方でも依頼できますか？">オンラインで対応しています。</Accordion>`}
+>
   <div>
-    <Accordion summary="見積りは無料ですか？" open>はい、無料です。内容をうかがってから、数日でお出しします。</Accordion>
+    <Accordion summary="見積りは無料ですか？" open>
+      はい、無料です。内容をうかがってから、数日でお出しします。
+    </Accordion>
     <Accordion summary="遠方でも依頼できますか？">オンラインでの打ち合わせに対応しています。</Accordion>
   </div>
 </Example>

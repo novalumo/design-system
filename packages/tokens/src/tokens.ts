@@ -257,7 +257,8 @@ export const font = {
    */
   sans: "var(--nv-font-latin, 'Figtree'), var(--nv-font-ja, 'Noto Sans JP'), system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif",
   /** 見出し。本文と同じ書体を太く組む（丸ゴシックにはしない。ロゴの丸みは形と線で受ける） */
-  display: "var(--nv-font-latin, 'Figtree'), var(--nv-font-ja, 'Noto Sans JP'), system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif",
+  display:
+    "var(--nv-font-latin, 'Figtree'), var(--nv-font-ja, 'Noto Sans JP'), system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif",
   mono: "'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace",
 } as const;
 

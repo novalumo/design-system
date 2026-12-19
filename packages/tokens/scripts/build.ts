@@ -7,7 +7,22 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import tokens, { brand, brandGradient, controlSize, font, fontSize, fontWeight, glass, motion, palette, radius, semantic, shadow, space } from '../src/tokens.ts';
+import {
+  tokens,
+  brand,
+  brandGradient,
+  controlSize,
+  font,
+  fontSize,
+  fontWeight,
+  glass,
+  motion,
+  palette,
+  radius,
+  semantic,
+  shadow,
+  space,
+} from '../src/tokens.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');

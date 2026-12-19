@@ -18,5 +18,8 @@ writeFileSync(
     .replace('/*__NV_CSS__*/', () => css)
     .replace('/*__LOGO__*/', () => logo),
 );
-writeFileSync(join(root, 'docs/mock/directions.html'), read('docs/mock/directions.template.html').replace('/*__LOGO__*/', () => logo));
+writeFileSync(
+  join(root, 'docs/mock/directions.html'),
+  read('docs/mock/directions.template.html').replace('/*__LOGO__*/', () => logo),
+);
 console.log('mock: docs/mock/index.html, docs/mock/directions.html');

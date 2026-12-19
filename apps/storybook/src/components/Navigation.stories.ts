@@ -6,7 +6,11 @@ import { logo } from '../lib/logo.ts';
 const meta = {
   title: '部品/移動',
   parameters: {
-    docs: { description: { component: 'ナビ・タブ・パンくず・ページ送り・手順・一覧・開閉。現在地は色だけでなく、太さ・点・塗りの形でも示します。' } },
+    docs: {
+      description: {
+        component: 'ナビ・タブ・パンくず・ページ送り・手順・一覧・開閉。現在地は色だけでなく、太さ・点・塗りの形でも示します。',
+      },
+    },
   },
 } satisfies Meta;
 
@@ -25,23 +29,40 @@ export const ナビ: Story = {
       <a class="nv-button" href="#">お問い合わせ${arrow()}</a>
     </nav>
   </div>`,
-  parameters: { layout: 'fullscreen', docs: { description: { story: '浮いた pill のナビ。すりガラス（`nv-glass`）と組み合わせ、`position: sticky` で上に留まります。' } } },
+  parameters: {
+    layout: 'fullscreen',
+    docs: { description: { story: '浮いた pill のナビ。すりガラス（`nv-glass`）と組み合わせ、`position: sticky` で上に留まります。' } },
+  },
 };
 
 type TabArgs = { labels: string };
 
 export const タブ: StoryObj<TabArgs> = {
   render: (a) => {
-    const labels = a.labels.split(',').map((s) => s.trim()).filter(Boolean);
-    const root = el(`<div><div class="nv-tabs" role="tablist" aria-label="表示の切り替え">${labels
-      .map((l, i) => `<button class="nv-tab" role="tab" type="button" aria-selected="${i === 0}"${i === 0 ? '' : ' tabindex="-1"'}>${l}</button>`)
-      .join('')}</div></div>`);
+    const labels = a.labels
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const root = el(
+      `<div><div class="nv-tabs" role="tablist" aria-label="表示の切り替え">${labels
+        .map(
+          (l, i) =>
+            `<button class="nv-tab" role="tab" type="button" aria-selected="${i === 0}"${i === 0 ? '' : ' tabindex="-1"'}>${l}</button>`,
+        )
+        .join('')}</div></div>`,
+    );
     wireTabs(root);
     return root;
   },
   args: { labels: 'すべて, お知らせ, リリース' },
   argTypes: { labels: { name: 'タブ（カンマ区切り）' } },
-  parameters: { docs: { description: { story: 'クリックと左右キーで切り替わります。切り替えボタンとして使うときは `aria-pressed` でも同じ見た目になります。' } } },
+  parameters: {
+    docs: {
+      description: {
+        story: 'クリックと左右キーで切り替わります。切り替えボタンとして使うときは `aria-pressed` でも同じ見た目になります。',
+      },
+    },
+  },
 };
 
 export const パンくず: Story = {
@@ -91,7 +112,9 @@ export const 手順: StoryObj<StepArgs> = {
       .join('')}</ol>`,
   args: { current: 3 },
   argTypes: { current: { name: 'いまの手順', control: { type: 'range', min: 1, max: 4, step: 1 } } },
-  parameters: { docs: { description: { story: '済んだ手順は墨、いまの手順はブランドのグラデーションで塗り、`aria-current="step"` も付けます。' } } },
+  parameters: {
+    docs: { description: { story: '済んだ手順は墨、いまの手順はブランドのグラデーションで塗り、`aria-current="step"` も付けます。' } },
+  },
 };
 
 export const 一覧: Story = {

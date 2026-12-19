@@ -3,34 +3,40 @@
   "version": "0.4.0",
   "description": "Novalumo デザインシステムの CSS（nv- クラス）。Tailwind CSS v4 の上に載せて使う。Tailwind なしの standalone.css もある",
   "keywords": [
-    "novalumo",
-    "design-system",
     "css",
+    "design-system",
+    "novalumo",
     "tailwindcss"
   ],
   "homepage": "https://designsystem.novalumo.com",
+  "license": "MIT",
+  "author": "Novalumo",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/novalumo/design-system.git",
     "directory": "packages/css"
   },
-  "license": "MIT",
-  "author": "Novalumo",
+  "files": [
+    "src",
+    "dist"
+  ],
   "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
     ".": "./src/index.css",
     "./standalone.css": "./dist/standalone.css",
     "./src/*": "./src/*"
   },
-  "files": [
-    "src",
-    "dist"
-  ],
-  "dependencies": {
-    "@novalumo/design-tokens": "workspace:*"
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "node --experimental-strip-types scripts/build.ts"
+  },
+  "dependencies": {
+    "@novalumo/design-tokens": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/node": "^4.3.5",
@@ -43,11 +49,5 @@
     "tailwindcss": {
       "optional": true
     }
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-  "sideEffects": [
-    "*.css"
-  ]
+  }
 }

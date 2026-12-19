@@ -7,7 +7,15 @@ export type SelectOption = { value: string; label: string; disabled?: boolean };
 /** 選択欄（ラベル付き）。options か <option> の slot で選択肢を渡す */
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(
-  defineProps<{ label: string; options?: SelectOption[]; hint?: string; error?: string; required?: boolean; requiredLabel?: string; id?: string }>(),
+  defineProps<{
+    label: string;
+    options?: SelectOption[];
+    hint?: string;
+    error?: string;
+    required?: boolean;
+    requiredLabel?: string;
+    id?: string;
+  }>(),
   { requiredLabel: '必須' },
 );
 const model = defineModel<string>();

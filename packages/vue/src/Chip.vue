@@ -4,5 +4,7 @@ const props = withDefaults(defineProps<{ selected?: boolean }>(), { selected: un
 </script>
 
 <template>
-  <button type="button" class="nv-chip" :aria-pressed="props.selected === undefined ? undefined : props.selected ? 'true' : 'false'"><slot /></button>
+  <button type="button" class="nv-chip" :aria-pressed="props.selected === undefined ? undefined : props.selected ? 'true' : 'false'">
+    <slot />
+  </button>
 </template>

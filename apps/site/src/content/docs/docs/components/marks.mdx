@@ -12,12 +12,14 @@ import Example from '../../../../components/Example.astro';
 
 分類と状態は、点とことばのタグだけで示します。色は必ず文字と一緒に使います。
 
-<Example code={`<Tag>お知らせ</Tag>
+<Example
+  code={`<Tag>お知らせ</Tag>
 <Tag tone="mint">公開中</Tag>
 <Tag tone="success">完了</Tag>
 <Tag tone="warning">確認待ち</Tag>
 <Tag tone="danger">停止中</Tag>
-<Tag tone="muted">下書き</Tag>`}>
+<Tag tone="muted">下書き</Tag>`}
+>
   <Tag>お知らせ</Tag>
   <Tag tone="mint">公開中</Tag>
   <Tag tone="success">完了</Tag>
@@ -28,18 +30,26 @@ import Example from '../../../../components/Example.astro';
 
 `href` を渡すとリンクになります（記事のタグからタグの一覧へ、など）。押せることは下線で示します。
 
-<Example code={`<Tag href="/tags/astro" tone="muted">Astro</Tag>
-<Tag href="/tags/cloudflare" tone="muted">Cloudflare</Tag>`}>
-  <Tag href="#" tone="muted">Astro</Tag>
-  <Tag href="#" tone="muted">Cloudflare</Tag>
+<Example
+  code={`<Tag href="/tags/astro" tone="muted">Astro</Tag>
+<Tag href="/tags/cloudflare" tone="muted">Cloudflare</Tag>`}
+>
+  <Tag href="#" tone="muted">
+    Astro
+  </Tag>
+  <Tag href="#" tone="muted">
+    Cloudflare
+  </Tag>
 </Example>
 
 ## 件数
 
 件数や NEW の小さな塗りです。分類には使いません。
 
-<Example code={`<Count>3</Count>
-<Count brand>NEW</Count>`}>
+<Example
+  code={`<Count>3</Count>
+<Count brand>NEW</Count>`}
+>
   <Count>3</Count>
   <Count brand>NEW</Count>
 </Example>
@@ -48,24 +58,34 @@ import Example from '../../../../components/Example.astro';
 
 画像がなければ頭文字を出します。頭文字だけのときは `name` が読み上げられます。
 
-<Example code={`<AvatarGroup>
+<Example
+  code={`<AvatarGroup>
   <Avatar name="ノバ">ノ</Avatar>
   <Avatar tone="peach" name="ルモ">ル</Avatar>
   <Avatar tone="ink" name="ほか 3 人">+3</Avatar>
 </AvatarGroup>
-<Avatar size={56} name="ノバ">ノ</Avatar>`}>
+<Avatar size={56} name="ノバ">ノ</Avatar>`}
+>
   <AvatarGroup>
     <Avatar name="ノバ">ノ</Avatar>
-    <Avatar tone="peach" name="ルモ">ル</Avatar>
-    <Avatar tone="ink" name="ほか 3 人">+3</Avatar>
+    <Avatar tone="peach" name="ルモ">
+      ル
+    </Avatar>
+    <Avatar tone="ink" name="ほか 3 人">
+      +3
+    </Avatar>
   </AvatarGroup>
-  <Avatar size={56} name="ノバ">ノ</Avatar>
+  <Avatar size={56} name="ノバ">
+    ノ
+  </Avatar>
 </Example>
 
 ## 進み具合と数字
 
-<Example code={`<Ring value={72} />
-<Stat value={98} unit="%" label="満足度" />`}>
+<Example
+  code={`<Ring value={72} />
+<Stat value={98} unit="%" label="満足度" />`}
+>
   <Ring value={72} />
   <Stat value={98} unit="%" label="満足度" />
 </Example>

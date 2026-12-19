@@ -8,14 +8,24 @@ sidebar:
 import { Input, Select, Textarea } from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
 
-<Example stack code={`<Input label="お名前" required autocomplete="name" />
+<Example
+  stack
+  code={`<Input label="お名前" required autocomplete="name" />
 <Input label="メールアドレス" type="email" required value="hello@"
   error="「@」のあとにドメインを入力してください" />
 <Select label="ご相談の種類" options={[{ value: 'web', label: 'Web 制作' }, { value: 'app', label: 'アプリ開発' }]} />
-<Textarea label="ご相談の内容" hint="決まっていない部分は空欄のままで大丈夫です。" />`}>
+<Textarea label="ご相談の内容" hint="決まっていない部分は空欄のままで大丈夫です。" />`}
+>
   <Input id="f-name" label="お名前" required autocomplete="name" />
   <Input id="f-mail" label="メールアドレス" type="email" required value="hello@" error="「@」のあとにドメインを入力してください" />
-  <Select id="f-kind" label="ご相談の種類" options={[{ value: 'web', label: 'Web 制作' }, { value: 'app', label: 'アプリ開発' }]} />
+  <Select
+    id="f-kind"
+    label="ご相談の種類"
+    options={[
+      { value: 'web', label: 'Web 制作' },
+      { value: 'app', label: 'アプリ開発' },
+    ]}
+  />
   <Textarea id="f-body" label="ご相談の内容" hint="決まっていない部分は空欄のままで大丈夫です。" />
 </Example>
 
@@ -28,13 +38,13 @@ import Example from '../../../../components/Example.astro';
 
 ## 属性
 
-| 属性 | 内容 |
-| --- | --- |
-| `label` | ラベル（必須） |
-| `hint` | 補足 |
-| `error` | エラーの文言 |
-| `requiredLabel` | 「必須」の印の文言 |
-| `fieldClass` | 外側の `.nv-field` に付けるクラス |
-| `options` | `Select` の選択肢（`value`・`label`・`disabled`） |
+| 属性            | 内容                                              |
+| --------------- | ------------------------------------------------- |
+| `label`         | ラベル（必須）                                    |
+| `hint`          | 補足                                              |
+| `error`         | エラーの文言                                      |
+| `requiredLabel` | 「必須」の印の文言                                |
+| `fieldClass`    | 外側の `.nv-field` に付けるクラス                 |
+| `options`       | `Select` の選択肢（`value`・`label`・`disabled`） |
 
 そのほかの属性（`type`・`name`・`autocomplete` など）は入力欄そのものに付きます。

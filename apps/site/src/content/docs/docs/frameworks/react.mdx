@@ -22,8 +22,18 @@ export function Settings() {
     <form>
       <Input label="メールアドレス" type="email" required hint="仕事用のアドレス" />
       <Switch aria-label="通知" checked={on} onCheckedChange={setOn} />
-      <Tabs label="期間" items={[{ value: 'd', label: '日' }, { value: 'w', label: '週' }]} value={range} onValueChange={setRange} />
-      <Button type="submit" arrow>保存する</Button>
+      <Tabs
+        label="期間"
+        items={[
+          { value: 'd', label: '日' },
+          { value: 'w', label: '週' },
+        ]}
+        value={range}
+        onValueChange={setRange}
+      />
+      <Button type="submit" arrow>
+        保存する
+      </Button>
     </form>
   );
 }
@@ -31,11 +41,11 @@ export function Settings() {
 
 ## 状態を持つ部品
 
-| 部品 | 書き方 |
-| --- | --- |
+| 部品     | 書き方                                                 |
+| -------- | ------------------------------------------------------ |
 | `Switch` | `checked` / `onCheckedChange`（`defaultChecked` も可） |
-| `Tabs` | `value` / `onValueChange`（`defaultValue` も可） |
-| `Dialog` | `open` / `onClose`、下のボタンは `actions` |
-| 入力欄 | ふつうの `value` / `onChange` |
+| `Tabs`   | `value` / `onValueChange`（`defaultValue` も可）       |
+| `Dialog` | `open` / `onClose`、下のボタンは `actions`             |
+| 入力欄   | ふつうの `value` / `onChange`                          |
 
 入力欄の id は `useId` で作るので、サーバーで描いてもずれません。

@@ -16,9 +16,9 @@
 
 main に入ると、次の 2 つが Cloudflare Workers の静的アセットとして公開されます。
 
-| | ワークフロー | 公開先 | 設定 |
-| --- | --- | --- | --- |
-| ブランドページとドキュメント | `deploy-site.yml` | https://designsystem.novalumo.com | `apps/site/wrangler.jsonc` |
-| Storybook | `deploy-storybook.yml` | https://designsystem.storybook.novalumo.dev | `apps/storybook/wrangler.jsonc` |
+|                              | ワークフロー           | 公開先                                      | 設定                            |
+| ---------------------------- | ---------------------- | ------------------------------------------- | ------------------------------- |
+| ブランドページとドキュメント | `deploy-site.yml`      | https://designsystem.novalumo.com           | `apps/site/wrangler.jsonc`      |
+| Storybook                    | `deploy-storybook.yml` | https://designsystem.storybook.novalumo.dev | `apps/storybook/wrangler.jsonc` |
 
 どちらも secret `CLOUDFLARE_API_TOKEN` を使います。Workers のスクリプトと、`novalumo.dev`・`novalumo.com` のゾーンの Workers ルートと DNS を編集できる API トークンです。Actions の画面から手動でも実行できます。

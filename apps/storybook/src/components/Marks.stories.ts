@@ -5,8 +5,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component:
-          '分類と状態は「点とことば」のタグだけで示します（塗りのピルや箱は使わない）。塗りの小さな丸は件数と NEW の専用です。',
+        component: '分類と状態は「点とことば」のタグだけで示します（塗りのピルや箱は使わない）。塗りの小さな丸は件数と NEW の専用です。',
       },
     },
   },
@@ -18,11 +17,17 @@ type Story = StoryObj;
 type TagArgs = { label: string; tone: '' | 'mint' | 'success' | 'warning' | 'danger' | 'muted' };
 
 export const タグ: StoryObj<TagArgs> = {
-  render: (a) => `<span class="nv-tag"><span class="nv-dot${a.tone ? ` nv-dot--${a.tone}` : ''}" aria-hidden="true"></span>${a.label}</span>`,
+  render: (a) =>
+    `<span class="nv-tag"><span class="nv-dot${a.tone ? ` nv-dot--${a.tone}` : ''}" aria-hidden="true"></span>${a.label}</span>`,
   args: { label: 'お知らせ', tone: '' },
   argTypes: {
     label: { name: '文言' },
-    tone: { name: '点の色', control: 'select', options: ['', 'mint', 'success', 'warning', 'danger', 'muted'], description: '空 = スカイ（既定）' },
+    tone: {
+      name: '点の色',
+      control: 'select',
+      options: ['', 'mint', 'success', 'warning', 'danger', 'muted'],
+      description: '空 = スカイ（既定）',
+    },
   },
 };
 
@@ -69,7 +74,8 @@ export const アバターを重ねる: Story = {
 type RingArgs = { value: number; label: string };
 
 export const 進み具合: StoryObj<RingArgs> = {
-  render: (a) => `<span class="nv-ring" style="--value:${a.value}" role="img" aria-label="${a.value} パーセント">${a.label || `${a.value}%`}</span>`,
+  render: (a) =>
+    `<span class="nv-ring" style="--value:${a.value}" role="img" aria-label="${a.value} パーセント">${a.label || `${a.value}%`}</span>`,
   args: { value: 72, label: '' },
   argTypes: {
     value: { name: '値（%）', control: { type: 'range', min: 0, max: 100, step: 1 } },

@@ -52,7 +52,8 @@ npm install @novalumo/ui-css
 トークンだけを TypeScript や JSON で使うときは `@novalumo/design-tokens` を入れます。
 
 <Aside type="tip">
-pnpm の `minimumReleaseAge` で新しい版を待たせているリポジトリでは、`@novalumo/*` を `minimumReleaseAgeExclude` に足すと公開直後の版を入れられます。どの版も GitHub Actions から provenance（どのコミットからビルドしたかの証明）付きで公開しています。
+  pnpm の `minimumReleaseAge` で新しい版を待たせているリポジトリでは、`@novalumo/*` を `minimumReleaseAgeExclude`
+  に足すと公開直後の版を入れられます。どの版も GitHub Actions から provenance（どのコミットからビルドしたかの証明）付きで公開しています。
 </Aside>
 
 ## CSS を読み込む
@@ -84,7 +85,8 @@ Tailwind の preflight（リセット）・トークン・部品を 1 つにし�
 </Tabs>
 
 <Aside type="note">
-部品の CSS は自前のリセットを持たず、`box-sizing`・余白・リストの印・ボタンや入力欄の文字の継承などを preflight に任せています。preflight を外しているサイトでは崩れることがあります。
+  部品の CSS は自前のリセットを持たず、`box-sizing`・余白・リストの印・ボタンや入力欄の文字の継承などを preflight に任せています。preflight
+  を外しているサイトでは崩れることがあります。
 </Aside>
 
 ## 土台のクラスとテーマ
@@ -93,14 +95,19 @@ Tailwind の preflight（リセット）・トークン・部品を 1 つにし�
 
 ```html
 <html lang="ja" data-theme="light">
-  <body class="nv-root">…</body>
+  <body class="nv-root">
+    …
+  </body>
 </html>
 ```
 
 文字は欧文 Figtree・和文 Noto Sans JP です。サイトで読み込んでください（Google Fonts の例）。
 
 ```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap"
+/>
 ```
 
 Astro の fonts API や next/font のように、フォント名にハッシュを付けて読み込む場合は、生成された CSS 変数を欧文 `--nv-font-latin`・和文 `--nv-font-ja` に渡します。続けて並べるので、総称（`sans-serif`）は付けない設定にします（途中に総称があると、和文がそこで止まって OS の書体になります）。
@@ -142,7 +149,9 @@ import { Button } from '@novalumo/ui-astro';
 ```tsx
 import { Button } from '@novalumo/ui-react';
 
-<Button href="/contact" arrow>相談する</Button>
+<Button href="/contact" arrow>
+  相談する
+</Button>;
 ```
 
   </TabItem>
@@ -173,7 +182,18 @@ import { Button } from '@novalumo/ui-vue';
   <TabItem label="HTML">
 
 ```html
-<a class="nv-button" href="/contact">相談する<span class="nv-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="nv-button" href="/contact"
+  >相談する<span class="nv-arrow"
+    ><svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M5 12h14M13 6l6 6-6 6"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      /></svg></span
+></a>
 ```
 
   </TabItem>

@@ -6,13 +6,13 @@ Novalumo デザインシステムのトークン（色・角丸・余白・文�
 npm install @novalumo/design-tokens
 ```
 
-| 入口 | 中身 |
-| --- | --- |
-| `@novalumo/design-tokens` | TypeScript の値（`semantic`・`palette`・`radius` など） |
-| `@novalumo/design-tokens/tokens.css` | CSS 変数（`--nv-*`）。`data-theme` と OS の設定でライト / ダークを切り替える |
-| `@novalumo/design-tokens/tailwind.css` | Tailwind CSS v4 の `@theme inline` |
-| `@novalumo/design-tokens/tokens.json` | ほかのツール向けの JSON |
-| `@novalumo/design-tokens/contrast` | コントラスト比の計算 |
+| 入口                                   | 中身                                                                         |
+| -------------------------------------- | ---------------------------------------------------------------------------- |
+| `@novalumo/design-tokens`              | TypeScript の値（`semantic`・`palette`・`radius` など）                      |
+| `@novalumo/design-tokens/tokens.css`   | CSS 変数（`--nv-*`）。`data-theme` と OS の設定でライト / ダークを切り替える |
+| `@novalumo/design-tokens/tailwind.css` | Tailwind CSS v4 の `@theme inline`                                           |
+| `@novalumo/design-tokens/tokens.json`  | ほかのツール向けの JSON                                                      |
+| `@novalumo/design-tokens/contrast`     | コントラスト比の計算                                                         |
 
 ```ts
 import { semantic } from '@novalumo/design-tokens';

@@ -52,5 +52,7 @@ export const ダイアログ: StoryObj<DialogArgs> = {
     confirm: '削除する',
   },
   argTypes: { title: { name: '見出し' }, body: { name: '本文' }, confirm: { name: '確定ボタン' } },
-  parameters: { docs: { description: { story: 'ネイティブの `<dialog>` を `showModal()` で開きます。Esc で閉じ、フォーカスは中に閉じ込められます。' } } },
+  parameters: {
+    docs: { description: { story: 'ネイティブの `<dialog>` を `showModal()` で開きます。Esc で閉じ、フォーカスは中に閉じ込められます。' } },
+  },
 };

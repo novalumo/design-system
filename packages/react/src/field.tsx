@@ -101,7 +101,19 @@ export type SelectOption = { value: string; label: string; disabled?: boolean };
 export type SelectProps = SelectHTMLAttributes<HTMLSelectElement> & FieldOwn & { options?: SelectOption[] };
 
 /** 選択欄（ラベル付き）。options か <option> の子要素で選択肢を渡す */
-export function Select({ label, hint, error, requiredLabel = '必須', fieldClassName, id, className, required, options, children, ...rest }: SelectProps) {
+export function Select({
+  label,
+  hint,
+  error,
+  requiredLabel = '必須',
+  fieldClassName,
+  id,
+  className,
+  required,
+  options,
+  children,
+  ...rest
+}: SelectProps) {
   const f = useField(id, hint, error);
   return (
     <FieldFrame {...f} label={label} required={required} requiredLabel={requiredLabel} hint={hint} error={error} className={fieldClassName}>

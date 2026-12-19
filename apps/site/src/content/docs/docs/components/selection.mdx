@@ -12,12 +12,14 @@ import Example from '../../../../components/Example.astro';
 
 ## チェックボックスとラジオ
 
-<Example code={`<Checkbox label="お知らせを受け取る" checked />
+<Example
+  code={`<Checkbox label="お知らせを受け取る" checked />
 <fieldset>
   <legend>お支払い</legend>
   <Radio name="pay" value="card" label="カード" checked />
   <Radio name="pay" value="bank" label="振込" />
-</fieldset>`}>
+</fieldset>`}
+>
   <Checkbox label="お知らせを受け取る" checked />
   <fieldset class="flex gap-5">
     <legend class="sr-only">お支払い</legend>
@@ -30,11 +32,14 @@ import Example from '../../../../components/Example.astro';
 
 説明を添えて選ばせるときに使います。中身はラジオ（`type="checkbox"` も可）です。
 
-<Example stack code={`<fieldset>
+<Example
+  stack
+  code={`<fieldset>
   <legend>プラン</legend>
   <Choice name="plan" value="m" title="月額" description="毎月お支払い" checked />
   <Choice name="plan" value="y" title="年額" description="2 か月分お得" />
-</fieldset>`}>
+</fieldset>`}
+>
   <fieldset class="grid gap-2.5 sm:grid-cols-2">
     <legend class="sr-only">プラン</legend>
     <Choice name="plan" value="m" title="月額" description="毎月お支払い" checked />
@@ -46,8 +51,10 @@ import Example from '../../../../components/Example.astro';
 
 押すとすぐ反映される設定に使います。送信ボタンを押してから反映されるものはチェックボックスにします。
 
-<Example code={`<span id="sw-mail">メールで通知する</span>
-<Switch aria-labelledby="sw-mail" checked />`}>
+<Example
+  code={`<span id="sw-mail">メールで通知する</span>
+<Switch aria-labelledby="sw-mail" checked />`}
+>
   <span id="sw-mail">メールで通知する</span>
   <Switch aria-labelledby="sw-mail" checked />
 </Example>

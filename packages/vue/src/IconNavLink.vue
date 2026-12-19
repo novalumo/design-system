@@ -7,5 +7,9 @@ withDefaults(defineProps<{ href: string; icon?: IconName; current?: boolean }>()
 </script>
 
 <template>
-  <li><a class="nv-iconnav__link" :aria-current="current ? 'page' : undefined" :href="href"><slot name="icon"><Icon :name="icon" /></slot><span><slot /></span></a></li>
+  <li>
+    <a class="nv-iconnav__link" :aria-current="current ? 'page' : undefined" :href="href"
+      ><slot name="icon"><Icon :name="icon" /></slot><span><slot /></span
+    ></a>
+  </li>
 </template>

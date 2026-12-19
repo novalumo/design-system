@@ -25,18 +25,28 @@ const steps = computed(() => paginationSteps(props.current, props.total));
   <nav :aria-label="label">
     <ol class="nv-pagination">
       <template v-if="prevNext">
-        <li v-if="steps.prev"><a class="nv-pagination__prev" :href="href(steps.prev)" rel="prev" :aria-label="prevLabel"><Icon name="arrow" /></a></li>
-        <li v-else aria-hidden="true"><span class="nv-pagination__prev"><Icon name="arrow" /></span></li>
+        <li v-if="steps.prev">
+          <a class="nv-pagination__prev" :href="href(steps.prev)" rel="prev" :aria-label="prevLabel"><Icon name="arrow" /></a>
+        </li>
+        <li v-else aria-hidden="true">
+          <span class="nv-pagination__prev"><Icon name="arrow" /></span>
+        </li>
       </template>
       <template v-for="item in items" :key="item.type === 'gap' ? item.key : item.page">
         <li v-if="item.type === 'gap'"><span aria-hidden="true">…</span></li>
         <li v-else>
-          <a :href="href(item.page)" :aria-current="item.current ? 'page' : undefined" :aria-label="pageLabel(item.page)">{{ item.page }}</a>
+          <a :href="href(item.page)" :aria-current="item.current ? 'page' : undefined" :aria-label="pageLabel(item.page)">{{
+            item.page
+          }}</a>
         </li>
       </template>
       <template v-if="prevNext">
-        <li v-if="steps.next"><a class="nv-pagination__next" :href="href(steps.next)" rel="next" :aria-label="nextLabel"><Icon name="arrow" /></a></li>
-        <li v-else aria-hidden="true"><span class="nv-pagination__next"><Icon name="arrow" /></span></li>
+        <li v-if="steps.next">
+          <a class="nv-pagination__next" :href="href(steps.next)" rel="next" :aria-label="nextLabel"><Icon name="arrow" /></a>
+        </li>
+        <li v-else aria-hidden="true">
+          <span class="nv-pagination__next"><Icon name="arrow" /></span>
+        </li>
       </template>
     </ol>
   </nav>

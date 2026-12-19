@@ -40,6 +40,8 @@ const serialize = (node: Node): string => {
 
 /** 空白だけのテキストを落とし、隣り合うテキストをまとめる */
 const clean = (root: Node): void => {
+  // 回しながら消すので、生きた NodeList を配列に写してから回す
+  // oxlint-disable-next-line unicorn/no-useless-spread
   for (const child of [...root.childNodes]) {
     if (child.nodeType === window.Node.COMMENT_NODE) child.remove();
     else if (child.nodeType === window.Node.TEXT_NODE && !(child.textContent ?? '').trim()) child.remove();

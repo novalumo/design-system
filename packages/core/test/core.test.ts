@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { alertClass, alertRole, buttonClass, cardClass, dotClass, nextTabIndex, paginationItems, paginationSteps, stepState } from '../src/index.ts';
+import {
+  alertClass,
+  alertRole,
+  buttonClass,
+  cardClass,
+  dotClass,
+  nextTabIndex,
+  paginationItems,
+  paginationSteps,
+  stepState,
+} from '../src/index.ts';
 
 describe('クラス名', () => {
   it('ボタンは既定（primary・md）ならクラスを足さない', () => {

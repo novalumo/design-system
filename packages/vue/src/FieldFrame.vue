@@ -15,7 +15,9 @@ defineProps<{
 
 <template>
   <div class="nv-field">
-    <label class="nv-field__label" :for="controlId">{{ label }}<span v-if="required" class="nv-field__required">{{ requiredLabel }}</span></label>
+    <label class="nv-field__label" :for="controlId"
+      >{{ label }}<span v-if="required" class="nv-field__required">{{ requiredLabel }}</span></label
+    >
     <slot />
     <span v-if="error" :id="errorId" class="nv-field__error"><Icon name="bang" />{{ error }}</span>
     <span v-if="hint" :id="hintId" class="nv-field__hint">{{ hint }}</span>

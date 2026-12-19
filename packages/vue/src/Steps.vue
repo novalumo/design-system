@@ -10,7 +10,9 @@ defineProps<{ items: StepItem[]; current: number }>();
 <template>
   <ol class="nv-steps">
     <li v-for="(item, i) in items" :key="i" v-bind="stepAttrs(stepState(i, current))">
-      <span><strong>{{ item.title }}</strong><template v-if="item.description"><br />{{ item.description }}</template></span>
+      <span
+        ><strong>{{ item.title }}</strong><template v-if="item.description"><br />{{ item.description }}</template></span
+      >
     </li>
   </ol>
 </template>

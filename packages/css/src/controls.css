@@ -115,7 +115,11 @@
   .nv-slider::-webkit-slider-runnable-track {
     height: var(--_track);
     border-radius: var(--nv-radius-full);
-    background: linear-gradient(90deg, var(--nv-color-primary) var(--_pct, 50%), color-mix(in srgb, var(--nv-color-fg) 14%, transparent) var(--_pct, 50%));
+    background: linear-gradient(
+      90deg,
+      var(--nv-color-primary) var(--_pct, 50%),
+      color-mix(in srgb, var(--nv-color-fg) 14%, transparent) var(--_pct, 50%)
+    );
   }
   .nv-slider::-moz-range-track {
     height: var(--_track);
@@ -173,7 +177,8 @@
     z-index: 60;
     width: max-content;
     max-width: 240px;
-    padding: calc(var(--nv-space-1_5) + var(--nv-text-shift, 0.08em)) var(--nv-space-3) calc(var(--nv-space-1_5) - var(--nv-text-shift, 0.08em));
+    padding: calc(var(--nv-space-1_5) + var(--nv-text-shift, 0.08em)) var(--nv-space-3)
+      calc(var(--nv-space-1_5) - var(--nv-text-shift, 0.08em));
     border-radius: var(--nv-radius-sm);
     background: var(--nv-color-surface-inverse);
     color: var(--nv-color-fg-inverse);

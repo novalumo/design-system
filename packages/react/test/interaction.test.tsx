@@ -7,7 +7,7 @@ afterEach(cleanup);
 
 describe('操作', () => {
   it('Switch は押すと aria-checked が切り替わる', () => {
-    const onCheckedChange = vi.fn();
+    const onCheckedChange = vi.fn<(checked: boolean) => void>();
     render(<Switch aria-label="通知" onCheckedChange={onCheckedChange} />);
     const sw = screen.getByRole('switch', { name: '通知' });
     expect(sw.getAttribute('aria-checked')).toBe('false');
@@ -17,8 +17,18 @@ describe('操作', () => {
   });
 
   it('Tabs は矢印キーと End で選び直し、フォーカスも移す', () => {
-    const onValueChange = vi.fn();
-    render(<Tabs label="期間" items={[{ value: 'd', label: '日' }, { value: 'm', label: '月' }, { value: 'y', label: '年' }]} onValueChange={onValueChange} />);
+    const onValueChange = vi.fn<(value: string) => void>();
+    render(
+      <Tabs
+        label="期間"
+        items={[
+          { value: 'd', label: '日' },
+          { value: 'm', label: '月' },
+          { value: 'y', label: '年' },
+        ]}
+        onValueChange={onValueChange}
+      />,
+    );
     const [d, m, y] = screen.getAllByRole('tab');
     fireEvent.keyDown(d!, { key: 'ArrowRight' });
     expect(m!.getAttribute('aria-selected')).toBe('true');

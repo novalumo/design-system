@@ -63,6 +63,8 @@ export function Carousel({ label, per = 3, prevLabel = '前へ', nextLabel = '�
           <Icon name="arrow" />
         </button>
       </div>
+      {/* 横にスクロールする帯をキーボードで動かせるようにする（WCAG 2.1.1） */}
+      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
       <div className="nv-carousel__track" tabIndex={0}>
         {children}
       </div>

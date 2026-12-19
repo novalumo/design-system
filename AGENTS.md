@@ -31,6 +31,8 @@ Novalumo のサイトとプロダクトで共通に使うデザインシステ�
 ## 確認するコマンド
 
 ```sh
+pnpm lint        # oxlint（警告も落とす）
+pnpm format      # oxfmt で整形（確認だけなら pnpm format:check）
 pnpm build       # トークン → CSS → 部品 → docs/mock/index.html
 pnpm test        # コントラスト・HTML の一致・操作
 pnpm typecheck   # 型（Storybook とサイトも含む）

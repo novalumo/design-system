@@ -8,7 +8,10 @@ export function Dot({ tone = '', className }: DotProps) {
   return <span className={cx(dotClass(tone), className)} aria-hidden="true" />;
 }
 
-export type TagProps = { tone?: DotTone } & ((HTMLAttributes<HTMLSpanElement> & { href?: undefined }) | (AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }));
+export type TagProps = { tone?: DotTone } & (
+  | (HTMLAttributes<HTMLSpanElement> & { href?: undefined })
+  | (AnchorHTMLAttributes<HTMLAnchorElement> & { href: string })
+);
 
 /** タグ: 点 + ことば。分類と状態はこれだけで示す。href を渡すとリンク（タグの一覧へ）になる */
 export function Tag({ tone = '', className, children, ...rest }: TagProps) {
@@ -72,7 +75,13 @@ export type RingProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
 export function Ring({ value, label, className, style, children, ...rest }: RingProps) {
   const v = clampPercent(value);
   return (
-    <span className={cx('nv-ring', className)} style={{ '--value': v, ...style } as CSSProperties} role="img" aria-label={label ?? `${v} パーセント`} {...rest}>
+    <span
+      className={cx('nv-ring', className)}
+      style={{ '--value': v, ...style } as CSSProperties}
+      role="img"
+      aria-label={label ?? `${v} パーセント`}
+      {...rest}
+    >
       {children ?? `${v}%`}
     </span>
   );

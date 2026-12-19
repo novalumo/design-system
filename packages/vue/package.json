@@ -3,35 +3,35 @@
   "version": "0.4.0",
   "description": "Novalumo デザインシステムの Vue 部品",
   "keywords": [
-    "novalumo",
     "design-system",
+    "novalumo",
     "vue"
   ],
   "homepage": "https://designsystem.novalumo.com",
+  "license": "MIT",
+  "author": "Novalumo",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/novalumo/design-system.git",
     "directory": "packages/vue"
   },
-  "license": "MIT",
-  "author": "Novalumo",
+  "files": [
+    "dist"
+  ],
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     }
   },
-  "files": [
-    "dist"
-  ],
-  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "vite build && vue-tsc -p tsconfig.build.json",
     "typecheck": "vue-tsc -p tsconfig.json"
-  },
-  "peerDependencies": {
-    "vue": "^3.5.0"
   },
   "dependencies": {
     "@novalumo/ui-core": "workspace:*",
@@ -45,7 +45,7 @@
     "vue": "^3.5.47",
     "vue-tsc": "^3.4.1"
   },
-  "publishConfig": {
-    "access": "public"
+  "peerDependencies": {
+    "vue": "^3.5.0"
   }
 }

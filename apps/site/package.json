@@ -2,8 +2,8 @@
   "name": "@novalumo/site",
   "version": "0.0.0",
   "private": true,
-  "type": "module",
   "description": "Novalumo デザインシステムのブランドページとドキュメント（Astro + Starlight。部品は @novalumo/ui-astro）",
+  "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

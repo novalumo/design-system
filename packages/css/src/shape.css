@@ -40,11 +40,21 @@
     border-radius: 50%;
     background: var(--_c);
   }
-  .nv-dot--mint { --_c: var(--nv-brand-from); }
-  .nv-dot--success { --_c: var(--nv-color-success); }
-  .nv-dot--warning { --_c: var(--nv-color-warning); }
-  .nv-dot--danger { --_c: var(--nv-color-danger); }
-  .nv-dot--muted { --_c: var(--nv-color-border-strong); }
+  .nv-dot--mint {
+    --_c: var(--nv-brand-from);
+  }
+  .nv-dot--success {
+    --_c: var(--nv-color-success);
+  }
+  .nv-dot--warning {
+    --_c: var(--nv-color-warning);
+  }
+  .nv-dot--danger {
+    --_c: var(--nv-color-danger);
+  }
+  .nv-dot--muted {
+    --_c: var(--nv-color-border-strong);
+  }
 
   /* ドットの格子（飾り）。aria-hidden を付ける */
   .nv-dots {
@@ -57,5 +67,8 @@
   }
 
   /* 円の飾り用の塗り */
-  .nv-fill-brand { fill: url(#nv-brand); background: var(--nv-brand-gradient); }
+  .nv-fill-brand {
+    fill: url(#nv-brand);
+    background: var(--nv-brand-gradient);
+  }
 }

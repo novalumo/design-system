@@ -140,7 +140,9 @@
     outline-offset: 1px;
   }
   @media (forced-colors: active) {
-    .nv-tab:is([aria-selected='true'], [aria-pressed='true']) { border: 2px solid Highlight; }
+    .nv-tab:is([aria-selected='true'], [aria-pressed='true']) {
+      border: 2px solid Highlight;
+    }
   }
 
   /* パンくず: 区切りは点 */

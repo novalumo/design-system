@@ -1,7 +1,31 @@
-import { useEffect, useRef, useState, type AnchorHTMLAttributes, type DetailsHTMLAttributes, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
 import {
-  bindDropdown, cx, footerClass, footerTheme, navbarClass, socialLabels, socialPaths, type FooterTone, type FooterVariant, type NavbarVariant, type SocialNetwork,
-  nextTabIndex, paginationItems, paginationSteps, stepAttrs, stepState } from '@novalumo/ui-core';
+  useEffect,
+  useRef,
+  useState,
+  type AnchorHTMLAttributes,
+  type DetailsHTMLAttributes,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react';
+import {
+  bindDropdown,
+  cx,
+  footerClass,
+  footerTheme,
+  navbarClass,
+  socialLabels,
+  socialPaths,
+  type FooterTone,
+  type FooterVariant,
+  type NavbarVariant,
+  type SocialNetwork,
+  nextTabIndex,
+  paginationItems,
+  paginationSteps,
+  stepAttrs,
+  stepState,
+} from '@novalumo/ui-core';
 import { Arrow, Icon } from './icon.tsx';
 
 export type NavbarProps = HTMLAttributes<HTMLElement> & {
@@ -245,7 +269,17 @@ export type PaginationProps = HTMLAttributes<HTMLElement> & {
   nextLabel?: string;
 };
 
-function PaginationStep({ kind, page, href, label }: { kind: 'prev' | 'next'; page: number | null; href: (page: number) => string; label: string }) {
+function PaginationStep({
+  kind,
+  page,
+  href,
+  label,
+}: {
+  kind: 'prev' | 'next';
+  page: number | null;
+  href: (page: number) => string;
+  label: string;
+}) {
   const cls = `nv-pagination__${kind}`;
   return page ? (
     <li>

@@ -38,6 +38,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Lint (oxlint)
+        run: pnpm lint
+
+      - name: Check formatting (oxfmt)
+        run: pnpm format:check
+
       - name: Build tokens, CSS, components and mock
         run: pnpm build
 

@@ -73,7 +73,18 @@ export type DrawerProps = Omit<DialogHTMLAttributes<HTMLDialogElement>, 'open' |
 };
 
 /** ドロワー。ネイティブの <dialog> を showModal() で開く */
-export function Drawer({ open, onClose, title, placement = 'end', glass = true, closeLabel = '閉じる', className, children, onClick, ...rest }: DrawerProps) {
+export function Drawer({
+  open,
+  onClose,
+  title,
+  placement = 'end',
+  glass = true,
+  closeLabel = '閉じる',
+  className,
+  children,
+  onClick,
+  ...rest
+}: DrawerProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = `nv${useId().replace(/:/g, '')}-title`;
   useEffect(() => {
@@ -83,6 +94,8 @@ export function Drawer({ open, onClose, title, placement = 'end', glass = true, 
     if (!open && d.open) d.close();
   }, [open]);
   return (
+    // 地の部分を押したら閉じる。キーボードでは <dialog> が Esc で閉じるので、key のハンドラーは要らない
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
     <dialog
       ref={ref}
       className={cx(drawerClass(placement, glass), className)}
@@ -98,7 +111,12 @@ export function Drawer({ open, onClose, title, placement = 'end', glass = true, 
         <h2 className="nv-drawer__title" id={titleId}>
           {title}
         </h2>
-        <button type="button" className={buttonClass({ variant: 'ghost', iconOnly: true })} aria-label={closeLabel} onClick={() => ref.current?.close()}>
+        <button
+          type="button"
+          className={buttonClass({ variant: 'ghost', iconOnly: true })}
+          aria-label={closeLabel}
+          onClick={() => ref.current?.close()}
+        >
           <Icon name="close" />
         </button>
       </div>

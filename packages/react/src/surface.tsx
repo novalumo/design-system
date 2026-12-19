@@ -1,5 +1,15 @@
 import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
-import { alertClass, alertIcon, alertRole, cardClass, cx, type AlertVariant, type ArrowVariant, type CardTone, type DotTone } from '@novalumo/ui-core';
+import {
+  alertClass,
+  alertIcon,
+  alertRole,
+  cardClass,
+  cx,
+  type AlertVariant,
+  type ArrowVariant,
+  type CardTone,
+  type DotTone,
+} from '@novalumo/ui-core';
 import { Arrow, Icon } from './icon.tsx';
 import { Dot } from './marks.tsx';
 

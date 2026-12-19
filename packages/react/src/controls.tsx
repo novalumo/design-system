@@ -29,7 +29,15 @@ export type ProgressProps = HTMLAttributes<HTMLDivElement> & { value?: number; l
 /** 進み具合の線。value（0〜100）を省くと流れる帯 */
 export function Progress({ value, label, className, style, ...rest }: ProgressProps) {
   if (value === undefined) {
-    return <div role="progressbar" aria-label={label} className={cx('nv-progress nv-progress--indeterminate', className)} style={style} {...rest} />;
+    return (
+      <div
+        role="progressbar"
+        aria-label={label}
+        className={cx('nv-progress nv-progress--indeterminate', className)}
+        style={style}
+        {...rest}
+      />
+    );
   }
   const v = clampPercent(value);
   return (
