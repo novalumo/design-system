@@ -17,6 +17,7 @@ import {
 } from '@angular/core';
 import {
   bindDropdown,
+  dotClass,
   footerClass,
   footerTheme,
   navbarClass,
@@ -26,6 +27,7 @@ import {
   socialLabels,
   socialPaths,
   stepState,
+  type DotTone,
   type FooterTone,
   type FooterVariant,
   type NavbarVariant,
@@ -278,6 +280,28 @@ export class NvListItem {
   readonly heading = input.required<string>();
   /** 上に出す日付やタグ */
   readonly meta = input<string>();
+}
+
+/** タイムライン。中は `<li nvTimelineItem>` */
+@Directive({ selector: 'ol[nvTimeline]', host: { class: 'nv-timeline' } })
+export class NvTimeline {}
+
+/** タイムラインの 1 件。`<li nvTimelineItem heading="公開" time="2026.12.19" datetime="2026-12-19" tone="mint">本文</li>` */
+@Component({
+  selector: 'li[nvTimelineItem]',
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'nv-timeline__item' },
+  template: `<span [class]="dot()" aria-hidden="true"></span>@if (time() != null) {<time class="nv-meta" [attr.datetime]="datetime()">{{ time() }}</time>}<p class="nv-timeline__title">{{ heading() }}</p><div class="nv-timeline__body"><ng-content /></div>`,
+})
+export class NvTimelineItem {
+  readonly heading = input.required<string>();
+  /** 見せる日時（例: 2026.12.19） */
+  readonly time = input<string>();
+  /** time 要素の datetime（例: 2026-12-19） */
+  readonly datetime = input<string>();
+  readonly tone = input<DotTone>('');
+  protected readonly dot = computed(() => dotClass(this.tone()));
 }
 
 /** 開閉。`<details nvAccordion summary="質問">答え</details>`。<details> と <summary> だけで動く */

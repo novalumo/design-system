@@ -43,6 +43,8 @@ import {
   LinkGroup,
   LinkGroupItem,
   ListItem,
+  Timeline,
+  TimelineItem,
   Navbar,
   NavbarActions,
   NavbarBrand,
@@ -149,4 +151,9 @@ export const fixtures: Record<CaseName, () => VNode> = {
       ],
     }),
   calendar: () => h(Calendar, { id: 'cal', modelValue: '2026-12-19', today: '2026-12-19', min: '2026-12-03' }),
+  timeline: () =>
+    h(Timeline, null, () => [
+      h(TimelineItem, { tone: 'mint', time: '2026.12.19', datetime: '2026-12-19', title: '0.6.0 を公開' }, () => '部品を足した'),
+      h(TimelineItem, { tone: 'muted', title: '次の版' }),
+    ]),
 };

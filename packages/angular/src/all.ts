@@ -25,6 +25,8 @@ import {
   NvSteps,
   NvList,
   NvListItem,
+  NvTimeline,
+  NvTimelineItem,
   NvAccordion,
 } from './nav.ts';
 import { NvCalendar } from './controls.ts';
@@ -83,6 +85,8 @@ export const NV_COMPONENTS = [
   NvSteps,
   NvList,
   NvListItem,
+  NvTimeline,
+  NvTimelineItem,
   NvAccordion,
   NvMenu,
   NvPopover,

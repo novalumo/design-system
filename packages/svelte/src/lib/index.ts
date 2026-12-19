@@ -33,6 +33,8 @@ export { default as LinkGroup } from './LinkGroup.svelte';
 export { default as LinkGroupItem } from './LinkGroupItem.svelte';
 export { default as List } from './List.svelte';
 export { default as ListItem } from './ListItem.svelte';
+export { default as Timeline } from './Timeline.svelte';
+export { default as TimelineItem } from './TimelineItem.svelte';
 export { default as Menu } from './Menu.svelte';
 export { default as MenuItem } from './MenuItem.svelte';
 export { default as MenuSeparator } from './MenuSeparator.svelte';

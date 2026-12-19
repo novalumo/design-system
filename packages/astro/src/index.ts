@@ -37,6 +37,8 @@ export { default as LinkGroup } from './LinkGroup.astro';
 export { default as LinkGroupItem } from './LinkGroupItem.astro';
 export { default as List } from './List.astro';
 export { default as ListItem } from './ListItem.astro';
+export { default as Timeline } from './Timeline.astro';
+export { default as TimelineItem } from './TimelineItem.astro';
 export { default as Menu } from './Menu.astro';
 export { default as MenuItem } from './MenuItem.astro';
 export { default as MenuSeparator } from './MenuSeparator.astro';

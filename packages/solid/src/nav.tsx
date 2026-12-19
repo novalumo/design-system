@@ -3,6 +3,8 @@ import { createSignal, For, omit, onSettled } from 'solid-js';
 import {
   bindDropdown,
   cx,
+  dotClass,
+  type DotTone,
   footerClass,
   footerTheme,
   navbarClass,
@@ -388,6 +390,39 @@ export function ListItem(props: ListItemProps) {
         <span class="nv-list__title">{props.title}</span>
         <Arrow />
       </a>
+    </li>
+  );
+}
+
+/** タイムライン。中は TimelineItem */
+export function Timeline(props: JSX.HTMLAttributes<HTMLOListElement>) {
+  const rest = omit(props, 'class');
+  return <ol class={cx('nv-timeline', props.class as string)} {...rest} />;
+}
+
+export type TimelineItemProps = Omit<JSX.LiHTMLAttributes<HTMLLIElement>, 'title'> & {
+  title: JSX.Element;
+  /** 見せる日時（例: 2026.12.19） */
+  time?: JSX.Element;
+  /** time 要素の datetime（例: 2026-12-19） */
+  datetime?: string;
+  /** 点の色 */
+  tone?: DotTone;
+};
+
+/** タイムラインの 1 件。点・日時・見出し・本文（children）を縦の線でつなぐ */
+export function TimelineItem(props: TimelineItemProps) {
+  const rest = omit(props, 'title', 'time', 'datetime', 'tone', 'class', 'children');
+  return (
+    <li class={cx('nv-timeline__item', props.class as string)} {...rest}>
+      <span class={dotClass(props.tone ?? '')} aria-hidden="true" />
+      {props.time != null && (
+        <time class="nv-meta" datetime={props.datetime}>
+          {props.time}
+        </time>
+      )}
+      <p class="nv-timeline__title">{props.title}</p>
+      <div class="nv-timeline__body">{props.children}</div>
     </li>
   );
 }

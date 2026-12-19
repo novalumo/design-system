@@ -1,6 +1,6 @@
 ---
 title: 移動
-description: ナビ・タブ・パンくず・ページ送り・手順・一覧・開閉。
+description: ナビ・タブ・パンくず・ページ送り・手順・一覧・タイムライン・開閉。
 sidebar:
   order: 6
 ---
@@ -20,6 +20,8 @@ import {
   Pagination,
   Steps,
   Tabs,
+  Timeline,
+  TimelineItem,
 } from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
 
@@ -171,6 +173,33 @@ import Example from '../../../../components/Example.astro';
     <ListItem href="#" title="デザインシステムを公開しました" meta="2026.12.18" />
   </List>
 </Example>
+
+## タイムライン
+
+出来事を新しい順か古い順に並べ、点を縦の線でつなぎます。点の色は `tone`（Dot と同じ）で、色だけに意味を持たせず見出しでも伝えます。`time` は見せる日時、`datetime` は機械が読む値です。本文は中に書き、なければ出しません。
+
+<Example
+  stack
+  code={`<Timeline>
+  <TimelineItem tone="mint" time="2026.12.19" datetime="2026-12-19" title="0.6.0 を公開">
+    パスワード・数値・OTP・セグメント・コンボボックスを足しました。
+  </TimelineItem>
+  <TimelineItem time="2026.12.18" datetime="2026-12-18" title="0.1.0 を公開" />
+  <TimelineItem tone="muted" title="次の版">日付選択やツリーを予定しています。</TimelineItem>
+</Timeline>`}
+>
+  <Timeline>
+    <TimelineItem tone="mint" time="2026.12.19" datetime="2026-12-19" title="0.6.0 を公開">
+      パスワード・数値・OTP・セグメント・コンボボックスを足しました。
+    </TimelineItem>
+    <TimelineItem time="2026.12.18" datetime="2026-12-18" title="0.1.0 を公開" />
+    <TimelineItem tone="muted" title="次の版">
+      日付選択やツリーを予定しています。
+    </TimelineItem>
+  </Timeline>
+</Example>
+
+React では `datetime` を `dateTime` と書きます。
 
 ## 開閉
 

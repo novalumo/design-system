@@ -5,12 +5,15 @@ import {
   type AnchorHTMLAttributes,
   type DetailsHTMLAttributes,
   type HTMLAttributes,
+  type LiHTMLAttributes,
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
 import {
   bindDropdown,
   cx,
+  dotClass,
+  type DotTone,
   footerClass,
   footerTheme,
   navbarClass,
@@ -378,6 +381,37 @@ export function ListItem({ title, meta, className, ...rest }: ListItemProps) {
         <span className="nv-list__title">{title}</span>
         <Arrow />
       </a>
+    </li>
+  );
+}
+
+/** タイムライン。中は TimelineItem */
+export function Timeline({ className, ...rest }: HTMLAttributes<HTMLOListElement>) {
+  return <ol className={cx('nv-timeline', className)} {...rest} />;
+}
+
+export type TimelineItemProps = Omit<LiHTMLAttributes<HTMLLIElement>, 'title'> & {
+  title: ReactNode;
+  /** 見せる日時（例: 2026.12.19） */
+  time?: ReactNode;
+  /** time 要素の datetime（例: 2026-12-19） */
+  dateTime?: string;
+  /** 点の色 */
+  tone?: DotTone;
+};
+
+/** タイムラインの 1 件。点・日時・見出し・本文（children）を縦の線でつなぐ */
+export function TimelineItem({ title, time, dateTime, tone = '', className, children, ...rest }: TimelineItemProps) {
+  return (
+    <li className={cx('nv-timeline__item', className)} {...rest}>
+      <span className={dotClass(tone)} aria-hidden="true" />
+      {time != null && (
+        <time className="nv-meta" dateTime={dateTime}>
+          {time}
+        </time>
+      )}
+      <p className="nv-timeline__title">{title}</p>
+      <div className="nv-timeline__body">{children}</div>
     </li>
   );
 }
