@@ -10,7 +10,7 @@
 
 `.changeset/` に記録があるだけでは公開されません。版を上げて初めて公開されます。
 
-認証は npm の Trusted Publishing（OIDC）です。npm 側で各パッケージに、このリポジトリの `release.yml` と環境 `npm` を Trusted Publisher として登録してあり、トークンは置きません。公開物には provenance が付きます。CI では `pnpm release --dry-run` で、公開物を作れることだけを確かめます。
+認証は npm の Trusted Publishing（OIDC）です。npm 側で各パッケージに、このリポジトリの `release.yml` と環境 `npm` を Trusted Publisher として登録してあり、トークンは置きません。公開物には provenance が付きます。CI では `pnpm release --dry-run` で公開物を作れることを、`pnpm check:packages` でその tarball をリポジトリの外の空の利用側に入れて使えること（exports が指すファイルがあるか・workspace: が残っていないか・Node からの import・型・Astro + Tailwind のビルド）を確かめます。files の漏れや exports の誤りは、ワークスペースのリンクで動くリポジトリの中では見つかりません。
 
 ### 新しいパッケージを初めて出すとき
 

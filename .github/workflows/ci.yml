@@ -56,6 +56,9 @@ jobs:
       - name: Check that the packages can be packed for npm
         run: pnpm release --dry-run
 
+      - name: Install the packed tarballs into an empty app and use them
+        run: pnpm check:packages
+
       - name: Type check
         run: pnpm typecheck
 
