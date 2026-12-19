@@ -11,7 +11,7 @@ beforeAll(async () => {
 
 describe('Astro の部品は見本と同じ HTML を出す', () => {
   it.each(caseNames)('%s', async (name) => {
-    const html = await container.renderToString(Fixture, { props: { name } });
+    const html = await container.renderToString(Fixture, { props: { name }, locals: name === 'paginationJa' ? { nvLocale: 'ja' } : {} });
     expect(normalize(html)).toBe(normalize(cases[name]));
   });
 });

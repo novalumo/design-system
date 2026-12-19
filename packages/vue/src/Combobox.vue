@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useMessages } from './locale.ts';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { bindCombobox } from '@novalumo/ui-core';
 import FieldFrame from './FieldFrame.vue';
@@ -19,7 +20,7 @@ const props = withDefaults(
     id?: string;
     listLabel?: string;
   }>(),
-  { requiredLabel: '必須', listLabel: '候補' },
+  { requiredLabel: () => useMessages().required, listLabel: () => useMessages().suggestions },
 );
 const model = defineModel<string>();
 const f = useField(props);

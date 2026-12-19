@@ -3,10 +3,12 @@ import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 import FieldFrame from './FieldFrame.astro';
 import { fieldIds, type FieldOwn } from './field.ts';
+import { messagesFor } from './locale.ts';
 
 /** 複数行の入力欄（ラベル付き） */
 type Props = HTMLAttributes<'textarea'> & FieldOwn;
-const { label, hint, error, requiredLabel = '必須', fieldClass, id, class: className, required, ...rest } = Astro.props;
+const t = messagesFor(Astro);
+const { label, hint, error, requiredLabel = t.required, fieldClass, id, class: className, required, ...rest } = Astro.props;
 const f = fieldIds(id, hint, error);
 ---
 

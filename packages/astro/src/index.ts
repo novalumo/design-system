@@ -1,3 +1,4 @@
+export { messagesFor } from './locale.ts';
 export { default as Accordion } from './Accordion.astro';
 export { default as Alert } from './Alert.astro';
 export { default as Arrow } from './Arrow.astro';
@@ -113,4 +114,6 @@ export type {
   TreeNode,
   CommandItem,
   TocItem,
+  Locale,
+  Messages,
 } from '@novalumo/ui-core';

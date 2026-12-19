@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useMessages } from './locale.ts';
 import { computed } from 'vue';
 import { paginationItems, paginationSteps } from '@novalumo/ui-core';
 import Icon from './Icon.vue';
@@ -15,8 +16,15 @@ const props = withDefaults(
     prevLabel?: string;
     nextLabel?: string;
   }>(),
-  { label: 'ページ送り', pageLabel: (p: number) => `${p} ページ`, prevNext: false, prevLabel: '前のページ', nextLabel: '次のページ' },
+  {
+    label: () => useMessages().pagination,
+    prevNext: false,
+    prevLabel: () => useMessages().prevPage,
+    nextLabel: () => useMessages().nextPage,
+  },
 );
+const t = useMessages();
+const pageLabelOf = (p: number) => (props.pageLabel ?? t.page)(p);
 const items = computed(() => paginationItems(props.current, props.total));
 const steps = computed(() => paginationSteps(props.current, props.total));
 </script>
@@ -35,7 +43,7 @@ const steps = computed(() => paginationSteps(props.current, props.total));
       <template v-for="item in items" :key="item.type === 'gap' ? item.key : item.page">
         <li v-if="item.type === 'gap'"><span aria-hidden="true">…</span></li>
         <li v-else>
-          <a :href="href(item.page)" :aria-current="item.current ? 'page' : undefined" :aria-label="pageLabel(item.page)">{{
+          <a :href="href(item.page)" :aria-current="item.current ? 'page' : undefined" :aria-label="pageLabelOf(item.page)">{{
             item.page
           }}</a>
         </li>

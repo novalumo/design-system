@@ -1,3 +1,5 @@
+export { default as LocaleProvider } from './LocaleProvider.svelte';
+export { setLocale, useMessages } from './locale.js';
 export { default as Accordion } from './Accordion.svelte';
 export { default as Alert } from './Alert.svelte';
 export { default as Arrow } from './Arrow.svelte';
@@ -114,4 +116,6 @@ export type {
   TreeNode,
   CommandItem,
   TocItem,
+  Locale,
+  Messages,
 } from '@novalumo/ui-core';

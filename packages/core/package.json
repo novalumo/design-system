@@ -1,6 +1,6 @@
 {
   "name": "@novalumo/ui-core",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Novalumo デザインシステムの各フレームワーク部品が共通で使うクラス名の組み立てとキー操作の計算",
   "keywords": [
     "design-system",

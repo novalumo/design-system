@@ -1,15 +1,17 @@
 <script lang="ts">
+  import { useMessages } from './locale.js';
   import type { HTMLInputAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
   import FieldFrame from './FieldFrame.svelte';
   import { fieldIds, type FieldOwn } from './field.js';
 
+  const t = useMessages();
   /** ワンタイムコードの入力欄。1 つの入力欄なので、貼り付けと SMS の自動入力がそのまま効く。bind:value で値を受け渡す */
   let {
     label,
     hint,
     error,
-    requiredLabel = '必須',
+    requiredLabel = t.required,
     fieldClass,
     id,
     class: className,

@@ -71,6 +71,7 @@ import {
   Notice,
   SocialLink,
   SocialLinks,
+  LocaleProvider,
   Pagination,
   Ring,
   Select,
@@ -132,6 +133,8 @@ export const fixtures: Record<CaseName, () => VNode> = {
   breadcrumb: () => h(Breadcrumb, { items: [{ label: 'ホーム', href: '/' }, { label: 'お知らせ' }] }),
   pagination: () => h(Pagination, { current: 6, total: 12, href: (p: number) => `/p/${p}` }),
   paginationPrevNext: () => h(Pagination, { current: 1, total: 2, href: (p: number) => `/p/${p}`, prevNext: true }),
+  paginationJa: () =>
+    h(LocaleProvider, { locale: 'ja' }, () => h(Pagination, { current: 1, total: 2, href: (p: number) => `/p/${p}`, prevNext: true })),
   steps: () => h(Steps, { current: 2, items: [{ title: '入力', description: '内容を書く' }, { title: '確認' }, { title: '完了' }] }),
   listItem: () => h(ListItem, { href: '/n/1', title: 'お知らせ' }, { meta: () => '2026.12.18' }),
   notice: () => h(Notice, { href: '/info', tone: 'warning' }, () => '年末年始の休業'),

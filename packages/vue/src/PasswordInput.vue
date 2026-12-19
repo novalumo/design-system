@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useMessages } from './locale.ts';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { bindPassword } from '@novalumo/ui-core';
 import FieldFrame from './FieldFrame.vue';
@@ -17,7 +18,7 @@ const props = withDefaults(
     id?: string;
     showLabel?: string;
   }>(),
-  { requiredLabel: '必須', showLabel: 'パスワードを表示' },
+  { requiredLabel: () => useMessages().required, showLabel: () => useMessages().showPassword },
 );
 const model = defineModel<string>();
 const f = useField(props);

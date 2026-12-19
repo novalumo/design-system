@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { bindCombobox, bindNumber, bindPassword, cx } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
+import { useMessages } from './locale.tsx';
 
 type FieldOwn = {
   /** ラベル。入力例（placeholder）をラベルの代わりにしない */
@@ -71,7 +72,9 @@ function FieldFrame(props: {
 export type InputProps = InputHTMLAttributes<HTMLInputElement> & FieldOwn;
 
 /** 1 行の入力欄（ラベル付き） */
-export function Input({ label, hint, error, requiredLabel = '必須', fieldClassName, id, className, required, ...rest }: InputProps) {
+export function Input({ label, hint, error, requiredLabel, fieldClassName, id, className, required, ...rest }: InputProps) {
+  const t = useMessages();
+  requiredLabel ??= t.required;
   const f = useField(id, hint, error);
   return (
     <FieldFrame {...f} label={label} required={required} requiredLabel={requiredLabel} hint={hint} error={error} className={fieldClassName}>
@@ -90,7 +93,9 @@ export function Input({ label, hint, error, requiredLabel = '必須', fieldClass
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & FieldOwn;
 
 /** 複数行の入力欄（ラベル付き） */
-export function Textarea({ label, hint, error, requiredLabel = '必須', fieldClassName, id, className, required, ...rest }: TextareaProps) {
+export function Textarea({ label, hint, error, requiredLabel, fieldClassName, id, className, required, ...rest }: TextareaProps) {
+  const t = useMessages();
+  requiredLabel ??= t.required;
   const f = useField(id, hint, error);
   return (
     <FieldFrame {...f} label={label} required={required} requiredLabel={requiredLabel} hint={hint} error={error} className={fieldClassName}>
@@ -114,7 +119,7 @@ export function Select({
   label,
   hint,
   error,
-  requiredLabel = '必須',
+  requiredLabel,
   fieldClassName,
   id,
   className,
@@ -123,6 +128,8 @@ export function Select({
   children,
   ...rest
 }: SelectProps) {
+  const t = useMessages();
+  requiredLabel ??= t.required;
   const f = useField(id, hint, error);
   return (
     <FieldFrame {...f} label={label} required={required} requiredLabel={requiredLabel} hint={hint} error={error} className={fieldClassName}>
@@ -192,14 +199,17 @@ export function PasswordInput({
   label,
   hint,
   error,
-  requiredLabel = '必須',
+  requiredLabel,
   fieldClassName,
   id,
   className,
   required,
-  showLabel = 'パスワードを表示',
+  showLabel,
   ...rest
 }: PasswordInputProps) {
+  const t = useMessages();
+  requiredLabel ??= t.required;
+  showLabel ??= t.showPassword;
   const f = useField(id, hint, error);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => (ref.current ? bindPassword(ref.current) : undefined), []);
@@ -232,15 +242,19 @@ export function NumberInput({
   label,
   hint,
   error,
-  requiredLabel = '必須',
+  requiredLabel,
   fieldClassName,
   id,
   className,
   required,
-  decrementLabel = '減らす',
-  incrementLabel = '増やす',
+  decrementLabel,
+  incrementLabel,
   ...rest
 }: NumberInputProps) {
+  const t = useMessages();
+  requiredLabel ??= t.required;
+  decrementLabel ??= t.decrement;
+  incrementLabel ??= t.increment;
   const f = useField(id, hint, error);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => (ref.current ? bindNumber(ref.current) : undefined), []);
@@ -274,7 +288,7 @@ export function OtpInput({
   label,
   hint,
   error,
-  requiredLabel = '必須',
+  requiredLabel,
   fieldClassName,
   id,
   className,
@@ -283,6 +297,8 @@ export function OtpInput({
   style,
   ...rest
 }: OtpInputProps) {
+  const t = useMessages();
+  requiredLabel ??= t.required;
   const f = useField(id, hint, error);
   return (
     <FieldFrame {...f} label={label} required={required} requiredLabel={requiredLabel} hint={hint} error={error} className={fieldClassName}>
@@ -319,7 +335,7 @@ export function Combobox({
   label,
   hint,
   error,
-  requiredLabel = '必須',
+  requiredLabel,
   fieldClassName,
   id,
   className,
@@ -327,9 +343,12 @@ export function Combobox({
   options,
   value,
   onValueChange,
-  listLabel = '候補',
+  listLabel,
   ...rest
 }: ComboboxProps) {
+  const t = useMessages();
+  requiredLabel ??= t.required;
+  listLabel ??= t.suggestions;
   const f = useField(id, hint, error);
   const ref = useRef<HTMLDivElement>(null);
   const handler = useRef(onValueChange);

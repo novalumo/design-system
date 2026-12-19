@@ -22,6 +22,7 @@ import {
 } from '@novalumo/ui-core';
 import { Arrow, Icon } from './icon.tsx';
 import { ariaBool } from './util.ts';
+import { useMessages } from './locale.tsx';
 
 export type NavbarProps = JSX.HTMLAttributes<HTMLElement> & {
   /** ナビの名前（aria-label）。既定は「メイン」 */
@@ -36,10 +37,11 @@ export type NavbarProps = JSX.HTMLAttributes<HTMLElement> & {
 
 /** ナビ */
 export function Navbar(props: NavbarProps) {
+  const t = useMessages();
   const rest = omit(props, 'label', 'variant', 'center', 'glass', 'class');
   return (
     <nav
-      aria-label={props.label ?? 'メイン'}
+      aria-label={props.label ?? t.main}
       class={cx(
         navbarClass({ variant: props.variant ?? 'floating', center: props.center ?? false, glass: props.glass }),
         props.class as string,
@@ -119,8 +121,9 @@ export type SocialLinksProps = JSX.HTMLAttributes<HTMLUListElement> & { label?: 
 
 /** SNS のアイコンの並び */
 export function SocialLinks(props: SocialLinksProps) {
+  const t = useMessages();
   const rest = omit(props, 'label', 'class');
-  return <ul aria-label={props.label ?? 'SNS'} class={cx('nv-social', props.class as string)} {...rest} />;
+  return <ul aria-label={props.label ?? t.social} class={cx('nv-social', props.class as string)} {...rest} />;
 }
 
 export type SocialLinkProps = Omit<JSX.AnchorHTMLAttributes<HTMLAnchorElement>, 'children'> & { network: SocialNetwork; label?: string };
@@ -176,8 +179,9 @@ export type FooterNavProps = JSX.HTMLAttributes<HTMLElement> & { label?: string 
 
 /** フッターのリンクの列（LinkGroup を並べる） */
 export function FooterNav(props: FooterNavProps) {
+  const t = useMessages();
   const rest = omit(props, 'label', 'class');
-  return <nav aria-label={props.label ?? 'フッター'} class={cx('nv-footer__nav', props.class as string)} {...rest} />;
+  return <nav aria-label={props.label ?? t.footer} class={cx('nv-footer__nav', props.class as string)} {...rest} />;
 }
 
 export function NavbarLinks(props: JSX.HTMLAttributes<HTMLUListElement>) {
@@ -254,9 +258,10 @@ export type BreadcrumbProps = JSX.HTMLAttributes<HTMLElement> & { items: Breadcr
 
 /** パンくず。最後の項目がいまのページ */
 export function Breadcrumb(props: BreadcrumbProps) {
+  const t = useMessages();
   const rest = omit(props, 'items', 'label', 'class');
   return (
-    <nav aria-label={props.label ?? 'パンくず'} class={props.class as string} {...rest}>
+    <nav aria-label={props.label ?? t.breadcrumb} class={props.class as string} {...rest}>
       <ol class="nv-breadcrumb">
         <For each={props.items}>
           {(item, i) => {
@@ -312,13 +317,14 @@ function PaginationStep(props: { kind: 'prev' | 'next'; page: number | null; hre
 
 /** ページ送り。間は「…」にまとめる */
 export function Pagination(props: PaginationProps) {
+  const t = useMessages();
   const rest = omit(props, 'current', 'total', 'href', 'label', 'pageLabel', 'prevNext', 'prevLabel', 'nextLabel', 'class');
   const steps = () => paginationSteps(props.current, props.total);
-  const pageLabel = (p: number) => (props.pageLabel ?? ((n: number) => `${n} ページ`))(p);
+  const pageLabel = (p: number) => (props.pageLabel ?? t.page)(p);
   return (
-    <nav aria-label={props.label ?? 'ページ送り'} class={props.class as string} {...rest}>
+    <nav aria-label={props.label ?? t.pagination} class={props.class as string} {...rest}>
       <ol class="nv-pagination">
-        {props.prevNext && <PaginationStep kind="prev" page={steps().prev} href={props.href} label={props.prevLabel ?? '前のページ'} />}
+        {props.prevNext && <PaginationStep kind="prev" page={steps().prev} href={props.href} label={props.prevLabel ?? t.prevPage} />}
         <For each={paginationItems(props.current, props.total)}>
           {(item) =>
             item.type === 'gap' ? (
@@ -334,7 +340,7 @@ export function Pagination(props: PaginationProps) {
             )
           }
         </For>
-        {props.prevNext && <PaginationStep kind="next" page={steps().next} href={props.href} label={props.nextLabel ?? '次のページ'} />}
+        {props.prevNext && <PaginationStep kind="next" page={steps().next} href={props.href} label={props.nextLabel ?? t.nextPage} />}
       </ol>
     </nav>
   );

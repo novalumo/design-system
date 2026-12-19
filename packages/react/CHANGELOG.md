@@ -1,5 +1,22 @@
 # @novalumo/ui-react
 
+## 0.11.0
+
+### Minor Changes
+
+- Default labels (“Required”, “Loading”, “Close”, landmark names, the calendar's month and weekdays and so on) are now English by default and can be switched to Japanese.
+  
+  - core: `messages`, `getMessages`, `resolveLocale` and a `locale` option on `calendarHTML` and `commandHTML`. The calendar reads `data-nv-locale` or the nearest `lang` attribute when ui-web draws it
+  - React, Solid, Svelte: `<LocaleProvider locale="ja">`. Vue: `app.provide(NV_LOCALE, 'ja')`, `provideLocale` or `<LocaleProvider>`. Angular: `provideNvLocale('ja')`, otherwise `LOCALE_ID`. Astro: `Astro.currentLocale`, or `Astro.locals.nvLocale`
+  
+  **Japanese sites must set the locale to `ja`** to keep the labels they had before (see “Language of the default labels” on the installation page).
+
+### Patch Changes
+
+- Updated dependencies
+  - @novalumo/ui-core@0.11.0
+  - @novalumo/ui-css@0.11.0
+
 ## 0.10.0
 
 ### Minor Changes

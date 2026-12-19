@@ -11,6 +11,7 @@ import {
   type DotTone,
 } from '@novalumo/ui-core';
 import { NvArrow, NvIcon } from './icon.ts';
+import { injectMessages } from './locale.ts';
 import { NvDot } from './marks.ts';
 
 /** 色面のカード。`<article nvCard tone="sky">`。arrow で右下に丸い矢印（カード全体をリンクにするとき） */
@@ -70,7 +71,7 @@ export class NvMeta {}
 export class NvNotice {
   readonly tone = input<DotTone>('');
   /** 右端のリンクの文言 */
-  readonly more = input('詳しく');
+  readonly more = input(injectMessages().more);
 }
 
 /** アラート: 操作の結果や注意。種類は色・アイコン・見出しで伝える */

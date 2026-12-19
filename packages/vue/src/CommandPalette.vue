@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useMessages } from './locale.ts';
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 import { bindCommand, commandHTML, type CommandItem } from '@novalumo/ui-core';
 
@@ -18,8 +19,9 @@ const props = withDefaults(
     hotkey?: string;
     glass?: boolean;
   }>(),
-  { label: 'コマンド', glass: true },
+  { label: () => useMessages().commands, glass: true },
 );
+const t = useMessages();
 const emit = defineEmits<{ select: [value: string] }>();
 const open = defineModel<boolean>('open', { default: false });
 const auto = useId();
@@ -32,6 +34,7 @@ const html = computed(() =>
     inputLabel: props.inputLabel,
     placeholder: props.placeholder,
     emptyText: props.emptyText,
+    locale: t.locale,
   }),
 );
 const el = ref<HTMLDialogElement>();

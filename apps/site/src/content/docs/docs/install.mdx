@@ -199,3 +199,88 @@ import { Button } from '@novalumo/ui-vue';
 
   </TabItem>
 </Tabs>
+
+## Language of the default labels
+
+Some components have labels you don't write yourself: the “Required” mark, “Loading”, “Close”, the screen-reader names of navigation landmarks, the calendar's month and weekdays and so on. They are in English by default and can be switched to Japanese (`ja`). Any tag starting with `ja` (such as `ja-JP`) counts as Japanese; every other tag falls back to English. A label prop you pass always wins.
+
+<Tabs syncKey="fw">
+  <TabItem label="Astro">
+
+The components follow `Astro.currentLocale`, so a site using Astro's i18n routing (or Starlight) needs nothing more. Otherwise, set `Astro.locals.nvLocale` in middleware.
+
+```ts
+// src/middleware.ts
+import { defineMiddleware } from 'astro:middleware';
+
+export const onRequest = defineMiddleware((context, next) => {
+  (context.locals as { nvLocale?: string }).nvLocale = 'ja';
+  return next();
+});
+```
+
+  </TabItem>
+  <TabItem label="React">
+
+```tsx
+import { LocaleProvider } from '@novalumo/ui-react';
+
+<LocaleProvider locale="ja">
+  <App />
+</LocaleProvider>;
+```
+
+  </TabItem>
+  <TabItem label="Vue">
+
+```ts
+import { NV_LOCALE } from '@novalumo/ui-vue';
+
+app.provide(NV_LOCALE, 'ja');
+```
+
+Inside a component, `provideLocale('ja')` or `<LocaleProvider locale="ja">` sets it for the components below.
+
+  </TabItem>
+  <TabItem label="Svelte">
+
+```svelte
+<!-- +layout.svelte -->
+<script lang="ts">
+  import { LocaleProvider } from '@novalumo/ui-svelte';
+
+  let { children } = $props();
+</script>
+
+<LocaleProvider locale="ja">{@render children()}</LocaleProvider>
+```
+
+  </TabItem>
+  <TabItem label="Solid">
+
+```tsx
+import { LocaleProvider } from '@novalumo/ui-solid';
+
+<LocaleProvider locale="ja">
+  <App />
+</LocaleProvider>;
+```
+
+  </TabItem>
+  <TabItem label="Angular">
+
+The components follow Angular's `LOCALE_ID`. To set the labels alone, add the provider.
+
+```ts
+import { provideNvLocale } from '@novalumo/ui-angular';
+
+bootstrapApplication(App, { providers: [provideNvLocale('ja')] });
+```
+
+  </TabItem>
+  <TabItem label="HTML">
+
+Write the labels in your HTML. The calendar, which ui-web draws, follows `data-nv-locale` on the element or the nearest `lang` attribute (`<html lang="ja">`).
+
+  </TabItem>
+</Tabs>

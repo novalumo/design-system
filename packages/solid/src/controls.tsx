@@ -17,6 +17,7 @@ import {
 } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 import { ariaBool, callHandler, withVars } from './util.ts';
+import { useMessages } from './locale.tsx';
 
 export type ChipProps = JSX.ButtonHTMLAttributes<HTMLButtonElement> & { selected?: boolean };
 
@@ -69,10 +70,11 @@ export type SpinnerProps = JSX.HTMLAttributes<HTMLSpanElement> & { label?: strin
 
 /** くるくる（読み込み中） */
 export function Spinner(props: SpinnerProps) {
+  const t = useMessages();
   const rest = omit(props, 'label', 'class');
   return (
     <span role="status" class={cx('nv-spinner', props.class as string)} {...rest}>
-      <span class="nv-visually-hidden">{props.label ?? '読み込み中'}</span>
+      <span class="nv-visually-hidden">{props.label ?? t.loading}</span>
     </span>
   );
 }
@@ -301,6 +303,7 @@ export function Tree(props: TreeProps) {
 
 /** カレンダー: 月の表から日を選ぶ。矢印・Home・End・PageUp・PageDown で日を移る。中身は core が描き、月を送るときも core が描き直す */
 export function Calendar(props: CalendarProps) {
+  const t = useMessages();
   const rest = omit(props, 'id', 'value', 'month', 'min', 'max', 'today', 'label', 'prevLabel', 'nextLabel', 'onValueChange', 'class');
   const auto = `nv${createUniqueId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const cid = () => (typeof props.id === 'string' ? props.id : auto);
@@ -326,6 +329,7 @@ export function Calendar(props: CalendarProps) {
       today: props.today,
       prevLabel: props.prevLabel,
       nextLabel: props.nextLabel,
+      locale: t.locale,
     });
   return (
     <div
@@ -333,7 +337,7 @@ export function Calendar(props: CalendarProps) {
       id={cid()}
       class={cx('nv-calendar', props.class as string)}
       role="group"
-      aria-label={props.label ?? '日付'}
+      aria-label={props.label ?? t.date}
       data-nv-value={props.value}
       data-nv-month={props.month}
       data-nv-min={props.min}
@@ -341,6 +345,7 @@ export function Calendar(props: CalendarProps) {
       data-nv-today={props.today}
       data-nv-prev-label={props.prevLabel}
       data-nv-next-label={props.nextLabel}
+      data-nv-locale={t.locale}
       innerHTML={html()}
       {...rest}
     />

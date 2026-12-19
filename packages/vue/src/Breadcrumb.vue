@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { useMessages } from './locale.ts';
 export type BreadcrumbItem = { label: string; href?: string };
 
 /** パンくず。最後の項目がいまのページ */
-withDefaults(defineProps<{ items: BreadcrumbItem[]; label?: string }>(), { label: 'パンくず' });
+withDefaults(defineProps<{ items: BreadcrumbItem[]; label?: string }>(), { label: () => useMessages().breadcrumb });
 </script>
 
 <template>

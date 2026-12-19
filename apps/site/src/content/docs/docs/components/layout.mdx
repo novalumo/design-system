@@ -112,4 +112,4 @@ When people should survey a month to choose a day, such as open booking dates, u
 - Receive the chosen day (YYYY-MM-DD) with `onValueChange` in React and Solid, `v-model` in Vue, `bind:value` in Svelte and `[(value)]` in Angular. In plain HTML and Astro, the element fires `nv-change` (`detail.value`)
 - The HTML is built by `calendarHTML` in `@novalumo/ui-core`, and core also redraws it when the month changes. The grid is the same in every framework
 - To show it next to an input, put it inside a `Popover`
-- The month title and weekday names are currently in Japanese. The button names can be changed with `prevLabel` and `nextLabel`
+- The month title, weekday names and button names follow the [language setting](/docs/install/#language-of-the-default-labels). The button names can also be changed with `prevLabel` and `nextLabel`

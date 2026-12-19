@@ -1,13 +1,15 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import { cx, type IconNavVariant } from '@novalumo/ui-core';
+import { messagesFor } from './locale.ts';
 
 /**
  * アイコン付きのナビ。variant: bottom（画面下に浮くバー、スマホ）・rail（画面左の縦の列）。中に IconNavLink を 3〜5 個。
  * rail の上に置くもの（FAB など）は slot="lead"
  */
 type Props = HTMLAttributes<'nav'> & { label?: string; variant?: IconNavVariant; glass?: boolean };
-const { label = 'メイン', variant = 'bottom', glass, class: className, ...rest } = Astro.props;
+const t = messagesFor(Astro);
+const { label = t.main, variant = 'bottom', glass, class: className, ...rest } = Astro.props;
 const isGlass = glass ?? variant === 'bottom';
 ---
 

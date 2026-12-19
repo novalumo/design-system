@@ -1,6 +1,7 @@
 import { useEffect, useRef, type AnchorHTMLAttributes, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
 import { bindCarousel, cx, type IconName, type IconNavVariant } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
+import { useMessages } from './locale.tsx';
 
 export type IconNavProps = HTMLAttributes<HTMLElement> & {
   label?: string;
@@ -11,7 +12,9 @@ export type IconNavProps = HTMLAttributes<HTMLElement> & {
 };
 
 /** アイコン付きのナビ。variant: bottom（画面下に浮くバー）・rail（画面左の縦の列）。中に IconNavLink を 3〜5 個 */
-export function IconNav({ label = 'メイン', variant = 'bottom', glass, lead, className, children, ...rest }: IconNavProps) {
+export function IconNav({ label, variant = 'bottom', glass, lead, className, children, ...rest }: IconNavProps) {
+  const t = useMessages();
+  label ??= t.main;
   const isGlass = glass ?? variant === 'bottom';
   return (
     <nav aria-label={label} className={cx('nv-iconnav', `nv-iconnav--${variant}`, isGlass && 'nv-glass', className)} {...rest}>
@@ -43,14 +46,17 @@ export function IconNavLink({ icon = 'home', iconNode, current = false, classNam
 export type CarouselProps = HTMLAttributes<HTMLElement> & { label: string; per?: number; prevLabel?: string; nextLabel?: string };
 
 /** カルーセル。中に CarouselItem を並べる。自動では送らない（ボタン・横スクロール・左右キー） */
-export function Carousel({ label, per = 3, prevLabel = '前へ', nextLabel = '次へ', className, style, children, ...rest }: CarouselProps) {
+export function Carousel({ label, per = 3, prevLabel, nextLabel, className, style, children, ...rest }: CarouselProps) {
+  const t = useMessages();
+  prevLabel ??= t.prev;
+  nextLabel ??= t.next;
   const ref = useRef<HTMLElement>(null);
   useEffect(() => (ref.current ? bindCarousel(ref.current) : undefined), []);
   return (
     <section
       ref={ref}
       className={cx('nv-carousel', className)}
-      aria-roledescription="カルーセル"
+      aria-roledescription={t.carousel}
       aria-label={label}
       style={{ '--_per': per, ...style } as CSSProperties}
       {...rest}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useMessages } from './locale.js';
   import type { HTMLAttributes } from 'svelte/elements';
   import { paginationItems, paginationSteps } from '@novalumo/ui-core';
   import Icon from './Icon.svelte';
@@ -16,16 +17,17 @@
     prevLabel?: string;
     nextLabel?: string;
   };
+  const t = useMessages();
   /** ページ送り。間は「…」にまとめる */
   let {
     current,
     total,
     href,
-    label = 'ページ送り',
-    pageLabel = (p: number) => `${p} ページ`,
+    label = t.pagination,
+    pageLabel = t.page,
     prevNext = false,
-    prevLabel = '前のページ',
-    nextLabel = '次のページ',
+    prevLabel = t.prevPage,
+    nextLabel = t.nextPage,
     ...rest
   }: Props = $props();
   const steps = $derived(paginationSteps(current, total));

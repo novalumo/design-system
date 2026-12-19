@@ -1,11 +1,13 @@
 <script lang="ts">
+  import { useMessages } from './locale.js';
   import type { HTMLInputAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
   import FieldFrame from './FieldFrame.svelte';
   import { fieldIds, type FieldOwn } from './field.js';
 
+  const t = useMessages();
   /** 1 行の入力欄（ラベル付き）。bind:value で値を受け渡す。その他の属性は入力欄に付く */
-  let { label, hint, error, requiredLabel = '必須', fieldClass, id, class: className, required, value = $bindable(), ...rest }: HTMLInputAttributes & FieldOwn = $props();
+  let { label, hint, error, requiredLabel = t.required, fieldClass, id, class: className, required, value = $bindable(), ...rest }: HTMLInputAttributes & FieldOwn = $props();
   const auto = $props.id();
   const f = $derived(fieldIds(id ?? `nv-${auto}`, hint, error));
 </script>

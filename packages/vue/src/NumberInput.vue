@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useMessages } from './locale.ts';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { bindNumber } from '@novalumo/ui-core';
 import FieldFrame from './FieldFrame.vue';
@@ -18,7 +19,11 @@ const props = withDefaults(
     decrementLabel?: string;
     incrementLabel?: string;
   }>(),
-  { requiredLabel: '必須', decrementLabel: '減らす', incrementLabel: '増やす' },
+  {
+    requiredLabel: () => useMessages().required,
+    decrementLabel: () => useMessages().decrement,
+    incrementLabel: () => useMessages().increment,
+  },
 );
 const model = defineModel<number | string>();
 const f = useField(props);

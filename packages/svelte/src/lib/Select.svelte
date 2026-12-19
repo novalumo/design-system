@@ -1,12 +1,14 @@
 <script lang="ts">
+  import { useMessages } from './locale.js';
   import type { HTMLSelectAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
   import FieldFrame from './FieldFrame.svelte';
   import { fieldIds, type FieldOwn } from './field.js';
 
   export type SelectOption = { value: string; label: string; disabled?: boolean };
+  const t = useMessages();
   /** 選択欄（ラベル付き）。options か <option> の子要素で選択肢を渡す。bind:value で値を受け渡す */
-  let { label, hint, error, requiredLabel = '必須', fieldClass, id, class: className, required, options, value = $bindable(), children, ...rest }: HTMLSelectAttributes & FieldOwn & { options?: SelectOption[] } = $props();
+  let { label, hint, error, requiredLabel = t.required, fieldClass, id, class: className, required, options, value = $bindable(), children, ...rest }: HTMLSelectAttributes & FieldOwn & { options?: SelectOption[] } = $props();
   const auto = $props.id();
   const f = $derived(fieldIds(id ?? `nv-${auto}`, hint, error));
 </script>

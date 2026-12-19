@@ -28,6 +28,7 @@ import {
   type DrawerPlacement,
 } from '@novalumo/ui-core';
 import { NvIcon } from './icon.ts';
+import { injectMessages } from './locale.ts';
 
 let nextId = 0;
 
@@ -156,7 +157,7 @@ export class NvDrawer {
   readonly placement = input<DrawerPlacement>('end');
   readonly glass = input(true, { transform: booleanAttribute });
   /** 閉じるボタンの読み上げ名 */
-  readonly closeLabel = input('閉じる');
+  readonly closeLabel = input(injectMessages().close);
   protected readonly el = inject<ElementRef<HTMLDialogElement>>(ElementRef).nativeElement;
   protected readonly titleId = `nv-drawer-${++nextId}-title`;
   protected readonly closeClass = buttonClass({ variant: 'ghost', iconOnly: true });
@@ -190,7 +191,8 @@ export class NvDrawer {
 export class NvCommandPalette {
   readonly items = input.required<CommandItem[]>();
   readonly open = model(false);
-  readonly label = input('コマンド');
+  readonly label = input(injectMessages().commands);
+  private readonly locale = injectMessages().locale;
   readonly inputLabel = input<string>();
   readonly placeholder = input<string>();
   readonly emptyText = input<string>();
@@ -213,6 +215,7 @@ export class NvCommandPalette {
         inputLabel: this.inputLabel(),
         placeholder: this.placeholder(),
         emptyText: this.emptyText(),
+        locale: this.locale,
       });
       renderer.setProperty(el, 'innerHTML', html);
     });

@@ -1,21 +1,23 @@
 <script lang="ts">
+  import { useMessages } from './locale.js';
   import type { HTMLInputAttributes } from 'svelte/elements';
   import { bindPassword, cx } from '@novalumo/ui-core';
   import FieldFrame from './FieldFrame.svelte';
   import Icon from './Icon.svelte';
   import { fieldIds, type FieldOwn } from './field.js';
 
+  const t = useMessages();
   /** パスワードの入力欄。表示を切り替えるボタン付き（ボタンの名前は showLabel、状態は aria-pressed）。bind:value で値を受け渡す */
   let {
     label,
     hint,
     error,
-    requiredLabel = '必須',
+    requiredLabel = t.required,
     fieldClass,
     id,
     class: className,
     required,
-    showLabel = 'パスワードを表示',
+    showLabel = t.showPassword,
     value = $bindable(),
     ...rest
   }: Omit<HTMLInputAttributes, 'type'> & FieldOwn & { showLabel?: string } = $props();
