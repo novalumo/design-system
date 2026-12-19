@@ -5,6 +5,8 @@ import { contrast } from '@novalumo/design-tokens/contrast';
 /** 役割ごとの色の表。値はトークンから読み、文字色は想定する背景とのコントラスト比も出す */
 type Props = { keys: SemanticColor[]; on?: SemanticColor };
 const { keys, on } = Astro.props;
+const ja = Astro.locals.starlightRoute?.locale === 'ja';
+const head = ja ? ['役割', 'ライト', 'ダーク'] : ['Role', 'Light', 'Dark'];
 const ratio = (fg: SemanticColor, t: 'light' | 'dark') => (on ? contrast(semantic[t][fg], semantic[t][on]).toFixed(2) : null);
 ---
 
@@ -12,9 +14,9 @@ const ratio = (fg: SemanticColor, t: 'light' | 'dark') => (on ? contrast(semanti
   <table class="w-full border-collapse text-sm">
     <thead>
       <tr class="text-left text-fg-muted">
-        <th class="py-2 pr-4 font-bold">役割</th>
-        <th class="py-2 pr-4 font-bold">ライト</th>
-        <th class="py-2 pr-4 font-bold">ダーク</th>
+        <th class="py-2 pr-4 font-bold">{head[0]}</th>
+        <th class="py-2 pr-4 font-bold">{head[1]}</th>
+        <th class="py-2 pr-4 font-bold">{head[2]}</th>
       </tr>
     </thead>
     <tbody>

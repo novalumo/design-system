@@ -1,13 +1,13 @@
 ---
 title: Astro
-description: '@novalumo/ui-astro の使い方。'
+description: 'How to use @novalumo/ui-astro.'
 sidebar:
   order: 1
 ---
 
-`.astro` のまま配っています。JS を使うのはスイッチ・タブ・ダイアログの小さな `<script>` だけで、それ以外は JS なしで動きます。このサイトもこの部品で組んでいます。
+The components ship as plain `.astro` files. JavaScript is used only in small `<script>` tags for switches, tabs and dialogs; everything else works without JS. This site is built with these components too.
 
-## 準備
+## Setup
 
 ```sh
 pnpm add @novalumo/ui-astro @novalumo/ui-css tailwindcss @tailwindcss/vite
@@ -27,7 +27,7 @@ export default defineConfig({ vite: { plugins: [tailwindcss()] } });
 @import '@novalumo/ui-css';
 ```
 
-## 使う
+## Usage
 
 ```astro
 ---
@@ -35,22 +35,22 @@ import '../styles/global.css';
 import { Button, Card, CardTitle, CardText } from '@novalumo/ui-astro';
 ---
 <Card tone="mint" arrow>
-  <CardTitle href="/services">サービス</CardTitle>
-  <CardText>Web とアプリの開発</CardText>
+  <CardTitle href="/services">Services</CardTitle>
+  <CardText>Web and app development</CardText>
 </Card>
-<Button href="/contact" arrow>相談する</Button>
+<Button href="/contact" arrow>Contact us</Button>
 ```
 
-## 状態を持つ部品
+## Stateful components
 
-| 部品     | 書き方                                                                                                    |
-| -------- | --------------------------------------------------------------------------------------------------------- |
-| `Switch` | `checked` で初期値。押すと `aria-checked` が切り替わり、`nv-change` イベント（`detail.checked`）を出す    |
-| `Tabs`   | `value` で初期値。選ぶと `nv-change`（`detail.value`）を出し、`controls` のパネルの `hidden` を切り替える |
-| `Dialog` | `id` を付け、開くボタンに `data-nv-dialog-open="id"`、閉じるボタンに `data-nv-dialog-close`               |
+| Component | How to use                                                                                                                 |
+| --------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `Switch`  | `checked` sets the initial value. A press toggles `aria-checked` and fires an `nv-change` event (`detail.checked`)         |
+| `Tabs`    | `value` sets the initial value. Selecting fires `nv-change` (`detail.value`) and toggles `hidden` on the `controls` panels |
+| `Dialog`  | Give it an `id`; put `data-nv-dialog-open="id"` on the opening button and `data-nv-dialog-close` on closing buttons        |
 
 ```astro
-<Switch id="notify" aria-label="通知" checked />
+<Switch id="notify" aria-label="Notifications" checked />
 <script>
   document.getElementById('notify')?.addEventListener('nv-change', (e) => {
     console.log((e as CustomEvent<{ checked: boolean }>).detail.checked);
@@ -58,4 +58,4 @@ import { Button, Card, CardTitle, CardText } from '@novalumo/ui-astro';
 </script>
 ```
 
-`ListItem` の上の情報は `meta`（文字）か `slot="meta"`、`Dialog` の下のボタンは `slot="actions"` で渡します。
+Pass the information above a `ListItem` with `meta` (text) or `slot="meta"`, and the buttons at the bottom of a `Dialog` with `slot="actions"`.

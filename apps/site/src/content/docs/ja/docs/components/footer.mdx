@@ -1,0 +1,135 @@
+---
+title: フッター
+description: ブランド・リンクの列・下の段からなるフッター。3 つの組み方と 3 つの面。
+sidebar:
+  order: 10
+---
+
+import { Footer, FooterBrand, FooterNav, LinkGroup, LinkGroupItem, SocialLink, SocialLinks } from '@novalumo/ui-astro';
+import Example from '../../../../../components/Example.astro';
+
+`Footer` の中に `FooterBrand`（ロゴ・説明・SNS）と `FooterNav`（`LinkGroup` の列）を置き、著作権などは下の段（Astro と Vue は `slot="bottom"`、React は `bottom`、Svelte は `bottom` の snippet）に入れます。
+
+## 組み方
+
+`variant` で組み方を変えます。
+
+- `columns`（既定）: 広い画面ではブランドが左、リンクの列が右
+- `simple`: 1 段。リンクは横に並べ、列の見出しは読み上げだけに残します
+- `centered`: すべて中央にそろえて縦に積みます
+
+<Example
+  stack
+  code={`<Footer>
+  <FooterBrand>
+    <strong>Novalumo</strong>
+    <p>岩手県大船渡市の「新世界創造企業」です。</p>
+    <SocialLinks>…</SocialLinks>
+  </FooterBrand>
+  <FooterNav>
+    <LinkGroup title="サービス">
+      <LinkGroupItem href="/web">Web 制作</LinkGroupItem>
+    </LinkGroup>
+    <LinkGroup title="会社">…</LinkGroup>
+  </FooterNav>
+  <p slot="bottom">© 2026 Novalumo</p>
+</Footer>`}
+>
+  <Footer class="w-full">
+    <FooterBrand>
+      <strong class="text-lg text-fg">Novalumo</strong>
+      <p>岩手県大船渡市の「新世界創造企業」です。</p>
+      <SocialLinks>
+        <SocialLink network="x" href="#" />
+        <SocialLink network="github" href="#" />
+      </SocialLinks>
+    </FooterBrand>
+    <FooterNav>
+      <LinkGroup title="サービス">
+        <LinkGroupItem href="#">Web 制作</LinkGroupItem>
+        <LinkGroupItem href="#">アプリ開発</LinkGroupItem>
+      </LinkGroup>
+      <LinkGroup title="会社">
+        <LinkGroupItem href="#">会社概要</LinkGroupItem>
+        <LinkGroupItem href="#">採用</LinkGroupItem>
+      </LinkGroup>
+      <LinkGroup title="サポート">
+        <LinkGroupItem href="#">お問い合わせ</LinkGroupItem>
+        <LinkGroupItem href="#">プライバシー</LinkGroupItem>
+      </LinkGroup>
+    </FooterNav>
+    <p slot="bottom">© 2026 Novalumo</p>
+  </Footer>
+  <Footer variant="simple" class="w-full">
+    <FooterBrand>
+      <strong class="text-fg">Novalumo</strong>
+    </FooterBrand>
+    <FooterNav>
+      <LinkGroup title="リンク">
+        <LinkGroupItem href="#">会社概要</LinkGroupItem>
+        <LinkGroupItem href="#">お問い合わせ</LinkGroupItem>
+        <LinkGroupItem href="#">プライバシー</LinkGroupItem>
+      </LinkGroup>
+    </FooterNav>
+    <p slot="bottom">© 2026 Novalumo</p>
+  </Footer>
+  <Footer variant="centered" class="w-full">
+    <FooterBrand>
+      <strong class="text-lg text-fg">Novalumo</strong>
+      <SocialLinks>
+        <SocialLink network="x" href="#" />
+        <SocialLink network="github" href="#" />
+        <SocialLink network="note" href="#" />
+      </SocialLinks>
+    </FooterBrand>
+    <FooterNav>
+      <LinkGroup title="リンク">
+        <LinkGroupItem href="#">会社概要</LinkGroupItem>
+        <LinkGroupItem href="#">お問い合わせ</LinkGroupItem>
+      </LinkGroup>
+    </FooterNav>
+    <p slot="bottom">© 2026 Novalumo</p>
+  </Footer>
+</Example>
+
+## 面
+
+`tone` で面を変えます。なし（上に細い線）・`muted`（淡い色面）・`ink`（濃い面）。`muted` と `ink` は角丸の面になるので、ページの横幅の中に置きます。`ink` は `data-theme="dark"` を付けるので、中の部品は暗い地向けの色になります。
+
+<Example
+  stack
+  code={`<Footer tone="muted">…</Footer>
+<Footer tone="ink">…</Footer>`}
+>
+  {['muted', 'ink'].map((tone) => (
+    <Footer tone={tone} class="w-full">
+      <FooterBrand>
+        <strong class="text-lg text-fg">Novalumo</strong>
+        <p>岩手県大船渡市の「新世界創造企業」です。</p>
+        <SocialLinks>
+          <SocialLink network="x" href="#" />
+          <SocialLink network="github" href="#" />
+        </SocialLinks>
+      </FooterBrand>
+      <FooterNav>
+        <LinkGroup title="サービス">
+          <LinkGroupItem href="#">Web 制作</LinkGroupItem>
+          <LinkGroupItem href="#">アプリ開発</LinkGroupItem>
+        </LinkGroup>
+        <LinkGroup title="会社">
+          <LinkGroupItem href="#">会社概要</LinkGroupItem>
+          <LinkGroupItem href="#">採用</LinkGroupItem>
+        </LinkGroup>
+      </FooterNav>
+      <p slot="bottom">© 2026 Novalumo</p>
+    </Footer>
+  ))}
+</Example>
+
+## 属性
+
+| 部品          | 属性                                                                                   |
+| ------------- | -------------------------------------------------------------------------------------- |
+| `Footer`      | `variant`（`columns` `simple` `centered`）・`tone`（`muted` `ink`）・`bottom`（React） |
+| `FooterBrand` | なし                                                                                   |
+| `FooterNav`   | `label`（既定「フッター」）                                                            |

@@ -1,6 +1,6 @@
 ---
-title: カード
-description: 色面のカード。区切りは色で付け、枠と影は付けない。
+title: Card
+description: Cards made of color fields. Separation comes from color, with no borders or shadows.
 sidebar:
   order: 3
 ---
@@ -11,52 +11,52 @@ import Example from '../../../../components/Example.astro';
 <Example
   stack
   code={`<Card tone="mint" arrow>
-  <Meta><Tag tone="mint">サービス</Tag></Meta>
-  <CardTitle href="/services/web">Web 制作</CardTitle>
-  <CardText>企画から公開・運用まで。</CardText>
+  <Meta><Tag tone="mint">Service</Tag></Meta>
+  <CardTitle href="/services/web">Web production</CardTitle>
+  <CardText>From planning to launch and operation.</CardText>
 </Card>`}
 >
   <div class="grid gap-3 sm:grid-cols-3">
     <Card tone="mint" arrow>
       <Meta>
-        <Tag tone="mint">サービス</Tag>
+        <Tag tone="mint">Service</Tag>
       </Meta>
-      <CardTitle href="#">Web 制作</CardTitle>
-      <CardText>企画から公開・運用まで。</CardText>
+      <CardTitle href="#">Web production</CardTitle>
+      <CardText>From planning to launch and operation.</CardText>
     </Card>
     <Card tone="sky" arrow>
       <Meta>
-        <Tag>サービス</Tag>
+        <Tag>Service</Tag>
       </Meta>
-      <CardTitle href="#">アプリ開発</CardTitle>
-      <CardText>iOS・Android・Web アプリ。</CardText>
+      <CardTitle href="#">App development</CardTitle>
+      <CardText>iOS, Android and web apps.</CardText>
     </Card>
     <Card tone="peach" arrow>
       <Meta>
-        <Tag tone="warning">相談</Tag>
+        <Tag tone="warning">Consulting</Tag>
       </Meta>
-      <CardTitle href="#">技術顧問</CardTitle>
-      <CardText>選定やレビューを伴走で。</CardText>
+      <CardTitle href="#">Technical advisory</CardTitle>
+      <CardText>Hands-on help with choices and reviews.</CardText>
     </Card>
   </div>
 </Example>
 
-## 色
+## Tones
 
-`tone` は `mint` `sky` `peach` `muted` `outline` `ink` `plain`、なし（白い面）。ダークでは peach は藍になり、寒色だけでそろいます。
+`tone` is `mint`, `sky`, `peach`, `muted`, `outline`, `ink`, `plain`, or none (a white surface). In dark mode, peach becomes indigo so that only cool colors remain.
 
-## 画像
+## Images
 
-`CardMedia` は面の端から 12px あけて置き、角丸は外の角丸から 12px 引いた値にして、内と外の曲がりをそろえます。中の `img` は枠いっぱいに切り抜きます（16:9）。
+`CardMedia` sits 12px in from the edge of the surface, and its radius is the outer radius minus 12px so the inner and outer curves match. The `img` inside is cropped to fill the frame (16:9).
 
-`tone="plain"` は面を持たないカードです。画像と文字だけで、並べたときの区切りは余白で付けます。記事の一覧など、色面が続くとうるさいときに使います。
+`tone="plain"` is a card without a surface: just an image and text, separated by whitespace when lined up. Use it where a run of color fields would be noisy, such as a list of posts.
 
 <Example
   code={`<Card tone="sky">
   <CardMedia><img src="/cover.jpg" alt="" /></CardMedia>
   <Tag>Engineering</Tag>
-  <CardTitle href="/articles/1">見出し</CardTitle>
-  <CardText>本文の抜粋。</CardText>
+  <CardTitle href="/articles/1">Title</CardTitle>
+  <CardText>An excerpt of the body.</CardText>
 </Card>
 <Card tone="plain">…</Card>`}
 >
@@ -66,28 +66,28 @@ import Example from '../../../../components/Example.astro';
         <div class="size-full bg-brand-gradient" />
       </CardMedia>
       <Tag>Engineering</Tag>
-      <CardTitle href="#">色面のカード</CardTitle>
-      <CardText>画像のまわりに 12px のすき間。</CardText>
+      <CardTitle href="#">Card with a color field</CardTitle>
+      <CardText>A 12px gap around the image.</CardText>
     </Card>
     <Card tone="plain">
       <CardMedia>
         <div class="size-full bg-brand-gradient" />
       </CardMedia>
       <Tag>Engineering</Tag>
-      <CardTitle href="#">面なしのカード</CardTitle>
-      <CardText>画像と文字だけ。</CardText>
+      <CardTitle href="#">Card without a surface</CardTitle>
+      <CardText>Just an image and text.</CardText>
     </Card>
   </div>
 </Example>
 
-## カード全体をリンクにする
+## Make the whole card a link
 
-`CardTitle` に `href` を渡すと、見出しのリンクがカード全体に広がります（読み上げはタイトルだけ）。そのときは `arrow` で右下に丸い矢印を出します。カードの中に別のリンクやボタンは置きません。
+Passing `href` to `CardTitle` stretches the title's link over the whole card (screen readers read only the title). Add `arrow` to show a round arrow at the bottom right. Do not put other links or buttons inside the card.
 
-## 属性
+## Props
 
-| 部品                            | 属性                                                    |
-| ------------------------------- | ------------------------------------------------------- |
-| `Card`                          | `tone`・`as`（`article` `section` `div` `li`）・`arrow` |
-| `CardTitle`                     | `level`（2〜4、既定 3）・`href`                         |
-| `CardText`・`CardMedia`・`Meta` | なし                                                    |
+| Component                       | Props                                                  |
+| ------------------------------- | ------------------------------------------------------ |
+| `Card`                          | `tone`, `as` (`article` `section` `div` `li`), `arrow` |
+| `CardTitle`                     | `level` (2 to 4, default 3), `href`                    |
+| `CardText`, `CardMedia`, `Meta` | None                                                   |

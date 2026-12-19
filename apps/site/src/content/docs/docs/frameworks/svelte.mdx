@@ -1,11 +1,11 @@
 ---
 title: Svelte
-description: '@novalumo/ui-svelte の使い方。'
+description: 'How to use @novalumo/ui-svelte.'
 sidebar:
   order: 4
 ---
 
-Svelte 5（runes）の部品です。値の受け渡しは `bind:` です。
+Svelte 5 (runes) components. Values are passed with `bind:`.
 
 ```sh
 pnpm add @novalumo/ui-svelte @novalumo/ui-css
@@ -20,23 +20,23 @@ pnpm add @novalumo/ui-svelte @novalumo/ui-css
   let open = $state(false);
 </script>
 
-<Input bind:value={email} label="メールアドレス" type="email" required />
-<Switch bind:checked={on} aria-label="通知" />
-<Button variant="danger" onclick={() => (open = true)}>削除する</Button>
-<Dialog bind:open title="記事を削除しますか？">
-  <p>削除すると元に戻せません。</p>
+<Input bind:value={email} label="Email" type="email" required />
+<Switch bind:checked={on} aria-label="Notifications" />
+<Button variant="danger" onclick={() => (open = true)}>Delete</Button>
+<Dialog bind:open title="Delete this post?">
+  <p>This cannot be undone.</p>
   {#snippet actions()}
-    <Button variant="ghost" onclick={() => (open = false)}>やめる</Button>
+    <Button variant="ghost" onclick={() => (open = false)}>Cancel</Button>
   {/snippet}
 </Dialog>
 ```
 
-## 状態を持つ部品
+## Stateful components
 
-| 部品                 | 書き方                                         |
-| -------------------- | ---------------------------------------------- |
-| `Switch`・`Checkbox` | `bind:checked`                                 |
-| `Radio`              | `bind:group`                                   |
-| `Tabs`               | `bind:value`（`onValueChange` も可）           |
-| `Dialog`             | `bind:open`、下のボタンは `actions` の snippet |
-| 入力欄               | `bind:value`                                   |
+| Component            | How to use                                                     |
+| -------------------- | -------------------------------------------------------------- |
+| `Switch`, `Checkbox` | `bind:checked`                                                 |
+| `Radio`              | `bind:group`                                                   |
+| `Tabs`               | `bind:value` (or `onValueChange`)                              |
+| `Dialog`             | `bind:open`; buttons at the bottom go in the `actions` snippet |
+| Inputs               | `bind:value`                                                   |

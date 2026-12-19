@@ -1,30 +1,31 @@
 ---
-title: アクセシビリティ
-description: WCAG 2.2 AA を最低限にするための決まりごとと、その確かめ方。
+title: Accessibility
+description: The rules that keep WCAG 2.2 AA as the floor, and how they are checked.
 sidebar:
   order: 2
 ---
 
-WCAG 2.2 の AA を最低限の目標にしています。部品はその前提で作ってあり、使う側で気をつけることは下のとおりです。
+WCAG 2.2 AA is the minimum target. The components are built with that in mind; here is what you need to take care of when using them.
 
-## 部品が守っていること
+## What the components guarantee
 
-- **コントラスト**: 文字は背景に対して 4.5:1 以上、部品の輪郭とフォーカスは 3:1 以上（1.4.3・1.4.11）。すべての組み合わせをテストで計算しています
-- **フォーカス**: 2px の線と 2px の隙間の輪。outline なので強制カラーモードでも消えません（2.4.7・2.4.13）
-- **大きさ**: 操作部品は最小 32px（2.5.8 の 24px を上回る）
-- **色だけに頼らない**: リンクは下線、エラーはアイコンと文言、タグは点とことば、いまの場所は太さや塗りの形でも示します（1.4.1）
-- **透明感**: すりガラスの面は、どんな背景でも文字が 4.5:1 を保つ不透明度にしています。透明度を下げる設定と非対応のブラウザでは不透明になります
-- **動き**: `prefers-reduced-motion` で動きを止めます
+- **Contrast**: text keeps 4.5:1 or more against its background; component outlines and focus rings keep 3:1 or more (1.4.3, 1.4.11). Every combination is calculated in tests
+- **Focus**: a ring of a 2px line with a 2px gap. It is an outline, so it stays visible in forced-colors mode (2.4.7, 2.4.13)
+- **Size**: controls are at least 32px (above the 24px of 2.5.8)
+- **Not color alone**: links are underlined, errors have an icon and text, tags have a dot and a word, and the current location is also shown by weight or fill (1.4.1)
+- **Translucency**: frosted-glass surfaces use an opacity that keeps text at 4.5:1 on any background. With reduced transparency, or in browsers without support, they become opaque
+- **Motion**: animation stops under `prefers-reduced-motion`
 
-## 使う側で気をつけること
+## What to take care of
 
-- 入力欄には必ず `label` を付けます。入力例（placeholder）をラベルの代わりにしません
-- アイコンだけのボタン（`iconOnly`）・スイッチ・タブの並び・メニューには `aria-label` などで名前を付けます
-- ラジオと選択カードのまとまりは `<fieldset>` と `<legend>` で名前を付けます
-- 丸い矢印は「進む」操作（次の画面へ・送信など）にだけ付けます
-- 色面のカードに載せる文字は `fg` と `fg-muted` だけにします
+- Always give inputs a `label`. Do not use a placeholder in place of a label
+- Name icon-only buttons (`iconOnly`), switches, tab lists and menus with `aria-label` or similar
+- Name groups of radios and choice cards with `<fieldset>` and `<legend>`
+- Use the round arrow only on actions that move forward (to the next screen, submit, and so on)
+- On tinted cards, use only `fg` and `fg-muted` for text
 
-## 確かめ方
+## How it is checked
 
-- `pnpm test`: 色の組み合わせのコントラスト比を計算して確かめます
-- Storybook の「Accessibility」パネル: 表示中の見本を axe（WCAG 2.2 AA の規則）で検査します。違反はエラーとして出ます
+- `pnpm test`: calculates the contrast ratio of every color combination
+- `pnpm check:a11y`: runs axe (WCAG 2.2 AA rules) on every page of this site, in light and dark, every week
+- The “Accessibility” panel in Storybook: checks the current example with axe. Violations show up as errors

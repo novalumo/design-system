@@ -1,6 +1,6 @@
 ---
-title: 浮く面
-description: メニュー・ポップオーバー・ダイアログ・コマンドパレット。すりガラスと影を持つのはこの面だけ。
+title: Floating surfaces
+description: Menus, popovers, dialogs and the command palette. Only these surfaces get frosted glass and a shadow.
 sidebar:
   order: 8
 ---
@@ -8,143 +8,153 @@ sidebar:
 import { Button, CommandPalette, Dialog, Menu, MenuItem, MenuSeparator, Popover } from '@novalumo/ui-astro';
 
 export const commands = [
-  { value: 'new', label: '記事を書く', hint: 'N' },
-  { value: 'home', label: 'ホーム', group: '移動', keywords: ['top'] },
-  { value: 'news', label: 'お知らせ', group: '移動' },
-  { value: 'theme', label: '暗い色にする', group: '表示', keywords: ['dark', 'テーマ'] },
-  { value: 'delete', label: 'すべて削除する', group: '表示', disabled: true },
+  { value: 'new', label: 'Write a post', hint: 'N' },
+  { value: 'home', label: 'Home', group: 'Go to', keywords: ['top'] },
+  { value: 'news', label: 'News', group: 'Go to' },
+  { value: 'theme', label: 'Switch to dark', group: 'View', keywords: ['dark', 'theme'] },
+  { value: 'delete', label: 'Delete everything', group: 'View', disabled: true },
 ];
 import Example from '../../../../components/Example.astro';
 
-## メニュー
+## Menu
 
 <Example
-  code={`<Menu label="記事の操作">
-  <MenuItem>編集する</MenuItem>
-  <MenuItem>複製する</MenuItem>
+  code={`<Menu label="Post actions">
+  <MenuItem>Edit</MenuItem>
+  <MenuItem>Duplicate</MenuItem>
   <MenuSeparator />
-  <MenuItem>削除する</MenuItem>
+  <MenuItem>Delete</MenuItem>
 </Menu>`}
 >
-  <Menu label="記事の操作" class="w-56">
-    <MenuItem>編集する</MenuItem>
-    <MenuItem>複製する</MenuItem>
+  <Menu label="Post actions" class="w-56">
+    <MenuItem>Edit</MenuItem>
+    <MenuItem>Duplicate</MenuItem>
     <MenuSeparator />
-    <MenuItem>削除する</MenuItem>
+    <MenuItem>Delete</MenuItem>
   </Menu>
 </Example>
 
-上下・Home・End キーで項目を移ります。
+Up/Down, Home and End move between items.
 
-### ボタンで開くメニュー
+### Menu opened by a button
 
-メニューに `id` と `popover="auto"` を付け、開くボタンに `popovertarget="その id"` を付けます。ブラウザの Popover API で開閉し、外を押す・Esc・項目を選ぶと閉じます。開くと最初の項目にフォーカスし、ボタンの下に置きます。
+Give the menu an `id` and `popover="auto"`, and give the opening button `popovertarget="that id"`. The browser's Popover API opens and closes it; an outside press, Esc or choosing an item closes it. When it opens, the first item gets focus, and it is placed below the button.
 
 <Example
-  code={`<Button variant="outline" popovertarget="post-menu" aria-haspopup="menu">操作</Button>
-<Menu label="記事の操作" id="post-menu" popover="auto">
-  <MenuItem>編集する</MenuItem>
-  <MenuItem>複製する</MenuItem>
+  code={`<Button variant="outline" popovertarget="post-menu" aria-haspopup="menu">Actions</Button>
+<Menu label="Post actions" id="post-menu" popover="auto">
+  <MenuItem>Edit</MenuItem>
+  <MenuItem>Duplicate</MenuItem>
   <MenuSeparator />
-  <MenuItem>削除する</MenuItem>
+  <MenuItem>Delete</MenuItem>
 </Menu>`}
 >
   <Button variant="outline" popovertarget="post-menu" aria-haspopup="menu">
-    操作
+    Actions
   </Button>
-  <Menu label="記事の操作" id="post-menu" popover="auto">
-    <MenuItem>編集する</MenuItem>
-    <MenuItem>複製する</MenuItem>
+  <Menu label="Post actions" id="post-menu" popover="auto">
+    <MenuItem>Edit</MenuItem>
+    <MenuItem>Duplicate</MenuItem>
     <MenuSeparator />
-    <MenuItem>削除する</MenuItem>
+    <MenuItem>Delete</MenuItem>
   </Menu>
 </Example>
 
-React では `popoverTarget="post-menu"` と書きます。
+In React, write `popoverTarget="post-menu"`.
 
-## ポップオーバー
+## Popover
 
-補足や小さな設定を、押したボタンの近くに出します。中に操作の部品を置いてもかまいません（ホバーで出す短い説明はツールチップを使います）。
+Shows extra information or small settings near the button that was pressed. It may contain controls (for short explanations shown on hover, use a tooltip).
 
 <Example
-  code={`<Button variant="ghost" iconOnly popovertarget="passkey-help" aria-label="パスキーとは">?</Button>
+  code={`<Button variant="ghost" iconOnly popovertarget="passkey-help" aria-label="What is a passkey?">?</Button>
 <Popover id="passkey-help">
-  <p><strong>パスキーとは</strong></p>
-  <p>指紋や顔で、パスワードなしでログインできるしくみです。</p>
+  <p><strong>What is a passkey?</strong></p>
+  <p>A way to sign in with your fingerprint or face, without a password.</p>
 </Popover>`}
 >
-  <Button variant="ghost" iconOnly popovertarget="passkey-help" aria-label="パスキーとは">
+  <Button variant="ghost" iconOnly popovertarget="passkey-help" aria-label="What is a passkey?">
     ?
   </Button>
   <Popover id="passkey-help">
     <p>
-      <strong>パスキーとは</strong>
+      <strong>What is a passkey?</strong>
     </p>
-    <p>指紋や顔で、パスワードなしでログインできるしくみです。</p>
+    <p>A way to sign in with your fingerprint or face, without a password.</p>
   </Popover>
 </Example>
 
-ボタンの下に置き、下に入らなければ上に、右にはみ出すなら右端をそろえます。Angular では `<div nvPopover id="passkey-help">` と書きます。
+It is placed below the button, above it when there is no room below, and aligned to the right edge when it would overflow on the right. In Angular, write `<div nvPopover id="passkey-help">`.
 
-## ダイアログ
+## Dialog
 
-ネイティブの `<dialog>` を `showModal()` で開きます。フォーカスの閉じ込めと Esc はブラウザが行います。
+Opens a native `<dialog>` with `showModal()`. The browser handles focus trapping and Esc.
 
 <Example
-  code={`<Button data-nv-dialog-open="confirm" variant="danger">削除する</Button>
-<Dialog id="confirm" title="記事を削除しますか？" alert>
-  <p>削除すると元に戻せません。</p>
+  code={`<Button data-nv-dialog-open="confirm" variant="danger">Delete</Button>
+<Dialog id="confirm" title="Delete this post?" alert>
+  <p>This cannot be undone.</p>
   <Fragment slot="actions">
-    <Button variant="ghost" data-nv-dialog-close>やめる</Button>
-    <Button variant="danger" data-nv-dialog-close>削除する</Button>
+    <Button variant="ghost" data-nv-dialog-close>Cancel</Button>
+    <Button variant="danger" data-nv-dialog-close>Delete</Button>
   </Fragment>
 </Dialog>`}
 >
   <Button data-nv-dialog-open="confirm" variant="danger">
-    削除する
+    Delete
   </Button>
-  <Dialog id="confirm" title="記事を削除しますか？" alert>
-    <p>削除すると元に戻せません。</p>
+  <Dialog id="confirm" title="Delete this post?" alert>
+    <p>This cannot be undone.</p>
     <Fragment slot="actions">
       <Button variant="ghost" data-nv-dialog-close>
-        やめる
+        Cancel
       </Button>
       <Button variant="danger" data-nv-dialog-close>
-        削除する
+        Delete
       </Button>
     </Fragment>
   </Dialog>
 </Example>
 
-取り消せない操作の確認には `alert` を付けます（`role="alertdialog"` になり、読み上げで確認だと伝わります）。
+Add `alert` to confirmations of actions that cannot be undone (it becomes `role="alertdialog"`, so screen readers announce it as a confirmation).
 
-Astro では、開くボタンに `data-nv-dialog-open="ダイアログの id"`、閉じるボタンに `data-nv-dialog-close` を付けます。React は `open` / `onClose`、Vue は `v-model:open`、Svelte は `bind:open` です。
+In Astro, put `data-nv-dialog-open="the dialog's id"` on the opening button and `data-nv-dialog-close` on closing buttons. React uses `open` / `onClose`, Vue `v-model:open` and Svelte `bind:open`.
 
-## コマンドパレット
+## Command palette
 
-打って絞り込み、上下で移り Enter かクリックで操作を選ぶダイアログです。フォーカスは入力欄に残り、今の項目は `aria-activedescendant` で伝えます。`group` で見出しにまとめ、`keywords` は表示しないことばでも当たるようにします。選ぶと `nv-change`（`detail.value`）を出して閉じ、閉じると入力を空に戻します。`hotkey="k"` を渡すと Ctrl・⌘＋K でも開け閉めします。
+A dialog where you type to filter, move with Up/Down and choose an action with Enter or a click. Focus stays in the input, and the current item is conveyed with `aria-activedescendant`. `group` collects items under headings, and `keywords` lets items match words that are not shown. Choosing fires `nv-change` (`detail.value`) and closes it; closing clears the input. Pass `hotkey="k"` to also open and close it with Ctrl or ⌘ + K.
 
 <Example
-  code={`<Button data-nv-dialog-open="cmd" variant="outline">コマンドを開く（Ctrl＋K）</Button>
+  code={`<Button data-nv-dialog-open="cmd" variant="outline">Open commands (Ctrl+K)</Button>
 <CommandPalette
   id="cmd"
   hotkey="k"
-  placeholder="何をしますか"
+  label="Commands"
+  inputLabel="Search commands"
+  emptyText="No results"
+  placeholder="What do you want to do?"
   items={[
-    { value: 'new', label: '記事を書く', hint: 'N' },
-    { value: 'home', label: 'ホーム', group: '移動', keywords: ['top'] },
-    { value: 'news', label: 'お知らせ', group: '移動' },
-    { value: 'theme', label: '暗い色にする', group: '表示', keywords: ['dark', 'テーマ'] },
-    { value: 'delete', label: 'すべて削除する', group: '表示', disabled: true },
+    { value: 'new', label: 'Write a post', hint: 'N' },
+    { value: 'home', label: 'Home', group: 'Go to', keywords: ['top'] },
+    { value: 'news', label: 'News', group: 'Go to' },
+    { value: 'theme', label: 'Switch to dark', group: 'View', keywords: ['dark', 'theme'] },
+    { value: 'delete', label: 'Delete everything', group: 'View', disabled: true },
   ]}
 />`}
 >
   <Button data-nv-dialog-open="cmd" variant="outline">
-    コマンドを開く
+    Open commands
   </Button>
-  <CommandPalette id="cmd" placeholder="何をしますか" items={commands} />
+  <CommandPalette
+    id="cmd"
+    label="Commands"
+    inputLabel="Search commands"
+    emptyText="No results"
+    placeholder="What do you want to do?"
+    items={commands}
+  />
 </Example>
 
-このページの見本は、サイトの検索が Ctrl・⌘＋K を使うので、ボタンだけで開きます。
+The site search uses Ctrl or ⌘ + K, so the example on this page opens only with the button.
 
-中身は core の `commandHTML` が作ります。React・Solid は `open` / `onClose` / `onValueChange`、Vue は `v-model:open` と `@select`、Svelte は `bind:open` と `onValueChange`、Angular は `[(open)]` と `(valueChange)` です。
+The contents are built by `commandHTML` in core. React and Solid use `open` / `onClose` / `onValueChange`, Vue `v-model:open` and `@select`, Svelte `bind:open` and `onValueChange`, and Angular `[(open)]` and `(valueChange)`.

@@ -1,15 +1,15 @@
 ---
-title: 形と余白
-description: 角丸・余白・操作部品の高さ・影。
+title: Shape and spacing
+description: Radii, spacing, control heights and shadows.
 sidebar:
   order: 3
 ---
 
 import { radius, space, controlSize, shadow } from '@novalumo/design-tokens';
 
-## 角丸
+## Radius
 
-操作部品（ボタン・1 行の入力欄・タグ）は `full`（pill）、面は `xl`、面の中の面は `lg`、複数行の入力欄は `md`。
+Controls (buttons, single-line inputs, tags) use `full` (pill), surfaces use `xl`, surfaces inside surfaces use `lg`, and multi-line inputs use `md`.
 
 <div class="not-content my-6 flex flex-wrap gap-4">
   {Object.entries(radius).map(([k, v]) => (
@@ -21,9 +21,9 @@ import { radius, space, controlSize, shadow } from '@novalumo/design-tokens';
   ))}
 </div>
 
-## 余白
+## Spacing
 
-4px の格子です。
+A 4px grid.
 
 <div class="not-content my-6 grid gap-1.5">
   {Object.entries(space)
@@ -37,9 +37,9 @@ import { radius, space, controlSize, shadow } from '@novalumo/design-tokens';
     ))}
 </div>
 
-## 操作部品の高さ
+## Control height
 
-最小でも 32px（WCAG 2.2 の 2.5.8 の 24px を上回る）。
+At least 32px (above the 24px of WCAG 2.2 success criterion 2.5.8).
 
 <div class="not-content my-6 flex flex-wrap items-end gap-4">
   {Object.entries(controlSize).map(([k, v]) => (
@@ -51,9 +51,9 @@ import { radius, space, controlSize, shadow } from '@novalumo/design-tokens';
   ))}
 </div>
 
-## 影
+## Shadow
 
-フラットが基本です。影は浮いている面（メニュー・ダイアログ・トースト）にだけ付けます。
+Flat is the default. Shadows go only on floating surfaces (menus, dialogs, toasts).
 
 <div class="not-content my-6 flex flex-wrap gap-6 rounded-lg bg-surface-muted p-8">
   {Object.entries(shadow)

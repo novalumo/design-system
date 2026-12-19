@@ -1,15 +1,15 @@
 ---
-title: 導入
-description: Tailwind v4 のサイト、Tailwind を使わないサイト、各フレームワークでの読み込み方。
+title: Installation
+description: How to load the design system on a Tailwind v4 site, on a site without Tailwind, and in each framework.
 sidebar:
   order: 1
 ---
 
 import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
 
-## パッケージを入れる
+## Install the packages
 
-npm で公開しています（MIT ライセンス）。使うフレームワークの部品と、CSS と Tailwind を入れます。
+The packages are published on npm (MIT license). Install the components for your framework, the CSS and Tailwind.
 
 <Tabs syncKey="framework">
   <TabItem label="React">
@@ -40,7 +40,7 @@ npm install @novalumo/ui-astro @novalumo/ui-css tailwindcss
 ```
 
   </TabItem>
-  <TabItem label="CSS だけ">
+  <TabItem label="CSS only">
 
 ```sh
 npm install @novalumo/ui-css
@@ -49,59 +49,60 @@ npm install @novalumo/ui-css
   </TabItem>
 </Tabs>
 
-トークンだけを TypeScript や JSON で使うときは `@novalumo/design-tokens` を入れます。
+To use only the tokens from TypeScript or JSON, install `@novalumo/design-tokens`.
 
 <Aside type="tip">
-  pnpm の `minimumReleaseAge` で新しい版を待たせているリポジトリでは、`@novalumo/*` を `minimumReleaseAgeExclude`
-  に足すと公開直後の版を入れられます。どの版も GitHub Actions から provenance（どのコミットからビルドしたかの証明）付きで公開しています。
+  In repositories that hold back new versions with pnpm's `minimumReleaseAge`, add `@novalumo/*` to `minimumReleaseAgeExclude` to install a
+  version right after it is published. Every version is published from GitHub Actions with provenance (proof of the commit it was built
+  from).
 </Aside>
 
-## CSS を読み込む
+## Load the CSS
 
-CSS はどの場合も 1 回だけ読み込みます。
+In every case, load the CSS exactly once.
 
 <Tabs syncKey="css">
-  <TabItem label="Tailwind v4 のサイト">
+  <TabItem label="Tailwind v4 site">
 
 ```css
 @import 'tailwindcss';
 @import '@novalumo/ui-css';
 ```
 
-トークンが Tailwind のテーマにもなるので、`bg-surface`・`text-fg-muted`・`rounded-xl`・`font-display` のようなクラスが使えます。部品は Tailwind の `base` と `components` レイヤーに入るので、ユーティリティで上書きできます。
+The tokens also become the Tailwind theme, so classes such as `bg-surface`, `text-fg-muted`, `rounded-xl` and `font-display` work. Components go into Tailwind's `base` and `components` layers, so utilities can override them.
 
-既にあるサイトに入れるときは、Tailwind の既定の値が一部変わることに気を付けてください。角丸の `rounded-sm`〜`rounded-xl` はデザインシステムの値（12〜32px）に、色の `blue-*`・`red-*`・`amber-*` はデザインシステムのパレットに置き換わります。文字の大きさ（`text-xs`〜`text-6xl`）は同じで、行間だけ日本語向けに広くなります。
+When you add it to an existing site, note that some Tailwind defaults change. The radii `rounded-sm` to `rounded-xl` take the design system's values (12 to 32px), and the colors `blue-*`, `red-*` and `amber-*` are replaced by the design system's palette. Font sizes (`text-xs` to `text-6xl`) stay the same; only the line heights get wider, for Japanese text.
 
   </TabItem>
-  <TabItem label="Tailwind を使わないサイト">
+  <TabItem label="Site without Tailwind">
 
 ```css
 @import '@novalumo/ui-css/standalone.css';
 ```
 
-Tailwind の preflight（リセット）・トークン・部品を 1 つにした CSS です。ユーティリティは入っていません。
+One stylesheet with Tailwind's preflight (reset), the tokens and the components. It contains no utilities.
 
   </TabItem>
 </Tabs>
 
 <Aside type="note">
-  部品の CSS は自前のリセットを持たず、`box-sizing`・余白・リストの印・ボタンや入力欄の文字の継承などを preflight に任せています。preflight
-  を外しているサイトでは崩れることがあります。
+  The component CSS has no reset of its own. It relies on preflight for `box-sizing`, margins, list markers, font inheritance in buttons and
+  inputs, and so on. Sites that remove preflight may break.
 </Aside>
 
-## 土台のクラスとテーマ
+## Base class and theme
 
-`<body>` に `nv-root` を付けると、文字・行間・禁則・地の色・フォーカスの輪がそろいます。テーマは `<html data-theme="light">` か `data-theme="dark"` で切り替え、指定がなければ OS の設定に従います。
+Add `nv-root` to `<body>` to set the font, line height, line-breaking rules, background color and focus ring. Switch the theme with `<html data-theme="light">` or `data-theme="dark"`; without it, the OS setting is followed.
 
 ```html
-<html lang="ja" data-theme="light">
+<html lang="en" data-theme="light">
   <body class="nv-root">
     …
   </body>
 </html>
 ```
 
-文字は欧文 Figtree・和文 Noto Sans JP です。サイトで読み込んでください（Google Fonts の例）。
+The typefaces are Figtree for Latin text and Noto Sans JP for Japanese. Load them on your site (Google Fonts example):
 
 ```html
 <link
@@ -110,7 +111,7 @@ Tailwind の preflight（リセット）・トークン・部品を 1 つにし�
 />
 ```
 
-Astro の fonts API や next/font のように、フォント名にハッシュを付けて読み込む場合は、生成された CSS 変数を欧文 `--nv-font-latin`・和文 `--nv-font-ja` に渡します。続けて並べるので、総称（`sans-serif`）は付けない設定にします（途中に総称があると、和文がそこで止まって OS の書体になります）。
+If you load fonts with hashed family names, as the Astro fonts API and next/font do, pass the generated CSS variables to `--nv-font-latin` (Latin) and `--nv-font-ja` (Japanese). The two are chained, so turn off the generic fallback (`sans-serif`): with a generic family in between, Japanese text stops there and falls back to the OS font.
 
 ```js
 // astro.config.mjs
@@ -128,10 +129,10 @@ fonts: [
 ```
 
 <Aside type="note">
-ライトだけのサイトは `<html data-theme="light">` を付けてください。付けないと、OS がダークのときに部品だけダークの色になります。暗い帯の中だけ部品をダークにしたいときは、その要素に `data-theme="dark"` を付けます。
+Light-only sites must set `<html data-theme="light">`. Without it, the components alone turn dark when the OS is in dark mode. To make the components dark only inside a dark band, add `data-theme="dark"` to that element.
 </Aside>
 
-## 部品を使う
+## Use the components
 
 <Tabs syncKey="fw">
   <TabItem label="Astro">
@@ -140,7 +141,7 @@ fonts: [
 ---
 import { Button } from '@novalumo/ui-astro';
 ---
-<Button href="/contact" arrow>相談する</Button>
+<Button href="/contact" arrow>Contact us</Button>
 ```
 
   </TabItem>
@@ -150,7 +151,7 @@ import { Button } from '@novalumo/ui-astro';
 import { Button } from '@novalumo/ui-react';
 
 <Button href="/contact" arrow>
-  相談する
+  Contact us
 </Button>;
 ```
 
@@ -163,7 +164,7 @@ import { Button } from '@novalumo/ui-vue';
 </script>
 
 <template>
-  <Button href="/contact" arrow>相談する</Button>
+  <Button href="/contact" arrow>Contact us</Button>
 </template>
 ```
 
@@ -175,7 +176,7 @@ import { Button } from '@novalumo/ui-vue';
   import { Button } from '@novalumo/ui-svelte';
 </script>
 
-<Button href="/contact" arrow>相談する</Button>
+<Button href="/contact" arrow>Contact us</Button>
 ```
 
   </TabItem>
@@ -183,7 +184,7 @@ import { Button } from '@novalumo/ui-vue';
 
 ```html
 <a class="nv-button" href="/contact"
-  >相談する<span class="nv-arrow"
+  >Contact us<span class="nv-arrow"
     ><svg viewBox="0 0 24 24" aria-hidden="true">
       <path
         d="M5 12h14M13 6l6 6-6 6"

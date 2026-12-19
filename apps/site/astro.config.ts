@@ -2,14 +2,18 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import tailwindcss from '@tailwindcss/vite';
 
-// トップ（/）はブランドページ（src/pages/index.astro）、ドキュメントは Starlight で /docs/ 以下
+// The brand page lives at / and /ja/ (src/pages), the Starlight docs under /docs/ and /ja/docs/.
+// English is the root locale; Japanese pages mirror the same slugs under /ja/.
 export default defineConfig({
   site: 'https://designsystem.novalumo.com',
   integrations: [
     starlight({
-      title: 'Novalumo デザインシステム',
+      title: { en: 'Novalumo Design System', ja: 'Novalumo デザインシステム' },
       defaultLocale: 'root',
-      locales: { root: { label: '日本語', lang: 'ja' } },
+      locales: {
+        root: { label: 'English', lang: 'en' },
+        ja: { label: '日本語', lang: 'ja' },
+      },
       logo: { light: './src/assets/logo-light.svg', dark: './src/assets/logo-dark.svg', alt: 'Novalumo', replacesTitle: false },
       favicon: '/favicon.svg',
       customCss: ['./src/styles/docs.css'],
@@ -26,10 +30,10 @@ export default defineConfig({
       ],
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/novalumo/design-system' }],
       sidebar: [
-        { label: 'はじめに', items: ['docs', 'docs/install', 'docs/accessibility'] },
-        { label: '基本', items: [{ autogenerate: { directory: 'docs/foundations' } }] },
-        { label: '部品', items: [{ autogenerate: { directory: 'docs/components' } }] },
-        { label: 'フレームワーク', items: [{ autogenerate: { directory: 'docs/frameworks' } }] },
+        { label: 'Getting started', translations: { ja: 'はじめに' }, items: ['docs', 'docs/install', 'docs/accessibility'] },
+        { label: 'Foundations', translations: { ja: '基本' }, items: [{ autogenerate: { directory: 'docs/foundations' } }] },
+        { label: 'Components', translations: { ja: '部品' }, items: [{ autogenerate: { directory: 'docs/components' } }] },
+        { label: 'Frameworks', translations: { ja: 'フレームワーク' }, items: [{ autogenerate: { directory: 'docs/frameworks' } }] },
       ],
     }),
   ],

@@ -1,6 +1,6 @@
 ---
-title: お知らせと結果
-description: 告知は 1 行の帯、操作の結果はアラート、一時的な知らせはトースト。
+title: Notices and results
+description: Announcements are a one-line banner, the result of an action is an alert, and passing messages are toasts.
 sidebar:
   order: 7
 ---
@@ -8,47 +8,47 @@ sidebar:
 import { Alert, Notice, Toast } from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
 
-ひとつの役割にひとつの部品。同じ情報を帯とアラートで重ねて出しません。
+One component per role. Do not repeat the same information in a banner and an alert.
 
-## お知らせの帯
+## Notice banner
 
-サイト全体への告知。1 行で「点・ことば・リンク」。
+A site-wide announcement. One line of “dot, words, link”.
 
-<Example stack code={`<Notice href="/news/holiday" tone="warning">年末年始の休業のお知らせ</Notice>`}>
-  <Notice href="#" tone="warning">
-    年末年始の休業のお知らせ
+<Example stack code={`<Notice href="/news/holiday" tone="warning" more="Details">Closed over the New Year holidays</Notice>`}>
+  <Notice href="#" tone="warning" more="Details">
+    Closed over the New Year holidays
   </Notice>
 </Example>
 
-## アラート
+## Alert
 
-操作の結果や注意。種類は色・アイコン・見出しで伝えます。
+The result of an action, or a caution. The kind is conveyed by color, icon and title.
 
 <Example
   stack
-  code={`<Alert title="ご案内">メンテナンスは 2:00〜4:00 です。</Alert>
-<Alert variant="success" title="保存しました">変更はすぐに反映されます。</Alert>
-<Alert variant="warning" title="まもなく期限です">12 月 25 日までに更新してください。</Alert>
-<Alert variant="danger" title="送信できませんでした">時間をおいてもう一度お試しください。</Alert>`}
+  code={`<Alert title="Note">Maintenance runs from 2:00 to 4:00.</Alert>
+<Alert variant="success" title="Saved">Your changes take effect right away.</Alert>
+<Alert variant="warning" title="Expiring soon">Please renew by December 25.</Alert>
+<Alert variant="danger" title="Could not send">Please wait a moment and try again.</Alert>`}
 >
-  <Alert title="ご案内">メンテナンスは 2:00〜4:00 です。</Alert>
-  <Alert variant="success" title="保存しました">
-    変更はすぐに反映されます。
+  <Alert title="Note">Maintenance runs from 2:00 to 4:00.</Alert>
+  <Alert variant="success" title="Saved">
+    Your changes take effect right away.
   </Alert>
-  <Alert variant="warning" title="まもなく期限です">
-    12 月 25 日までに更新してください。
+  <Alert variant="warning" title="Expiring soon">
+    Please renew by December 25.
   </Alert>
-  <Alert variant="danger" title="送信できませんでした">
-    時間をおいてもう一度お試しください。
+  <Alert variant="danger" title="Could not send">
+    Please wait a moment and try again.
   </Alert>
 </Example>
 
-読み上げの役割は種類に合わせて付きます（成功は `status`、失敗は `alert`、それ以外は `note`）。
+The role for screen readers follows the kind (`status` for success, `alert` for failure, `note` otherwise).
 
-## トースト
+## Toast
 
-一時的な知らせ。浮く面なのですりガラスと影を持ちます。置き場所には `role="status"` を付けます。
+A passing message. It floats, so it has frosted glass and a shadow. Give its container `role="status"`.
 
-<Example code={`<Toast>リンクをコピーしました</Toast>`}>
-  <Toast>リンクをコピーしました</Toast>
+<Example code={`<Toast>Link copied</Toast>`}>
+  <Toast>Link copied</Toast>
 </Example>

@@ -1,0 +1,52 @@
+---
+title: 見出しと一覧
+description: ページの見出し・セクションの見出し・項目と内容の一覧（会社概要・募集要項など）。
+sidebar:
+  order: 14
+---
+
+import Example from '../../../../../components/Example.astro';
+import SectionDemo from '../../../../../components/SectionDemo.astro';
+
+ブログの一覧ページやコーポレートサイトの各ページで、見出しの大きさと余白をそろえるための部品です。
+
+## ページの見出し
+
+`PageHeader` はページに 1 つの h1 です。上に点＋ことばのラベル（`eyebrow`、点の色は `tone`）、下に補足文（`lead`）を置けます。中に書いたものは補足のあとに入ります（検索欄など）。
+
+<Example
+  stack
+  code={`<PageHeader eyebrow="会社情報" title="Company" lead="Novalumo は、新しい光で人を笑顔にするプロダクトをつくっています。" />`}
+>
+  <SectionDemo which="page" />
+</Example>
+
+## セクションの見出し
+
+`SectionHeader` はページの中の区切りの見出しです（既定は h2、`level={3}` で h3）。中に書いたもの（「すべて見る」の `Button` など）は右に寄り、狭い幅では下に回ります。
+
+<Example
+  stack
+  code={`<SectionHeader title="お知らせ" lead="新しい順に 3 件を出しています。">
+  <Button href="/news" variant="tint" arrow>すべて見る</Button>
+</SectionHeader>`}
+>
+  <SectionDemo which="section" />
+</Example>
+
+## 項目と内容の一覧
+
+`DescriptionList` と `DescriptionItem` は、会社概要・募集要項・事例の概要のような「項目と内容」の一覧です（`dl`・`dt`・`dd`）。置いた場所の幅が 36rem 以上なら横に並び、狭いと縦に積みます。画面の幅ではなく置いた場所の幅で決めるので、2 段組みの片側に置いても崩れません。項目の幅は `--nv-dl-term`（既定は 14rem）で変えます。
+
+<Example
+  stack
+  code={`<DescriptionList>
+  <DescriptionItem term="会社名">ノバルーモ合同会社（Novalumo LLC）</DescriptionItem>
+  <DescriptionItem term="設立">2024年</DescriptionItem>
+  <DescriptionItem term="事業内容">Web サービスの開発・運営、受託開発、技術支援</DescriptionItem>
+</DescriptionList>`}
+>
+  <SectionDemo which="dl" />
+</Example>
+
+React・Solid・Vue・Svelte も同じ名前と props です。Angular は `<header nvPageHeader heading="Company">`・`<div nvSectionHeader heading="お知らせ">`・`<dl nvDescriptionList><div nvDescriptionItem term="設立">` です。

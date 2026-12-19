@@ -1,6 +1,6 @@
 ---
-title: フッター
-description: ブランド・リンクの列・下の段からなるフッター。3 つの組み方と 3 つの面。
+title: Footer
+description: A footer made of a brand area, link columns and a bottom row. Three layouts and three surfaces.
 sidebar:
   order: 10
 ---
@@ -8,29 +8,29 @@ sidebar:
 import { Footer, FooterBrand, FooterNav, LinkGroup, LinkGroupItem, SocialLink, SocialLinks } from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
 
-`Footer` の中に `FooterBrand`（ロゴ・説明・SNS）と `FooterNav`（`LinkGroup` の列）を置き、著作権などは下の段（Astro と Vue は `slot="bottom"`、React は `bottom`、Svelte は `bottom` の snippet）に入れます。
+Inside `Footer`, put `FooterBrand` (logo, description, social links) and `FooterNav` (columns of `LinkGroup`). Copyright and the like go in the bottom row (`slot="bottom"` in Astro and Vue, `bottom` in React, the `bottom` snippet in Svelte).
 
-## 組み方
+## Layouts
 
-`variant` で組み方を変えます。
+Change the layout with `variant`.
 
-- `columns`（既定）: 広い画面ではブランドが左、リンクの列が右
-- `simple`: 1 段。リンクは横に並べ、列の見出しは読み上げだけに残します
-- `centered`: すべて中央にそろえて縦に積みます
+- `columns` (default): on wide screens, the brand on the left and the link columns on the right
+- `simple`: a single row. Links sit side by side, and column headings remain only for screen readers
+- `centered`: everything centered and stacked
 
 <Example
   stack
   code={`<Footer>
   <FooterBrand>
     <strong>Novalumo</strong>
-    <p>岩手県大船渡市の「新世界創造企業」です。</p>
-    <SocialLinks>…</SocialLinks>
+    <p>A “new world creation company” from Ofunato, Iwate.</p>
+    <SocialLinks label="Social">…</SocialLinks>
   </FooterBrand>
-  <FooterNav>
-    <LinkGroup title="サービス">
-      <LinkGroupItem href="/web">Web 制作</LinkGroupItem>
+  <FooterNav label="Footer">
+    <LinkGroup title="Services">
+      <LinkGroupItem href="/web">Web production</LinkGroupItem>
     </LinkGroup>
-    <LinkGroup title="会社">…</LinkGroup>
+    <LinkGroup title="Company">…</LinkGroup>
   </FooterNav>
   <p slot="bottom">© 2026 Novalumo</p>
 </Footer>`}
@@ -38,24 +38,24 @@ import Example from '../../../../components/Example.astro';
   <Footer class="w-full">
     <FooterBrand>
       <strong class="text-lg text-fg">Novalumo</strong>
-      <p>岩手県大船渡市の「新世界創造企業」です。</p>
-      <SocialLinks>
+      <p>A “new world creation company” from Ofunato, Iwate.</p>
+      <SocialLinks label="Social">
         <SocialLink network="x" href="#" />
         <SocialLink network="github" href="#" />
       </SocialLinks>
     </FooterBrand>
-    <FooterNav>
-      <LinkGroup title="サービス">
-        <LinkGroupItem href="#">Web 制作</LinkGroupItem>
-        <LinkGroupItem href="#">アプリ開発</LinkGroupItem>
+    <FooterNav label="Footer">
+      <LinkGroup title="Services">
+        <LinkGroupItem href="#">Web production</LinkGroupItem>
+        <LinkGroupItem href="#">App development</LinkGroupItem>
       </LinkGroup>
-      <LinkGroup title="会社">
-        <LinkGroupItem href="#">会社概要</LinkGroupItem>
-        <LinkGroupItem href="#">採用</LinkGroupItem>
+      <LinkGroup title="Company">
+        <LinkGroupItem href="#">About us</LinkGroupItem>
+        <LinkGroupItem href="#">Careers</LinkGroupItem>
       </LinkGroup>
-      <LinkGroup title="サポート">
-        <LinkGroupItem href="#">お問い合わせ</LinkGroupItem>
-        <LinkGroupItem href="#">プライバシー</LinkGroupItem>
+      <LinkGroup title="Support">
+        <LinkGroupItem href="#">Contact</LinkGroupItem>
+        <LinkGroupItem href="#">Privacy</LinkGroupItem>
       </LinkGroup>
     </FooterNav>
     <p slot="bottom">© 2026 Novalumo</p>
@@ -64,11 +64,11 @@ import Example from '../../../../components/Example.astro';
     <FooterBrand>
       <strong class="text-fg">Novalumo</strong>
     </FooterBrand>
-    <FooterNav>
-      <LinkGroup title="リンク">
-        <LinkGroupItem href="#">会社概要</LinkGroupItem>
-        <LinkGroupItem href="#">お問い合わせ</LinkGroupItem>
-        <LinkGroupItem href="#">プライバシー</LinkGroupItem>
+    <FooterNav label="Footer">
+      <LinkGroup title="Links">
+        <LinkGroupItem href="#">About us</LinkGroupItem>
+        <LinkGroupItem href="#">Contact</LinkGroupItem>
+        <LinkGroupItem href="#">Privacy</LinkGroupItem>
       </LinkGroup>
     </FooterNav>
     <p slot="bottom">© 2026 Novalumo</p>
@@ -76,25 +76,25 @@ import Example from '../../../../components/Example.astro';
   <Footer variant="centered" class="w-full">
     <FooterBrand>
       <strong class="text-lg text-fg">Novalumo</strong>
-      <SocialLinks>
+      <SocialLinks label="Social">
         <SocialLink network="x" href="#" />
         <SocialLink network="github" href="#" />
         <SocialLink network="note" href="#" />
       </SocialLinks>
     </FooterBrand>
-    <FooterNav>
-      <LinkGroup title="リンク">
-        <LinkGroupItem href="#">会社概要</LinkGroupItem>
-        <LinkGroupItem href="#">お問い合わせ</LinkGroupItem>
+    <FooterNav label="Footer">
+      <LinkGroup title="Links">
+        <LinkGroupItem href="#">About us</LinkGroupItem>
+        <LinkGroupItem href="#">Contact</LinkGroupItem>
       </LinkGroup>
     </FooterNav>
     <p slot="bottom">© 2026 Novalumo</p>
   </Footer>
 </Example>
 
-## 面
+## Surfaces
 
-`tone` で面を変えます。なし（上に細い線）・`muted`（淡い色面）・`ink`（濃い面）。`muted` と `ink` は角丸の面になるので、ページの横幅の中に置きます。`ink` は `data-theme="dark"` を付けるので、中の部品は暗い地向けの色になります。
+Change the surface with `tone`: none (a thin line on top), `muted` (a pale color field) or `ink` (a dark surface). `muted` and `ink` become rounded surfaces, so place them within the page's width. `ink` sets `data-theme="dark"`, so the components inside take colors for a dark background.
 
 <Example
   stack
@@ -105,20 +105,20 @@ import Example from '../../../../components/Example.astro';
     <Footer tone={tone} class="w-full">
       <FooterBrand>
         <strong class="text-lg text-fg">Novalumo</strong>
-        <p>岩手県大船渡市の「新世界創造企業」です。</p>
-        <SocialLinks>
+        <p>A “new world creation company” from Ofunato, Iwate.</p>
+        <SocialLinks label="Social">
           <SocialLink network="x" href="#" />
           <SocialLink network="github" href="#" />
         </SocialLinks>
       </FooterBrand>
-      <FooterNav>
-        <LinkGroup title="サービス">
-          <LinkGroupItem href="#">Web 制作</LinkGroupItem>
-          <LinkGroupItem href="#">アプリ開発</LinkGroupItem>
+      <FooterNav label="Footer">
+        <LinkGroup title="Services">
+          <LinkGroupItem href="#">Web production</LinkGroupItem>
+          <LinkGroupItem href="#">App development</LinkGroupItem>
         </LinkGroup>
-        <LinkGroup title="会社">
-          <LinkGroupItem href="#">会社概要</LinkGroupItem>
-          <LinkGroupItem href="#">採用</LinkGroupItem>
+        <LinkGroup title="Company">
+          <LinkGroupItem href="#">About us</LinkGroupItem>
+          <LinkGroupItem href="#">Careers</LinkGroupItem>
         </LinkGroup>
       </FooterNav>
       <p slot="bottom">© 2026 Novalumo</p>
@@ -126,10 +126,10 @@ import Example from '../../../../components/Example.astro';
   ))}
 </Example>
 
-## 属性
+## Props
 
-| 部品          | 属性                                                                                   |
-| ------------- | -------------------------------------------------------------------------------------- |
-| `Footer`      | `variant`（`columns` `simple` `centered`）・`tone`（`muted` `ink`）・`bottom`（React） |
-| `FooterBrand` | なし                                                                                   |
-| `FooterNav`   | `label`（既定「フッター」）                                                            |
+| Component     | Props                                                                               |
+| ------------- | ----------------------------------------------------------------------------------- |
+| `Footer`      | `variant` (`columns` `simple` `centered`), `tone` (`muted` `ink`), `bottom` (React) |
+| `FooterBrand` | None                                                                                |
+| `FooterNav`   | `label` (default `フッター`, “Footer”)                                              |

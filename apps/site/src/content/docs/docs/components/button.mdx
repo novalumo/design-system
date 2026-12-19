@@ -1,6 +1,6 @@
 ---
-title: ボタン
-description: 操作のきっかけ。主な操作は墨色の pill、「進む」操作には丸い矢印。
+title: Button
+description: Triggers an action. The main action is an ink pill; actions that move forward get a round arrow.
 sidebar:
   order: 1
 ---
@@ -9,55 +9,55 @@ import { Button, Icon } from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
 
 <Example
-  code={`<Button arrow>相談する</Button>
-<Button variant="tint">資料を見る</Button>
-<Button variant="outline">あとで</Button>
-<Button variant="ghost">キャンセル</Button>
-<Button variant="danger">削除する</Button>`}
+  code={`<Button arrow>Contact us</Button>
+<Button variant="tint">See materials</Button>
+<Button variant="outline">Later</Button>
+<Button variant="ghost">Cancel</Button>
+<Button variant="danger">Delete</Button>`}
 >
-  <Button arrow>相談する</Button>
-  <Button variant="tint">資料を見る</Button>
-  <Button variant="outline">あとで</Button>
-  <Button variant="ghost">キャンセル</Button>
-  <Button variant="danger">削除する</Button>
+  <Button arrow>Contact us</Button>
+  <Button variant="tint">See materials</Button>
+  <Button variant="outline">Later</Button>
+  <Button variant="ghost">Cancel</Button>
+  <Button variant="danger">Delete</Button>
 </Example>
 
-## 大きさ
+## Sizes
 
 <Example
-  code={`<Button size="sm">小</Button>
-<Button>中</Button>
-<Button size="lg" arrow>大</Button>
-<Button iconOnly aria-label="追加"><Icon name="plus" /></Button>`}
+  code={`<Button size="sm">Small</Button>
+<Button>Medium</Button>
+<Button size="lg" arrow>Large</Button>
+<Button iconOnly aria-label="Add"><Icon name="plus" /></Button>`}
 >
-  <Button size="sm">小</Button>
-  <Button>中</Button>
+  <Button size="sm">Small</Button>
+  <Button>Medium</Button>
   <Button size="lg" arrow>
-    大
+    Large
   </Button>
-  <Button iconOnly aria-label="追加">
+  <Button iconOnly aria-label="Add">
     <Icon name="plus" />
   </Button>
 </Example>
 
-高さは 32・40・48px。アイコンだけのボタンには必ず `aria-label` を付けます。
+Heights are 32, 40 and 48px. Icon-only buttons must always have an `aria-label`.
 
-## 使い分け
+## When to use which
 
-- 1 つの画面で主な操作（墨色）は 1 つだけにします
-- 丸い矢印（`arrow`）は、次の画面へ・送信など「進む」操作にだけ付けます
-- `href` を渡すと `<a>` になります。画面を移るならリンク、その場で何かするならボタンです
-- 取り消せない操作は `danger` にし、確認のダイアログを挟みます
+- Use only one main action (ink) per screen
+- Add the round arrow (`arrow`) only to actions that move forward, such as going to the next screen or submitting
+- Passing `href` renders an `<a>`. Use a link to go to another page, a button to do something in place
+- Make actions that cannot be undone `danger`, and confirm them with a dialog
 
-## 属性
+## Props
 
-| 属性       | 値                                          | 既定      |
+| Prop       | Values                                      | Default   |
 | ---------- | ------------------------------------------- | --------- |
 | `variant`  | `primary` `tint` `outline` `ghost` `danger` | `primary` |
 | `size`     | `sm` `md` `lg`                              | `md`      |
-| `arrow`    | 末尾に丸い矢印                              | `false`   |
-| `iconOnly` | アイコンだけの丸いボタン                    | `false`   |
-| `block`    | 横幅いっぱい                                | `false`   |
-| `href`     | 渡すと `<a>` になる                         | —         |
+| `arrow`    | Round arrow at the end                      | `false`   |
+| `iconOnly` | Round, icon-only button                     | `false`   |
+| `block`    | Full width                                  | `false`   |
+| `href`     | Renders an `<a>` when given                 | —         |
 
-CSS だけで使うときのクラス: `nv-button` `nv-button--tint` `nv-button--sm` `nv-button--icon` `nv-button--block`
+Classes for CSS-only use: `nv-button` `nv-button--tint` `nv-button--sm` `nv-button--icon` `nv-button--block`

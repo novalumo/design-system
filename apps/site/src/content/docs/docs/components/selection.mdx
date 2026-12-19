@@ -1,6 +1,6 @@
 ---
-title: 選ぶ部品
-description: チェックボックス・ラジオ・選択カード・セグメント・スイッチ・ツリー。
+title: Selection
+description: Checkboxes, radios, choice cards, segmented controls, switches and trees.
 sidebar:
   order: 5
 ---
@@ -20,86 +20,86 @@ export const files = [
 ];
 import Example from '../../../../components/Example.astro';
 
-選んだ状態は主色の青と白い印で示します。
+The selected state is shown with the primary blue and a white mark.
 
-## チェックボックスとラジオ
+## Checkbox and radio
 
 <Example
-  code={`<Checkbox label="お知らせを受け取る" checked />
+  code={`<Checkbox label="Receive news" checked />
 <fieldset>
-  <legend>お支払い</legend>
-  <Radio name="pay" value="card" label="カード" checked />
-  <Radio name="pay" value="bank" label="振込" />
+  <legend>Payment</legend>
+  <Radio name="pay" value="card" label="Card" checked />
+  <Radio name="pay" value="bank" label="Bank transfer" />
 </fieldset>`}
 >
-  <Checkbox label="お知らせを受け取る" checked />
+  <Checkbox label="Receive news" checked />
   <fieldset class="flex gap-5">
-    <legend class="sr-only">お支払い</legend>
-    <Radio name="pay" value="card" label="カード" checked />
-    <Radio name="pay" value="bank" label="振込" />
+    <legend class="sr-only">Payment</legend>
+    <Radio name="pay" value="card" label="Card" checked />
+    <Radio name="pay" value="bank" label="Bank transfer" />
   </fieldset>
 </Example>
 
-## 選択カード
+## Choice card
 
-説明を添えて選ばせるときに使います。中身はラジオ（`type="checkbox"` も可）です。
+Use it when each option needs a description. Inside is a radio (`type="checkbox"` works too).
 
 <Example
   stack
   code={`<fieldset>
-  <legend>プラン</legend>
-  <Choice name="plan" value="m" title="月額" description="毎月お支払い" checked />
-  <Choice name="plan" value="y" title="年額" description="2 か月分お得" />
+  <legend>Plan</legend>
+  <Choice name="plan" value="m" title="Monthly" description="Pay every month" checked />
+  <Choice name="plan" value="y" title="Yearly" description="Two months free" />
 </fieldset>`}
 >
   <fieldset class="grid gap-2.5 sm:grid-cols-2">
-    <legend class="sr-only">プラン</legend>
-    <Choice name="plan" value="m" title="月額" description="毎月お支払い" checked />
-    <Choice name="plan" value="y" title="年額" description="2 か月分お得" />
+    <legend class="sr-only">Plan</legend>
+    <Choice name="plan" value="m" title="Monthly" description="Pay every month" checked />
+    <Choice name="plan" value="y" title="Yearly" description="Two months free" />
   </fieldset>
 </Example>
 
-## セグメント
+## Segmented control
 
-表示の切り替え（一覧・格子）や期間（日・週・月）のように、短い選択肢から 1 つだけ選ぶときに使います。中身は同じ `name` のラジオなので、矢印キーで選べ、フォームでもそのまま送れます。パネルを出し入れするならタブ、いくつでも選べる絞り込みならチップにします。
+Use it to pick exactly one of a few short options, such as a view (list, grid) or a period (day, week, month). Inside are radios sharing a `name`, so the arrow keys choose and forms submit them as they are. To show and hide panels, use tabs; for filters where any number can be chosen, use chips.
 
 <Example
-  code={`<Segmented label="表示">
-  <Segment name="view" value="list" label="一覧" checked />
-  <Segment name="view" value="grid" label="格子" />
-  <Segment name="view" value="map" label="地図" />
+  code={`<Segmented label="View">
+  <Segment name="view" value="list" label="List" checked />
+  <Segment name="view" value="grid" label="Grid" />
+  <Segment name="view" value="map" label="Map" />
 </Segmented>`}
 >
-  <Segmented label="表示">
-    <Segment name="view" value="list" label="一覧" checked />
-    <Segment name="view" value="grid" label="格子" />
-    <Segment name="view" value="map" label="地図" />
+  <Segmented label="View">
+    <Segment name="view" value="list" label="List" checked />
+    <Segment name="view" value="grid" label="Grid" />
+    <Segment name="view" value="map" label="Map" />
   </Segmented>
 </Example>
 
-選んだものは色だけでなく、浮いた白い面と太字で示します。
+The selected option is shown not only by color but by a raised white surface and bold text.
 
-## スイッチ
+## Switch
 
-押すとすぐ反映される設定に使います。送信ボタンを押してから反映されるものはチェックボックスにします。
+Use it for settings that take effect immediately. For settings applied after pressing a submit button, use a checkbox.
 
 <Example
-  code={`<span id="sw-mail">メールで通知する</span>
+  code={`<span id="sw-mail">Email notifications</span>
 <Switch aria-labelledby="sw-mail" checked />`}
 >
-  <span id="sw-mail">メールで通知する</span>
+  <span id="sw-mail">Email notifications</span>
   <Switch aria-labelledby="sw-mail" checked />
 </Example>
 
-名前は `aria-label` か `aria-labelledby` で付けます。状態の受け渡しは[フレームワークごと](/docs/frameworks/astro/)に違います。
+Name it with `aria-label` or `aria-labelledby`. How state is passed [differs by framework](/docs/frameworks/astro/).
 
-## ツリー
+## Tree
 
-ファイルや分類のような入れ子の一覧から 1 つを選びます。上下で見えている項目を移り、右で開く（開いていれば子へ）、左で閉じる（閉じていれば親へ）、Home・End で端へ移ります。子を持つ項目は開け閉めだけで、ほかの項目を押すか Enter・Space で選ぶと `nv-change`（`detail.value`）が出ます。選んだ項目は淡い主色の地と太字で示し、その上の段は最初から開きます。
+Choose one item from a nested list such as files or categories. Up and Down move between visible items, Right opens an item (or moves to its child when open), Left closes it (or moves to its parent when closed), and Home and End go to the ends. Items with children only open and close; pressing any other item, or Enter or Space on it, chooses it and fires `nv-change` (`detail.value`). The chosen item has a pale primary background and bold text, and the levels above it start open.
 
 <Example
   code={`<Tree
-  label="ファイル"
+  label="Files"
   value="src/tree.ts"
   items={[
     { label: 'src', children: [
@@ -111,7 +111,7 @@ import Example from '../../../../components/Example.astro';
   ]}
 />`}
 >
-  <Tree label="ファイル" value="src/tree.ts" items={files} class="w-full max-w-xs" />
+  <Tree label="Files" value="src/tree.ts" items={files} class="w-full max-w-xs" />
 </Example>
 
-中身は core の `treeHTML` が作ります。React・Solid は `onValueChange`、Vue は `v-model`、Svelte は `bind:value`、Angular は `[(value)]` で選んだ値を受け取ります。開け閉めは画面の上に任せるので、値が変わっても開いた段は閉じません。
+The contents are built by `treeHTML` in core. Receive the chosen value with `onValueChange` in React and Solid, `v-model` in Vue, `bind:value` in Svelte and `[(value)]` in Angular. Opening and closing are left to the DOM, so open levels stay open when the value changes.

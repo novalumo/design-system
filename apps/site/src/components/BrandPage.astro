@@ -1,0 +1,404 @@
+---
+import {
+  Alert, Avatar, AvatarGroup, Button, Card, CardText, CardTitle, Choice, Count, Input, List, ListItem,
+  Navbar, NavbarLink, NavbarLinks, Notice, Ring, Stat, Steps, Switch, Tabs, Tag, Toast,
+} from '@novalumo/ui-astro';
+import { semantic, brand, fontSize } from '@novalumo/design-tokens';
+import Brand from '../layouts/Brand.astro';
+import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+type Props = { lang: 'en' | 'ja' };
+const { lang } = Astro.props;
+const ja = lang === 'ja';
+/** Prefix for links into this site (the docs mirror the same slugs under /ja/) */
+const base = ja ? '/ja' : '';
+
+const t = ja
+  ? {
+      title: 'Novalumo デザインシステム',
+      description: 'ロゴの「o」の正円をしるしにした、色面と丸でつくる Novalumo の部品のひとそろい。Astro・React・Vue・Svelte と Tailwind v4 で使えます。',
+      navLabel: 'メイン',
+      nav: ['原則', '色と文字', '部品', 'ドキュメント'],
+      switchLang: { href: '/', label: 'English', lang: 'en' },
+      theme: 'ダークモード',
+      start: 'はじめる',
+      heroTitle: ['まると点で、', 'やさしく、', 'きちんと', '。'],
+      heroLead: 'ロゴの「o」の正円をしるしにした、色面と丸でつくる部品のひとそろいです。コーポレートサイト・ブログ・Novalumo アカウント・各プロダクトで、同じ見た目と同じ使いやすさを届けます。',
+      storybook: 'Storybook を見る',
+      toast: '部品を 39 個そろえました',
+      principlesTitle: '4 つの原則',
+      principlesLead: '見た目を決めるときに立ち返る約束です。迷ったら、より静かで、より伝わるほうを選びます。',
+      principles: [
+        { title: 'フラットで、角が取れた形', text: '操作部品は pill、面は大きな角丸。区切りは枠や影ではなく、色面で付けます。' },
+        { title: '透明感は、浮く面だけに', text: 'ナビ・メニュー・ダイアログ・トーストだけが、すりガラスと影を持ちます。' },
+        { title: 'WCAG 2.2 AA を最低限に', text: '文字は 4.5:1、輪郭とフォーカスは 3:1 以上。色だけに頼らず、形と文言でも伝えます。' },
+        { title: 'ひとつの役割に、ひとつの部品', text: '分類は「点とことば」のタグ、告知は 1 行の帯、結果はアラート。同じ情報を重ねません。' },
+      ],
+      foundationsTitle: '色と文字',
+      foundationsLead: 'ライトは白を地に、少し温かいニュートラルで。ダークは青みのあるニュートラルで、クールに。どの組み合わせもコントラストをテストで確かめています。',
+      gradient: 'ブランドのグラデーション',
+      gradientName: 'ミント → スカイ',
+      light: 'ライト',
+      dark: 'ダーク',
+      type: '文字 — Figtree ＋ Noto Sans JP',
+      typeSample: 'まると点 Aa',
+      swatches: ['地', '面', '色面 ミント', '色面 スカイ', '色面 ピーチ', '墨', '主色', '成功', '注意', '危険'],
+      componentsTitle: '部品',
+      componentsLead: ['このページの部品はすべて ', ' で組んでいます。React・Vue・Svelte からも、同じ HTML が出ます。'],
+      componentsLink: '部品の一覧',
+      demo: {
+        buttons: 'ボタン',
+        consult: '相談する',
+        materials: '資料を見る',
+        later: 'あとで',
+        tags: 'タグと件数',
+        live: '公開中',
+        review: '確認待ち',
+        draft: '下書き',
+        progress: '進み具合',
+        satisfaction: '満足度',
+        avatars: [
+          { name: 'ノバ', initial: 'ノ' },
+          { name: 'ルモ', initial: 'ル' },
+          { name: 'ほか 3 人', initial: '+3' },
+        ],
+        input: '入力',
+        email: 'メールアドレス',
+        emailError: '「@」のあとにドメインを入力してください',
+        required: '必須',
+        choice: '選択',
+        plan: 'プラン',
+        monthly: ['月額', '毎月お支払い'],
+        yearly: ['年額', '2 か月分お得'],
+        toggles: '切り替え',
+        period: '期間',
+        periods: ['日', '週', '月'],
+        notify: 'メールで通知する',
+        news: 'お知らせと一覧',
+        notice: '年末年始の休業のお知らせ',
+        noticeMore: '詳しく',
+        list: ['デザインシステムを公開しました', 'Astro の部品を追加しました'],
+        results: '結果と手順',
+        saved: '保存しました',
+        savedText: '変更はすぐに反映されます。',
+        steps: ['入力', '確認', '完了'],
+      },
+      frameworksTitle: 'どのフレームワークでも、同じ部品',
+      frameworksLead: '部品は見た目を持たず、クラスと ARIA 属性を付けるだけ。見た目は CSS ひとつが決めます。Tailwind v4 の上に載り、ユーティリティで上書きもできます。',
+      frameworkNotes: ['.astro のまま。JS はスイッチ・タブ・ダイアログだけ', 'React 19。checked / onCheckedChange', 'Vue 3.5。v-model に対応', 'Svelte 5（runes）。bind: に対応'],
+      stats: [
+        { unit: '個', label: '部品' },
+        { unit: '種類', label: 'フレームワーク' },
+        { unit: '件', label: 'axe の違反（WCAG 2.2 AA）' },
+      ],
+      ctaTitle: 'まずは、いつものサイトに 2 行から。',
+      ctaButton: '導入の手順',
+    }
+  : {
+      title: 'Novalumo Design System',
+      description: 'Novalumo’s set of components built from color fields and circles, with the perfect circle of the logo’s “o” as its mark. Works with Astro, React, Vue, Svelte and Tailwind v4.',
+      navLabel: 'Main',
+      nav: ['Principles', 'Color and type', 'Components', 'Docs'],
+      switchLang: { href: '/ja/', label: '日本語', lang: 'ja' },
+      theme: 'Dark mode',
+      start: 'Get started',
+      heroTitle: ['Circles and dots,', 'gentle and', 'precise', '.'],
+      heroLead: 'A set of components built from color fields and circles, with the perfect circle of the logo’s “o” as its mark. It gives the corporate site, the blog, Novalumo Account and every product the same look and the same ease of use.',
+      storybook: 'Open Storybook',
+      toast: '39 components ready',
+      principlesTitle: 'Four principles',
+      principlesLead: 'The promises we come back to when deciding how things look. When in doubt, choose the quieter option that communicates better.',
+      principles: [
+        { title: 'Flat, rounded shapes', text: 'Controls are pills and surfaces have large radii. Areas are separated by color fields, not borders or shadows.' },
+        { title: 'Translucency only for what floats', text: 'Only the navbar, menus, dialogs and toasts get frosted glass and a shadow.' },
+        { title: 'WCAG 2.2 AA as the floor', text: 'Text keeps 4.5:1, outlines and focus rings 3:1 or more. Nothing relies on color alone; shape and wording carry meaning too.' },
+        { title: 'One component per role', text: 'A category is a dot-and-word tag, an announcement a one-line banner, a result an alert. Information is never shown twice.' },
+      ],
+      foundationsTitle: 'Color and type',
+      foundationsLead: 'Light mode sits on white with a slightly warm neutral. Dark mode is cool, with a bluish neutral. Every combination is contrast-checked in tests.',
+      gradient: 'Brand gradient',
+      gradientName: 'Mint → Sky',
+      light: 'Light',
+      dark: 'Dark',
+      type: 'Type — Figtree + Noto Sans JP',
+      typeSample: 'Circles and dots Aa',
+      swatches: ['Canvas', 'Surface', 'Tint mint', 'Tint sky', 'Tint peach', 'Ink', 'Primary', 'Success', 'Warning', 'Danger'],
+      componentsTitle: 'Components',
+      componentsLead: ['Every component on this page is built with ', '. React, Vue and Svelte render the same HTML.'],
+      componentsLink: 'All components',
+      demo: {
+        buttons: 'Buttons',
+        consult: 'Contact us',
+        materials: 'See materials',
+        later: 'Later',
+        tags: 'Tags and counts',
+        live: 'Live',
+        review: 'In review',
+        draft: 'Draft',
+        progress: 'Progress',
+        satisfaction: 'Satisfaction',
+        avatars: [
+          { name: 'Nova', initial: 'N' },
+          { name: 'Lumo', initial: 'L' },
+          { name: '3 more', initial: '+3' },
+        ],
+        input: 'Input',
+        email: 'Email',
+        emailError: 'Enter a domain after the “@”',
+        required: 'Required',
+        choice: 'Choice',
+        plan: 'Plan',
+        monthly: ['Monthly', 'Pay every month'],
+        yearly: ['Yearly', 'Two months free'],
+        toggles: 'Toggles',
+        period: 'Period',
+        periods: ['Day', 'Week', 'Month'],
+        notify: 'Email notifications',
+        news: 'Notices and lists',
+        notice: 'Closed over the New Year holidays',
+        noticeMore: 'Details',
+        list: ['We published our design system', 'Added the Astro components'],
+        results: 'Results and steps',
+        saved: 'Saved',
+        savedText: 'Your changes take effect right away.',
+        steps: ['Details', 'Review', 'Done'],
+      },
+      frameworksTitle: 'The same components in every framework',
+      frameworksLead: 'Components carry no styles; they only add classes and ARIA attributes. A single stylesheet decides the look. It sits on top of Tailwind v4, so utilities can override it.',
+      frameworkNotes: ['Plain .astro. JS only for switches, tabs and dialogs', 'React 19. checked / onCheckedChange', 'Vue 3.5. Supports v-model', 'Svelte 5 (runes). Supports bind:'],
+      stats: [
+        { unit: undefined, label: 'Components' },
+        { unit: undefined, label: 'Frameworks' },
+        { unit: undefined, label: 'axe violations (WCAG 2.2 AA)' },
+      ],
+      ctaTitle: 'Start with two lines on the site you already have.',
+      ctaButton: 'Installation guide',
+    };
+
+const tones = ['mint', 'sky', 'peach', 'muted'] as const;
+
+const swatchKeys = [
+  'canvas', 'surface', 'tint-mint', 'tint-sky', 'tint-peach', 'surface-inverse', 'primary', 'success', 'warning', 'danger',
+] as const satisfies ReadonlyArray<keyof (typeof semantic)['light']>;
+
+const scale = (['5xl', '3xl', 'xl', 'md', 'sm'] as const).map((k) => ({ key: k, size: fontSize[k][0], lh: fontSize[k][1] }));
+
+const frameworks = [
+  { name: 'Astro', pkg: '@novalumo/ui-astro', tone: 'peach' },
+  { name: 'React', pkg: '@novalumo/ui-react', tone: 'sky' },
+  { name: 'Vue', pkg: '@novalumo/ui-vue', tone: 'mint' },
+  { name: 'Svelte', pkg: '@novalumo/ui-svelte', tone: 'muted' },
+] as const;
+
+const d = t.demo;
+---
+
+<Brand title={t.title} description={t.description} lang={lang} alternate={t.switchLang.href}>
+  <header class="sticky top-3 z-10 mx-auto max-w-6xl px-4">
+    <Navbar label={t.navLabel}>
+      <a href={`${base}/`} class="flex rounded-md text-fg" aria-label={t.title}><Logo class="h-5" /></a>
+      <NavbarLinks class="max-md:hidden">
+        <NavbarLink href="#principles">{t.nav[0]}</NavbarLink>
+        <NavbarLink href="#foundations">{t.nav[1]}</NavbarLink>
+        <NavbarLink href="#components">{t.nav[2]}</NavbarLink>
+        <NavbarLink href={`${base}/docs/`}>{t.nav[3]}</NavbarLink>
+      </NavbarLinks>
+      <a href={t.switchLang.href} hreflang={t.switchLang.lang} lang={t.switchLang.lang} class="nv-button nv-button--ghost nv-button--sm">{t.switchLang.label}</a>
+      <ThemeToggle label={t.theme} />
+      <Button href={`${base}/docs/install/`} size="sm" arrow class="max-sm:hidden">{t.start}</Button>
+    </Navbar>
+  </header>
+
+  <main>
+    {/* ヒーロー */}
+    <section class="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-16 pb-12 md:grid-cols-[1.1fr_0.9fr] md:pt-24">
+      <div>
+        <Tag tone="mint">Novalumo Design System</Tag>
+        <h1 class="nv-heading mt-5 text-[clamp(36px,5.4vw,64px)] leading-[1.15]">
+          {t.heroTitle[0]}<br />{t.heroTitle[1]}{ja ? '' : ' '}<span class="nv-gradient-mark">{t.heroTitle[2]}</span>{t.heroTitle[3]}
+        </h1>
+        <p class="mt-6 max-w-[34em] text-lg leading-[1.8] text-fg-muted">{t.heroLead}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href={`${base}/docs/install/`} size="lg" arrow>{t.start}</Button>
+          <Button href="https://designsystem.storybook.novalumo.dev" size="lg" variant="outline">{t.storybook}</Button>
+        </div>
+      </div>
+      <div class="relative aspect-[5/4] max-md:max-w-md">
+        <svg viewBox="0 0 500 400" class="block size-full overflow-visible" aria-hidden="true">
+          <circle cx="330" cy="250" r="120" fill="var(--nv-color-tint-peach)" />
+          <circle cx="190" cy="170" r="130" fill="url(#nv-brand)" />
+          <circle cx="372" cy="118" r="52" fill="var(--nv-color-surface-inverse)" />
+          <circle cx="372" cy="118" r="76" fill="none" stroke="var(--nv-color-surface-inverse)" stroke-width="3" />
+        </svg>
+        <div class="nv-dots absolute bottom-[4%] left-0" aria-hidden="true"></div>
+        <Toast role="presentation" aria-hidden="true" class="absolute right-0 bottom-[10%]">{t.toast}</Toast>
+      </div>
+    </section>
+
+    {/* 原則 */}
+    <section id="principles" class="mx-auto max-w-6xl px-4 py-16">
+      <h2 class="nv-heading text-[clamp(26px,3.2vw,38px)] leading-[1.3]">{t.principlesTitle}</h2>
+      <p class="mt-3 max-w-[40em] leading-[1.8] text-fg-muted">{t.principlesLead}</p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {t.principles.map((p, i) => (
+          <Card tone={tones[i]} class="min-h-60">
+            <span class="text-sm font-extrabold text-fg-muted">0{i + 1}</span>
+            <CardTitle>{p.title}</CardTitle>
+            <CardText>{p.text}</CardText>
+          </Card>
+        ))}
+      </div>
+    </section>
+
+    {/* 色と文字 */}
+    <section id="foundations" class="mx-auto max-w-6xl px-4 py-16">
+      <h2 class="nv-heading text-[clamp(26px,3.2vw,38px)] leading-[1.3]">{t.foundationsTitle}</h2>
+      <p class="mt-3 max-w-[40em] leading-[1.8] text-fg-muted">{t.foundationsLead}</p>
+
+      <div class="mt-8 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
+        <Card class="min-h-64 justify-end bg-(image:--nv-brand-gradient)">
+          <span class="text-sm font-bold text-(--nv-brand-ink)">{t.gradient}</span>
+          <p class="nv-heading text-3xl text-(--nv-brand-ink)">{t.gradientName}</p>
+          <p class="text-sm font-bold text-(--nv-brand-ink) tabular-nums">{t.light} {brand.light.from} → {brand.light.to}　{t.dark} {brand.dark.from} → {brand.dark.to}</p>
+        </Card>
+        <Card tone="muted">
+          <span class="text-sm font-bold text-fg-muted">{t.type}</span>
+          <ul class="mt-2 grid gap-1">
+            {scale.map((s) => (
+              <li class="flex items-baseline justify-between gap-4">
+                <span class="nv-heading truncate" style={`font-size:${s.size};line-height:${s.lh}`}>{t.typeSample}</span>
+                <span class="shrink-0 font-mono text-xs text-fg-muted">{s.size} / {s.lh}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </div>
+
+      <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {swatchKeys.map((key, i) => (
+          <li class="overflow-hidden rounded-lg bg-surface">
+            <div class="h-16 shadow-[inset_0_0_0_1px_var(--nv-color-border)] rounded-t-lg" style={`background:var(--nv-color-${key})`}></div>
+            <div class="grid gap-0.5 px-4 py-3 text-sm">
+              <strong>{t.swatches[i]}</strong>
+              <span class="font-mono text-xs text-fg-muted">{key}</span>
+              <span class="font-mono text-xs text-fg-muted tabular-nums">{semantic.light[key]} / {semantic.dark[key]}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {/* 部品 */}
+    <section id="components" class="mx-auto max-w-6xl px-4 py-16">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="nv-heading text-[clamp(26px,3.2vw,38px)] leading-[1.3]">{t.componentsTitle}</h2>
+          <p class="mt-3 max-w-[40em] leading-[1.8] text-fg-muted">{t.componentsLead[0]}<code class="font-mono text-sm">@novalumo/ui-astro</code>{t.componentsLead[1]}</p>
+        </div>
+        <Button href={`${base}/docs/components/button/`} variant="tint" arrow>{t.componentsLink}</Button>
+      </div>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <Card>
+          <span class="text-sm font-bold text-fg-muted">{d.buttons}</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <Button arrow>{d.consult}</Button>
+            <Button variant="tint">{d.materials}</Button>
+            <Button variant="outline">{d.later}</Button>
+          </div>
+        </Card>
+        <Card>
+          <span class="text-sm font-bold text-fg-muted">{d.tags}</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <Tag tone="mint">{d.live}</Tag>
+            <Tag tone="warning">{d.review}</Tag>
+            <Tag tone="muted">{d.draft}</Tag>
+            <Count brand>NEW</Count>
+            <Count>12</Count>
+          </div>
+        </Card>
+        <Card>
+          <span class="text-sm font-bold text-fg-muted">{d.progress}</span>
+          <div class="flex items-center gap-6">
+            <Ring value={72} />
+            <Stat value={98} unit="%" label={d.satisfaction} />
+            <AvatarGroup>
+              <Avatar name={d.avatars[0].name}>{d.avatars[0].initial}</Avatar>
+              <Avatar tone="peach" name={d.avatars[1].name}>{d.avatars[1].initial}</Avatar>
+              <Avatar tone="ink" name={d.avatars[2].name}>{d.avatars[2].initial}</Avatar>
+            </AvatarGroup>
+          </div>
+        </Card>
+        <Card class="md:col-span-2 lg:col-span-1">
+          <span class="text-sm font-bold text-fg-muted">{d.input}</span>
+          <Input id="demo-mail" label={d.email} type="email" value="hello@" error={d.emailError} requiredLabel={d.required} required />
+        </Card>
+        <Card>
+          <span class="text-sm font-bold text-fg-muted">{d.choice}</span>
+          <fieldset class="grid gap-2.5">
+            <legend class="sr-only">{d.plan}</legend>
+            <Choice name="plan" value="m" title={d.monthly[0]} description={d.monthly[1]} checked />
+            <Choice name="plan" value="y" title={d.yearly[0]} description={d.yearly[1]} />
+          </fieldset>
+        </Card>
+        <Card>
+          <span class="text-sm font-bold text-fg-muted">{d.toggles}</span>
+          <Tabs label={d.period} items={[{ value: 'd', label: d.periods[0] }, { value: 'w', label: d.periods[1] }, { value: 'm', label: d.periods[2] }]} value="w" />
+          <div class="flex items-center justify-between gap-4">
+            <span id="demo-sw">{d.notify}</span>
+            <Switch aria-labelledby="demo-sw" checked />
+          </div>
+        </Card>
+        <Card class="md:col-span-2">
+          <span class="text-sm font-bold text-fg-muted">{d.news}</span>
+          <Notice href={`${base}/docs/components/feedback/`} tone="warning" more={d.noticeMore}>{d.notice}</Notice>
+          <List>
+            <ListItem href={`${base}/docs/components/navigation/`} title={d.list[0]} meta="2026.12.18" />
+            <ListItem href={`${base}/docs/frameworks/astro/`} title={d.list[1]} meta="2026.12.18" />
+          </List>
+        </Card>
+        <Card>
+          <span class="text-sm font-bold text-fg-muted">{d.results}</span>
+          <Alert variant="success" title={d.saved}>{d.savedText}</Alert>
+          <Steps current={2} items={d.steps.map((title) => ({ title }))} />
+        </Card>
+      </div>
+    </section>
+
+    {/* フレームワーク */}
+    <section id="frameworks" class="mx-auto max-w-6xl px-4 py-16">
+      <h2 class="nv-heading text-[clamp(26px,3.2vw,38px)] leading-[1.3]">{t.frameworksTitle}</h2>
+      <p class="mt-3 max-w-[40em] leading-[1.8] text-fg-muted">{t.frameworksLead}</p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {frameworks.map((f, i) => (
+          <Card tone={f.tone} arrow>
+            <CardTitle href={`${base}/docs/frameworks/${f.name.toLowerCase()}/`}>{f.name}</CardTitle>
+            <CardText><code class="font-mono text-xs">{f.pkg}</code><br />{t.frameworkNotes[i]}</CardText>
+          </Card>
+        ))}
+      </div>
+      <div class="mt-4 grid gap-4 rounded-xl bg-surface p-8 sm:grid-cols-3">
+        {[39, 4, 0].map((value, i) => <Stat value={value} unit={t.stats[i].unit} label={t.stats[i].label} />)}
+      </div>
+    </section>
+
+    {/* 誘導 */}
+    <section class="mx-auto max-w-6xl px-4 pt-8 pb-20">
+      <Card tone="ink" class="relative isolate overflow-hidden p-[clamp(28px,5vw,56px)]">
+        <div class="absolute -top-24 -right-16 -z-10 size-72 rounded-full bg-(image:--nv-brand-gradient)" aria-hidden="true"></div>
+        <h2 class="nv-heading max-w-[16em] text-[clamp(24px,3vw,34px)] leading-[1.3]">{t.ctaTitle}</h2>
+        <pre class="mt-4 w-fit max-w-full overflow-x-auto rounded-md bg-white/10 px-5 py-4 font-mono text-sm leading-relaxed"><code>@import 'tailwindcss';
+@import '@novalumo/ui-css';</code></pre>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button href={`${base}/docs/install/`} class="[--_bg:var(--nv-color-surface)] [--_fg:var(--nv-color-fg)]" arrow>{t.ctaButton}</Button>
+        </div>
+      </Card>
+    </section>
+  </main>
+
+  <footer class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 pb-12 text-sm text-fg-muted">
+    <Logo class="h-4 text-fg" />
+    <span>© Novalumo</span>
+  </footer>
+</Brand>

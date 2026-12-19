@@ -1,11 +1,14 @@
 ---
 /** 本文の見本（MDX に直接書くと、整形で行が分かれて段落が増えるため Astro に置く） */
 import { Prose } from '@novalumo/ui-astro';
+
+const ja = Astro.locals.starlightRoute?.locale === 'ja';
 ---
 
+{ja ? (
 <Prose size="lg">
   <h2 id="demo-setup">入れ方<a class="nv-prose__anchor" href="#demo-setup" aria-hidden="true" tabindex="-1">#</a></h2>
-  <p>パッケージを入れて、<a href="/docs/start/">はじめに</a> の手順で CSS を読み込みます。インラインの <code>nv-prose</code> はチップになります。</p>
+  <p>パッケージを入れて、<a href="/ja/docs/install/">導入</a> の手順で CSS を読み込みます。インラインの <code>nv-prose</code> はチップになります。</p>
   <ul>
     <li>Tailwind v4 の上に載せる</li>
     <li>Tailwind なしなら standalone.css</li>
@@ -14,3 +17,16 @@ import { Prose } from '@novalumo/ui-astro';
   <pre tabindex="0"><code>pnpm add @novalumo/ui-css @novalumo/ui-astro</code></pre>
   <div><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>商号</td><td>Novalumo</td></tr><tr><td>事業</td><td>Web サービスの開発・運営</td></tr></tbody></table></div>
 </Prose>
+) : (
+<Prose size="lg">
+  <h2 id="demo-setup">Setup<a class="nv-prose__anchor" href="#demo-setup" aria-hidden="true" tabindex="-1">#</a></h2>
+  <p>Install the package and load the CSS as described in <a href="/docs/install/">Installation</a>. Inline <code>nv-prose</code> becomes a chip.</p>
+  <ul>
+    <li>Sits on top of Tailwind v4</li>
+    <li>Without Tailwind, use standalone.css</li>
+  </ul>
+  <blockquote><p>Quotes are set apart by a color field, not italics. Synthetic italics make Japanese text hard to read.</p></blockquote>
+  <pre tabindex="0"><code>pnpm add @novalumo/ui-css @novalumo/ui-astro</code></pre>
+  <div><table><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody><tr><td>Trade name</td><td>Novalumo</td></tr><tr><td>Business</td><td>Development and operation of web services</td></tr></tbody></table></div>
+</Prose>
+)}

@@ -1,24 +1,24 @@
 ---
-title: HTML（フレームワークなし）
-description: '@novalumo/ui-web の使い方。'
+title: HTML (no framework)
+description: 'How to use @novalumo/ui-web.'
 sidebar:
   order: 7
 ---
 
-フレームワークを使わないページ向けです。部品のページにある HTML をそのまま書き、`@novalumo/ui-web` を読み込むと、スイッチ・タブ・ダイアログなどが動きます。独自のタグ（`<nv-switch>` など）は使いません。
+For pages without a framework. Write the HTML shown on the component pages as it is, load `@novalumo/ui-web`, and switches, tabs, dialogs and the rest start working. No custom tags (such as `<nv-switch>`) are involved.
 
-## 読み込む
+## Load it
 
-バンドラーを使わないページでは、1 ファイル版を読み込みます。CSS は Tailwind なしで使える `standalone.css` です。
+On pages without a bundler, load the single-file build. For CSS, use `standalone.css`, which works without Tailwind.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@novalumo/ui-css/dist/standalone.css" />
 <script type="module" src="https://cdn.jsdelivr.net/npm/@novalumo/ui-web/dist/novalumo-ui.js"></script>
 ```
 
-本番では `@novalumo/ui-web@0.5.0` のように版を固定します。
+In production, pin the version, as in `@novalumo/ui-web@0.5.0`.
 
-バンドラー（Vite など）を使うページでは、npm から入れて 1 回だけ読み込みます。
+On pages with a bundler (such as Vite), install it from npm and import it once.
 
 ```sh
 pnpm add @novalumo/ui-web @novalumo/ui-css
@@ -28,33 +28,33 @@ pnpm add @novalumo/ui-web @novalumo/ui-css
 import '@novalumo/ui-web/auto';
 ```
 
-読み込むと文書全体に動きが付きます。あとから足した HTML（Ajax やページの差し替え）にも付きます。
+Once loaded, behavior is attached to the whole document, including HTML added later (by Ajax or page swaps).
 
-## 動くもの
+## What it drives
 
-| 部品                 | 書き方                                                                                                                                                                                                                                                      |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| スイッチ             | `<button type="button" role="switch" aria-checked="false" class="nv-switch">`。押すと `aria-checked` が変わる                                                                                                                                               |
-| タブ                 | `.nv-tabs[role="tablist"]` の中の `role="tab"`。クリックと左右・Home・End キー。`aria-controls` のパネルを出し入れ                                                                                                                                          |
-| ダイアログ・ドロワー | 開くボタンに `data-nv-dialog-open="dialog の id"`、閉じるボタンに `data-nv-dialog-close`。ドロワーは背景でも閉じる                                                                                                                                          |
-| スライダー           | `<input type="range" class="nv-slider">` の塗りを値に合わせる                                                                                                                                                                                               |
-| ナビのドロップダウン | 外を押す・Esc・フォーカスが外れると閉じる                                                                                                                                                                                                                   |
-| ツールチップ         | Esc で隠す                                                                                                                                                                                                                                                  |
-| カルーセル           | 前へ・次へのボタンで送り、端ではボタンを押せなくする                                                                                                                                                                                                        |
-| メニュー             | 上下・Home・End キーで項目を移る。`popover` のメニューは開くと最初の項目にフォーカスし、選ぶと閉じる                                                                                                                                                        |
-| パスワード           | `.nv-password` の `.nv-password__toggle` で `type` と `aria-pressed` を切り替える                                                                                                                                                                           |
-| 数値                 | `.nv-number` の `.nv-number__dec`・`.nv-number__inc` で増減し、`input`・`change` を出す                                                                                                                                                                     |
-| カレンダー           | 中身が空の `<div class="nv-calendar" role="group" aria-label="日付" id="…" data-nv-value="2026-12-24">` に表を描く（`data-nv-min`・`data-nv-max` も読む）。日を押す・矢印などで移る・前後のボタンで月を送る。選ぶと `nv-change` を出す                      |
-| ツールバー           | `<div class="nv-toolbar" role="toolbar" aria-label="…">` の中のボタンを Tab で 1 つだけ入れ、左右・Home・End で移す                                                                                                                                         |
-| ツリー               | `<div class="nv-tree" role="tree" aria-label="…">` の中の `role="treeitem"`（中身は `import { treeHTML } from '@novalumo/ui-web'` で作れる）を上下左右・Home・End・Enter で動かす。葉を選ぶと `nv-change` を出す                                            |
-| コマンドパレット     | `<dialog class="nv-command" data-nv-hotkey="k">`（中身は `import { commandHTML } from '@novalumo/ui-web'` で作れる）で打った文字の絞り込み・上下・Enter を動かす。選ぶと `nv-change` を出して閉じる。`data-nv-hotkey` で Ctrl・⌘ と一緒に押すと開け閉めする |
-| ポップオーバー       | `popovertarget` のボタンの下に置く（開閉はブラウザーの Popover API）                                                                                                                                                                                        |
+| Component       | Markup and behavior                                                                                                                                                                                                                                                                |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Switch          | `<button type="button" role="switch" aria-checked="false" class="nv-switch">`. A press toggles `aria-checked`                                                                                                                                                                      |
+| Tabs            | `role="tab"` inside `.nv-tabs[role="tablist"]`. Click, Left/Right, Home and End. Shows and hides the `aria-controls` panels                                                                                                                                                        |
+| Dialog, drawer  | `data-nv-dialog-open="the dialog's id"` on the opening button, `data-nv-dialog-close` on closing buttons. Drawers also close on the backdrop                                                                                                                                       |
+| Slider          | Matches the fill of `<input type="range" class="nv-slider">` to its value                                                                                                                                                                                                          |
+| Navbar dropdown | Closes on an outside press, Esc, or when focus leaves                                                                                                                                                                                                                              |
+| Tooltip         | Hides on Esc                                                                                                                                                                                                                                                                       |
+| Carousel        | Previous and next buttons scroll it; at either end the button is disabled                                                                                                                                                                                                          |
+| Menu            | Up/Down, Home and End move between items. A `popover` menu focuses its first item when it opens and closes when an item is chosen                                                                                                                                                  |
+| Password        | `.nv-password__toggle` inside `.nv-password` toggles `type` and `aria-pressed`                                                                                                                                                                                                     |
+| Number          | `.nv-number__dec` and `.nv-number__inc` inside `.nv-number` step the value and fire `input` and `change`                                                                                                                                                                           |
+| Calendar        | Draws the grid into an empty `<div class="nv-calendar" role="group" aria-label="Date" id="…" data-nv-value="2026-12-24">` (also reads `data-nv-min` and `data-nv-max`). Press a day, move with the arrow keys and others, step months with the buttons. Choosing fires `nv-change` |
+| Toolbar         | Puts a single button of `<div class="nv-toolbar" role="toolbar" aria-label="…">` in the Tab order and moves between them with Left/Right, Home and End                                                                                                                             |
+| Tree            | Drives `role="treeitem"` inside `<div class="nv-tree" role="tree" aria-label="…">` (build the contents with `import { treeHTML } from '@novalumo/ui-web'`) with the arrow keys, Home, End and Enter. Choosing a leaf fires `nv-change`                                             |
+| Command palette | Drives filtering as you type, Up/Down and Enter in `<dialog class="nv-command" data-nv-hotkey="k">` (build the contents with `import { commandHTML } from '@novalumo/ui-web'`). Choosing fires `nv-change` and closes it. `data-nv-hotkey` opens and closes it with Ctrl or ⌘      |
+| Popover         | Positions it under its `popovertarget` button (opening and closing are the browser's Popover API)                                                                                                                                                                                  |
 
-アコーディオン（`<details>`）や入力欄は、ブラウザーの動きだけで動くのでスクリプトは要りません。
+Accordions (`<details>`) and inputs work with the browser's own behavior and need no script.
 
-## 状態を受け取る
+## Receive state
 
-スイッチとタブは、変わると `nv-change` イベントを出します（泡立つので、親や `document` で受け取れます）。
+Switches and tabs fire an `nv-change` event when they change (it bubbles, so a parent or `document` can listen).
 
 ```ts
 document.addEventListener('nv-change', (e) => {
@@ -62,22 +62,22 @@ document.addEventListener('nv-change', (e) => {
 });
 ```
 
-タブの `value` は、タブのボタンに付けた `data-value` です。
+A tab's `value` is the `data-value` on its button.
 
-## 自分で呼ぶ
+## Call it yourself
 
-付ける範囲や時を決めたいときは、`auto` の代わりに `enhance` を呼びます。戻り値の関数で外せます。
+To decide where and when behavior is attached, call `enhance` instead of `auto`. The returned function removes it.
 
 ```ts
 import { enhance } from '@novalumo/ui-web';
 
 const stop = enhance(document, {
-  // 動かすスイッチとタブを絞る（既定はクラスと role で探す）
+  // Limit which switches and tabs are driven (by default they are found by class and role)
   switch: '.nv-switch[data-live]',
 });
 ```
 
-## 気を付けること
+## Things to note
 
-- React・Vue・Svelte・Solid の部品と同じ要素には使いません。部品が自分で動きを持つので、二重に切り替わります。同じページに島として置くときは、`switch` と `tabs` に印の属性を渡して範囲を絞ります。
-- Astro の部品は中で同じ仕組みを使っています。Astro のサイトに `@novalumo/ui-web` を足す必要はありません。
+- Do not use it on elements rendered by the React, Vue, Svelte or Solid components. Those components have their own behavior, so state would toggle twice. When they sit on the same page as islands, pass marker attributes to `switch` and `tabs` to narrow the scope.
+- The Astro components use the same mechanism internally. Astro sites do not need to add `@novalumo/ui-web`.
