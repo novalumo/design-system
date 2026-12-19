@@ -18,7 +18,8 @@
     "typecheck": "tsc --noEmit && pnpm -r --filter './packages/**' --filter @novalumo/storybook --filter @novalumo/site run typecheck",
     "deploy:storybook": "pnpm --filter @novalumo/storybook deploy",
     "changeset": "changeset",
-    "release": "node --experimental-strip-types scripts/publish.ts"
+    "release": "node --experimental-strip-types scripts/publish.ts",
+    "check:packages": "node --experimental-strip-types scripts/check-packages.ts"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",

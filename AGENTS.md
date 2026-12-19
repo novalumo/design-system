@@ -38,6 +38,7 @@ pnpm build       # トークン → CSS → 部品 → docs/mock/index.html
 pnpm test        # コントラスト・HTML の一致・操作
 pnpm typecheck   # 型（Storybook とサイトも含む）
 pnpm build:site  # ブランドページとドキュメント
+pnpm check:packages  # 公開する tarball を空の利用側に入れて確かめる（exports・型・Astro のビルド）
 ```
 
 - `pnpm build` は `docs/mock/index.html` を作り直します。CI はこれがコミット済みかを確かめるので、変わったらコミットします。Svelte のビルドで変わる `packages/svelte/.svelte-kit` は戻します。

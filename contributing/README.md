@@ -49,6 +49,7 @@ pnpm test
 pnpm typecheck
 pnpm build:site
 pnpm release --dry-run
+pnpm check:packages   # tarball を空の利用側に入れて使えるか（exports・型・Astro + Tailwind のビルド）
 ```
 
 CI（`.github/workflows/ci.yml`）も同じことに加え、`docs/mock` がコミット済みか、Storybook がビルドできるかを確かめます。
