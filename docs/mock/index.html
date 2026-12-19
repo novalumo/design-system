@@ -936,6 +936,12 @@
     translate: 4px;
   }
 
+  .nv-card__link:hover {
+    text-underline-offset: .2em;
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+  }
+
   .nv-card__media {
     margin: calc(var(--nv-space-6) * -1 + 8px) calc(var(--nv-space-6) * -1 + 8px) var(--nv-space-1);
     border-radius: var(--nv-radius-lg);
@@ -981,6 +987,34 @@
     white-space: nowrap;
     line-height: 1.6;
     display: inline-flex;
+  }
+
+  a.nv-tag {
+    border-radius: var(--nv-radius-xs);
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1px;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    a.nv-tag {
+      -webkit-text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+      -webkit-text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+      text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    }
+  }
+
+  a.nv-tag {
+    text-underline-offset: .25em;
+  }
+
+  a.nv-tag:hover {
+    text-decoration-color: currentColor;
+  }
+
+  a.nv-tag:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
   }
 
   .nv-tag > .nv-dot {
@@ -1354,6 +1388,29 @@
     color: var(--nv-color-fg-inverse);
   }
 
+  .nv-pagination .nv-pagination__prev, .nv-pagination .nv-pagination__next {
+    padding-top: 0;
+  }
+
+  .nv-pagination__prev > svg, .nv-pagination__next > svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .nv-pagination__prev > svg {
+    scale: -1 1;
+  }
+
+  span.nv-pagination__prev, span.nv-pagination__next {
+    color: var(--nv-color-fg-subtle);
+    opacity: .5;
+  }
+
+  .nv-pagination a:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+
   .nv-steps {
     gap: var(--nv-space-3);
     counter-reset: nv-step;
@@ -1723,8 +1780,8 @@
   --nv-control-sm: 32px;
   --nv-control-md: 40px;
   --nv-control-lg: 48px;
-  --nv-font-sans: "Figtree", "Noto Sans JP", system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif;
-  --nv-font-display: "Figtree", "Noto Sans JP", system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --nv-font-sans: var(--nv-font-latin, "Figtree"), var(--nv-font-ja, "Noto Sans JP"), system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --nv-font-display: var(--nv-font-latin, "Figtree"), var(--nv-font-ja, "Noto Sans JP"), system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif;
   --nv-font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --nv-font-weight-regular: 400;
   --nv-font-weight-medium: 500;

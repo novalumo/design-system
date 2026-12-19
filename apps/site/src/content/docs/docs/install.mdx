@@ -51,6 +51,10 @@ npm install @novalumo/ui-css
 
 トークンだけを TypeScript や JSON で使うときは `@novalumo/design-tokens` を入れます。
 
+<Aside type="tip">
+pnpm の `minimumReleaseAge` で新しい版を待たせているリポジトリでは、`@novalumo/*` を `minimumReleaseAgeExclude` に足すと公開直後の版を入れられます。どの版も GitHub Actions から provenance（どのコミットからビルドしたかの証明）付きで公開しています。
+</Aside>
+
 ## CSS を読み込む
 
 CSS はどの場合も 1 回だけ読み込みます。
@@ -64,6 +68,8 @@ CSS はどの場合も 1 回だけ読み込みます。
 ```
 
 トークンが Tailwind のテーマにもなるので、`bg-surface`・`text-fg-muted`・`rounded-xl`・`font-display` のようなクラスが使えます。部品は Tailwind の `base` と `components` レイヤーに入るので、ユーティリティで上書きできます。
+
+既にあるサイトに入れるときは、Tailwind の既定の値が一部変わることに気を付けてください。角丸の `rounded-sm`〜`rounded-xl` はデザインシステムの値（12〜32px）に、色の `blue-*`・`red-*`・`amber-*` はデザインシステムのパレットに置き換わります。文字の大きさ（`text-xs`〜`text-6xl`）は同じで、行間だけ日本語向けに広くなります。
 
   </TabItem>
   <TabItem label="Tailwind を使わないサイト">
@@ -96,6 +102,27 @@ Tailwind の preflight（リセット）・トークン・部品を 1 つにし�
 ```html
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
 ```
+
+Astro の fonts API や next/font のように、フォント名にハッシュを付けて読み込む場合は、生成された CSS 変数を欧文 `--nv-font-latin`・和文 `--nv-font-ja` に渡します。続けて並べるので、総称（`sans-serif`）は付けない設定にします（途中に総称があると、和文がそこで止まって OS の書体になります）。
+
+```js
+// astro.config.mjs
+fonts: [
+  { cssVariable: '--font-figtree', name: 'Figtree', provider: fontProviders.google(), weights: ['400 800'], fallbacks: [] },
+  { cssVariable: '--font-noto-sans-jp', name: 'Noto Sans JP', provider: fontProviders.google(), weights: ['400 800'], fallbacks: [] },
+],
+```
+
+```css
+:root {
+  --nv-font-latin: var(--font-figtree);
+  --nv-font-ja: var(--font-noto-sans-jp);
+}
+```
+
+<Aside type="note">
+ライトだけのサイトは `<html data-theme="light">` を付けてください。付けないと、OS がダークのときに部品だけダークの色になります。暗い帯の中だけ部品をダークにしたいときは、その要素に `data-theme="dark"` を付けます。
+</Aside>
 
 ## 部品を使う
 

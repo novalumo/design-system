@@ -15,6 +15,8 @@ export const cases = {
   buttonLink: `<a class="nv-button nv-button--tint" href="/next">次へ<span class="nv-arrow">${ARROW}</span></a>`,
   /** <Tag tone="mint">公開中</Tag> */
   tag: `<span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>公開中</span>`,
+  /** <Tag href="/tags/astro">Astro</Tag> */
+  tagLink: `<a class="nv-tag" href="/tags/astro"><span class="nv-dot" aria-hidden="true"></span>Astro</a>`,
   /** <Card tone="sky" arrow><CardTitle href="/a">見出し</CardTitle><CardText>本文</CardText></Card> */
   card: `<article class="nv-card nv-card--sky"><h3 class="nv-card__title"><a class="nv-card__link" href="/a">見出し</a></h3><p class="nv-card__text">本文</p><span class="nv-arrow nv-arrow--ink">${ARROW}</span></article>`,
   /** <Alert variant="success" title="保存しました">内容</Alert> */
@@ -43,6 +45,8 @@ export const cases = {
         : `<li><a href="/p/${p}"${p === 6 ? ' aria-current="page"' : ''} aria-label="${p} ページ">${p}</a></li>`,
     )
     .join('')}</ol></nav>`,
+  /** <Pagination current={1} total={2} href={(p) => `/p/${p}`} prevNext /> */
+  paginationPrevNext: `<nav aria-label="ページ送り"><ol class="nv-pagination"><li aria-hidden="true"><span class="nv-pagination__prev">${ARROW}</span></li><li><a href="/p/1" aria-current="page" aria-label="1 ページ">1</a></li><li><a href="/p/2" aria-label="2 ページ">2</a></li><li><a class="nv-pagination__next" href="/p/2" rel="next" aria-label="次のページ">${ARROW}</a></li></ol></nav>`,
   /** <Steps current={2} items={[{ title: '入力', description: '内容を書く' }, { title: '確認' }, { title: '完了' }]} /> */
   steps: `<ol class="nv-steps"><li data-done=""><span><strong>入力</strong><br>内容を書く</span></li><li aria-current="step"><span><strong>確認</strong></span></li><li><span><strong>完了</strong></span></li></ol>`,
   /** <ListItem href="/n/1" title="お知らせ" meta="2026.12.18" /> */

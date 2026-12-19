@@ -23,6 +23,13 @@ export const paginationItems = (current: number, total: number, siblings = 1): P
   return items;
 };
 
+/** ページ送りの「前へ」「次へ」の行き先。端では null */
+export const paginationSteps = (current: number, total: number): { prev: number | null; next: number | null } => {
+  if (total < 1) return { prev: null, next: null };
+  const c = Math.min(Math.max(1, Math.trunc(current)), total);
+  return { prev: c > 1 ? c - 1 : null, next: c < total ? c + 1 : null };
+};
+
 /** 手順の状態。current は 1 から数える */
 export const stepState = (index: number, current: number): StepState =>
   index + 1 < current ? 'done' : index + 1 === current ? 'current' : 'upcoming';

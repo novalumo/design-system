@@ -47,6 +47,12 @@
   .nv-card:has(.nv-card__link:hover) > .nv-arrow {
     translate: 4px 0;
   }
+  /* 矢印を付けないカード（記事の一覧など）でも、題に下線を出して押せることを示す */
+  .nv-card__link:hover {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
   .nv-card__media {
     margin: calc(var(--nv-space-6) * -1 + 8px) calc(var(--nv-space-6) * -1 + 8px) var(--nv-space-1);
     border-radius: var(--nv-radius-lg);
@@ -89,6 +95,21 @@
     line-height: 1.6;
     color: var(--nv-color-fg);
     white-space: nowrap;
+  }
+  /* リンクのタグ（タグの一覧へ）。下線で押せることを示す */
+  a.nv-tag {
+    border-radius: var(--nv-radius-xs);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 0.25em;
+  }
+  a.nv-tag:hover {
+    text-decoration-color: currentColor;
+  }
+  a.nv-tag:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
   }
   /* 点は文字の見た目の中心に合わせる */
   .nv-tag > .nv-dot {

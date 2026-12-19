@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alertClass, alertRole, buttonClass, cardClass, dotClass, nextTabIndex, paginationItems, stepState } from '../src/index.ts';
+import { alertClass, alertRole, buttonClass, cardClass, dotClass, nextTabIndex, paginationItems, paginationSteps, stepState } from '../src/index.ts';
 
 describe('クラス名', () => {
   it('ボタンは既定（primary・md）ならクラスを足さない', () => {
@@ -35,6 +35,13 @@ describe('ページ送り', () => {
   it('範囲外のページは端に寄せる', () => {
     expect(view(99, 3)).toBe('1 2 [3]');
     expect(paginationItems(1, 0)).toEqual([]);
+  });
+  it('前へ・次へは端で null', () => {
+    expect(paginationSteps(1, 3)).toEqual({ prev: null, next: 2 });
+    expect(paginationSteps(2, 3)).toEqual({ prev: 1, next: 3 });
+    expect(paginationSteps(99, 3)).toEqual({ prev: 2, next: null });
+    expect(paginationSteps(1, 1)).toEqual({ prev: null, next: null });
+    expect(paginationSteps(1, 0)).toEqual({ prev: null, next: null });
   });
 });
 

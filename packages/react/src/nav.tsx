@@ -1,6 +1,6 @@
 import { useRef, useState, type AnchorHTMLAttributes, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
-import { cx, nextTabIndex, paginationItems, stepAttrs, stepState } from '@novalumo/ui-core';
-import { Arrow } from './icon.tsx';
+import { cx, nextTabIndex, paginationItems, paginationSteps, stepAttrs, stepState } from '@novalumo/ui-core';
+import { Arrow, Icon } from './icon.tsx';
 
 export type NavbarProps = HTMLAttributes<HTMLElement> & {
   /** ナビの名前（aria-label）。既定は「メイン」 */
@@ -119,13 +119,47 @@ export type PaginationProps = HTMLAttributes<HTMLElement> & {
   label?: string;
   /** 読み上げ用の「n ページ」 */
   pageLabel?: (page: number) => string;
+  /** 両端に「前へ」「次へ」の丸い矢印を出す。端のページでは薄くして押せなくする */
+  prevNext?: boolean;
+  prevLabel?: string;
+  nextLabel?: string;
 };
 
+function PaginationStep({ kind, page, href, label }: { kind: 'prev' | 'next'; page: number | null; href: (page: number) => string; label: string }) {
+  const cls = `nv-pagination__${kind}`;
+  return page ? (
+    <li>
+      <a className={cls} href={href(page)} rel={kind} aria-label={label}>
+        <Icon name="arrow" />
+      </a>
+    </li>
+  ) : (
+    <li aria-hidden="true">
+      <span className={cls}>
+        <Icon name="arrow" />
+      </span>
+    </li>
+  );
+}
+
 /** ページ送り。間は「…」にまとめる */
-export function Pagination({ current, total, href, label = 'ページ送り', pageLabel = (p) => `${p} ページ`, className, ...rest }: PaginationProps) {
+export function Pagination({
+  current,
+  total,
+  href,
+  label = 'ページ送り',
+  pageLabel = (p) => `${p} ページ`,
+  prevNext = false,
+  prevLabel = '前のページ',
+  nextLabel = '次のページ',
+  className,
+  ...rest
+}: PaginationProps) {
+  const steps = paginationSteps(current, total);
   return (
     <nav aria-label={label} className={className} {...rest}>
       <ol className="nv-pagination">
+        {prevNext && <PaginationStep kind="prev" page={steps.prev} href={href} label={prevLabel} />}
         {paginationItems(current, total).map((item) =>
           item.type === 'gap' ? (
             <li key={item.key}>
@@ -139,6 +173,7 @@ export function Pagination({ current, total, href, label = 'ページ送り', pa
             </li>
           ),
         )}
+        {prevNext && <PaginationStep kind="next" page={steps.next} href={href} label={nextLabel} />}
       </ol>
     </nav>
   );

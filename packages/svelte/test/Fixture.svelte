@@ -12,6 +12,7 @@
 {#if name === 'button'}<Button>送る</Button>
 {:else if name === 'buttonLink'}<Button href="/next" variant="tint" arrow>次へ</Button>
 {:else if name === 'tag'}<Tag tone="mint">公開中</Tag>
+{:else if name === 'tagLink'}<Tag href="/tags/astro">Astro</Tag>
 {:else if name === 'card'}<Card tone="sky" arrow><CardTitle href="/a">見出し</CardTitle><CardText>本文</CardText></Card>
 {:else if name === 'alert'}<Alert variant="success" title="保存しました">内容</Alert>
 {:else if name === 'input'}<Input id="email" label="メール" hint="仕事用" error="形式が違います" required />
@@ -23,6 +24,7 @@
 {:else if name === 'navbar'}<Navbar><NavbarLinks><NavbarLink href="/" current>ホーム</NavbarLink></NavbarLinks></Navbar>
 {:else if name === 'breadcrumb'}<Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お知らせ' }]} />
 {:else if name === 'pagination'}<Pagination current={6} total={12} href={(p) => `/p/${p}`} />
+{:else if name === 'paginationPrevNext'}<Pagination current={1} total={2} href={(p) => `/p/${p}`} prevNext />
 {:else if name === 'steps'}<Steps current={2} items={[{ title: '入力', description: '内容を書く' }, { title: '確認' }, { title: '完了' }]} />
 {:else if name === 'listItem'}<ListItem href="/n/1" title="お知らせ" meta="2026.12.18" />
 {:else if name === 'notice'}<Notice href="/info" tone="warning">年末年始の休業</Notice>
