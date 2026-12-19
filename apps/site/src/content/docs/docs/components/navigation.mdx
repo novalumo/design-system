@@ -5,7 +5,9 @@ sidebar:
   order: 6
 ---
 
-import { Accordion, Breadcrumb, Button, List, ListItem, Navbar, NavbarLink, NavbarLinks, Pagination, Steps, Tabs } from '@novalumo/ui-astro';
+import {
+  Accordion, Breadcrumb, Button, Icon, List, ListItem, Navbar, NavbarActions, NavbarBrand, NavbarLink, NavbarLinks, Pagination, Steps, Tabs,
+} from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
 
 いまの場所は、色だけでなく太さ・点・塗りの形でも示します。
@@ -31,6 +33,55 @@ import Example from '../../../../components/Example.astro';
     <Button href="#" arrow>お問い合わせ</Button>
   </Navbar>
 </Example>
+
+### 形
+
+`variant` で形を変えます。
+
+- `floating`（既定）: 浮いた pill。すりガラス
+- `bar`: 画面幅の帯。上に貼り付き、下に細い線。中身はページの横幅（`--nv-navbar-max`、既定 76rem）にそろえます。ページの一番外に置きます
+- `plain`: 面なし。ヒーローの上などに置き、貼り付きません
+
+`center` を付けると、ロゴ・リンク・ボタンの 3 つに分け、リンクを真ん中に置きます。ロゴは `NavbarBrand`、右端のボタン類は `NavbarActions` に入れます。
+
+<Example stack code={`<Navbar variant="bar" center>
+  <NavbarBrand href="/">Novalumo</NavbarBrand>
+  <NavbarLinks>…</NavbarLinks>
+  <NavbarActions>
+    <Button variant="ghost" iconOnly aria-label="メニュー"><Icon name="menu" /></Button>
+  </NavbarActions>
+</Navbar>`}>
+  <Navbar variant="bar" center class="static w-full">
+    <NavbarBrand href="#">Novalumo</NavbarBrand>
+    <NavbarLinks>
+      <NavbarLink href="#" current>トップ</NavbarLink>
+      <NavbarLink href="#">サービス</NavbarLink>
+      <NavbarLink href="#">会社</NavbarLink>
+    </NavbarLinks>
+    <NavbarActions>
+      <Button size="sm" href="#">お問い合わせ</Button>
+    </NavbarActions>
+  </Navbar>
+  <Navbar variant="plain" class="w-full">
+    <NavbarBrand href="#">Novalumo</NavbarBrand>
+    <NavbarLinks>
+      <NavbarLink href="#" current>トップ</NavbarLink>
+      <NavbarLink href="#">サービス</NavbarLink>
+    </NavbarLinks>
+    <NavbarActions>
+      <Button variant="ghost" iconOnly aria-label="メニュー"><Icon name="menu" /></Button>
+    </NavbarActions>
+  </Navbar>
+</Example>
+
+ドロップダウン・メガメニュー・ドロワー・全画面メニューは「[ナビのメニュー](/docs/components/menus/)」を参照してください。
+
+| 部品 | 属性 |
+| --- | --- |
+| `Navbar` | `variant`（`floating` `bar` `plain`）・`center`・`label`（既定「メイン」）・`glass`（省くと `plain` 以外ですりガラス） |
+| `NavbarBrand` | `href` |
+| `NavbarLinks`・`NavbarActions` | なし |
+| `NavbarLink` | `href`・`current` |
 
 ## タブ
 

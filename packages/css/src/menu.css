@@ -1,0 +1,313 @@
+/*
+ * ナビから開くもの: ドロップダウン・メガメニュー・ドロワー・全画面メニュー、リンクのまとまり、SNS のアイコン
+ */
+@layer components {
+  /* ドロップダウン: <li class="nv-navbar__item"><details class="nv-dropdown"><summary class="nv-navbar__link">… */
+  .nv-navbar__item {
+    position: relative;
+  }
+  .nv-navbar__item:has(> .nv-dropdown--mega) {
+    position: static;
+  }
+  .nv-dropdown > summary {
+    gap: var(--nv-space-1);
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+  .nv-dropdown > summary::-webkit-details-marker {
+    display: none;
+  }
+  .nv-dropdown > summary > svg {
+    width: 14px;
+    height: 14px;
+    margin-block-start: calc(var(--nv-text-shift, 0.08em) * -2);
+    transition: rotate var(--nv-duration-base) var(--nv-ease);
+  }
+  .nv-dropdown[open] > summary {
+    background: color-mix(in srgb, var(--nv-color-fg) 7%, transparent);
+  }
+  .nv-dropdown[open] > summary > svg {
+    rotate: 180deg;
+  }
+  .nv-dropdown__panel {
+    position: absolute;
+    top: calc(100% + var(--nv-space-2));
+    left: 0;
+    z-index: 50;
+    display: grid;
+    gap: var(--nv-space-2);
+    min-width: 260px;
+    padding: var(--nv-space-2);
+    border-radius: var(--nv-radius-lg);
+    color: var(--nv-color-fg);
+    box-shadow: var(--nv-shadow-overlay);
+    animation: nv-pop-in var(--nv-duration-fast) var(--nv-ease);
+  }
+  /* メガメニュー: ナビの幅いっぱいに列を並べる */
+  .nv-dropdown--mega > .nv-dropdown__panel {
+    right: 0;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--nv-space-6);
+    padding: var(--nv-space-6);
+    border-radius: var(--nv-radius-xl);
+  }
+  /* 画面の右端からはみ出すときは右端にそろえる（bindDropdown が付ける） */
+  .nv-dropdown[data-nv-align='end'] > .nv-dropdown__panel {
+    right: 0;
+    left: auto;
+  }
+  .nv-dropdown__panel .nv-linkgroup__title {
+    padding-inline: var(--nv-space-3);
+  }
+  @keyframes nv-pop-in {
+    from {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+
+  /* リンクのまとまり（見出し + リンクの並び）。ドロップダウン・メガメニュー・ドロワー・フッターで同じ部品を使い、置き場所で見た目を変える */
+  .nv-linkgroup {
+    display: grid;
+    align-content: start;
+    gap: var(--nv-space-2);
+    min-width: 0;
+  }
+  .nv-linkgroup__title {
+    margin: 0;
+    color: var(--nv-color-fg-muted);
+    font-size: var(--nv-text-xs);
+    line-height: var(--nv-text-xs-lh);
+    font-weight: var(--nv-font-weight-bold);
+  }
+  .nv-linkgroup__list {
+    display: grid;
+    gap: var(--nv-space-0_5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nv-linkgroup__link {
+    display: grid;
+    gap: var(--nv-space-0_5);
+    padding: calc(var(--nv-space-2) + var(--nv-text-shift, 0.08em)) var(--nv-space-3) calc(var(--nv-space-2) - var(--nv-text-shift, 0.08em));
+    border-radius: var(--nv-radius-sm);
+    color: var(--nv-color-fg);
+    font-size: var(--nv-text-sm);
+    line-height: 1.45;
+    font-weight: var(--nv-font-weight-semibold);
+    text-decoration: none;
+  }
+  .nv-linkgroup__link:hover {
+    background: color-mix(in srgb, var(--nv-color-fg) 7%, transparent);
+  }
+  .nv-linkgroup__link:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 0;
+  }
+  .nv-linkgroup__link[aria-current='page'] {
+    font-weight: var(--nv-font-weight-extrabold);
+  }
+  .nv-linkgroup__desc {
+    color: var(--nv-color-fg-muted);
+    font-size: var(--nv-text-xs);
+    line-height: var(--nv-text-xs-lh);
+    font-weight: var(--nv-font-weight-regular);
+  }
+
+  /* SNS のアイコン: 丸いボタンに塗りのロゴ */
+  .nv-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nv-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nv-social__link {
+    display: grid;
+    place-items: center;
+    width: var(--nv-control-md);
+    height: var(--nv-control-md);
+    border-radius: 50%;
+    color: var(--nv-color-fg-muted);
+    transition:
+      background-color var(--nv-duration-fast) var(--nv-ease),
+      color var(--nv-duration-fast) var(--nv-ease);
+  }
+  .nv-social__link > svg {
+    width: 20px;
+    height: 20px;
+  }
+  .nv-social__link:hover {
+    background: color-mix(in srgb, var(--nv-color-fg) 7%, transparent);
+    color: var(--nv-color-fg);
+  }
+  .nv-social__link:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 1px;
+  }
+
+  /* ドロワー: <dialog class="nv-drawer nv-drawer--end nv-glass">。横（end / start）・下（bottom）から出る面と、全画面メニュー（full） */
+  .nv-drawer {
+    position: fixed;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--nv-color-fg);
+    box-shadow: var(--nv-shadow-overlay);
+  }
+  .nv-drawer[open] {
+    display: flex;
+  }
+  .nv-drawer::backdrop {
+    background: rgb(11 15 23 / 0.32);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+  .nv-drawer--end,
+  .nv-drawer--start {
+    inset-block: var(--nv-space-3);
+    width: min(100% - var(--nv-space-6), 380px);
+    height: auto;
+    border-radius: var(--nv-radius-xl);
+  }
+  .nv-drawer--end {
+    inset-inline: auto var(--nv-space-3);
+    animation: nv-drawer-end var(--nv-duration-slow) var(--nv-ease);
+  }
+  .nv-drawer--start {
+    inset-inline: var(--nv-space-3) auto;
+    animation: nv-drawer-start var(--nv-duration-slow) var(--nv-ease);
+  }
+  .nv-drawer--bottom {
+    inset: auto var(--nv-space-3) var(--nv-space-3);
+    width: auto;
+    height: auto;
+    max-height: min(85dvh, 720px);
+    border-radius: var(--nv-radius-xl);
+    animation: nv-drawer-bottom var(--nv-duration-slow) var(--nv-ease);
+  }
+  /* 全画面メニュー: 不透明な面に大きなリンク */
+  .nv-drawer.nv-drawer--full {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: var(--nv-color-surface);
+    box-shadow: none;
+    animation: nv-pop-in var(--nv-duration-base) var(--nv-ease);
+  }
+  .nv-drawer__head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nv-space-3);
+    padding: var(--nv-space-3) var(--nv-space-3) 0 var(--nv-space-6);
+  }
+  .nv-drawer__title {
+    margin: 0;
+    font-size: var(--nv-text-lg);
+    line-height: 1.4;
+    font-weight: var(--nv-font-weight-extrabold);
+  }
+  .nv-drawer__body {
+    display: grid;
+    align-content: start;
+    gap: var(--nv-space-6);
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--nv-space-4) var(--nv-space-3) var(--nv-space-6);
+  }
+  .nv-drawer__body > :not(.nv-linkgroup) {
+    margin-inline: var(--nv-space-3);
+  }
+  .nv-drawer .nv-linkgroup__title {
+    padding-inline: var(--nv-space-3);
+  }
+  .nv-drawer .nv-linkgroup__link {
+    font-size: var(--nv-text-md);
+    border-radius: var(--nv-radius-full);
+  }
+  .nv-drawer .nv-linkgroup__link[aria-current='page'] {
+    background: color-mix(in srgb, var(--nv-color-fg) 7%, transparent);
+  }
+  .nv-drawer--full .nv-drawer__head {
+    width: min(100%, var(--nv-navbar-max, 76rem));
+    margin-inline: auto;
+    padding: var(--nv-space-3) var(--nv-space-3) 0 var(--nv-space-5);
+  }
+  .nv-drawer--full .nv-drawer__body {
+    width: min(100%, var(--nv-navbar-max, 76rem));
+    margin-inline: auto;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    padding: var(--nv-space-8) var(--nv-space-2) var(--nv-space-10);
+  }
+  .nv-drawer--full .nv-linkgroup__link {
+    font-family: var(--nv-font-display);
+    font-size: clamp(24px, 4.4vw, 40px);
+    line-height: 1.3;
+    font-weight: var(--nv-font-weight-extrabold);
+    border-radius: var(--nv-radius-lg);
+  }
+  /* 全画面: いまのページはブランドの丸で示す */
+  .nv-drawer--full .nv-linkgroup__link[aria-current='page'] {
+    background: none;
+  }
+  .nv-drawer--full .nv-linkgroup__link[aria-current='page'] > span:first-child::after {
+    content: '';
+    display: inline-block;
+    width: 0.32em;
+    height: 0.32em;
+    margin-inline-start: 0.2em;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--nv-brand-from), var(--nv-brand-to));
+    vertical-align: 0.1em;
+  }
+  .nv-drawer--full .nv-linkgroup__link:hover {
+    background: none;
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+  .nv-drawer--full .nv-linkgroup__desc {
+    font-family: var(--nv-font-sans);
+    font-size: var(--nv-text-sm);
+  }
+  @keyframes nv-drawer-end {
+    from {
+      translate: 24px 0;
+      opacity: 0;
+    }
+  }
+  @keyframes nv-drawer-start {
+    from {
+      translate: -24px 0;
+      opacity: 0;
+    }
+  }
+  @keyframes nv-drawer-bottom {
+    from {
+      translate: 0 24px;
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nv-dropdown__panel,
+    .nv-drawer {
+      animation: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .nv-drawer.nv-drawer--full {
+      background: Canvas;
+    }
+  }
+}

@@ -8,6 +8,9 @@ export const iconPaths = {
   bang: 'M12 5v9M12 18.5v.01',
   info: 'M12 11v8M12 5.5v.01',
   plus: 'M12 5v14M5 12h14',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  close: 'M6 6l12 12M18 6 6 18',
+  chevron: 'm6 9.5 6 6 6-6',
 } as const;
 
 export type IconName = keyof typeof iconPaths;

@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { CaseName } from '../../../test/parity/cases.ts';
   import {
-    Accordion, Alert, Avatar, Breadcrumb, Button, Card, CardText, CardTitle, Checkbox, Choice, Input, ListItem,
-    Navbar, NavbarLink, NavbarLinks, Notice, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
+    Accordion, Alert, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
+    LinkGroup, LinkGroupItem, ListItem, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
   } from '../src/lib/index.ts';
 
   /** test/parity/cases.ts と同じ組み立て */
@@ -14,6 +14,7 @@
 {:else if name === 'tag'}<Tag tone="mint">公開中</Tag>
 {:else if name === 'tagLink'}<Tag href="/tags/astro">Astro</Tag>
 {:else if name === 'card'}<Card tone="sky" arrow><CardTitle href="/a">見出し</CardTitle><CardText>本文</CardText></Card>
+{:else if name === 'cardPlain'}<Card tone="plain"><CardMedia>画像</CardMedia><CardTitle href="/a">見出し</CardTitle></Card>
 {:else if name === 'alert'}<Alert variant="success" title="保存しました">内容</Alert>
 {:else if name === 'input'}<Input id="email" label="メール" hint="仕事用" error="形式が違います" required />
 {:else if name === 'select'}<Select id="region" label="地域" options={[{ value: 'jp', label: '日本' }]} />
@@ -22,6 +23,10 @@
 {:else if name === 'switch'}<Switch aria-label="通知" checked />
 {:else if name === 'tabs'}<Tabs label="期間" items={[{ value: 'm', label: '月' }, { value: 'y', label: '年' }]} value="y" />
 {:else if name === 'navbar'}<Navbar><NavbarLinks><NavbarLink href="/" current>ホーム</NavbarLink></NavbarLinks></Navbar>
+{:else if name === 'navbarBar'}<Navbar variant="bar" center label="サイト"><NavbarBrand href="/">Novalumo</NavbarBrand><NavbarLinks><NavbarLink href="/a">A</NavbarLink></NavbarLinks><NavbarActions><Button>B</Button></NavbarActions></Navbar>
+{:else if name === 'navbarDropdown'}<NavbarDropdown label="製品" mega><LinkGroup title="アプリ"><LinkGroupItem href="/x" description="説明">X</LinkGroupItem></LinkGroup></NavbarDropdown>
+{:else if name === 'social'}<SocialLinks><SocialLink network="github" href="https://github.com/novalumo" /></SocialLinks>
+{:else if name === 'footer'}<Footer tone="ink"><FooterBrand>ロゴ</FooterBrand><FooterNav><LinkGroup title="会社"><LinkGroupItem href="/about">概要</LinkGroupItem></LinkGroup></FooterNav>{#snippet bottom()}<p>© Novalumo</p>{/snippet}</Footer>
 {:else if name === 'breadcrumb'}<Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お知らせ' }]} />
 {:else if name === 'pagination'}<Pagination current={6} total={12} href={(p) => `/p/${p}`} />
 {:else if name === 'paginationPrevNext'}<Pagination current={1} total={2} href={(p) => `/p/${p}`} prevNext />

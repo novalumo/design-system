@@ -1,0 +1,40 @@
+<script lang="ts">
+  import type { HTMLDialogAttributes } from 'svelte/elements';
+  import { buttonClass, cx, drawerClass, isBackdropClick, type DrawerPlacement } from '@novalumo/ui-core';
+  import Icon from './Icon.svelte';
+
+  type Props = Omit<HTMLDialogAttributes, 'open' | 'title'> & {
+    /** bind:open で開閉する */
+    open?: boolean;
+    title: string;
+    /** end（右から、既定）・start（左から）・bottom（下から）・full（全画面メニュー） */
+    placement?: DrawerPlacement;
+    glass?: boolean;
+    /** 閉じるボタンの読み上げ名 */
+    closeLabel?: string;
+  };
+  /** ドロワー。ネイティブの <dialog> を showModal() で開く。閉じるボタン・Esc・背景で閉じる */
+  let { open = $bindable(false), title, placement = 'end', glass = true, closeLabel = '閉じる', class: className, children, onclose, onclick, ...rest }: Props = $props();
+  let el: HTMLDialogElement | undefined = $state();
+  const uid = $props.id();
+  const titleId = `nv-${uid}-title`;
+  $effect(() => {
+    if (!el) return;
+    if (open && !el.open) el.showModal();
+    if (!open && el.open) el.close();
+  });
+</script>
+
+<dialog
+  bind:this={el}
+  class={cx(drawerClass(placement, glass), className as string)}
+  aria-labelledby={titleId}
+  onclose={(e) => {
+    open = false;
+    onclose?.(e);
+  }}
+  onclick={(e) => {
+    onclick?.(e);
+    if (el && isBackdropClick(el, e)) el.close();
+  }}
+  {...rest}><div class="nv-drawer__head"><h2 class="nv-drawer__title" id={titleId}>{title}</h2><button type="button" class={buttonClass({ variant: 'ghost', iconOnly: true })} aria-label={closeLabel} onclick={() => el?.close()}><Icon name="close" /></button></div><div class="nv-drawer__body">{@render children?.()}</div></dialog>

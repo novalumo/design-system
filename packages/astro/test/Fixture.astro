@@ -1,8 +1,8 @@
 ---
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
-  Accordion, Alert, Avatar, Breadcrumb, Button, Card, CardText, CardTitle, Checkbox, Choice, Input, ListItem,
-  Navbar, NavbarLink, NavbarLinks, Notice, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
+  Accordion, Alert, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
+  LinkGroup, LinkGroupItem, ListItem, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
 } from '../src/index.ts';
 
 /** test/parity/cases.ts と同じ組み立て */
@@ -15,6 +15,7 @@ const { name } = Astro.props;
 {name === 'tag' && <Tag tone="mint">公開中</Tag>}
 {name === 'tagLink' && <Tag href="/tags/astro">Astro</Tag>}
 {name === 'card' && <Card tone="sky" arrow><CardTitle href="/a">見出し</CardTitle><CardText>本文</CardText></Card>}
+{name === 'cardPlain' && <Card tone="plain"><CardMedia>画像</CardMedia><CardTitle href="/a">見出し</CardTitle></Card>}
 {name === 'alert' && <Alert variant="success" title="保存しました">内容</Alert>}
 {name === 'input' && <Input id="email" label="メール" hint="仕事用" error="形式が違います" required />}
 {name === 'select' && <Select id="region" label="地域" options={[{ value: 'jp', label: '日本' }]} />}
@@ -23,6 +24,10 @@ const { name } = Astro.props;
 {name === 'switch' && <Switch aria-label="通知" checked />}
 {name === 'tabs' && <Tabs label="期間" items={[{ value: 'm', label: '月' }, { value: 'y', label: '年' }]} value="y" />}
 {name === 'navbar' && <Navbar><NavbarLinks><NavbarLink href="/" current>ホーム</NavbarLink></NavbarLinks></Navbar>}
+{name === 'navbarBar' && <Navbar variant="bar" center label="サイト"><NavbarBrand href="/">Novalumo</NavbarBrand><NavbarLinks><NavbarLink href="/a">A</NavbarLink></NavbarLinks><NavbarActions><Button>B</Button></NavbarActions></Navbar>}
+{name === 'navbarDropdown' && <NavbarDropdown label="製品" mega><LinkGroup title="アプリ"><LinkGroupItem href="/x" description="説明">X</LinkGroupItem></LinkGroup></NavbarDropdown>}
+{name === 'social' && <SocialLinks><SocialLink network="github" href="https://github.com/novalumo" /></SocialLinks>}
+{name === 'footer' && <Footer tone="ink"><FooterBrand>ロゴ</FooterBrand><FooterNav><LinkGroup title="会社"><LinkGroupItem href="/about">概要</LinkGroupItem></LinkGroup></FooterNav><p slot="bottom">© Novalumo</p></Footer>}
 {name === 'breadcrumb' && <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お知らせ' }]} />}
 {name === 'pagination' && <Pagination current={6} total={12} href={(p) => `/p/${p}`} />}
 {name === 'paginationPrevNext' && <Pagination current={1} total={2} href={(p) => `/p/${p}`} prevNext />}

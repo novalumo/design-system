@@ -1,9 +1,10 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements';
-  import { cx } from '@novalumo/ui-core';
+  import { cx, navbarClass, type NavbarVariant } from '@novalumo/ui-core';
 
-  /** 浮いた pill のナビ。label は aria-label（既定「メイン」）、glass はすりガラス（既定 true） */
-  let { label = 'メイン', glass = true, class: className, children, ...rest }: HTMLAttributes<HTMLElement> & { label?: string; glass?: boolean } = $props();
+  type Props = HTMLAttributes<HTMLElement> & { label?: string; variant?: NavbarVariant; center?: boolean; glass?: boolean };
+  /** ナビ。variant: floating（浮いた pill、既定）・bar（画面幅の帯）・plain（面なし）。center でリンクを真ん中に置く */
+  let { label = 'メイン', variant = 'floating', center = false, glass, class: className, children, ...rest }: Props = $props();
 </script>
 
-<nav aria-label={label} class={cx('nv-navbar', glass && 'nv-glass', className as string)} {...rest}>{@render children?.()}</nav>
+<nav aria-label={label} class={cx(navbarClass({ variant, center, glass }), className as string)} {...rest}>{@render children?.()}</nav>

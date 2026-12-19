@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** ナビの右端のボタン類（検索・言語・メニューを開くボタンなど） */
+type Props = HTMLAttributes<'div'>;
+const { class: className, ...rest } = Astro.props;
+---
+
+<div class={cx('nv-navbar__actions', className)} {...rest}><slot /></div>

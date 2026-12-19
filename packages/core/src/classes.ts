@@ -3,7 +3,9 @@
  * クラスの意味は @novalumo/ui-css を参照
  */
 import { cx } from './cx.ts';
-import type { AlertVariant, ArrowVariant, AvatarTone, ButtonVariant, CardTone, ControlSize, DotTone } from './types.ts';
+import type {
+  AlertVariant, ArrowVariant, AvatarTone, ButtonVariant, CardTone, ControlSize, DotTone, DrawerPlacement, FooterTone, FooterVariant, NavbarVariant,
+} from './types.ts';
 
 export const buttonClass = (o: { variant?: ButtonVariant; size?: ControlSize; block?: boolean; iconOnly?: boolean } = {}): string =>
   cx(
@@ -29,3 +31,24 @@ export const alertClass = (variant: AlertVariant = 'info'): string => cx('nv-ale
 /** アラートの種類ごとの既定の role。結果は status、失敗は alert（すぐ読み上げる）、注意と案内は note */
 export const alertRole = (variant: AlertVariant = 'info'): 'status' | 'alert' | 'note' =>
   variant === 'danger' ? 'alert' : variant === 'success' ? 'status' : 'note';
+
+/** ナビ。glass を省くと floating と bar はすりガラス、plain は面なし */
+export const navbarClass = (o: { variant?: NavbarVariant; center?: boolean; glass?: boolean } = {}): string => {
+  const variant = o.variant ?? 'floating';
+  return cx(
+    'nv-navbar',
+    variant !== 'floating' && `nv-navbar--${variant}`,
+    o.center && 'nv-navbar--center',
+    (o.glass ?? variant !== 'plain') && 'nv-glass',
+  );
+};
+
+/** ドロワー（横・下から出る面と全画面メニュー）。全画面は不透明な面にするのですりガラスにしない */
+export const drawerClass = (placement: DrawerPlacement = 'end', glass = true): string =>
+  cx('nv-drawer', `nv-drawer--${placement}`, glass && placement !== 'full' && 'nv-glass');
+
+export const footerClass = (variant: FooterVariant = 'columns', tone: FooterTone = ''): string =>
+  cx('nv-footer', variant !== 'columns' && `nv-footer--${variant}`, tone && `nv-footer--${tone}`);
+
+/** 濃いフッターは中の部品を暗い地向けにする */
+export const footerTheme = (tone: FooterTone = ''): 'dark' | undefined => (tone === 'ink' ? 'dark' : undefined);

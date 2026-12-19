@@ -1,0 +1,143 @@
+/*
+ * フッター: <footer class="nv-footer">。ブランド（.nv-footer__brand）・リンクの列（.nv-footer__nav に .nv-linkgroup）・下の段（.nv-footer__bottom）
+ */
+@layer components {
+  /* 置き場所の幅に合わせて折り返す（画面幅ではなく中身の幅で決まるので、狭い枠の中でも崩れない） */
+  .nv-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nv-space-10) var(--nv-space-8);
+    padding-block: var(--nv-space-12) var(--nv-space-6);
+    border-top: 1px solid var(--nv-color-border);
+    color: var(--nv-color-fg);
+    font-size: var(--nv-text-sm);
+    line-height: var(--nv-text-sm-lh);
+  }
+  .nv-footer--muted,
+  .nv-footer--ink {
+    padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 48px) var(--nv-space-6);
+    border: 0;
+    border-radius: var(--nv-radius-xl);
+  }
+  .nv-footer--muted {
+    background: var(--nv-color-surface-muted);
+  }
+  /* 濃い面。footerTheme() が data-theme="dark" を付けるので、中の色は暗い地向けのトークンになる */
+  .nv-footer--ink {
+    background: var(--nv-color-surface);
+    color: var(--nv-color-fg);
+  }
+  .nv-footer__brand {
+    flex: 1 1 16rem;
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--nv-space-4);
+    max-width: 40ch;
+    color: var(--nv-color-fg-muted);
+  }
+  .nv-footer__nav {
+    flex: 999 1 24rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--nv-space-8) var(--nv-space-6);
+  }
+  .nv-footer .nv-linkgroup__title {
+    color: var(--nv-color-fg);
+  }
+  .nv-footer .nv-linkgroup__list {
+    gap: var(--nv-space-1);
+  }
+  .nv-footer .nv-linkgroup__link {
+    padding: var(--nv-space-0_5) 0;
+    border-radius: var(--nv-radius-xs);
+    color: var(--nv-color-fg-muted);
+    font-weight: var(--nv-font-weight-regular);
+  }
+  .nv-footer .nv-linkgroup__link:hover {
+    background: none;
+    color: var(--nv-color-fg);
+    text-decoration-line: underline;
+    text-underline-offset: 0.25em;
+  }
+  .nv-footer__bottom {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nv-space-3) var(--nv-space-6);
+    padding-top: var(--nv-space-5);
+    border-top: 1px solid var(--nv-color-border);
+    color: var(--nv-color-fg-muted);
+    font-size: var(--nv-text-xs);
+    line-height: var(--nv-text-xs-lh);
+  }
+  .nv-footer__bottom > * {
+    margin: 0;
+  }
+
+  /* SNS のアイコンは押せる範囲（40px）より絵が小さいので、左の端を文字にそろえる */
+  .nv-footer:not(.nv-footer--centered) .nv-footer__brand > .nv-social {
+    margin-inline-start: calc((var(--nv-control-md) - 20px) / -2);
+  }
+
+  /* simple: 1 段。リンクは横に並べ、列の見出しは読み上げだけに残す */
+  .nv-footer--simple {
+    gap: var(--nv-space-6);
+    padding-top: var(--nv-space-8);
+  }
+  .nv-footer--simple,
+  .nv-footer--centered {
+    & .nv-footer__nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--nv-space-2) var(--nv-space-6);
+    }
+    & .nv-linkgroup__title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    & .nv-linkgroup__list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--nv-space-1) var(--nv-space-5);
+    }
+  }
+  .nv-footer--simple {
+    align-items: center;
+  }
+  .nv-footer--simple > .nv-footer__brand {
+    flex: 0 1 auto;
+    max-width: none;
+  }
+  .nv-footer--simple > .nv-footer__nav {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+
+  /* centered: 中央にそろえて縦に積む */
+  .nv-footer--centered {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--nv-space-6);
+    text-align: center;
+  }
+  .nv-footer--centered > :is(.nv-footer__brand, .nv-footer__nav) {
+    flex: none;
+  }
+  .nv-footer--centered > .nv-footer__brand {
+    justify-items: center;
+  }
+  .nv-footer--centered :is(.nv-footer__nav, .nv-linkgroup__list, .nv-footer__bottom, .nv-social) {
+    justify-content: center;
+  }
+  .nv-footer--centered > .nv-footer__bottom {
+    align-self: stretch;
+    flex-direction: column;
+  }
+}

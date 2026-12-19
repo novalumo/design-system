@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react';
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
-  Accordion, Alert, Avatar, Breadcrumb, Button, Card, CardText, CardTitle, Checkbox, Choice, Input, ListItem,
-  Navbar, NavbarLink, NavbarLinks, Notice, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
+  Accordion, Alert, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
+  LinkGroup, LinkGroupItem, ListItem, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
 } from '../src/index.ts';
 
 /** test/parity/cases.ts と同じ組み立て */
@@ -15,6 +15,12 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
     <Card tone="sky" arrow>
       <CardTitle href="/a">見出し</CardTitle>
       <CardText>本文</CardText>
+    </Card>
+  ),
+  cardPlain: () => (
+    <Card tone="plain">
+      <CardMedia>画像</CardMedia>
+      <CardTitle href="/a">見出し</CardTitle>
     </Card>
   ),
   alert: () => <Alert variant="success" title="保存しました">内容</Alert>,
@@ -30,6 +36,39 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
         <NavbarLink href="/" current>ホーム</NavbarLink>
       </NavbarLinks>
     </Navbar>
+  ),
+  navbarBar: () => (
+    <Navbar variant="bar" center label="サイト">
+      <NavbarBrand href="/">Novalumo</NavbarBrand>
+      <NavbarLinks>
+        <NavbarLink href="/a">A</NavbarLink>
+      </NavbarLinks>
+      <NavbarActions>
+        <Button>B</Button>
+      </NavbarActions>
+    </Navbar>
+  ),
+  navbarDropdown: () => (
+    <NavbarDropdown label="製品" mega>
+      <LinkGroup title="アプリ">
+        <LinkGroupItem href="/x" description="説明">X</LinkGroupItem>
+      </LinkGroup>
+    </NavbarDropdown>
+  ),
+  social: () => (
+    <SocialLinks>
+      <SocialLink network="github" href="https://github.com/novalumo" />
+    </SocialLinks>
+  ),
+  footer: () => (
+    <Footer tone="ink" bottom={<p>© Novalumo</p>}>
+      <FooterBrand>ロゴ</FooterBrand>
+      <FooterNav>
+        <LinkGroup title="会社">
+          <LinkGroupItem href="/about">概要</LinkGroupItem>
+        </LinkGroup>
+      </FooterNav>
+    </Footer>
   ),
   breadcrumb: () => <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お知らせ' }]} />,
   pagination: () => <Pagination current={6} total={12} href={(p) => `/p/${p}`} />,

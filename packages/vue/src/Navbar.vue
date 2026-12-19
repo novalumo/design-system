@@ -1,8 +1,15 @@
 <script setup lang="ts">
-/** 浮いた pill のナビ。label はナビの名前（aria-label） */
-withDefaults(defineProps<{ label?: string; glass?: boolean }>(), { label: 'メイン', glass: true });
+import { navbarClass, type NavbarVariant } from '@novalumo/ui-core';
+
+/** ナビ。variant: floating（浮いた pill、既定）・bar（画面幅の帯）・plain（面なし）。center でリンクを真ん中に置く */
+const props = withDefaults(defineProps<{ label?: string; variant?: NavbarVariant; center?: boolean; glass?: boolean }>(), {
+  label: 'メイン',
+  variant: 'floating',
+  center: false,
+  glass: undefined,
+});
 </script>
 
 <template>
-  <nav :aria-label="label" :class="['nv-navbar', glass && 'nv-glass']"><slot /></nav>
+  <nav :aria-label="label" :class="navbarClass({ variant: props.variant, center: props.center, glass: props.glass })"><slot /></nav>
 </template>

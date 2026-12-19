@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, socialLabels, socialPaths, type SocialNetwork } from '@novalumo/ui-core';
+
+/** SNS のアイコンのリンク。label を省くとサービス名を読み上げる */
+type Props = HTMLAttributes<'a'> & { network: SocialNetwork; label?: string };
+const { network, label, class: className, ...rest } = Astro.props;
+---
+
+<li><a class={cx('nv-social__link', className)} aria-label={label ?? socialLabels[network]} {...rest}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={socialPaths[network]} fill="currentColor" /></svg></a></li>
