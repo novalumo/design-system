@@ -47,6 +47,9 @@ jobs:
       - name: Test (contrast, component HTML parity, interactions)
         run: pnpm test
 
+      - name: Check that the packages can be packed for npm
+        run: pnpm release --dry-run
+
       - name: Type check
         run: pnpm typecheck
 

@@ -1,8 +1,22 @@
 {
   "name": "@novalumo/ui-css",
   "version": "0.1.0",
+  "description": "Novalumo デザインシステムの CSS（nv- クラス）。Tailwind CSS v4 の上に載せて使う。Tailwind なしの standalone.css もある",
+  "keywords": [
+    "novalumo",
+    "design-system",
+    "css",
+    "tailwindcss"
+  ],
+  "homepage": "https://designsystem.novalumo.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/novalumo/design-system.git",
+    "directory": "packages/css"
+  },
+  "license": "MIT",
+  "author": "Novalumo",
   "type": "module",
-  "description": "Novalumo デザインシステムの部品 CSS（Tailwind v4 の上に載せる。Tailwind なしで使う人向けに preflight 込みの CSS も出す）",
   "exports": {
     ".": "./src/index.css",
     "./standalone.css": "./dist/standalone.css",
@@ -29,5 +43,11 @@
     "tailwindcss": {
       "optional": true
     }
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
 }
