@@ -105,7 +105,7 @@ export const パスワード: Story = {
     frame(
       'pw',
       'パスワード',
-      `<div class="nv-password"><input id="pw" class="nv-input" type="password" autocomplete="current-password" value="novalumo"><button type="button" class="nv-password__toggle" aria-label="パスワードを表示" aria-pressed="false" aria-controls="pw">${icon.eye}${icon.eyeOff}</button></div>`,
+      `<div class="nv-password"><input id="pw" class="nv-input" type="password" autocomplete="current-password"><button type="button" class="nv-password__toggle" aria-label="パスワードを表示" aria-pressed="false" aria-controls="pw">${icon.eye}${icon.eyeOff}</button></div>`,
     ),
   parameters: {
     docs: {
