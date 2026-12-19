@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, sliderPercent } from '@novalumo/ui-core';
+
+/** スライダー（<input type="range">）。名前は aria-label か、外の <label for> で付ける */
+type Props = Omit<HTMLAttributes<'input'>, 'type' | 'value' | 'min' | 'max'> & { value?: number; min?: number; max?: number };
+const { value = 50, min = 0, max = 100, class: className, style, ...rest } = Astro.props;
+const s = [`--_pct: ${sliderPercent(value, min, max)}%`, typeof style === 'string' ? style : ''].filter(Boolean).join('; ');
+---
+
+<input type="range" class={cx('nv-slider', className)} min={min} max={max} value={value} style={s} {...rest} />
+
+<script>
+  import './client.ts';
+</script>

@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { clampPercent, cx } from '@novalumo/ui-core';
+
+/** 進み具合の線。value（0〜100）を省くと終わりの見えない読み込み（流れる帯）。label は読み上げ名 */
+type Props = HTMLAttributes<'div'> & { value?: number; label: string };
+const { value, label, class: className, style, ...rest } = Astro.props;
+const v = value === undefined ? undefined : clampPercent(value);
+const s = [v !== undefined && `--value: ${v}`, typeof style === 'string' ? style : ''].filter(Boolean).join('; ') || undefined;
+---
+
+{v === undefined
+  ? <div role="progressbar" aria-label={label} class={cx('nv-progress nv-progress--indeterminate', className)} style={s} {...rest}></div>
+  : <div role="progressbar" aria-label={label} aria-valuemin="0" aria-valuemax="100" aria-valuenow={v} class={cx('nv-progress', className)} style={s} {...rest}></div>}

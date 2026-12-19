@@ -1,6 +1,6 @@
 {
   "name": "@novalumo/design-tokens",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Novalumo デザインシステムのトークン（色・角丸・余白・文字）。CSS 変数・Tailwind v4 のテーマ・JSON・TypeScript で使える",
   "keywords": [
     "novalumo",

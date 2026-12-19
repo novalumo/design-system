@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/**
+ * ツールチップ。中のボタンなどに aria-describedby="同じ id" を付ける。ポインターかフォーカスで出て、Esc で隠せる。
+ * 名前（aria-label）の代わりにはしない
+ */
+type Props = HTMLAttributes<'span'> & { id: string; text: string };
+const { id, text, class: className, ...rest } = Astro.props;
+---
+
+<span class={cx('nv-tooltip', className)} {...rest}><slot /><span role="tooltip" id={id} class="nv-tooltip__bubble">{text}</span></span>
+
+<script>
+  import './client.ts';
+</script>

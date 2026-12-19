@@ -1,0 +1,118 @@
+---
+title: チップ・進み具合・そのほか
+description: 絞り込みのチップ・進み具合（線とくるくる）・スライダー・ツールチップ・区切り線・バッジ・FAB・検索欄。
+sidebar:
+  order: 11
+---
+
+import { Button, Chip, ChipGroup, Count, Divider, Dot, Fab, Icon, Progress, SearchField, Slider, Spinner, Tooltip } from '@novalumo/ui-astro';
+import Example from '../../../../components/Example.astro';
+
+## チップ
+
+絞り込みの切り替えに使います。`selected` を渡すと `aria-pressed` で選んだ状態を示し、塗りと ✓ が付きます（色だけに頼りません）。記事の分類のようなリンクには [タグ](/docs/components/marks/) を使います。
+
+<Example code={`<ChipGroup label="絞り込み">
+  <Chip selected>Astro</Chip>
+  <Chip>Vue</Chip>
+</ChipGroup>`}>
+  <ChipGroup label="絞り込み">
+    <Chip selected>すべて</Chip>
+    <Chip>Astro</Chip>
+    <Chip selected>Cloudflare</Chip>
+    <Chip>セキュリティ</Chip>
+    <Chip disabled>アーカイブ</Chip>
+  </ChipGroup>
+</Example>
+
+## 進み具合
+
+`Progress` は線、`Spinner` はくるくるです。`value`（0〜100）を省くと、終わりの見えない読み込みとして帯が流れます。数値を見せたいときは [輪（Ring）](/docs/components/marks/) を使います。
+
+<Example stack code={`<Progress value={40} label="アップロード" />
+<Progress label="読み込み中" />
+<Spinner />`}>
+  <Progress value={40} label="アップロード" class="w-full" />
+  <Progress label="読み込み中" class="w-full" />
+  <Spinner />
+</Example>
+
+## スライダー
+
+ネイティブの `<input type="range">` です。キーボード（矢印・Home・End・PageUp/Down）はブラウザが受け持ちます。名前は `aria-label` か外の `<label for>` で付けます。
+
+<Example code={`<Slider aria-label="音量" value={30} />`}>
+  <Slider aria-label="音量" value={30} class="max-w-sm" />
+</Example>
+
+## ツールチップ
+
+押せるものの補足です。ポインターかフォーカスで出て、Esc で隠せます。中のボタンに `aria-describedby` で同じ id を付けます。名前（`aria-label`）の代わりにはしません。
+
+<Example code={`<Tooltip id="copy-tip" text="クリップボードにコピー">
+  <Button variant="outline" aria-describedby="copy-tip">コピー</Button>
+</Tooltip>`}>
+  <div class="pt-10">
+    <Tooltip id="copy-tip" text="クリップボードにコピー">
+      <Button variant="outline" aria-describedby="copy-tip">コピー</Button>
+    </Tooltip>
+  </div>
+</Example>
+
+## 区切り線とバッジ
+
+`Divider` は細い線、`label` を渡すと真ん中に文字。バッジは部品ではなく、`.nv-badged` の中に `Count` か `Dot` を置くと右上に重なります。
+
+<Example stack code={`<Divider label="または" />
+<span class="nv-badged">
+  <Button variant="ghost" iconOnly aria-label="お知らせ 3 件">…</Button>
+  <Count brand aria-hidden="true">3</Count>
+</span>`}>
+  <Divider label="または" class="w-full" />
+  <div class="flex gap-6">
+    <span class="nv-badged">
+      <Button variant="tint" iconOnly aria-label="お知らせ 3 件"><Icon name="info" /></Button>
+      <Count brand aria-hidden="true">3</Count>
+    </span>
+    <span class="nv-badged">
+      <Button variant="tint" iconOnly aria-label="メニュー（新しい項目あり）"><Icon name="menu" /></Button>
+      <Dot tone="danger" />
+    </span>
+  </div>
+</Example>
+
+## FAB
+
+画面でいちばん大事な操作をひとつだけ置きます。ブランドのグラデーションの丸い四角です。`extended` で文字も見せます。
+
+<Example code={`<Fab label="新規作成" />
+<Fab label="記事を書く" icon="plus" extended />`}>
+  <Fab label="新規作成" />
+  <Fab label="記事を書く" extended />
+</Example>
+
+## 検索欄
+
+虫めがね付きの入力欄です。`<form role="search">` の中に置きます。
+
+<Example code={`<form role="search" action="/search">
+  <SearchField label="記事を検索" name="q" placeholder="キーワード" />
+</form>`}>
+  <form role="search" class="w-full max-w-md">
+    <SearchField label="記事を検索" name="q" placeholder="キーワード" />
+  </form>
+</Example>
+
+## 属性
+
+| 部品 | 属性 |
+| --- | --- |
+| `Chip` | `selected` |
+| `ChipGroup` | `label` |
+| `Progress` | `value`・`label` |
+| `Spinner` | `label`（既定「読み込み中」） |
+| `Slider` | `value`・`min`・`max`（Vue は `v-model`、Svelte は `bind:value`） |
+| `Tooltip` | `id`・`text` |
+| `Divider` | `label` |
+| `Fab` | `label`・`icon`・`extended`・`href` |
+| `SearchField` | `label`（ほかの属性は input に渡る） |

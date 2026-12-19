@@ -1,0 +1,320 @@
+/*
+ * 第 2 弾の部品: チップ・進み具合（線・くるくる）・スライダー・ツールチップ・区切り線・バッジ・FAB・検索
+ */
+@layer components {
+  /* チップ: 絞り込みの切り替え。<button class="nv-chip" aria-pressed>。選ぶと塗りと印（✓）が付く */
+  .nv-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nv-space-2);
+  }
+  .nv-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nv-space-1_5);
+    min-height: var(--nv-control-sm);
+    padding: calc(var(--nv-text-shift, 0.08em) * 2) var(--nv-space-4) 0;
+    border: 1.5px solid var(--nv-color-border-strong);
+    border-radius: var(--nv-radius-full);
+    background: transparent;
+    color: var(--nv-color-fg);
+    font-size: var(--nv-text-sm);
+    line-height: 1.2;
+    font-weight: var(--nv-font-weight-semibold);
+    cursor: pointer;
+    transition:
+      background-color var(--nv-duration-fast) var(--nv-ease),
+      border-color var(--nv-duration-fast) var(--nv-ease);
+  }
+  .nv-chip:hover {
+    background: color-mix(in srgb, var(--nv-color-fg) 6%, transparent);
+  }
+  .nv-chip:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 1px;
+  }
+  .nv-chip[aria-pressed='true'] {
+    padding-inline-start: var(--nv-space-3);
+    border-color: var(--nv-color-primary);
+    background: var(--nv-color-primary);
+    color: var(--nv-color-primary-fg);
+  }
+  .nv-chip[aria-pressed='true']::before {
+    content: '';
+    width: 10px;
+    height: 6px;
+    margin-block-start: calc(var(--nv-text-shift, 0.08em) * -2 - 2px);
+    border: solid currentColor;
+    border-width: 0 0 2.5px 2.5px;
+    border-radius: 1px;
+    rotate: -45deg;
+  }
+  .nv-chip:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* 進み具合（線）: role="progressbar"。値がないときは流れる帯 */
+  .nv-progress {
+    position: relative;
+    overflow: hidden;
+    height: 8px;
+    border-radius: var(--nv-radius-full);
+    background: color-mix(in srgb, var(--nv-color-fg) 12%, transparent);
+  }
+  .nv-progress::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--value, 0) * 1%);
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--nv-brand-from), var(--nv-brand-to));
+    transition: width var(--nv-duration-slow) var(--nv-ease);
+  }
+  .nv-progress--indeterminate::after {
+    width: 40%;
+    animation: nv-progress-slide 1.4s var(--nv-ease) infinite;
+  }
+  @keyframes nv-progress-slide {
+    from {
+      translate: -100% 0;
+    }
+    to {
+      translate: 250% 0;
+    }
+  }
+
+  /* くるくる: 待ち時間が分からない読み込み。role="status" と読み上げ用の文字を持つ */
+  .nv-spinner {
+    display: inline-block;
+    flex: none;
+    width: var(--_size, 24px);
+    height: var(--_size, 24px);
+    border-radius: 50%;
+    background: conic-gradient(from 90deg, transparent 10%, var(--nv-brand-from), var(--nv-brand-to));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+    animation: nv-spin 0.9s linear infinite;
+  }
+  @keyframes nv-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  /* スライダー: <input type="range" class="nv-slider">。塗りは --_pct（部品が値に合わせて更新する） */
+  .nv-slider {
+    --_track: 6px;
+    --_thumb: 22px;
+    width: 100%;
+    height: var(--nv-control-md);
+    margin: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+  }
+  .nv-slider::-webkit-slider-runnable-track {
+    height: var(--_track);
+    border-radius: var(--nv-radius-full);
+    background: linear-gradient(90deg, var(--nv-color-primary) var(--_pct, 50%), color-mix(in srgb, var(--nv-color-fg) 14%, transparent) var(--_pct, 50%));
+  }
+  .nv-slider::-moz-range-track {
+    height: var(--_track);
+    border-radius: var(--nv-radius-full);
+    background: color-mix(in srgb, var(--nv-color-fg) 14%, transparent);
+  }
+  .nv-slider::-moz-range-progress {
+    height: var(--_track);
+    border-radius: var(--nv-radius-full);
+    background: var(--nv-color-primary);
+  }
+  .nv-slider::-webkit-slider-thumb {
+    width: var(--_thumb);
+    height: var(--_thumb);
+    margin-top: calc((var(--_track) - var(--_thumb)) / 2);
+    border: 3px solid var(--nv-color-surface);
+    border-radius: 50%;
+    background: var(--nv-color-primary);
+    box-shadow: var(--nv-shadow-float);
+    appearance: none;
+  }
+  .nv-slider::-moz-range-thumb {
+    width: var(--_thumb);
+    height: var(--_thumb);
+    border: 3px solid var(--nv-color-surface);
+    border-radius: 50%;
+    background: var(--nv-color-primary);
+    box-shadow: var(--nv-shadow-float);
+  }
+  .nv-slider:focus-visible {
+    outline: none;
+  }
+  .nv-slider:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+  .nv-slider:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+  .nv-slider:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* ツールチップ: 押せるものの補足（名前の代わりにはしない）。ポインターかフォーカスで出て、Esc で隠せる */
+  .nv-tooltip {
+    position: relative;
+    display: inline-flex;
+  }
+  .nv-tooltip__bubble {
+    position: absolute;
+    bottom: calc(100% + var(--nv-space-2));
+    left: 50%;
+    z-index: 60;
+    width: max-content;
+    max-width: 240px;
+    padding: calc(var(--nv-space-1_5) + var(--nv-text-shift, 0.08em)) var(--nv-space-3) calc(var(--nv-space-1_5) - var(--nv-text-shift, 0.08em));
+    border-radius: var(--nv-radius-sm);
+    background: var(--nv-color-surface-inverse);
+    color: var(--nv-color-fg-inverse);
+    font-size: var(--nv-text-xs);
+    line-height: 1.5;
+    font-weight: var(--nv-font-weight-semibold);
+    text-align: center;
+    translate: -50% 4px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--nv-duration-fast) var(--nv-ease),
+      translate var(--nv-duration-fast) var(--nv-ease),
+      visibility var(--nv-duration-fast);
+  }
+  .nv-tooltip:is(:hover, :focus-within):not([data-nv-dismissed]) > .nv-tooltip__bubble {
+    translate: -50% 0;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* 区切り線。label 付きは真ん中に文字 */
+  .nv-divider {
+    height: 0;
+    margin: var(--nv-space-6) 0;
+    border: 0;
+    border-top: 1px solid var(--nv-color-border);
+  }
+  .nv-divider--label {
+    display: flex;
+    align-items: center;
+    gap: var(--nv-space-3);
+    height: auto;
+    border: 0;
+    color: var(--nv-color-fg-muted);
+    font-size: var(--nv-text-xs);
+    font-weight: var(--nv-font-weight-semibold);
+  }
+  .nv-divider--label::before,
+  .nv-divider--label::after {
+    content: '';
+    flex: 1;
+    border-top: 1px solid var(--nv-color-border);
+  }
+
+  /* バッジ: アイコンボタンなどの右上に件数（.nv-count）か点（.nv-dot）を重ねる */
+  .nv-badged {
+    position: relative;
+    display: inline-flex;
+  }
+  .nv-badged > :is(.nv-count, .nv-dot) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    translate: 25% -25%;
+    pointer-events: none;
+  }
+  .nv-badged > .nv-dot {
+    top: 6px;
+    right: 6px;
+    translate: none;
+    box-shadow: 0 0 0 2px var(--nv-color-canvas);
+  }
+
+  /* FAB: 画面でいちばん大事な操作をひとつだけ。ブランドの塗りの丸い四角 */
+  .nv-fab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nv-space-2);
+    min-width: 56px;
+    height: 56px;
+    padding: 0 var(--nv-space-4);
+    border-radius: var(--nv-radius-md);
+    background: linear-gradient(135deg, var(--nv-brand-from), var(--nv-brand-to));
+    color: #0b1220;
+    font-size: var(--nv-text-md);
+    font-weight: var(--nv-font-weight-bold);
+    box-shadow: var(--nv-shadow-overlay);
+    cursor: pointer;
+    transition:
+      translate var(--nv-duration-fast) var(--nv-ease),
+      box-shadow var(--nv-duration-fast) var(--nv-ease);
+  }
+  .nv-fab > svg {
+    width: 22px;
+    height: 22px;
+  }
+  .nv-fab--extended {
+    padding-inline: var(--nv-space-5) var(--nv-space-6);
+  }
+  .nv-fab--extended > span {
+    padding-top: calc(var(--nv-text-shift, 0.08em) * 2);
+  }
+  .nv-fab:hover {
+    translate: 0 -1px;
+  }
+  .nv-fab:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 3px;
+  }
+
+  /* 検索: 虫めがね付きの入力欄。<form role="search"> の中に置く */
+  .nv-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .nv-search > svg {
+    position: absolute;
+    left: var(--nv-space-5);
+    width: 18px;
+    height: 18px;
+    color: var(--nv-color-fg-muted);
+    pointer-events: none;
+  }
+  .nv-search > .nv-input {
+    padding-inline-start: calc(var(--nv-space-5) + 18px + var(--nv-space-3));
+  }
+  .nv-search > .nv-input::-webkit-search-cancel-button {
+    margin-inline-end: calc(var(--nv-space-2) * -1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nv-progress--indeterminate::after {
+      width: 100%;
+      animation: none;
+      opacity: 0.6;
+    }
+    .nv-spinner {
+      animation-duration: 3s;
+    }
+  }
+  @media (forced-colors: active) {
+    .nv-chip[aria-pressed='true'] {
+      border: 2px solid Highlight;
+    }
+    .nv-progress::after,
+    .nv-fab {
+      background: Highlight;
+    }
+  }
+}

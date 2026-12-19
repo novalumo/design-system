@@ -1,7 +1,7 @@
 import { h, type VNode } from 'vue';
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
-  Accordion, Alert, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
+  Accordion, Alert, Chip, ChipGroup, Divider, Fab, Progress, SearchField, Slider, Spinner, Tooltip, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
   LinkGroup, LinkGroupItem, ListItem, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
 } from '../src/index.ts';
 
@@ -55,4 +55,13 @@ export const fixtures: Record<CaseName, () => VNode> = {
   stat: () => h(Stat, { value: 98, unit: '%', label: '満足度' }),
   accordion: () => h(Accordion, { summary: '質問' }, () => '答え'),
   toast: () => h(Toast, null, () => 'コピーしました'),
+  chips: () => h(ChipGroup, { label: '絞り込み' }, () => [h(Chip, { selected: true }, () => 'Astro'), h(Chip, null, () => 'Vue')]),
+  progress: () => h(Progress, { value: 40, label: 'アップロード' }),
+  progressIndeterminate: () => h(Progress, { label: '読み込み中' }),
+  spinner: () => h(Spinner),
+  slider: () => h(Slider, { 'aria-label': '音量', modelValue: 30 }),
+  tooltip: () => h(Tooltip, { id: 'tip', text: 'コピー' }, () => h('button', { type: 'button', 'aria-describedby': 'tip' }, 'C')),
+  divider: () => h(Divider, { label: 'または' }),
+  fab: () => h(Fab, { label: '新規作成', extended: true }),
+  search: () => h(SearchField, { label: '記事を検索', name: 'q' }),
 };

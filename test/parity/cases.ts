@@ -10,6 +10,8 @@ const ARROW = svg('M5 12h14M13 6l6 6-6 6');
 const CHECK = svg('m5 12.5 4.5 4.5L19 7.5');
 const BANG = svg('M12 5v9M12 18.5v.01');
 const CHEVRON = svg('m6 9.5 6 6 6-6');
+const PLUS = svg('M12 5v14M5 12h14');
+const SEARCH = svg('M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4.5-4.5');
 const LINK_X = `<div class="nv-linkgroup"><p class="nv-linkgroup__title">アプリ</p><ul class="nv-linkgroup__list"><li><a class="nv-linkgroup__link" href="/x"><span>X</span><span class="nv-linkgroup__desc">説明</span></a></li></ul></div>`;
 
 export const cases = {
@@ -77,6 +79,24 @@ export const cases = {
   accordion: `<details class="nv-accordion"><summary>質問</summary><div>答え</div></details>`,
   /** <Toast>コピーしました</Toast> */
   toast: `<div role="status" class="nv-toast nv-glass">${CHECK}コピーしました</div>`,
+  /** <ChipGroup label="絞り込み"><Chip selected>Astro</Chip><Chip>Vue</Chip></ChipGroup> */
+  chips: `<div role="group" aria-label="絞り込み" class="nv-chips"><button type="button" class="nv-chip" aria-pressed="true">Astro</button><button type="button" class="nv-chip">Vue</button></div>`,
+  /** <Progress value={40} label="アップロード" /> */
+  progress: `<div role="progressbar" aria-label="アップロード" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" class="nv-progress" style="--value: 40"></div>`,
+  /** <Progress label="読み込み中" /> */
+  progressIndeterminate: `<div role="progressbar" aria-label="読み込み中" class="nv-progress nv-progress--indeterminate"></div>`,
+  /** <Spinner /> */
+  spinner: `<span role="status" class="nv-spinner"><span class="nv-visually-hidden">読み込み中</span></span>`,
+  /** <Slider aria-label="音量" value={30} /> */
+  slider: `<input type="range" class="nv-slider" min="0" max="100" value="30" style="--_pct: 30%" aria-label="音量">`,
+  /** <Tooltip id="tip" text="コピー"><button type="button" aria-describedby="tip">C</button></Tooltip> */
+  tooltip: `<span class="nv-tooltip"><button type="button" aria-describedby="tip">C</button><span role="tooltip" id="tip" class="nv-tooltip__bubble">コピー</span></span>`,
+  /** <Divider label="または" /> */
+  divider: `<div role="separator" class="nv-divider nv-divider--label"><span>または</span></div>`,
+  /** <Fab label="新規作成" extended /> */
+  fab: `<button type="button" class="nv-fab nv-fab--extended">${PLUS}<span>新規作成</span></button>`,
+  /** <SearchField label="記事を検索" name="q" /> */
+  search: `<div class="nv-search">${SEARCH}<input type="search" class="nv-input" aria-label="記事を検索" name="q"></div>`,
 } as const;
 
 export type CaseName = keyof typeof cases;

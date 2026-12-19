@@ -1,5 +1,11 @@
 # @novalumo/ui-core
 
+## 0.3.0
+
+### Minor Changes
+
+- Material Design 3 にあって足りなかった部品を追加した: `Chip` / `ChipGroup`（絞り込み）、`Progress`（線、値なしで流れる帯）、`Spinner`、`Slider`、`Tooltip`（Esc で隠せる）、`Divider`、`Fab`、`SearchField`。バッジは `.nv-badged` の中に `Count` か `Dot` を置く。アイコンに `search` を追加
+
 ## 0.2.0
 
 ### Minor Changes
