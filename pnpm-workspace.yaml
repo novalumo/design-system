@@ -5,7 +5,26 @@ packages:
 # 公開から 1 週間（10080 分）たっていない版は入れない（乗っ取られた版を避けるため）
 minimumReleaseAge: 10080
 
+# 前の版にあった provenance や Trusted Publishing の証明がなくなった版は入れない（乗っ取りの兆し）
+trustPolicy: no-downgrade
+
+# 依存の依存が git や URL の tarball を指していたら入れない（npm の検査を通らないため）
+blockExoticSubdeps: true
+
 # インストール時にスクリプトを実行してよい依存（どちらもバイナリの確認と配置だけ）
 onlyBuiltDependencies:
   - esbuild
   - workerd
+
+# 複数のパッケージで使う依存の版はここで 1 か所にまとめ、package.json では "catalog:" と書く
+catalogMode: prefer
+cleanupUnusedCatalogs: true
+catalog:
+  '@astrojs/check': ^0.9.12
+  '@tailwindcss/vite': ^4.3.5
+  astro: ^7.5.1
+  jsdom: ^31.2.0
+  tailwindcss: ^4.3.5
+  typescript: ^5.9.3
+  vite: ^8.4.2
+  wrangler: ^4.173.1

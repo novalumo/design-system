@@ -17,13 +17,13 @@
     "@novalumo/design-tokens": "workspace:*",
     "@novalumo/ui-astro": "workspace:*",
     "@novalumo/ui-css": "workspace:*",
-    "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.1",
-    "tailwindcss": "^4.3.5"
+    "@tailwindcss/vite": "catalog:",
+    "astro": "catalog:",
+    "tailwindcss": "catalog:"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "typescript": "^5.9.3",
-    "wrangler": "^4.173.1"
+    "@astrojs/check": "catalog:",
+    "typescript": "catalog:",
+    "wrangler": "catalog:"
   }
 }

@@ -19,10 +19,10 @@
     "@storybook/addon-docs": "^11.0.5",
     "@storybook/addon-themes": "^11.0.5",
     "@storybook/html-vite": "^11.0.5",
-    "@tailwindcss/vite": "^4.3.5",
+    "@tailwindcss/vite": "catalog:",
     "storybook": "^11.0.5",
-    "tailwindcss": "^4.3.5",
-    "vite": "^8.4.2",
-    "wrangler": "^4.173.1"
+    "tailwindcss": "catalog:",
+    "vite": "catalog:",
+    "wrangler": "catalog:"
   }
 }

@@ -58,4 +58,10 @@ CI（`.github/workflows/ci.yml`）も同じことに加え、`docs/mock` がコ�
 
 ## 依存パッケージ
 
-`pnpm-workspace.yaml` の `minimumReleaseAge` で、公開から 1 週間たっていない版は入れません。急ぎで入れる版は、理由を書いたうえで `minimumReleaseAgeExclude` に足します。インストール時にスクリプトを実行してよい依存は `onlyBuiltDependencies` に並べたものだけです。
+`pnpm-workspace.yaml` で次のように運用しています。
+
+- **`minimumReleaseAge`**: 公開から 1 週間たっていない版は入れません。急ぎで入れる版は、理由を書いたうえで `minimumReleaseAgeExclude` に足します。
+- **`trustPolicy: no-downgrade`**: 前の版にあった provenance や Trusted Publishing の証明がなくなった版は入れません。正当な理由で証明のない版を入れるときは、理由を書いて `trustPolicyExclude` に足します。
+- **`blockExoticSubdeps`**: 依存の依存が git や URL を指していたら入れません。
+- **`onlyBuiltDependencies`**: インストール時にスクリプトを実行してよい依存は、ここに並べたものだけです。
+- **catalog**: 2 つ以上のパッケージで使う依存の版は `catalog:` にまとめ、各 `package.json` では `"catalog:"` と書きます。`pnpm add` は catalog にある依存なら自動で `catalog:` を使います（`catalogMode: prefer`）。peerDependencies は利用者に許す幅なので、catalog にせず個別に書きます。Svelte のパッケージだけは TypeScript 6 が要るので個別の版です。

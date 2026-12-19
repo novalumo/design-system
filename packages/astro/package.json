@@ -36,9 +36,9 @@
     "@novalumo/ui-css": "workspace:*"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "astro": "^7.5.1",
-    "typescript": "^5.9.3"
+    "@astrojs/check": "catalog:",
+    "astro": "catalog:",
+    "typescript": "catalog:"
   },
   "peerDependencies": {
     "astro": ">=5.0.0"
