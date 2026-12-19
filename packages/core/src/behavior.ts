@@ -210,6 +210,45 @@ const bindMenuRaw = (menu: HTMLElement): (() => void) => {
 };
 
 /**
+ * パスワードの表示切り替え。ボタンの名前は変えず、aria-pressed で今の状態を伝える
+ */
+const bindPasswordRaw = (root: HTMLElement): (() => void) => {
+  const onClick = (e: MouseEvent) => {
+    const toggle = (e.target as Element | null)?.closest<HTMLButtonElement>('.nv-password__toggle');
+    const input = root.querySelector('input');
+    if (!toggle || !input || input.disabled) return;
+    const shown = input.type === 'password';
+    input.type = shown ? 'text' : 'password';
+    toggle.setAttribute('aria-pressed', String(shown));
+  };
+  root.addEventListener('click', onClick);
+  return () => root.removeEventListener('click', onClick);
+};
+
+/**
+ * 数値の増減ボタン。ネイティブの stepUp/stepDown で min・max・step を守り、手で打ったときと同じ input・change を出す
+ */
+const bindNumberRaw = (root: HTMLElement): (() => void) => {
+  const onClick = (e: MouseEvent) => {
+    const button = (e.target as Element | null)?.closest('.nv-number__dec, .nv-number__inc');
+    const input = root.querySelector('input');
+    if (!button || !input || input.disabled || input.readOnly) return;
+    const before = input.value;
+    try {
+      if (button.classList.contains('nv-number__inc')) input.stepUp();
+      else input.stepDown();
+    } catch {
+      return;
+    }
+    if (input.value === before) return;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  root.addEventListener('click', onClick);
+  return () => root.removeEventListener('click', onClick);
+};
+
+/**
  * 同じ要素に 2 回付けない。Astro のページに React などの島があると、ページ全体の enhance と島の部品の両方が付けようとするため
  */
 const once = <T extends Element>(bind: (el: T) => () => void): ((el: T) => () => void) => {
@@ -230,3 +269,5 @@ export const bindTooltip = once(bindTooltipRaw);
 export const bindCarousel = once(bindCarouselRaw);
 export const bindPopover = once(bindPopoverRaw);
 export const bindMenu = once(bindMenuRaw);
+export const bindPassword = once(bindPasswordRaw);
+export const bindNumber = once(bindNumberRaw);

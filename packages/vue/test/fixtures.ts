@@ -1,6 +1,9 @@
 import { h, type VNode } from 'vue';
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
+  NumberInput,
+  OtpInput,
+  PasswordInput,
   Menu,
   MenuItem,
   MenuSeparator,
@@ -128,4 +131,7 @@ export const fixtures: Record<CaseName, () => VNode> = {
   popover: () => h(Popover, { id: 'help' }, () => '内容'),
   menuPopover: () =>
     h(Menu, { label: '記事の操作', id: 'm', popover: 'auto' }, () => [h(MenuItem, null, () => '編集する'), h(MenuSeparator)]),
+  password: () => h(PasswordInput, { label: 'パスワード', id: 'pw', autocomplete: 'current-password' }),
+  number: () => h(NumberInput, { label: '数量', id: 'qty', min: 1, max: 9 }),
+  otp: () => h(OtpInput, { label: '確認コード', id: 'code', length: 6 }),
 };

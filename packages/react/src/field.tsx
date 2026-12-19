@@ -1,5 +1,14 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
-import { cx } from '@novalumo/ui-core';
+import {
+  useEffect,
+  useId,
+  useRef,
+  type CSSProperties,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type SelectHTMLAttributes,
+  type TextareaHTMLAttributes,
+} from 'react';
+import { bindNumber, bindPassword, cx } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 
 type FieldOwn = {
@@ -173,5 +182,123 @@ export function Choice({ title, description, type = 'radio', className, ...rest 
       <strong>{title}</strong>
       {description != null && <span>{description}</span>}
     </label>
+  );
+}
+
+export type PasswordInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & FieldOwn & { showLabel?: string };
+
+/** パスワードの入力欄。表示を切り替えるボタン付き（ボタンの名前は showLabel、状態は aria-pressed） */
+export function PasswordInput({
+  label,
+  hint,
+  error,
+  requiredLabel = '必須',
+  fieldClassName,
+  id,
+  className,
+  required,
+  showLabel = 'パスワードを表示',
+  ...rest
+}: PasswordInputProps) {
+  const f = useField(id, hint, error);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => (ref.current ? bindPassword(ref.current) : undefined), []);
+  return (
+    <FieldFrame {...f} label={label} required={required} requiredLabel={requiredLabel} hint={hint} error={error} className={fieldClassName}>
+      <div ref={ref} className="nv-password">
+        <input
+          id={f.controlId}
+          className={cx('nv-input', className)}
+          type="password"
+          required={required}
+          aria-invalid={error != null ? true : undefined}
+          aria-describedby={f.describedBy}
+          {...rest}
+        />
+        <button type="button" className="nv-password__toggle" aria-label={showLabel} aria-pressed="false" aria-controls={f.controlId}>
+          <Icon name="eye" />
+          <Icon name="eye-off" />
+        </button>
+      </div>
+    </FieldFrame>
+  );
+}
+
+export type NumberInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> &
+  FieldOwn & { decrementLabel?: string; incrementLabel?: string };
+
+/** 数値の入力欄。両端に増減ボタン（Tab では止まらない。キーボードでは上下キーで増減する） */
+export function NumberInput({
+  label,
+  hint,
+  error,
+  requiredLabel = '必須',
+  fieldClassName,
+  id,
+  className,
+  required,
+  decrementLabel = '減らす',
+  incrementLabel = '増やす',
+  ...rest
+}: NumberInputProps) {
+  const f = useField(id, hint, error);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => (ref.current ? bindNumber(ref.current) : undefined), []);
+  return (
+    <FieldFrame {...f} label={label} required={required} requiredLabel={requiredLabel} hint={hint} error={error} className={fieldClassName}>
+      <div ref={ref} className="nv-number">
+        <button type="button" className="nv-number__dec" tabIndex={-1} aria-label={decrementLabel} aria-controls={f.controlId}>
+          <Icon name="minus" />
+        </button>
+        <input
+          id={f.controlId}
+          className={cx('nv-input', className)}
+          type="number"
+          required={required}
+          aria-invalid={error != null ? true : undefined}
+          aria-describedby={f.describedBy}
+          {...rest}
+        />
+        <button type="button" className="nv-number__inc" tabIndex={-1} aria-label={incrementLabel} aria-controls={f.controlId}>
+          <Icon name="plus" />
+        </button>
+      </div>
+    </FieldFrame>
+  );
+}
+
+export type OtpInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'maxLength'> & FieldOwn & { length?: number };
+
+/** ワンタイムコードの入力欄。1 つの入力欄なので、貼り付けと SMS の自動入力がそのまま効く */
+export function OtpInput({
+  label,
+  hint,
+  error,
+  requiredLabel = '必須',
+  fieldClassName,
+  id,
+  className,
+  required,
+  length = 6,
+  style,
+  ...rest
+}: OtpInputProps) {
+  const f = useField(id, hint, error);
+  return (
+    <FieldFrame {...f} label={label} required={required} requiredLabel={requiredLabel} hint={hint} error={error} className={fieldClassName}>
+      <input
+        id={f.controlId}
+        className={cx('nv-input nv-otp', className)}
+        inputMode="numeric"
+        autoComplete="one-time-code"
+        maxLength={length}
+        pattern="[0-9]*"
+        required={required}
+        aria-invalid={error != null ? true : undefined}
+        aria-describedby={f.describedBy}
+        style={{ '--_len': length, ...style } as CSSProperties}
+        {...rest}
+      />
+    </FieldFrame>
   );
 }

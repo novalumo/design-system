@@ -47,16 +47,19 @@ export class Settings {
 
 部品の名前は React の名前の前に `nv` を付けた属性です（`Button` → `nvButton`、クラスは `NvButton`）。リンクや入力欄のように中の要素を使う部品は、その要素を自分で書きます。
 
-| React                               | Angular                                                            |
-| ----------------------------------- | ------------------------------------------------------------------ |
-| `<Button href="/next">`             | `<a nvButton href="/next">`                                        |
-| `<Input label="メール" hint="…" />` | `<div nvField label="メール" hint="…"><input nvInput /></div>`     |
-| `<Checkbox label="同意する" />`     | `<label nvCheck><input type="checkbox" />同意する</label>`         |
-| `<NavbarLink href="/" current>`     | `<li><a nvNavbarLink routerLink="/" ariaCurrentWhenActive="page">` |
-| `<Footer bottom={…}>`               | `<footer nvFooter>` の最後に `<div nvFooterBottom>`                |
-| `<Dialog title="確認" actions={…}>` | `<dialog nvDialog heading="確認">` の中に `<div nvDialogActions>`  |
-| `<Tooltip id="tip" text="コピー">`  | `<span nvTooltip tipId="tip" text="コピー">`                       |
-| `<Icon name="check" />`             | `<svg nvIcon="check"></svg>`                                       |
+| React                                        | Angular                                                                                         |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `<Button href="/next">`                      | `<a nvButton href="/next">`                                                                     |
+| `<Input label="メール" hint="…" />`          | `<div nvField label="メール" hint="…"><input nvInput /></div>`                                  |
+| `<PasswordInput label="パスワード" />`       | `<div nvField label="パスワード"><div nvPassword><input nvInput type="password" /></div></div>` |
+| `<NumberInput label="数量" />`               | `<div nvField label="数量"><div nvNumber><input nvInput type="number" /></div></div>`           |
+| `<OtpInput label="確認コード" length={6} />` | `<div nvField label="確認コード"><input nvInput nvOtp="6" /></div>`                             |
+| `<Checkbox label="同意する" />`              | `<label nvCheck><input type="checkbox" />同意する</label>`                                      |
+| `<NavbarLink href="/" current>`              | `<li><a nvNavbarLink routerLink="/" ariaCurrentWhenActive="page">`                              |
+| `<Footer bottom={…}>`                        | `<footer nvFooter>` の最後に `<div nvFooterBottom>`                                             |
+| `<Dialog title="確認" actions={…}>`          | `<dialog nvDialog heading="確認">` の中に `<div nvDialogActions>`                               |
+| `<Tooltip id="tip" text="コピー">`           | `<span nvTooltip tipId="tip" text="コピー">`                                                    |
+| `<Icon name="check" />`                      | `<svg nvIcon="check"></svg>`                                                                    |
 
 HTML の属性と重なる名前は変えています（見出しは `title` ではなく `heading`、ツールチップの id は `tipId`、アバターの名前は `avatarName`）。
 

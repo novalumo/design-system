@@ -5,13 +5,17 @@ import {
   ElementRef,
   Renderer2,
   ViewEncapsulation,
+  afterNextRender,
   booleanAttribute,
+  DestroyRef,
+  numberAttribute,
   computed,
   inject,
   input,
   signal,
   type AfterViewInit,
 } from '@angular/core';
+import { bindNumber, bindPassword } from '@novalumo/ui-core';
 import { NvIcon } from './icon.ts';
 
 let nextId = 0;
@@ -95,4 +99,65 @@ export class NvChoice implements AfterViewInit {
     const control = this.host.nativeElement.querySelector('input');
     if (control) this.renderer.addClass(control, 'nv-visually-hidden');
   }
+}
+
+/** 要素に動きを付け、部品がなくなったら外す（ブラウザーでだけ） */
+const bindOnRender = (bind: (el: HTMLElement) => () => void) => {
+  const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  const destroyRef = inject(DestroyRef);
+  afterNextRender(() => destroyRef.onDestroy(bind(el)));
+};
+
+/** パスワードの入力欄の枠。`<div nvField label="パスワード"><div nvPassword><input nvInput type="password"></div></div>`。表示を切り替えるボタンを足す */
+@Component({
+  selector: 'div[nvPassword]',
+  imports: [NvIcon],
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'nv-password' },
+  template: `<ng-content /><button type="button" class="nv-password__toggle" [attr.aria-label]="showLabel()" aria-pressed="false" [attr.aria-controls]="field?.controlId() ?? null"><svg nvIcon="eye"></svg><svg nvIcon="eye-off"></svg></button>`,
+})
+export class NvPassword {
+  /** 切り替えボタンの名前。状態は aria-pressed で伝えるので、名前は変えない */
+  readonly showLabel = input('パスワードを表示');
+  protected readonly field = inject(NvField, { optional: true });
+
+  constructor() {
+    bindOnRender(bindPassword);
+  }
+}
+
+/** 数値の入力欄の枠。`<div nvField label="数量"><div nvNumber><input nvInput type="number"></div></div>`。両端に増減ボタン（Tab では止まらない） */
+@Component({
+  selector: 'div[nvNumber]',
+  imports: [NvIcon],
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'nv-number' },
+  template: `<button type="button" class="nv-number__dec" tabindex="-1" [attr.aria-label]="decrementLabel()" [attr.aria-controls]="field?.controlId() ?? null"><svg nvIcon="minus"></svg></button><ng-content /><button type="button" class="nv-number__inc" tabindex="-1" [attr.aria-label]="incrementLabel()" [attr.aria-controls]="field?.controlId() ?? null"><svg nvIcon="plus"></svg></button>`,
+})
+export class NvNumber {
+  readonly decrementLabel = input('減らす');
+  readonly incrementLabel = input('増やす');
+  protected readonly field = inject(NvField, { optional: true });
+
+  constructor() {
+    bindOnRender(bindNumber);
+  }
+}
+
+/** ワンタイムコードの入力欄。`<input nvInput nvOtp="6">`（値は桁数、既定 6）。1 つの入力欄なので貼り付けと SMS の自動入力がそのまま効く */
+@Directive({
+  selector: 'input[nvOtp]',
+  host: {
+    class: 'nv-otp',
+    inputmode: 'numeric',
+    autocomplete: 'one-time-code',
+    pattern: '[0-9]*',
+    '[attr.maxlength]': 'nvOtp()',
+    '[style.--_len]': 'nvOtp()',
+  },
+})
+export class NvOtp {
+  readonly nvOtp = input(6, { transform: (v: unknown) => numberAttribute(v, 6) });
 }

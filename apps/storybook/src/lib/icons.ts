@@ -10,6 +10,11 @@ export const icon = {
   bang: line('M12 5v9M12 18.5v.01'),
   info: line('M12 11v8M12 5.5v.01'),
   plus: line('M12 5v14M5 12h14'),
+  minus: line('M5 12h14'),
+  eye: line('M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z'),
+  eyeOff: line(
+    'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM4 4l16 16',
+  ),
 } as const;
 
 export type IconName = keyof typeof icon;

@@ -88,6 +88,126 @@
     background-position: right var(--nv-space-5) center;
   }
 
+  /* ファイル: ネイティブの「ファイルを選択」ボタンを小さい pill にする。選んだファイル名はブラウザが出す */
+  .nv-input[type='file'] {
+    padding: var(--nv-space-1_5) var(--nv-space-4) var(--nv-space-1_5) var(--nv-space-1_5);
+    color: var(--nv-color-fg-muted);
+    font-size: var(--nv-text-sm);
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .nv-input[type='file']::file-selector-button {
+    min-height: calc(var(--nv-control-lg) - var(--nv-space-1_5) * 2 - 3px);
+    margin-inline-end: var(--nv-space-3);
+    padding: var(--nv-text-shift, 0.08em) var(--nv-space-4) 0;
+    border: 0;
+    border-radius: var(--nv-radius-full);
+    background: var(--nv-color-surface-muted);
+    color: var(--nv-color-fg);
+    font: inherit;
+    font-weight: var(--nv-font-weight-bold);
+    cursor: pointer;
+  }
+  .nv-input[type='file']:hover::file-selector-button {
+    background: var(--nv-color-border);
+  }
+
+  /* パスワード・数値: 入力欄の中にボタンを重ねる。ボタンは 40px 四方（WCAG 2.5.8 の 24px を十分に超える） */
+  .nv-password,
+  .nv-number {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .nv-password__toggle,
+  .nv-number__dec,
+  .nv-number__inc {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: var(--nv-control-md);
+    height: var(--nv-control-md);
+    border-radius: 50%;
+    color: var(--nv-color-fg-muted);
+    cursor: pointer;
+  }
+  .nv-password__toggle:hover,
+  .nv-number__dec:hover,
+  .nv-number__inc:hover {
+    background: var(--nv-color-surface-muted);
+    color: var(--nv-color-fg);
+  }
+  .nv-password__toggle:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: -2px;
+  }
+  .nv-password__toggle > svg,
+  .nv-number__dec > svg,
+  .nv-number__inc > svg {
+    width: 18px;
+    height: 18px;
+  }
+  .nv-password__toggle {
+    right: var(--nv-space-1);
+  }
+  .nv-password > .nv-input {
+    padding-inline-end: calc(var(--nv-control-md) + var(--nv-space-2));
+  }
+  .nv-password__toggle[aria-pressed='false'] > svg + svg,
+  .nv-password__toggle[aria-pressed='true'] > svg:first-child {
+    display: none;
+  }
+  .nv-password > .nv-input::-ms-reveal {
+    display: none;
+  }
+
+  .nv-number__dec {
+    left: var(--nv-space-1);
+  }
+  .nv-number__inc {
+    right: var(--nv-space-1);
+  }
+  .nv-number > .nv-input {
+    padding-inline: calc(var(--nv-control-md) + var(--nv-space-2));
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    appearance: textfield;
+  }
+  .nv-number > .nv-input::-webkit-inner-spin-button,
+  .nv-number > .nv-input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+  .nv-number:has(.nv-input:disabled) > button {
+    color: var(--nv-color-fg-subtle);
+    background: none;
+    cursor: not-allowed;
+  }
+
+  /* ワンタイムコード: 1 つの入力欄に、桁ごとの下線を背景で引く。貼り付け・自動入力（one-time-code）はそのまま効く */
+  .nv-otp {
+    --_gap: 1.25ch;
+    --_cell: calc(1ch + var(--_gap));
+    /* 字間は最後の字のあとにも付くので、中身の幅を桁数ちょうどにして横に流れないようにする */
+    width: calc(var(--_len, 6) * var(--_cell) + var(--nv-space-5) * 2 + 3px);
+    padding-inline: calc(var(--nv-space-5) + var(--_gap) / 2) calc(var(--nv-space-5) - var(--_gap) / 2);
+    border-radius: var(--nv-radius-md);
+    font-size: var(--nv-text-xl);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--nv-font-weight-bold);
+    letter-spacing: var(--_gap);
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0 calc(var(--_gap) / 4),
+      var(--nv-color-border-strong) calc(var(--_gap) / 4) calc(var(--_cell) - var(--_gap) / 4),
+      transparent calc(var(--_cell) - var(--_gap) / 4) var(--_cell)
+    );
+    background-size: calc(var(--_len, 6) * var(--_cell)) 2px;
+    background-repeat: no-repeat;
+    background-origin: padding-box;
+    background-position: var(--nv-space-5) calc(100% - var(--nv-space-2));
+  }
+
   /* チェックボックス・ラジオ。ネイティブ要素を描き直す。ラジオは円の中の円、チェックは丸い角の中にチェック */
   .nv-check {
     display: inline-flex;

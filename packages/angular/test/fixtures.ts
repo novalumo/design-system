@@ -174,6 +174,15 @@ export const CASE = new InjectionToken<CaseName>('case');
           <li><a nvIconNavLink href="/" [icon]="'home'" [current]="true">ホーム</a></li>
         </nav>
       }
+      @case ('password') {
+        <div nvField [label]="'パスワード'"><div nvPassword><input nvInput [id]="'pw'" type="password" autocomplete="current-password" /></div></div>
+      }
+      @case ('number') {
+        <div nvField [label]="'数量'"><div nvNumber><input nvInput [id]="'qty'" type="number" min="1" max="9" /></div></div>
+      }
+      @case ('otp') {
+        <div nvField [label]="'確認コード'"><input nvInput nvOtp="6" [id]="'code'" /></div>
+      }
       @case ('popover') { <div nvPopover id="help">内容</div> }
       @case ('menuPopover') {
         <div nvMenu [label]="'記事の操作'" id="m" popover="auto"><button nvMenuItem>編集する</button><div nvMenuSeparator></div></div>

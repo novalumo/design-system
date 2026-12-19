@@ -13,6 +13,10 @@ const CHEVRON = svg('m6 9.5 6 6 6-6');
 const PLUS = svg('M12 5v14M5 12h14');
 const HOME = svg('M4.5 11 12 4.5l7.5 6.5v8.5h-5v-5h-5v5h-5z');
 const SEARCH = svg('M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4.5-4.5');
+const MINUS = svg('M5 12h14');
+const EYE_D = 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z';
+const EYE = svg(EYE_D);
+const EYE_OFF = svg(`${EYE_D}M4 4l16 16`);
 const LINK_X = `<div class="nv-linkgroup"><p class="nv-linkgroup__title">アプリ</p><ul class="nv-linkgroup__list"><li><a class="nv-linkgroup__link" href="/x"><span>X</span><span class="nv-linkgroup__desc">説明</span></a></li></ul></div>`;
 
 export const cases = {
@@ -106,6 +110,12 @@ export const cases = {
   popover: `<div id="help" popover="auto" class="nv-popover nv-glass">内容</div>`,
   /** <Menu label="記事の操作" id="m" popover="auto"><MenuItem>編集する</MenuItem><MenuSeparator /></Menu> */
   menuPopover: `<div role="menu" aria-label="記事の操作" class="nv-menu nv-glass" id="m" popover="auto"><button type="button" role="menuitem" class="nv-menu__item">編集する</button><div role="separator" class="nv-menu__sep"></div></div>`,
+  /** <PasswordInput label="パスワード" id="pw" autocomplete="current-password" /> */
+  password: `<div class="nv-field"><label class="nv-field__label" for="pw">パスワード</label><div class="nv-password"><input id="pw" class="nv-input" type="password" autocomplete="current-password"><button type="button" class="nv-password__toggle" aria-label="パスワードを表示" aria-pressed="false" aria-controls="pw">${EYE}${EYE_OFF}</button></div></div>`,
+  /** <NumberInput label="数量" id="qty" min={1} max={9} /> */
+  number: `<div class="nv-field"><label class="nv-field__label" for="qty">数量</label><div class="nv-number"><button type="button" class="nv-number__dec" tabindex="-1" aria-label="減らす" aria-controls="qty">${MINUS}</button><input id="qty" class="nv-input" type="number" min="1" max="9"><button type="button" class="nv-number__inc" tabindex="-1" aria-label="増やす" aria-controls="qty">${PLUS}</button></div></div>`,
+  /** <OtpInput label="確認コード" id="code" length={6} /> */
+  otp: `<div class="nv-field"><label class="nv-field__label" for="code">確認コード</label><input id="code" class="nv-input nv-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="--_len: 6"></div>`,
 } as const;
 
 export type CaseName = keyof typeof cases;
