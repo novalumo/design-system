@@ -50,9 +50,10 @@ pnpm typecheck
 pnpm build:site
 pnpm release --dry-run
 pnpm check:packages   # tarball を空の利用側に入れて使えるか（exports・型・Astro + Tailwind のビルド）
+pnpm check:a11y       # build:site のあと、全ページをライト・ダークで axe にかける（WCAG 2.2 AA）
 ```
 
-CI（`.github/workflows/ci.yml`）も同じことに加え、`docs/mock` がコミット済みか、Storybook がビルドできるかを確かめます。
+CI（`.github/workflows/ci.yml`）も同じことに加え、`docs/mock` がコミット済みか、Storybook がビルドできるかを確かめます。`check:a11y` は `.github/workflows/a11y.yml` が毎週月曜と、見た目に関わるファイルを変える PR で実行します。ローカルの Chromium が Playwright の版と合わないときは `CHROMIUM_PATH` で実行ファイルを指定します。
 
 ## lint と整形
 
