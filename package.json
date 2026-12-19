@@ -2,7 +2,7 @@
   "name": "novalumo-design-system",
   "version": "0.0.0",
   "private": true,
-  "description": "Novalumo のデザインシステム（トークン・CSS・Astro / Vue / React / Svelte コンポーネント・Storybook）",
+  "description": "Novalumo のデザインシステム（トークン・CSS・Astro / Vue / React / Svelte / Solid コンポーネント・Storybook）",
   "type": "module",
   "scripts": {
     "build": "pnpm -r --filter './packages/**' run build && pnpm run build:mock",

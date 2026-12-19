@@ -1,6 +1,6 @@
 # @novalumo/ui-svelte
 
-Novalumo デザインシステムの Svelte 5 部品（39 個）。部品は見た目を持たず、`@novalumo/ui-css` の `nv-` クラスと ARIA 属性を付けるだけなので、どのフレームワークでも同じ HTML・同じ見た目になります。
+Novalumo デザインシステムの Svelte 5 部品。部品は見た目を持たず、`@novalumo/ui-css` の `nv-` クラスと ARIA 属性を付けるだけなので、どのフレームワークでも同じ HTML・同じ見た目になります。
 
 ```sh
 npm install @novalumo/ui-svelte @novalumo/ui-css tailwindcss

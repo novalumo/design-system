@@ -20,10 +20,11 @@ packages/
   react/      React 19 の部品
   vue/        Vue 3.5 の部品
   svelte/     Svelte 5 の部品
+  solid/      Solid 2 の部品（JSX のまま配る）
 apps/
   site/       ブランドページ（/）とドキュメント（/docs/、Starlight）
   storybook/  HTML の Storybook
-test/parity/  4 つのフレームワークで同じ HTML を出すための見本
+test/parity/  すべてのフレームワークで同じ HTML を出すための見本
 scripts/      モックの生成（build-mock.ts）と npm への公開（publish.ts）
 docs/mock/    ビルドした CSS を埋め込んだ 1 ファイルのモック
 ```
@@ -32,7 +33,7 @@ docs/mock/    ビルドした CSS を埋め込んだ 1 ファイルのモック
 
 - **小さく、毎回緑に。** 変更はそれを確かめるテストと一緒に入れます。不具合の修正には、直す前に落ちるテストを付けます。
 - **既にある部品から始める。** 新しい部品は、形の近い部品（例: 開くものなら Drawer、切り替えなら Tabs）を写して作ります。
-- **4 つのフレームワークを同時に。** 1 つのフレームワークにだけ合う形なら、形が間違っています。
+- **すべてのフレームワークを同時に。** 1 つのフレームワークにだけ合う形なら、形が間違っています。
 - **見た目を変えるときは画面で確かめる。** ドキュメントのプレビュー（`pnpm build:site` のあと `apps/site` で `npx astro preview`）を Playwright で撮り、ライト・ダーク・狭い幅で見ます。
 - **PR は小さく分ける。** 1 つの PR では 1 つのことを変えます。
 

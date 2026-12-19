@@ -1,0 +1,51 @@
+---
+title: Solid
+description: '@novalumo/ui-solid の使い方。'
+sidebar:
+  order: 5
+---
+
+Solid 2 の部品です。名前と引数は React の部品と同じで、ふつうの HTML の属性も受け取ります（クラスは `class`）。JSX のまま配っているので、アプリの Solid のプラグイン（`@solidjs/vite-plugin` など）がブラウザー用・サーバー用にコンパイルします。
+
+```sh
+pnpm add @novalumo/ui-solid @novalumo/ui-css
+```
+
+```tsx
+import { createSignal } from 'solid-js';
+import { Button, Input, Switch, Tabs } from '@novalumo/ui-solid';
+
+export function Settings() {
+  const [on, setOn] = createSignal(true);
+  const [range, setRange] = createSignal('w');
+  return (
+    <form>
+      <Input label="メールアドレス" type="email" required hint="仕事用のアドレス" />
+      <Switch aria-label="通知" checked={on()} onCheckedChange={setOn} />
+      <Tabs
+        label="期間"
+        items={[
+          { value: 'd', label: '日' },
+          { value: 'w', label: '週' },
+        ]}
+        value={range()}
+        onValueChange={setRange}
+      />
+      <Button type="submit" arrow>
+        保存する
+      </Button>
+    </form>
+  );
+}
+```
+
+## 状態を持つ部品
+
+| 部品     | 書き方                                                 |
+| -------- | ------------------------------------------------------ |
+| `Switch` | `checked` / `onCheckedChange`（`defaultChecked` も可） |
+| `Tabs`   | `value` / `onValueChange`（`defaultValue` も可）       |
+| `Dialog` | `open` / `onClose`、下のボタンは `actions`             |
+| 入力欄   | ふつうの `value` / `onInput`                           |
+
+入力欄の id は `createUniqueId` で作るので、サーバーで描いてもずれません。アイコンを差し替えるときは、React と同じく `iconNode` に要素を渡します。

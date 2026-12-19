@@ -1,0 +1,192 @@
+import type { JSX } from '@solidjs/web';
+import type { CaseName } from '../../../test/parity/cases.ts';
+import {
+  Accordion,
+  Alert,
+  Carousel,
+  CarouselItem,
+  IconNav,
+  IconNavLink,
+  Chip,
+  ChipGroup,
+  Divider,
+  Fab,
+  Progress,
+  SearchField,
+  Slider,
+  Spinner,
+  Tooltip,
+  Avatar,
+  Breadcrumb,
+  Button,
+  Card,
+  CardMedia,
+  CardText,
+  CardTitle,
+  Checkbox,
+  Choice,
+  Footer,
+  FooterBrand,
+  FooterNav,
+  Input,
+  LinkGroup,
+  LinkGroupItem,
+  ListItem,
+  Navbar,
+  NavbarActions,
+  NavbarBrand,
+  NavbarDropdown,
+  NavbarLink,
+  NavbarLinks,
+  Notice,
+  SocialLink,
+  SocialLinks,
+  Pagination,
+  Ring,
+  Select,
+  Stat,
+  Steps,
+  Switch,
+  Tabs,
+  Tag,
+  Toast,
+} from '../src/index.ts';
+
+/** test/parity/cases.ts と同じ組み立て */
+export const fixtures: Record<CaseName, () => JSX.Element> = {
+  button: () => <Button>送る</Button>,
+  buttonLink: () => (
+    <Button href="/next" variant="tint" arrow>
+      次へ
+    </Button>
+  ),
+  tag: () => <Tag tone="mint">公開中</Tag>,
+  tagLink: () => <Tag href="/tags/astro">Astro</Tag>,
+  card: () => (
+    <Card tone="sky" arrow>
+      <CardTitle href="/a">見出し</CardTitle>
+      <CardText>本文</CardText>
+    </Card>
+  ),
+  cardPlain: () => (
+    <Card tone="plain">
+      <CardMedia>画像</CardMedia>
+      <CardTitle href="/a">見出し</CardTitle>
+    </Card>
+  ),
+  alert: () => (
+    <Alert variant="success" title="保存しました">
+      内容
+    </Alert>
+  ),
+  input: () => <Input id="email" label="メール" hint="仕事用" error="形式が違います" required />,
+  select: () => <Select id="region" label="地域" options={[{ value: 'jp', label: '日本' }]} />,
+  checkbox: () => <Checkbox label="同意する" name="agree" />,
+  choice: () => <Choice title="月額" description="毎月払う" name="plan" value="monthly" />,
+  switch: () => <Switch aria-label="通知" checked />,
+  tabs: () => (
+    <Tabs
+      label="期間"
+      items={[
+        { value: 'm', label: '月' },
+        { value: 'y', label: '年' },
+      ]}
+      value="y"
+    />
+  ),
+  navbar: () => (
+    <Navbar>
+      <NavbarLinks>
+        <NavbarLink href="/" current>
+          ホーム
+        </NavbarLink>
+      </NavbarLinks>
+    </Navbar>
+  ),
+  navbarBar: () => (
+    <Navbar variant="bar" center label="サイト">
+      <NavbarBrand href="/">Novalumo</NavbarBrand>
+      <NavbarLinks>
+        <NavbarLink href="/a">A</NavbarLink>
+      </NavbarLinks>
+      <NavbarActions>
+        <Button>B</Button>
+      </NavbarActions>
+    </Navbar>
+  ),
+  navbarDropdown: () => (
+    <NavbarDropdown label="製品" mega>
+      <LinkGroup title="アプリ">
+        <LinkGroupItem href="/x" description="説明">
+          X
+        </LinkGroupItem>
+      </LinkGroup>
+    </NavbarDropdown>
+  ),
+  social: () => (
+    <SocialLinks>
+      <SocialLink network="github" href="https://github.com/novalumo" />
+    </SocialLinks>
+  ),
+  footer: () => (
+    <Footer tone="ink" bottom={<p>© Novalumo</p>}>
+      <FooterBrand>ロゴ</FooterBrand>
+      <FooterNav>
+        <LinkGroup title="会社">
+          <LinkGroupItem href="/about">概要</LinkGroupItem>
+        </LinkGroup>
+      </FooterNav>
+    </Footer>
+  ),
+  breadcrumb: () => <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お知らせ' }]} />,
+  pagination: () => <Pagination current={6} total={12} href={(p) => `/p/${p}`} />,
+  paginationPrevNext: () => <Pagination current={1} total={2} href={(p) => `/p/${p}`} prevNext />,
+  steps: () => <Steps current={2} items={[{ title: '入力', description: '内容を書く' }, { title: '確認' }, { title: '完了' }]} />,
+  listItem: () => <ListItem href="/n/1" title="お知らせ" meta="2026.12.18" />,
+  notice: () => (
+    <Notice href="/info" tone="warning">
+      年末年始の休業
+    </Notice>
+  ),
+  avatar: () => (
+    <Avatar tone="peach" size={40} name="ノバ">
+      ノ
+    </Avatar>
+  ),
+  ring: () => <Ring value={72} />,
+  stat: () => <Stat value={98} unit="%" label="満足度" />,
+  accordion: () => <Accordion summary="質問">答え</Accordion>,
+  toast: () => <Toast>コピーしました</Toast>,
+  chips: () => (
+    <ChipGroup label="絞り込み">
+      <Chip selected>Astro</Chip>
+      <Chip>Vue</Chip>
+    </ChipGroup>
+  ),
+  progress: () => <Progress value={40} label="アップロード" />,
+  progressIndeterminate: () => <Progress label="読み込み中" />,
+  spinner: () => <Spinner />,
+  slider: () => <Slider aria-label="音量" value={30} />,
+  tooltip: () => (
+    <Tooltip id="tip" text="コピー">
+      <button type="button" aria-describedby="tip">
+        C
+      </button>
+    </Tooltip>
+  ),
+  divider: () => <Divider label="または" />,
+  fab: () => <Fab label="新規作成" extended />,
+  search: () => <SearchField label="記事を検索" name="q" />,
+  iconNav: () => (
+    <IconNav label="アプリ">
+      <IconNavLink href="/" icon="home" current>
+        ホーム
+      </IconNavLink>
+    </IconNav>
+  ),
+  carousel: () => (
+    <Carousel label="特集" per={2}>
+      <CarouselItem>A</CarouselItem>
+    </Carousel>
+  ),
+};

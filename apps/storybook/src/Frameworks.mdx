@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # フレームワークで使う
 
-Astro・React・Vue・Svelte の部品は、この Storybook の見本と同じ HTML（`nv-` のクラスと ARIA 属性）を出す薄い部品です。見た目は `@novalumo/ui-css` だけが決めるので、どのフレームワークでも同じになります。同じ HTML が出ることは、リポジトリの `test/parity` で 22 件の見本を使って確かめています。
+Astro・React・Vue・Svelte・Solid の部品は、この Storybook の見本と同じ HTML（`nv-` のクラスと ARIA 属性）を出す薄い部品です。見た目は `@novalumo/ui-css` だけが決めるので、どのフレームワークでも同じになります。同じ HTML が出ることは、リポジトリの `test/parity` の見本を使って確かめています。
 
 CSS はどの場合も 1 回だけ読み込みます（Tailwind を使わないサイトは `@novalumo/ui-css/standalone.css`）。
 
@@ -67,6 +67,19 @@ const on = ref(true);
 
 <Input bind:value={email} label="メールアドレス" type="email" required />
 <Switch bind:checked={on} aria-label="通知" />
+<Button type="submit" arrow>送信</Button>
+```
+
+## Solid
+
+```tsx
+import { createSignal } from 'solid-js';
+import { Button, Input, Switch } from '@novalumo/ui-solid';
+
+const [on, setOn] = createSignal(true);
+
+<Input label="メールアドレス" type="email" required />
+<Switch aria-label="通知" checked={on()} onCheckedChange={setOn} />
 <Button type="submit" arrow>送信</Button>
 ```
 

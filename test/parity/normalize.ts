@@ -1,10 +1,10 @@
 /**
- * フレームワークごとの出力の差（属性の順・空白・コメント・style の書き方・フレームワークの印）を消して比べられる形にする
+ * フレームワークごとの出力の差（属性の順・空白・コメント・style の書き方・フレームワークの印。Solid の _hk は hydration の目印）を消して比べられる形にする
  */
 import { JSDOM } from 'jsdom';
 
 const { window } = new JSDOM('');
-const IGNORED_ATTR = /^(data-v-|data-astro-|data-nv-|data-svelte-|data-value$)/;
+const IGNORED_ATTR = /^(data-v-|data-astro-|data-nv-|data-svelte-|data-value$|_hk$)/;
 
 const styleText = (s: string): string =>
   s

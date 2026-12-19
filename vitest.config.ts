@@ -8,6 +8,8 @@ export default defineConfig({
       'packages/react',
       'packages/vue',
       'packages/svelte',
+      'packages/solid/vitest.config.ts',
+      'packages/solid/vitest.dom.config.ts',
       'packages/astro',
     ],
   },

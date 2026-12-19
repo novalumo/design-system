@@ -1,0 +1,90 @@
+import type { JSX } from '@solidjs/web';
+import { omit, onSettled } from 'solid-js';
+import { bindCarousel, cx, type IconName, type IconNavVariant } from '@novalumo/ui-core';
+import { Icon } from './icon.tsx';
+import { withVars } from './util.ts';
+
+export type IconNavProps = JSX.HTMLAttributes<HTMLElement> & {
+  label?: string;
+  variant?: IconNavVariant;
+  glass?: boolean;
+  /** rail の上に置くもの（FAB など） */
+  lead?: JSX.Element;
+};
+
+/** アイコン付きのナビ。variant: bottom（画面下に浮くバー）・rail（画面左の縦の列）。中に IconNavLink を 3〜5 個 */
+export function IconNav(props: IconNavProps) {
+  const rest = omit(props, 'label', 'variant', 'glass', 'lead', 'class', 'children');
+  const variant = () => props.variant ?? 'bottom';
+  return (
+    <nav
+      aria-label={props.label ?? 'メイン'}
+      class={cx('nv-iconnav', `nv-iconnav--${variant()}`, (props.glass ?? variant() === 'bottom') && 'nv-glass', props.class as string)}
+      {...rest}
+    >
+      {props.lead}
+      <ul>{props.children}</ul>
+    </nav>
+  );
+}
+
+export type IconNavLinkProps = JSX.AnchorHTMLAttributes<HTMLAnchorElement> & {
+  icon?: IconName;
+  /** アイコンの代わりに置く要素 */
+  iconNode?: JSX.Element;
+  current?: boolean;
+};
+
+/** IconNav の 1 項目。ことばは短く */
+export function IconNavLink(props: IconNavLinkProps) {
+  const rest = omit(props, 'icon', 'iconNode', 'current', 'class', 'children');
+  return (
+    <li>
+      <a class={cx('nv-iconnav__link', props.class as string)} aria-current={props.current ? 'page' : undefined} {...rest}>
+        {props.iconNode ?? <Icon name={props.icon ?? 'home'} />}
+        <span>{props.children}</span>
+      </a>
+    </li>
+  );
+}
+
+export type CarouselProps = JSX.HTMLAttributes<HTMLElement> & { label: string; per?: number; prevLabel?: string; nextLabel?: string };
+
+/** カルーセル。中に CarouselItem を並べる。自動では送らない（ボタン・横スクロール・左右キー） */
+export function Carousel(props: CarouselProps) {
+  const rest = omit(props, 'label', 'per', 'prevLabel', 'nextLabel', 'class', 'style', 'children');
+  let el: HTMLElement | undefined;
+  onSettled(() => (el ? bindCarousel(el) : undefined));
+  return (
+    <section
+      ref={(s) => (el = s)}
+      class={cx('nv-carousel', props.class as string)}
+      aria-roledescription="カルーセル"
+      aria-label={props.label}
+      style={withVars({ '--_per': props.per ?? 3 }, props.style)}
+      {...rest}
+    >
+      <div class="nv-carousel__controls">
+        <button type="button" class="nv-carousel__prev" aria-label={props.prevLabel ?? '前へ'}>
+          <Icon name="arrow" />
+        </button>
+        <button type="button" class="nv-carousel__next" aria-label={props.nextLabel ?? '次へ'}>
+          <Icon name="arrow" />
+        </button>
+      </div>
+      {/* 横にスクロールする帯をキーボードで動かせるようにする（WCAG 2.1.1） */}
+      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+      <div class="nv-carousel__track" tabindex={0}>
+        {props.children}
+      </div>
+    </section>
+  );
+}
+
+export type CarouselItemProps = JSX.HTMLAttributes<HTMLDivElement>;
+
+/** カルーセルの 1 枚 */
+export function CarouselItem(props: CarouselItemProps) {
+  const rest = omit(props, 'class');
+  return <div class={cx('nv-carousel__item', props.class as string)} {...rest} />;
+}
