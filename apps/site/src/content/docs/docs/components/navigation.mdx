@@ -48,6 +48,12 @@ import Example from '../../../../components/Example.astro';
   <Pagination current={6} total={12} href={(p) => '#' + p} />
 </Example>
 
+`prevNext` を付けると、両端に「前へ」「次へ」の矢印が付きます。最初と最後のページでは薄くして押せなくします（読み上げでは飛ばします）。文言は `prevLabel` / `nextLabel` で変えられます。
+
+<Example stack code={`<Pagination current={1} total={12} href={(p) => '/news/page/' + p} prevNext />`}>
+  <Pagination current={1} total={12} href={(p) => '#' + p} prevNext />
+</Example>
+
 ## 手順
 
 <Example stack code={`<Steps current={2} items={[{ title: '入力' }, { title: '確認' }, { title: '完了' }]} />`}>

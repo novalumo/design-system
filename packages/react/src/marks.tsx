@@ -1,4 +1,4 @@
-import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import type { AnchorHTMLAttributes, CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { avatarClass, clampPercent, countClass, cx, dotClass, type AvatarTone, type DotTone } from '@novalumo/ui-core';
 
 export type DotProps = { tone?: DotTone; className?: string };
@@ -8,12 +8,20 @@ export function Dot({ tone = '', className }: DotProps) {
   return <span className={cx(dotClass(tone), className)} aria-hidden="true" />;
 }
 
-export type TagProps = HTMLAttributes<HTMLSpanElement> & { tone?: DotTone };
+export type TagProps = { tone?: DotTone } & ((HTMLAttributes<HTMLSpanElement> & { href?: undefined }) | (AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }));
 
-/** タグ: 点 + ことば。分類と状態はこれだけで示す */
+/** タグ: 点 + ことば。分類と状態はこれだけで示す。href を渡すとリンク（タグの一覧へ）になる */
 export function Tag({ tone = '', className, children, ...rest }: TagProps) {
+  if (typeof rest.href === 'string') {
+    return (
+      <a className={cx('nv-tag', className)} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}>
+        <Dot tone={tone} />
+        {children}
+      </a>
+    );
+  }
   return (
-    <span className={cx('nv-tag', className)} {...rest}>
+    <span className={cx('nv-tag', className)} {...(rest as HTMLAttributes<HTMLSpanElement>)}>
       <Dot tone={tone} />
       {children}
     </span>

@@ -250,10 +250,14 @@ export const controlSize = {
 } as const;
 
 export const font = {
-  /** 本文。欧文 Figtree・和文 Noto Sans JP（novalumo.com・アカウントと同じ） */
-  sans: "'Figtree', 'Noto Sans JP', system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif",
+  /**
+   * 本文。欧文 Figtree・和文 Noto Sans JP（novalumo.com・アカウントと同じ）。
+   * 欧文と和文は CSS 変数 `--nv-font-latin` / `--nv-font-ja` で差し替えられる。Astro の fonts API や
+   * next/font のようにフォント名へハッシュを付ける読み込み方では、そこに生成された変数を渡す
+   */
+  sans: "var(--nv-font-latin, 'Figtree'), var(--nv-font-ja, 'Noto Sans JP'), system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif",
   /** 見出し。本文と同じ書体を太く組む（丸ゴシックにはしない。ロゴの丸みは形と線で受ける） */
-  display: "'Figtree', 'Noto Sans JP', system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif",
+  display: "var(--nv-font-latin, 'Figtree'), var(--nv-font-ja, 'Noto Sans JP'), system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif",
   mono: "'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace",
 } as const;
 

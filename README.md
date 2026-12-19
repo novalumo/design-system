@@ -40,6 +40,10 @@ CSS はどの使い方でも 1 回だけ読み込む。
 @import '@novalumo/ui-css/standalone.css';
 ```
 
+- ライトだけのサイトは `<html data-theme="light">` を付ける（付けないと OS がダークのときに部品だけダークになる）。暗い帯の中だけ部品をダークにするときは、その要素に `data-theme="dark"`
+- 文字は欧文 Figtree・和文 Noto Sans JP をサイトで読み込む。Astro の fonts API や next/font のようにフォント名にハッシュが付く読み込み方では、生成された変数を `--nv-font-latin`・`--nv-font-ja` に渡す（総称の `sans-serif` は付けない設定にする。途中に総称があると和文がそこで止まる）
+- 既存の Tailwind のサイトでは、`rounded-sm`〜`rounded-xl` と `blue-*`・`red-*`・`amber-*` がデザインシステムの値に置き換わる
+
 部品の CSS は自前のリセットを持たず、`box-sizing`・余白・リストの印・ボタンや入力欄の文字の継承などは preflight を前提にしている。
 
 ```html
@@ -162,7 +166,7 @@ PR では `.github/workflows/ci.yml` がビルド・テスト・型の検査・S
 2. 出すときは `pnpm changeset version` で版と CHANGELOG を更新し、その PR を main に入れる
 3. main に入ると `.github/workflows/release.yml` が、まだ npm にない版を `scripts/publish.ts` で公開する（`pnpm pack` で `workspace:*` を実際の版にしてから `npm publish`）
 
-認証は npm の Trusted Publishing（OIDC）で、npm 側で各パッケージにこのリポジトリの `release.yml`・環境 `npm` を Trusted Publisher として登録してある。トークンは置かない。公開物には provenance（どのコミットからビルドしたかの証明）が付く。CI では `pnpm release --dry-run` で、公開物を作れることだけを確かめる。
+認証は npm の Trusted Publishing（OIDC）で、npm 側で各パッケージにこのリポジトリの `release.yml`・環境 `npm` を Trusted Publisher として登録してある。トークンは置かない（0.1.0 だけはパッケージがまだ npm になかったので NPM_TOKEN で出した）。公開物には provenance（どのコミットからビルドしたかの証明）が付く。CI では `pnpm release --dry-run` で、公開物を作れることだけを確かめる。
 
 ### 依存パッケージ
 

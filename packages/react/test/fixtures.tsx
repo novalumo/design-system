@@ -10,6 +10,7 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
   button: () => <Button>送る</Button>,
   buttonLink: () => <Button href="/next" variant="tint" arrow>次へ</Button>,
   tag: () => <Tag tone="mint">公開中</Tag>,
+  tagLink: () => <Tag href="/tags/astro">Astro</Tag>,
   card: () => (
     <Card tone="sky" arrow>
       <CardTitle href="/a">見出し</CardTitle>
@@ -32,6 +33,7 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
   ),
   breadcrumb: () => <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お知らせ' }]} />,
   pagination: () => <Pagination current={6} total={12} href={(p) => `/p/${p}`} />,
+  paginationPrevNext: () => <Pagination current={1} total={2} href={(p) => `/p/${p}`} prevNext />,
   steps: () => <Steps current={2} items={[{ title: '入力', description: '内容を書く' }, { title: '確認' }, { title: '完了' }]} />,
   listItem: () => <ListItem href="/n/1" title="お知らせ" meta="2026.12.18" />,
   notice: () => <Notice href="/info" tone="warning">年末年始の休業</Notice>,

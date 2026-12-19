@@ -1,8 +1,8 @@
 name: Release
 
 # main に入った版のうち、まだ npm にないものを公開する（scripts/publish.ts）。
-# 認証は npm の Trusted Publishing（OIDC）。最初の公開だけは、パッケージがまだ npm にないため
-# secret NPM_TOKEN（公開できる granular token）を使う。公開後に各パッケージで Trusted Publisher を設定し、NPM_TOKEN は消す
+# 認証は npm の Trusted Publishing（OIDC）。npm 側で 7 パッケージそれぞれに、このリポジトリの
+# release.yml・環境 npm を Trusted Publisher として登録してある。トークンは使わない
 on:
   push:
     branches:
@@ -61,5 +61,3 @@ jobs:
 
       - name: Publish
         run: pnpm release
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

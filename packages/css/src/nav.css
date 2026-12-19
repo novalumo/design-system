@@ -141,6 +141,29 @@
     background: var(--nv-color-surface-inverse);
     color: var(--nv-color-fg-inverse);
   }
+  /* 両端の「前へ」「次へ」。矢印は文字ではないので、文字のための上の余白は付けない */
+  .nv-pagination .nv-pagination__prev,
+  .nv-pagination .nv-pagination__next {
+    padding-top: 0;
+  }
+  .nv-pagination__prev > svg,
+  .nv-pagination__next > svg {
+    width: 18px;
+    height: 18px;
+  }
+  .nv-pagination__prev > svg {
+    scale: -1 1;
+  }
+  /* 端のページ（span）は押せないことを薄さで示す。読み上げからは外してある */
+  span.nv-pagination__prev,
+  span.nv-pagination__next {
+    color: var(--nv-color-fg-subtle);
+    opacity: 0.5;
+  }
+  .nv-pagination a:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
 
   /* 手順: 番号の円を点線でつなぐ。<ol class="nv-steps"><li aria-current="step">…</li></ol> */
   .nv-steps {

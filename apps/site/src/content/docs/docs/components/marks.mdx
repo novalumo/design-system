@@ -26,6 +26,14 @@ import Example from '../../../../components/Example.astro';
   <Tag tone="muted">下書き</Tag>
 </Example>
 
+`href` を渡すとリンクになります（記事のタグからタグの一覧へ、など）。押せることは下線で示します。
+
+<Example code={`<Tag href="/tags/astro" tone="muted">Astro</Tag>
+<Tag href="/tags/cloudflare" tone="muted">Cloudflare</Tag>`}>
+  <Tag href="#" tone="muted">Astro</Tag>
+  <Tag href="#" tone="muted">Cloudflare</Tag>
+</Example>
+
 ## 件数
 
 件数や NEW の小さな塗りです。分類には使いません。
