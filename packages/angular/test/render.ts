@@ -1,0 +1,14 @@
+import '@angular/compiler';
+import { provideZonelessChangeDetection, type Provider, type Type } from '@angular/core';
+import { bootstrapApplication, type BootstrapContext } from '@angular/platform-browser';
+import { provideServerRendering, renderApplication } from '@angular/platform-server';
+
+/** サーバーで描き、<test-root> の中の HTML を返す */
+export const render = async (component: Type<unknown>, providers: Provider[] = []): Promise<string> => {
+  const html = await renderApplication(
+    (context: BootstrapContext) =>
+      bootstrapApplication(component, { providers: [provideServerRendering(), provideZonelessChangeDetection(), ...providers] }, context),
+    { document: '<test-root></test-root>', url: '/' },
+  );
+  return html.match(/<test-root[^>]*>([\s\S]*)<\/test-root>/)?.[1] ?? '';
+};

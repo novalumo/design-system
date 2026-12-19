@@ -37,17 +37,18 @@
 
 各フレームワークの部品は、どれも core を呼んで同じ HTML を出します。
 
-|        | 状態の受け渡し                                     | 動き                                                                                                                             |
-| ------ | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Astro  | 属性と `nv-change` イベント                        | `src/client.ts` を `<script>` で読み、core の `enhance` を呼ぶ。スイッチとタブは `[data-nv-switch]`・`[data-nv-tabs]` だけを見る |
-| React  | `value` / `onValueChange` など（`default*` も可）  | `useEffect` で `bind*` を呼び、返った関数で外す                                                                                  |
-| Vue    | `v-model`                                          | `onMounted` で `bind*`、`onBeforeUnmount` で外す                                                                                 |
-| Svelte | `bind:`                                            | `$effect` で `bind*` を呼ぶ                                                                                                      |
-| Solid  | `value` / `onValueChange` など（React と同じ名前） | `onSettled` で `bind*` を呼び、返った関数で外す                                                                                  |
-| HTML   | 属性と `nv-change` イベント                        | `@novalumo/ui-web` が core の `enhance` を呼ぶ。クラスと role（`.nv-switch[role="switch"]` など）で要素を探す                    |
+|         | 状態の受け渡し                                      | 動き                                                                                                                               |
+| ------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Astro   | 属性と `nv-change` イベント                         | `src/client.ts` を `<script>` で読み、core の `enhance` を呼ぶ。スイッチとタブは `[data-nv-switch]`・`[data-nv-tabs]` だけを見る   |
+| React   | `value` / `onValueChange` など（`default*` も可）   | `useEffect` で `bind*` を呼び、返った関数で外す                                                                                    |
+| Vue     | `v-model`                                           | `onMounted` で `bind*`、`onBeforeUnmount` で外す                                                                                   |
+| Svelte  | `bind:`                                             | `$effect` で `bind*` を呼ぶ                                                                                                        |
+| Solid   | `value` / `onValueChange` など（React と同じ名前）  | `onSettled` で `bind*` を呼び、返った関数で外す                                                                                    |
+| Angular | `[(checked)]`・`[(value)]`・`[(open)]`（`model()`） | `afterNextRender` で `bind*` を呼び、`DestroyRef` で外す。ネイティブの要素に付けるので、中の要素（`<a>`・`<input>`）は使う人が書く |
+| HTML    | 属性と `nv-change` イベント                         | `@novalumo/ui-web` が core の `enhance` を呼ぶ。クラスと role（`.nv-switch[role="switch"]` など）で要素を探す                      |
 
 ## 同じ HTML を保つ
 
-`test/parity/cases.ts` に、部品の組み立て方ごとの見本の HTML があります。各フレームワークの fixtures（`packages/react/test/fixtures.tsx`・`packages/vue/test/fixtures.ts`・`packages/svelte/test/Fixture.svelte`・`packages/solid/test/fixtures.tsx`・`packages/astro/test/Fixture.astro`）が同じ組み立て方で描き、`test/parity/normalize.ts` で属性の順番や空白をそろえてから比べます。
+`test/parity/cases.ts` に、部品の組み立て方ごとの見本の HTML があります。各フレームワークの fixtures（`packages/react/test/fixtures.tsx`・`packages/vue/test/fixtures.ts`・`packages/svelte/test/Fixture.svelte`・`packages/solid/test/fixtures.tsx`・`packages/angular/test/fixtures.ts`・`packages/astro/test/Fixture.astro`）が同じ組み立て方で描き、`test/parity/normalize.ts` で属性の順番や空白をそろえてから比べます。
 
 見本を足すと、すべてのフレームワークの fixtures を足すまで parity テストが落ちます。

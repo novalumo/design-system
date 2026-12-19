@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "declaration": false,
+    "outDir": "node_modules/.test",
+    "rootDir": "../..",
+    "allowImportingTsExtensions": true,
+    "types": ["node"]
+  },
+  "angularCompilerOptions": {
+    "compilationMode": "full",
+    "strictInjectionParameters": true,
+    "strictTemplates": true
+  },
+  "include": ["src", "test"]
+}

@@ -21,6 +21,7 @@ packages/
   vue/        Vue 3.5 の部品
   svelte/     Svelte 5 の部品
   solid/      Solid 2 の部品（JSX のまま配る）
+  angular/    Angular 21・22 の部品（ネイティブの要素に付ける。ngc でビルド）
   web/        フレームワークなしの HTML を動かすスクリプト（core の enhance と 1 ファイル版）
 apps/
   site/       ブランドページ（/）とドキュメント（/docs/、Starlight）

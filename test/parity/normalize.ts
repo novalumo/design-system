@@ -1,10 +1,10 @@
 /**
- * フレームワークごとの出力の差（属性の順・空白・コメント・style の書き方・フレームワークの印。Solid の _hk は hydration の目印）を消して比べられる形にする
+ * フレームワークごとの出力の差（属性と class の順・空白・コメント・style の書き方・フレームワークの印。Solid の _hk は hydration の目印。Angular の ng- と部品を選ぶ nvXxx 属性）を消して比べられる形にする
  */
 import { JSDOM } from 'jsdom';
 
 const { window } = new JSDOM('');
-const IGNORED_ATTR = /^(data-v-|data-astro-|data-nv-|data-svelte-|data-value$|_hk$)/;
+const IGNORED_ATTR = /^(data-v-|data-astro-|data-nv-|data-svelte-|data-value$|_hk$|ng-|_ng|nv[a-z])/;
 
 const styleText = (s: string): string =>
   s
@@ -16,6 +16,9 @@ const styleText = (s: string): string =>
       return `${d.slice(0, i).trim()}:${d.slice(i + 1).trim()}`;
     })
     .join(';');
+
+// class の並びは意味を持たない（Angular は束ねた class を並べ替えて出す）
+const classText = (s: string): string => s.split(/\s+/).filter(Boolean).sort().join(' ');
 
 const escapeText = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escapeAttr = (s: string): string => escapeText(s).replace(/"/g, '&quot;');
@@ -30,7 +33,7 @@ const serialize = (node: Node): string => {
   if (tag === 'script' || tag === 'style') return '';
   const attrs = [...el.attributes]
     .filter((a) => !IGNORED_ATTR.test(a.name))
-    .map((a) => [a.name, a.name === 'style' ? styleText(a.value) : a.value] as const)
+    .map((a) => [a.name, a.name === 'style' ? styleText(a.value) : a.name === 'class' ? classText(a.value) : a.value] as const)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([n, v]) => ` ${n}="${escapeAttr(v)}"`)
     .join('');

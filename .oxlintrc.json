@@ -6,6 +6,8 @@
     "suspicious": "warn"
   },
   "rules": {
+    // Angular の部品は中身のないクラスにデコレーターを付けて作る（class を足すだけのディレクティブ）
+    "typescript/no-extraneous-class": ["warn", { "allowWithDecorator": true }],
     "no-unused-vars": [
       "error",
       {

@@ -10,7 +10,7 @@
     "storybook": "pnpm --filter '@novalumo/storybook^...' run build && pnpm --filter @novalumo/storybook dev",
     "build:storybook": "pnpm --filter '@novalumo/storybook...' run build",
     "build:site": "pnpm --filter '@novalumo/site...' run build",
-    "test": "vitest run",
+    "test": "pnpm --filter @novalumo/ui-angular test:compile && vitest run",
     "lint": "oxlint --deny-warnings",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
