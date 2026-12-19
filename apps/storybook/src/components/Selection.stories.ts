@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
+import { treeHTML } from '@novalumo/ui-web';
 import { el, wireSwitches } from '../lib/dom.ts';
 
 const meta = {
@@ -87,6 +88,32 @@ export const セグメント: Story = {
       description: {
         story:
           '短い選択肢から 1 つだけ選ぶ並び。中身は同じ name のラジオなので、矢印キーで選べます。選んだものは浮いた白い面と太字で示します。',
+      },
+    },
+  },
+};
+
+export const ツリー: Story = {
+  render: () =>
+    `<div class="nv-tree" role="tree" aria-label="ファイル" style="max-width:320px">${treeHTML(
+      [
+        {
+          label: 'src',
+          children: [
+            { label: 'index.ts', value: 'src/index.ts' },
+            { label: 'components', children: [{ label: 'Tree.vue', value: 'src/components/Tree.vue' }] },
+          ],
+        },
+        { label: 'docs', children: [{ label: 'README.md', value: 'docs/README.md' }] },
+        { label: 'LICENSE', value: 'LICENSE', disabled: true },
+      ],
+      'src/index.ts',
+    )}</div>`,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '入れ子の一覧から 1 つを選びます。中身は ui-web の `treeHTML` で作れます。上下で移り、右で開く・子へ、左で閉じる・親へ。葉を選ぶと `nv-change` が出ます。',
       },
     },
   },

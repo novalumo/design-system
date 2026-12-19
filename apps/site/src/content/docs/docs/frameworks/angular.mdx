@@ -58,6 +58,7 @@ export class Settings {
 | `<Calendar value={date} onValueChange={setDate} />`                                      | `<div nvCalendar [(value)]="date"></div>`                                                                     |
 | `<TimelineItem title="公開" time="…">本文</TimelineItem>`                                | `<li nvTimelineItem heading="公開" time="…">本文</li>`                                                        |
 | `<Toolbar label="書式"><Button variant="ghost">…</Button><ToolbarSeparator /></Toolbar>` | `<div nvToolbar label="書式"><button nvButton variant="ghost">…</button><div nvToolbarSeparator></div></div>` |
+| `<Tree label="ファイル" items={items} value={path} onValueChange={setPath} />`           | `<div nvTree label="ファイル" [items]="items" [(value)]="path"></div>`                                        |
 | `<Checkbox label="同意する" />`                                                          | `<label nvCheck><input type="checkbox" />同意する</label>`                                                    |
 | `<NavbarLink href="/" current>`                                                          | `<li><a nvNavbarLink routerLink="/" ariaCurrentWhenActive="page">`                                            |
 | `<Footer bottom={…}>`                                                                    | `<footer nvFooter>` の最後に `<div nvFooterBottom>`                                                           |

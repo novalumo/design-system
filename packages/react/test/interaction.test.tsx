@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Switch, Tabs } from '../src/index.ts';
+import { useState } from 'react';
+import { Switch, Tabs, Tree } from '../src/index.ts';
+import { treeItems } from '../../../test/parity/cases.ts';
 
 afterEach(cleanup);
 
@@ -38,5 +40,19 @@ describe('操作', () => {
     expect(y!.tabIndex).toBe(0);
     expect(d!.tabIndex).toBe(-1);
     expect(onValueChange).toHaveBeenLastCalledWith('y');
+  });
+
+  it('Tree は選ぶと onValueChange を呼び、値が変わっても開いた段を閉じない', () => {
+    function App() {
+      const [value, setValue] = useState('src/tree.ts');
+      return <Tree label="ファイル" items={treeItems} value={value} onValueChange={setValue} />;
+    }
+    render(<App />);
+    const docs = screen.getByText('docs').closest<HTMLElement>('[role="treeitem"]')!;
+    fireEvent.click(screen.getByText('docs'));
+    expect(docs.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(screen.getByText('index.ts'));
+    expect(screen.getByText('index.ts').closest('[role="treeitem"]')!.getAttribute('aria-selected')).toBe('true');
+    expect(docs.getAttribute('aria-expanded')).toBe('true');
   });
 });

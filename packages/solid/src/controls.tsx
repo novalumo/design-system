@@ -1,9 +1,13 @@
 import type { JSX } from '@solidjs/web';
-import { createUniqueId, omit, onSettled } from 'solid-js';
+import { createEffect, createMemo, createUniqueId, omit, onSettled, untrack } from 'solid-js';
 import {
   bindCalendar,
   bindToolbar,
+  bindTree,
   calendarHTML,
+  setTreeValue,
+  treeHTML,
+  type TreeNode,
   bindTooltip,
   clampPercent,
   cx,
@@ -242,6 +246,57 @@ export function Toolbar(props: ToolbarProps) {
 /** ツールバーの区切り */
 export function ToolbarSeparator(props: { class?: string }) {
   return <div role="separator" aria-orientation="vertical" class={cx('nv-toolbar__sep', props.class)} />;
+}
+
+export type TreeProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children'> & {
+  items: TreeNode[];
+  label: string;
+  /** 選んでいる項目の value */
+  value?: string;
+  onValueChange?: (value: string) => void;
+};
+
+/**
+ * ツリー: 入れ子の一覧から 1 つを選ぶ。上下で移り、右で開く・左で閉じる。子を持つ項目は開け閉めだけ。
+ * 中身は core が描く。開け閉めは DOM に任せ、value が変わっても描き直さずに合わせる
+ */
+export function Tree(props: TreeProps) {
+  const rest = omit(props, 'items', 'label', 'value', 'onValueChange', 'class');
+  let el: HTMLDivElement | undefined;
+  const html = createMemo(() =>
+    treeHTML(
+      props.items,
+      untrack(() => props.value),
+    ),
+  );
+  createEffect(
+    () => [props.value, html()] as const,
+    ([value]) => {
+      if (el) setTreeValue(el, value);
+    },
+  );
+  onSettled(() => {
+    if (!el) return;
+    const root = el;
+    const off = bindTree(root);
+    const onChange = (e: Event) => props.onValueChange?.((e as CustomEvent<{ value: string }>).detail.value);
+    root.addEventListener('nv-change', onChange);
+    return () => {
+      off();
+      root.removeEventListener('nv-change', onChange);
+    };
+  });
+  return (
+    <div
+      ref={(d) => (el = d)}
+      role="tree"
+      aria-label={props.label}
+      class={cx('nv-tree', props.class as string)}
+      data-nv-value={props.value}
+      {...rest}
+      innerHTML={html()}
+    />
+  );
 }
 
 /** カレンダー: 月の表から日を選ぶ。矢印・Home・End・PageUp・PageDown で日を移る。中身は core が描き、月を送るときも core が描き直す */

@@ -1,6 +1,7 @@
 import {
   useEffect,
   useId,
+  useMemo,
   useRef,
   type ButtonHTMLAttributes,
   type CSSProperties,
@@ -11,7 +12,11 @@ import {
 import {
   bindCalendar,
   bindToolbar,
+  bindTree,
   calendarHTML,
+  setTreeValue,
+  treeHTML,
+  type TreeNode,
   bindTooltip,
   clampPercent,
   cx,
@@ -227,6 +232,54 @@ export function Toolbar({ label, className, ...rest }: ToolbarProps) {
 /** ツールバーの区切り */
 export function ToolbarSeparator({ className }: { className?: string }) {
   return <div role="separator" aria-orientation="vertical" className={cx('nv-toolbar__sep', className)} />;
+}
+
+export type TreeProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
+  items: TreeNode[];
+  label: string;
+  /** 選んでいる項目の value */
+  value?: string;
+  onValueChange?: (value: string) => void;
+};
+
+/**
+ * ツリー: 入れ子の一覧から 1 つを選ぶ。上下で移り、右で開く・左で閉じる。子を持つ項目は開け閉めだけ。
+ * 中身は core が描く。開け閉めは DOM に任せ、value が変わっても描き直さずに合わせる
+ */
+export function Tree({ items, label, value, onValueChange, className, ...rest }: TreeProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const handler = useRef(onValueChange);
+  useEffect(() => {
+    handler.current = onValueChange;
+  });
+  // 開け閉めを保つため、描き直すのは items が変わったときだけ（value は下の effect で合わせる）
+  // oxlint-disable-next-line react/memo-dependencies, react-hooks/exhaustive-deps
+  const html = useMemo(() => treeHTML(items, value), [items]);
+  useEffect(() => {
+    if (ref.current) setTreeValue(ref.current, value);
+  }, [value]);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const off = bindTree(el);
+    const onChange = (e: Event) => handler.current?.((e as CustomEvent<{ value: string }>).detail.value);
+    el.addEventListener('nv-change', onChange);
+    return () => {
+      off();
+      el.removeEventListener('nv-change', onChange);
+    };
+  }, []);
+  return (
+    <div
+      ref={ref}
+      role="tree"
+      aria-label={label}
+      className={cx('nv-tree', className)}
+      data-nv-value={value}
+      {...rest}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
 }
 
 /** カレンダー: 月の表から日を選ぶ。矢印・Home・End・PageUp・PageDown で日を移る。中身は core が描き、月を送るときも core が描き直す */

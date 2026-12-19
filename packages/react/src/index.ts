@@ -23,4 +23,5 @@ export type {
   IconNavVariant,
   NavbarVariant,
   SocialNetwork,
+  TreeNode,
 } from '@novalumo/ui-core';

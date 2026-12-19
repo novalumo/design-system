@@ -12,6 +12,7 @@ import {
   paginationItems,
   paginationSteps,
   stepState,
+  treeHTML,
 } from '../src/index.ts';
 
 describe('クラス名', () => {
@@ -91,5 +92,27 @@ describe('カレンダーの日付', () => {
     expect(calendarState({ id: 'c', value: '2026-12-05', today: '2026-12-19' }).focus).toBe('2026-12-05');
     expect(calendarState({ id: 'c', today: '2026-12-19' }).focus).toBe('2026-12-19');
     expect(calendarState({ id: 'c', month: '2027-01', today: '2026-12-19', min: '2027-01-04' }).focus).toBe('2027-01-04');
+  });
+});
+
+describe('ツリーの HTML', () => {
+  const items = [
+    { label: 'a', children: [{ label: 'a1', value: 'a1' }] },
+    { label: '<b>', value: 'b"' },
+  ];
+
+  it('ラベルと値をエスケープする', () => {
+    const html = treeHTML(items);
+    expect(html).toContain('<span class="nv-tree__label">&lt;b&gt;</span>');
+    expect(html).toContain('data-value="b&quot;"');
+  });
+
+  it('選んだ項目の上の段を開き、Tab で入る項目をそこにする。選んでいなければ一番上', () => {
+    const picked = treeHTML(items, 'a1');
+    expect(picked).toMatch(/aria-expanded="true"/);
+    expect(picked).toMatch(/tabindex="0" aria-selected="true" data-value="a1"/);
+    const none = treeHTML(items);
+    expect(none).toMatch(/^<div role="treeitem" class="nv-tree__item" tabindex="0" aria-expanded="false">/);
+    expect(none.match(/tabindex="0"/g)).toHaveLength(1);
   });
 });

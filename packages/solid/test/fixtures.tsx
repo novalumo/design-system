@@ -1,5 +1,5 @@
 import type { JSX } from '@solidjs/web';
-import type { CaseName } from '../../../test/parity/cases.ts';
+import { treeItems, type CaseName } from '../../../test/parity/cases.ts';
 import {
   Calendar,
   Combobox,
@@ -46,6 +46,7 @@ import {
   Timeline,
   Toolbar,
   ToolbarSeparator,
+  Tree,
   TimelineItem,
   Navbar,
   NavbarActions,
@@ -230,6 +231,7 @@ export const fixtures: Record<CaseName, () => JSX.Element> = {
     />
   ),
   calendar: () => <Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" />,
+  tree: () => <Tree label="ファイル" items={treeItems} value="src/tree.ts" />,
   toolbar: () => (
     <Toolbar label="書式">
       <Button variant="ghost" aria-pressed="true">

@@ -5,4 +5,4 @@ import { start } from './start.ts';
 
 start();
 
-export { enhance } from '@novalumo/ui-core';
+export { enhance, treeHTML } from '@novalumo/ui-core';

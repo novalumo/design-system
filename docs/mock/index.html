@@ -2961,6 +2961,95 @@
     }
   }
 
+  .nv-tree, .nv-tree__group {
+    gap: 2px;
+    display: grid;
+  }
+
+  .nv-tree__group {
+    padding-left: var(--nv-space-5);
+  }
+
+  .nv-tree__item[aria-expanded="false"] > .nv-tree__group {
+    display: none;
+  }
+
+  .nv-tree__item:focus {
+    outline: none;
+  }
+
+  .nv-tree__item:focus-visible > .nv-tree__label {
+    box-shadow: inset 0 0 0 2px var(--nv-color-focus);
+  }
+
+  .nv-tree__label {
+    align-items: center;
+    gap: var(--nv-space-1);
+    min-height: 36px;
+    padding: calc(var(--nv-text-shift, .08em) * 2) var(--nv-space-3) 0 calc(var(--nv-space-3) + 18px + var(--nv-space-1));
+    border-radius: var(--nv-radius-md);
+    color: var(--nv-color-fg);
+    font-size: var(--nv-text-sm);
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    line-height: 1.2;
+    display: flex;
+  }
+
+  .nv-tree__item[aria-expanded] > .nv-tree__label {
+    padding-left: var(--nv-space-3);
+    font-weight: var(--nv-font-weight-semibold);
+  }
+
+  .nv-tree__label:hover {
+    background: var(--nv-color-fg);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .nv-tree__label:hover {
+      background: color-mix(in srgb, var(--nv-color-fg) 7%, transparent);
+    }
+  }
+
+  .nv-tree__chevron {
+    width: 18px;
+    height: 18px;
+    margin-top: calc(var(--nv-text-shift, .08em) * -2);
+    color: var(--nv-color-fg-muted);
+    transition: rotate var(--nv-duration-fast) var(--nv-ease);
+    flex: none;
+    rotate: -90deg;
+  }
+
+  .nv-tree__item[aria-expanded="true"] > .nv-tree__label > .nv-tree__chevron {
+    rotate: 0deg;
+  }
+
+  .nv-tree__item[aria-selected="true"] > .nv-tree__label {
+    background: var(--nv-color-primary-subtle);
+    color: var(--nv-color-primary-subtle-fg);
+    font-weight: var(--nv-font-weight-bold);
+  }
+
+  .nv-tree__item[aria-disabled="true"] > .nv-tree__label {
+    color: var(--nv-color-fg-subtle);
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nv-tree__chevron {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nv-tree__item[aria-selected="true"] > .nv-tree__label {
+      color: highlighttext;
+      background: highlight;
+    }
+  }
+
   .nv-calendar {
     gap: var(--nv-space-2);
     padding: var(--nv-space-4);

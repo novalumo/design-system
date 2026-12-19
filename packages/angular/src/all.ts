@@ -29,7 +29,7 @@ import {
   NvTimelineItem,
   NvAccordion,
 } from './nav.ts';
-import { NvCalendar, NvToolbar, NvToolbarSeparator } from './controls.ts';
+import { NvCalendar, NvToolbar, NvToolbarSeparator, NvTree } from './controls.ts';
 import { NvMenu, NvPopover, NvMenuItem, NvMenuSeparator, NvDialog, NvDialogActions, NvToast, NvDrawer } from './overlay.ts';
 import { NvChip, NvChipGroup, NvProgress, NvSpinner, NvSlider, NvTooltip, NvDivider, NvFab, NvSearch } from './controls.ts';
 import { NvIconNav, NvIconNavLink, NvCarousel, NvCarouselItem } from './layout.ts';
@@ -39,6 +39,7 @@ export const NV_COMPONENTS = [
   NvCalendar,
   NvToolbar,
   NvToolbarSeparator,
+  NvTree,
   NvIcon,
   NvArrow,
   NvButton,

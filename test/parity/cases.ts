@@ -4,6 +4,20 @@
  */
 import { socialPaths } from '../../packages/core/src/social.ts';
 import { calendarHTML } from '../../packages/core/src/calendar.ts';
+import { treeHTML, type TreeNode } from '../../packages/core/src/tree.ts';
+
+/** ツリーの見本の項目（各フレームワークの fixture も使う） */
+export const treeItems: TreeNode[] = [
+  {
+    label: 'src',
+    children: [
+      { label: 'index.ts', value: 'src/index.ts' },
+      { label: 'tree.ts', value: 'src/tree.ts' },
+    ],
+  },
+  { label: 'docs', children: [{ label: 'README.md', value: 'docs/README.md' }] },
+  { label: 'LICENSE', value: 'LICENSE', disabled: true },
+];
 
 const svg = (d: string) =>
   `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
@@ -125,6 +139,8 @@ export const cases = {
   timeline: `<ol class="nv-timeline"><li class="nv-timeline__item"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span><time class="nv-meta" datetime="2026-12-19">2026.12.19</time><p class="nv-timeline__title">0.6.0 を公開</p><div class="nv-timeline__body">部品を足した</div></li><li class="nv-timeline__item"><span class="nv-dot nv-dot--muted" aria-hidden="true"></span><p class="nv-timeline__title">次の版</p><div class="nv-timeline__body"></div></li></ol>`,
   /** <Toolbar label="書式"><Button variant="ghost" aria-pressed="true">太字</Button><ToolbarSeparator /><Button variant="ghost">リンク</Button></Toolbar> */
   toolbar: `<div role="toolbar" aria-label="書式" class="nv-toolbar"><button type="button" class="nv-button nv-button--ghost" aria-pressed="true">太字</button><div role="separator" aria-orientation="vertical" class="nv-toolbar__sep"></div><button type="button" class="nv-button nv-button--ghost">リンク</button></div>`,
+  /** <Tree label="ファイル" items={treeItems} value="src/tree.ts" /> */
+  tree: `<div role="tree" aria-label="ファイル" class="nv-tree" data-nv-value="src/tree.ts">${treeHTML(treeItems, 'src/tree.ts')}</div>`,
   /** <Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" /> */
   calendar: `<div id="cal" class="nv-calendar" role="group" aria-label="日付" data-nv-value="2026-12-19" data-nv-today="2026-12-19" data-nv-min="2026-12-03">${calendarHTML({ id: 'cal', value: '2026-12-19', today: '2026-12-19', min: '2026-12-03' })}</div>`,
 } as const;
