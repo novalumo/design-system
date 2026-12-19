@@ -3,15 +3,15 @@ import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 
 /**
- * ダイアログ。ネイティブの <dialog> を showModal() で開く（フォーカスの閉じ込めと Esc はブラウザが行う）。
- * id を付け、開くボタンに data-nv-dialog-open="その id" を付ける。中の data-nv-dialog-close で閉じる。
- * 下に並べるボタンは slot="actions"
+ * Dialog. Opens a native <dialog> with showModal() (the browser handles focus trapping and Esc).
+ * Give it an id and put data-nv-dialog-open="its id" on the opener. data-nv-dialog-close inside closes it.
+ * Buttons along the bottom go in slot="actions"
  */
 type Props = Omit<HTMLAttributes<'dialog'>, 'title' | 'open'> & {
   id: string;
   title: string;
   glass?: boolean;
-  /** 取り消せない操作の確認（role="alertdialog"） */
+  /** Confirmation of an action that can't be undone (role="alertdialog") */
   alert?: boolean;
 };
 const { id, title, glass = true, alert = false, class: className, ...rest } = Astro.props;

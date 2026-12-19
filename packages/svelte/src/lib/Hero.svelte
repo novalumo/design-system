@@ -4,8 +4,8 @@
   import { cx, dotClass, heroClass, type DotTone, type HeroAlign } from '@novalumo/ui-core';
 
   /**
-   * ヒーロー: ラベル（点＋ことば）・h1・補足文。children はそのあとに横に並ぶボタン。
-   * 見出しの一部を強めるときは titleSnippet に <span class="nv-gradient-mark"> を混ぜて渡す。decor でまるとドットの飾りを付ける
+   * Hero: label (dot plus words), h1 and lead. children are the buttons that follow, side by side.
+   * To emphasise part of the heading, pass titleSnippet with a <span class="nv-gradient-mark">. decor adds the circle-and-dot decoration
    */
   let {
     title,

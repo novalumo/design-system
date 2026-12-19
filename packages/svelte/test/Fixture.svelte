@@ -12,7 +12,7 @@
     LinkGroup, LinkGroupItem, ListItem, Timeline, TimelineItem, Toolbar, ToolbarSeparator, Tree, Prose, Toc, PageHeader, SectionHeader, DescriptionList, DescriptionItem, Hero, Cta, Feature, FeatureGrid, Form, FormRow, FormActions, CommandPalette, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, LocaleProvider, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
   } from '../src/lib/index.ts';
 
-  /** test/parity/cases.ts と同じ組み立て */
+  /** Built the same way as test/parity/cases.ts */
   let { name }: { name: CaseName } = $props();
 </script>
 

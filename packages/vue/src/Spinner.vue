@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useMessages } from './locale.ts';
-/** くるくる（読み込み中） */
+/** Spinner (loading) */
 withDefaults(defineProps<{ label?: string }>(), { label: () => useMessages().loading });
 </script>
 

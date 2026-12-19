@@ -4,8 +4,8 @@ import { commandHTML, cx, type CommandItem } from '@novalumo/ui-core';
 import { messagesFor } from './locale.ts';
 
 /**
- * コマンドパレット: 打って絞り込み、上下で移り Enter・クリックで操作を選ぶダイアログ。選ぶと要素に nv-change（detail.value）が出て閉じる。
- * 開くボタンに data-nv-dialog-open="その id" を付けるか、hotkey="k" で Ctrl・⌘＋K。中身は core が描く
+ * Command palette: a dialog to filter by typing, move with Up/Down and pick an action with Enter or a click. Choosing fires nv-change (detail.value) on the element and closes it.
+ * Open it with data-nv-dialog-open="its id" on a button, or Ctrl/⌘+K with hotkey="k". core draws the contents
  */
 type Props = Omit<HTMLAttributes<'dialog'>, 'open' | 'children'> & {
   id: string;

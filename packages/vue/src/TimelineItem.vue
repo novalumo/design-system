@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { dotClass, type DotTone } from '@novalumo/ui-core';
 
-/** タイムラインの 1 件。点・日時・見出し・本文（slot）を縦の線でつなぐ。time は見せる日時、datetime は time 要素の値 */
+/** One timeline entry: a dot, date, heading and body (slot) joined by a vertical line. time is the displayed date, datetime the time element's value */
 withDefaults(defineProps<{ title: string; time?: string; datetime?: string; tone?: DotTone }>(), { tone: '' });
 </script>
 

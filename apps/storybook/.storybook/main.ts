@@ -9,6 +9,6 @@ export default defineMain({
   core: { disableTelemetry: true },
   viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), tailwindcss()] }),
   docs: { defaultName: '説明' },
-  // サイドバーの並び: はじめに → フレームワークで使う → 基本（トークン）→ 部品 → 組み合わせ
+  // Sidebar order: introduction → using with frameworks → foundations (tokens) → components → patterns
   storySorts: [{ order: ['はじめに', 'フレームワークで使う', '基本', ['色', '文字', '形と余白'], '部品', '組み合わせ'] }],
 });

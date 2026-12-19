@@ -2,7 +2,7 @@
   import type { HTMLAnchorAttributes } from 'svelte/elements';
   import { cx, socialLabels, socialPaths, type SocialNetwork } from '@novalumo/ui-core';
 
-  /** SNS のアイコンのリンク。label を省くとサービス名を読み上げる */
+  /** Social icon link. Without label, the service name is announced */
   let { network, label, class: className, ...rest }: Omit<HTMLAnchorAttributes, 'children'> & { network: SocialNetwork; label?: string } = $props();
 </script>
 

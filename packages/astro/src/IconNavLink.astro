@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 import { cx, type IconName } from '@novalumo/ui-core';
 import Icon from './Icon.astro';
 
-/** IconNav の 1 項目。アイコンは icon か slot="icon"、ことばは短く */
+/** One IconNav item. The icon comes from icon or slot="icon"; keep the words short */
 type Props = HTMLAttributes<'a'> & { icon?: IconName; current?: boolean };
 const { icon = 'home', current = false, class: className, ...rest } = Astro.props;
 ---

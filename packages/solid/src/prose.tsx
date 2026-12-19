@@ -3,11 +3,11 @@ import { createMemo, omit, onSettled } from 'solid-js';
 import { bindToc, cx, tocHTML, type TocItem } from '@novalumo/ui-core';
 
 export type ProseProps = JSX.HTMLAttributes<HTMLDivElement> & {
-  /** 文字の大きさ。lg は記事向け（18px） */
+  /** Text size. lg is for articles (18px) */
   size?: 'md' | 'lg';
 };
 
-/** 本文: 中の素の HTML（見出し・段落・リスト・引用・コード・表・画像）を組む。CMS の出力をそのまま入れる */
+/** Prose: typesets the plain HTML inside (headings, paragraphs, lists, quotes, code, tables, images). Put CMS output in as is */
 export function Prose(props: ProseProps) {
   const rest = omit(props, 'size', 'class');
   return <div class={cx('nv-prose', props.size === 'lg' && 'nv-prose--lg', props.class as string)} {...rest} />;
@@ -15,17 +15,17 @@ export function Prose(props: ProseProps) {
 
 export type TocProps = Omit<JSX.HTMLAttributes<HTMLElement>, 'children' | 'title'> & {
   items: TocItem[];
-  /** nav の名前 */
+  /** Name of the nav */
   label: string;
-  /** 目に見える題 */
+  /** Visible title */
   title?: string;
-  /** 開け閉めできる形にする（狭い画面で本文の前に置く向け） */
+  /** Make it collapsible (for placing before the content on narrow screens) */
   collapsible?: boolean;
-  /** collapsible のとき最初に開いておく。既定は true */
+  /** With collapsible, start open. Defaults to true */
   open?: boolean;
 };
 
-/** 目次: ページ内の見出しへのリンク。いまの見出しはスクロールに合わせて aria-current で示す。中身は core が描く */
+/** Table of contents: links to headings on the page. The current heading follows scrolling with aria-current. core draws the contents */
 export function Toc(props: TocProps) {
   const rest = omit(props, 'items', 'label', 'title', 'collapsible', 'open', 'class');
   let el: HTMLElement | undefined;

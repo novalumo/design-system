@@ -5,7 +5,7 @@
   import Icon from './Icon.svelte';
 
   type Props = HTMLButtonAttributes & { label: string; icon?: IconName; iconSnippet?: Snippet; extended?: boolean; href?: string };
-  /** FAB（画面でいちばん大事な操作）。extended で文字も見せる */
+  /** FAB (the most important action on the screen). extended shows the text too */
   let { label, icon = 'plus', iconSnippet, extended = false, href, class: className, ...rest }: Props = $props();
   const cls = $derived(cx('nv-fab', extended && 'nv-fab--extended', className as string));
 </script>

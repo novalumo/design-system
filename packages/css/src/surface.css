@@ -1,6 +1,6 @@
 /*
- * 面。カードは枠を持たない色面（mint / sky / peach）か白い面で、影は付けない。
- * 分類は「点 + ことば」のタグ 1 種類だけで示す（塗りのピルと箱を重ねない）
+ * Surfaces. Cards are borderless colour surfaces (mint / sky / peach) or white surfaces, with no shadow.
+ * Categories use only the dot-plus-word tag (no stacking filled pills and boxes)
  */
 @layer components {
   .nv-card {
@@ -8,7 +8,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--nv-space-3);
-    /* 画像と面の端のすき間。角丸は外の角丸からこの分を引いて、内と外の曲がりをそろえる */
+    /* Gap between an image and the surface edge. The inner radius is the outer radius minus this, so the curves match */
     --_inset: var(--nv-space-3);
     padding: var(--nv-space-6);
     border-radius: var(--nv-radius-xl);
@@ -34,14 +34,14 @@
     background: var(--nv-color-surface-inverse);
     color: var(--nv-color-fg-inverse);
   }
-  /* 面なし: 画像と文字だけ。並べたときの区切りは余白で付ける */
+  /* No surface: image and text only, separated by spacing when listed */
   .nv-card--plain {
     --_inset: 0px;
     padding: 0;
     background: transparent;
   }
 
-  /* カード全体をリンクにする: 見出しの <a class="nv-card__link"> が面全体を覆う。右下の矢印が動く */
+  /* Whole-card link: the heading's <a class="nv-card__link"> covers the whole surface, and the bottom-right arrow moves */
   .nv-card__link {
   }
   .nv-card__link::after {
@@ -65,7 +65,7 @@
   .nv-card:has(.nv-card__link:hover) > .nv-arrow {
     translate: 4px 0;
   }
-  /* 矢印を付けないカード（記事の一覧など）でも、題に下線を出して押せることを示す */
+  /* Cards without an arrow (article lists and so on) still underline the title to show they can be pressed */
   .nv-card__link:hover {
     text-decoration-line: underline;
     text-decoration-thickness: 2px;
@@ -112,7 +112,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* タグ: 点 + ことば。地は付けない（色面の上でも白い面の上でも同じ見え方になる） */
+  /* Tag: a dot plus a word, with no background (so it looks the same on colour and white surfaces) */
   .nv-tag {
     display: inline-flex;
     align-items: center;
@@ -123,7 +123,7 @@
     color: var(--nv-color-fg);
     white-space: nowrap;
   }
-  /* リンクのタグ（タグの一覧へ）。下線で押せることを示す */
+  /* Linked tag (to a tag listing), underlined to show it can be pressed */
   a.nv-tag {
     border-radius: var(--nv-radius-xs);
     text-decoration-line: underline;
@@ -138,11 +138,11 @@
     outline: 2px solid var(--nv-color-focus);
     outline-offset: 2px;
   }
-  /* 点は文字の見た目の中心に合わせる */
+  /* Align the dot with the visual centre of the text */
   .nv-tag > .nv-dot {
     translate: 0 calc(var(--nv-text-shift, 0.08em) * -1);
   }
-  /* 数や短い状態を示す小さな塗り（「3」「NEW」など）。分類には使わない */
+  /* A small fill for a number or short state (“3”, “NEW” and so on). Not for categories */
   .nv-count {
     display: inline-grid;
     place-items: center;
@@ -162,8 +162,8 @@
   }
 
   /*
-   * お知らせの帯: 1 行で「点・ことば・リンク」。ページ上部の告知に使う。箱やタグを重ねない
-   * <a class="nv-notice"><span class="nv-dot"></span><span>…</span><span class="nv-notice__more">詳しく</span></a>
+   * Notice band: a dot, words and a link on one line, for announcements at the top of a page. No boxes or tags on top
+   * <a class="nv-notice"><span class="nv-dot"></span><span>…</span><span class="nv-notice__more">Details</span></a>
    */
   .nv-notice {
     display: flex;
@@ -197,7 +197,7 @@
     outline-offset: 2px;
   }
 
-  /* アラート: 操作の結果や注意。丸いアイコン + 見出し + 本文。種類は色だけでなくアイコンと見出しでも伝える */
+  /* Alert: the result of an action, or a caution. A round icon plus heading and body; the variant is conveyed by icon and heading, not colour alone */
   .nv-alert {
     --_bg: var(--nv-color-info-subtle);
     --_fg: var(--nv-color-info-fg);
@@ -206,7 +206,7 @@
     grid-template-columns: auto minmax(0, 1fr);
     gap: 0 var(--nv-space-3);
     align-items: start;
-    /* 下は行間の半分（約 5px）だけ詰め、最後の行の文字から下端までを上の円までの 16px にそろえる。円の下には同じだけの余白を付ける */
+    /* Tighten the bottom by half the line gap (about 5px), so the last line to the bottom edge matches the 16px to the circle on top. The circle gets the same space below */
     padding: var(--nv-space-4) var(--nv-space-5) var(--nv-space-3) var(--nv-space-4);
     border-radius: var(--nv-radius-lg);
     background: var(--_bg);
@@ -283,7 +283,7 @@
     height: 100%;
     object-fit: cover;
   }
-  /* 重ねて並べる */
+  /* Overlapping stack */
   .nv-avatars {
     display: inline-flex;
   }
@@ -292,7 +292,7 @@
     box-shadow: 0 0 0 3px var(--_ring, var(--nv-color-surface));
   }
 
-  /* 数字: 大きな数字と単位、下にラベル */
+  /* Stat: a large number and unit with a label below */
   .nv-stat {
     display: grid;
     gap: var(--nv-space-1);
@@ -316,7 +316,7 @@
     color: var(--nv-color-fg-muted);
   }
 
-  /* 進み具合の輪: style="--value: 72" を渡す。数値は中の文字でも示す */
+  /* Progress ring: pass style="--value: 72". The number is also shown as text inside */
   .nv-ring {
     --value: 0;
     --_size: 72px;

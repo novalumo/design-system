@@ -18,7 +18,7 @@ const meta = {
 export default meta;
 type Story = StoryObj;
 
-/** 画面の枠（白い大きな面）。見本の置き場所で、ライブラリの部品ではない */
+/** Screen frame (a large white surface): a place for samples, not a library component */
 const screen = (body: string, max = 560): string =>
   `<div style="display:grid;gap:20px;align-content:start;max-width:${max}px;padding:24px;border-radius:36px;background:var(--nv-color-surface)">${body}</div>`;
 

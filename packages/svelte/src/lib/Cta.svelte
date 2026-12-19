@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { cx, ctaClass, type CtaTone } from '@novalumo/ui-core';
 
-  /** CTA の帯: 見出し・補足文。children は右（狭い幅では下）に置くボタン。tone を省くとブランドのグラデーション */
+  /** CTA band: heading and lead. children are buttons on the right (below when narrow). Without tone, the brand gradient */
   let {
     title,
     lead,

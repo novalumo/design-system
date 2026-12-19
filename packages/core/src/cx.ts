@@ -1,2 +1,2 @@
-/** クラス名をつなぐ。偽の値は飛ばす */
+/** Joins class names, skipping falsy values */
 export const cx = (...names: Array<string | false | null | undefined>): string => names.filter(Boolean).join(' ');

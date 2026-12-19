@@ -2,14 +2,14 @@
 import { onMounted, ref, useId, watch } from 'vue';
 
 /**
- * ダイアログ。v-model:open で開閉する。ネイティブの <dialog> を showModal() で開く
- * （フォーカスの閉じ込めと Esc はブラウザが行う）。actions の slot に下のボタンを入れる
+ * Dialog, opened and closed with v-model:open. Opens a native <dialog> with showModal()
+ * (the browser handles focus trapping and Esc). The actions slot holds the buttons along the bottom
  */
 withDefaults(
   defineProps<{
     title: string;
     glass?: boolean;
-    /** 取り消せない操作の確認（role="alertdialog"） */
+    /** Confirmation of an action that can't be undone (role="alertdialog") */
     alert?: boolean;
   }>(),
   { glass: true, alert: false },

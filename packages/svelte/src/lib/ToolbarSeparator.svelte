@@ -1,7 +1,7 @@
 <script lang="ts">
   import { cx } from '@novalumo/ui-core';
 
-  /** ツールバーの区切り */
+  /** Toolbar separator */
   let { class: className }: { class?: string } = $props();
 </script>
 

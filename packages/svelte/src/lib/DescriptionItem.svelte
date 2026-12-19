@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** 一覧の 1 行。term が項目、children が内容 */
+  /** One row: term is the term, children the description */
   let { term, class: className, children, ...rest }: HTMLAttributes<HTMLDivElement> & { term: string } = $props();
 </script>
 

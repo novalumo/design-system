@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** LinkGroup の 1 行。description は下に小さく添える説明 */
+/** One LinkGroup row. description is small text underneath */
 defineProps<{ href: string; current?: boolean; description?: string }>();
 </script>
 

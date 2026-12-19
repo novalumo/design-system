@@ -8,15 +8,15 @@
     variant?: ButtonVariant;
     size?: ControlSize;
     block?: boolean;
-    /** 末尾に丸い矢印を付ける（次の画面へ・送信へなど「進む」操作だけ） */
+    /** Adds a trailing round arrow (only for “go forward” actions such as next screen or submit) */
     arrow?: boolean;
-    /** アイコンだけの丸いボタン。aria-label を必ず付ける */
+    /** Round icon-only button. Always give it an aria-label */
     iconOnly?: boolean;
     children?: Snippet;
   };
   export type ButtonProps = Common & ((HTMLButtonAttributes & { href?: undefined }) | (HTMLAnchorAttributes & { href: string }));
 
-  /** ボタン。href を渡すと <a> になる */
+  /** Button. Becomes an <a> when given href */
   let { variant, size, block, arrow, iconOnly, class: className, children, ...rest }: ButtonProps = $props();
   const cls = $derived(cx(buttonClass({ variant, size, block, iconOnly }), className as string | undefined));
 </script>

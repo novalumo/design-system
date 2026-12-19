@@ -1,8 +1,8 @@
 /**
- * src/tokens.ts から次を生成する。
- * - dist/tokens.css   … CSS 変数（--nv-*）。ライト / ダークは `data-theme` と OS の設定で切り替わる
- * - dist/tailwind.css … Tailwind CSS v4 の `@theme inline`（`bg-surface`・`text-fg`・`rounded-lg` などで使える）
- * - dist/tokens.json  … ほかのツール（Figma・ネイティブアプリ）向け
+ * Generates the following from src/tokens.ts.
+ * - dist/tokens.css   … CSS variables (--nv-*). Light / dark switch with `data-theme` and the OS setting
+ * - dist/tailwind.css … Tailwind CSS v4 `@theme inline` (usable as `bg-surface`, `text-fg`, `rounded-lg` and so on)
+ * - dist/tokens.json  … for other tools (Figma, native apps)
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -76,7 +76,7 @@ const staticVars: [string, string][] = [
   ['--nv-ease', motion.ease],
 ];
 
-const header = '/* 生成ファイル。packages/tokens/src/tokens.ts を編集して `pnpm build` すること */\n';
+const header = '/* Generated file. Edit packages/tokens/src/tokens.ts and run `pnpm build` */\n';
 
 const tokensCss = `${header}
 :root {
@@ -84,18 +84,18 @@ ${decl(paletteVars)}
 ${decl(staticVars)}
 }
 
-/* ライト（既定） */
+/* Light (default) */
 :root,
 [data-theme='light'] {
 ${decl(themeVars('light'))}
 }
 
-/* ダーク: data-theme="dark" を指定したとき */
+/* Dark: when data-theme="dark" is set */
 [data-theme='dark'] {
 ${decl(themeVars('dark'))}
 }
 
-/* ダーク: data-theme を指定しておらず、OS がダークのとき */
+/* Dark: when data-theme is not set and the OS is dark */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
 ${decl(themeVars('dark'), '    ')}
@@ -103,7 +103,7 @@ ${decl(themeVars('dark'), '    ')}
 }
 `;
 
-/* Tailwind v4: 変数を参照する形で出すので、テーマの切り替えは tokens.css に任せられる */
+/* Tailwind v4: output as variable references, so theme switching is left to tokens.css */
 const tw: [string, string][] = [
   ...Object.keys(semantic.light).map((k): [string, string] => [`--color-${k}`, `var(--nv-color-${k})`]),
   ['--color-brand-from', 'var(--nv-brand-from)'],

@@ -2,7 +2,7 @@
   import type { HTMLAnchorAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** ナビの左端のロゴ・サイト名 */
+  /** Logo and site name at the left of the navbar */
   let { class: className, children, ...rest }: HTMLAnchorAttributes = $props();
 </script>
 

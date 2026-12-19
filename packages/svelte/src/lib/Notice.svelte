@@ -5,7 +5,7 @@
   import Dot from './Dot.svelte';
 
   const t = useMessages();
-  /** お知らせの帯。1 行で「点・ことば・リンク」 */
+  /** Notice band: a dot, words and a link on one line */
   let { tone = '', more = t.more, class: className, children, ...rest }: HTMLAnchorAttributes & { href: string; tone?: DotTone; more?: string } = $props();
 </script>
 

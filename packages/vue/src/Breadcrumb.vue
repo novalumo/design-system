@@ -2,7 +2,7 @@
 import { useMessages } from './locale.ts';
 export type BreadcrumbItem = { label: string; href?: string };
 
-/** パンくず。最後の項目がいまのページ */
+/** Breadcrumbs. The last item is the current page */
 withDefaults(defineProps<{ items: BreadcrumbItem[]; label?: string }>(), { label: () => useMessages().breadcrumb });
 </script>
 

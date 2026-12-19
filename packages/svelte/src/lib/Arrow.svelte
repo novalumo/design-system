@@ -2,7 +2,7 @@
   import { arrowClass, cx, type ArrowVariant } from '@novalumo/ui-core';
   import Icon from './Icon.svelte';
 
-  /** 丸い矢印。「進む」操作にだけ付ける */
+  /** Round arrow, only for “go forward” actions */
   let { variant = '', class: className }: { variant?: ArrowVariant; class?: string } = $props();
 </script>
 

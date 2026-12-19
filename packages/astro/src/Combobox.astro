@@ -6,7 +6,7 @@ import { fieldIds, type FieldOwn } from './field.ts';
 import type { SelectOption } from './Select.astro';
 import { messagesFor } from './locale.ts';
 
-/** コンボボックス: 入力して候補から選ぶ。打った文字を含む候補だけが出て、上下キーと Enter で選べる。選ぶと外側の要素に nv-change（detail.value）が出る */
+/** Combobox: type and pick a suggestion. Only suggestions containing the typed text show; Up, Down and Enter choose. Choosing fires nv-change (detail.value) on the outer element */
 type Props = Omit<HTMLAttributes<'input'>, 'value'> & FieldOwn & { options: SelectOption[]; value?: string; listLabel?: string };
 const t = messagesFor(Astro);
 const { label, hint, error, requiredLabel = t.required, fieldClass, id, class: className, required, options, value, listLabel = t.suggestions, ...rest } = Astro.props;

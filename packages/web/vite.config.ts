@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 
-// バンドラーを使わないページ向けに、core を中に含めた 1 ファイルを作る（tsc の出力と同じ dist に足す）
+// Builds a single file with core included, for pages without a bundler (added to the same dist as the tsc output)
 export default defineConfig({
   build: {
     outDir: 'dist',

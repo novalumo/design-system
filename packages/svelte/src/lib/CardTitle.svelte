@@ -3,9 +3,9 @@
   import { cx } from '@novalumo/ui-core';
 
   type Props = HTMLAttributes<HTMLHeadingElement> & {
-    /** 見出しのレベル。既定は 3 */
+    /** Heading level. Defaults to 3 */
     level?: 2 | 3 | 4;
-    /** 渡すとカード全体がこのリンクになる */
+    /** When given, the whole card becomes this link */
     href?: string;
   };
   let { level = 3, href, class: className, children, ...rest }: Props = $props();

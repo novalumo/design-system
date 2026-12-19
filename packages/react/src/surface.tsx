@@ -16,13 +16,13 @@ import { useMessages } from './locale.tsx';
 
 export type CardProps = HTMLAttributes<HTMLElement> & {
   tone?: CardTone;
-  /** 外側の要素。既定は <article> */
+  /** Outer element. Defaults to <article> */
   as?: 'article' | 'section' | 'div' | 'li';
-  /** 右下に丸い矢印を出す（カード全体をリンクにするとき） */
+  /** Shows a round arrow at the bottom right (when the whole card is a link) */
   arrow?: boolean | ArrowVariant;
 };
 
-/** 色面のカード。区切りは色で付け、枠と影は付けない */
+/** Colour-surface card, separated by colour with no border or shadow */
 export function Card({ tone = '', as: Tag = 'article', arrow, className, children, ...rest }: CardProps) {
   const arrowVariant: ArrowVariant = arrow === true ? (tone === 'ink' ? '' : 'ink') : arrow || '';
   return (
@@ -34,9 +34,9 @@ export function Card({ tone = '', as: Tag = 'article', arrow, className, childre
 }
 
 export type CardTitleProps = HTMLAttributes<HTMLHeadingElement> & {
-  /** 見出しのレベル。既定は 3 */
+  /** Heading level. Defaults to 3 */
   level?: 2 | 3 | 4;
-  /** 渡すとカード全体がこのリンクになる */
+  /** When given, the whole card becomes this link */
   href?: string;
 };
 
@@ -63,7 +63,7 @@ export function CardMedia({ className, ...rest }: HTMLAttributes<HTMLDivElement>
   return <div className={cx('nv-card__media', className)} {...rest} />;
 }
 
-/** 日付・タグなどの小さな情報の並び */
+/** A row of small details such as date and tags */
 export function Meta({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cx('nv-meta', className)} {...rest} />;
 }
@@ -71,11 +71,11 @@ export function Meta({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
 export type NoticeProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
   tone?: DotTone;
-  /** 右端のリンクの文言 */
+  /** Text of the link at the right end */
   more?: ReactNode;
 };
 
-/** お知らせの帯。1 行で「点・ことば・リンク」 */
+/** Notice band: a dot, words and a link on one line */
 export function Notice({ tone = '', more, className, children, ...rest }: NoticeProps) {
   const t = useMessages();
   more ??= t.more;
@@ -93,7 +93,7 @@ export type AlertProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   title: ReactNode;
 };
 
-/** アラート: 操作の結果や注意。種類は色・アイコン・見出しで伝える */
+/** Alert: the result of an action, or a caution. The variant is conveyed by colour, icon and heading */
 export function Alert({ variant = 'info', title, role, className, children, ...rest }: AlertProps) {
   return (
     <div className={cx(alertClass(variant), className)} role={role ?? alertRole(variant)} {...rest}>

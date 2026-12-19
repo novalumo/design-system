@@ -4,7 +4,7 @@
   import { cx } from '@novalumo/ui-core';
 
   const t = useMessages();
-  /** フッターのリンクの列（LinkGroup を並べる） */
+  /** The footer's link columns (LinkGroups) */
   let { label = t.footer, class: className, children, ...rest }: HTMLAttributes<HTMLElement> & { label?: string } = $props();
 </script>
 

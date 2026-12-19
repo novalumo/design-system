@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { iconPaths, type IconName } from '@novalumo/ui-core';
 
-/** 線のアイコン（飾り。意味は隣の文字か aria-label で伝える） */
+/** Line icon (decorative; meaning comes from adjacent text or aria-label) */
 type Props = HTMLAttributes<'svg'> & { name: IconName };
 const { name, ...rest } = Astro.props;
 ---

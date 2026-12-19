@@ -1,4 +1,4 @@
-// 部品はすべて @novalumo/ui-css のクラスを出す。CSS は利用側で `@novalumo/ui-css` を読み込む
+// Every component outputs @novalumo/ui-css classes. Consumers load `@novalumo/ui-css` for the CSS
 export { default as Accordion } from './Accordion.vue';
 export { default as Alert } from './Alert.vue';
 export { default as Arrow } from './Arrow.vue';

@@ -1,7 +1,7 @@
 /*
- * ボタン。丸ごと角を取った pill。主ボタンは墨色（ダークでは白）で、色はグラデーションではなく形で目立たせる。
- * 高さは sm 32 / md 44 / lg 52px。variant: 既定（墨）| tint | outline | ghost | danger
- * 「進む」操作には末尾に丸い矢印 <span class="nv-arrow"> を入れる（各フレームワークの部品は arrow 属性で出す）
+ * Button: a fully rounded pill. The primary button is ink (white in dark mode) and stands out by shape, not by gradient.
+ * Heights: sm 32 / md 44 / lg 52px. variant: default (ink) | tint | outline | ghost | danger
+ * “Go forward” actions end with a round arrow <span class="nv-arrow"> (framework components output it with the arrow prop)
  */
 @layer components {
   .nv-button {
@@ -17,7 +17,7 @@
     justify-content: center;
     gap: var(--nv-space-2);
     min-height: var(--_h);
-    /* 文字の見た目の中心を箱の中心に合わせる（欧文フォントの上下の余白の差を埋める） */
+    /* Centre the visual middle of the text in the box (making up for the Latin font's uneven space above and below) */
     padding: calc(var(--nv-text-shift, 0.08em) * 2) var(--_px) 0;
     border: 1.5px solid var(--_border);
     border-radius: var(--nv-radius-full);
@@ -54,16 +54,16 @@
     height: 1.15em;
     flex: none;
   }
-  /* アイコンは 24px の格子の内側に描かれていて、線の外に 2〜4px の空きがある。そのままだとアイコン側の余白だけ広く見えるので、左右を詰める */
+  /* Icons are drawn inside a 24px grid with 2–4px of space outside the lines; left alone, the icon side looks wider, so pull it in */
   .nv-button:not(.nv-button--icon) > svg {
     margin-inline: -0.15em;
   }
-  /* 文字のために足した上の余白を、アイコンと矢印では打ち消す */
+  /* Cancel the top offset added for text on icons and arrows */
   .nv-button > :where(svg, .nv-arrow) {
     margin-block-start: calc(var(--nv-text-shift, 0.08em) * -2);
   }
 
-  /* 末尾の丸い矢印。ボタンの右の余白を詰めて、円がボタンの端に収まるようにする */
+  /* Trailing round arrow. Tighten the button's right padding so the circle sits at the button's edge */
   .nv-button:has(> .nv-arrow:last-child) {
     padding-inline-end: calc((var(--_h) - var(--_arrow)) / 2 - 1.5px);
   }
@@ -116,7 +116,7 @@
     --_fg: var(--nv-color-fg-inverse);
   }
 
-  /* アイコンだけの丸いボタン。名前は aria-label で付ける */
+  /* Round icon-only button, named with aria-label */
   .nv-button--icon {
     --_px: 0;
     width: var(--_h);

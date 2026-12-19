@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { bindPopover } from '@novalumo/ui-core';
 
-/** ポップオーバー。開くボタンに popovertarget="同じ id" を付ける。外を押す・Esc で閉じる */
+/** Popover. Put popovertarget="the same id" on the opener. An outside click or Esc closes it */
 withDefaults(defineProps<{ id: string; glass?: boolean }>(), { glass: true });
 const el = ref<HTMLDivElement>();
 let unbind: (() => void) | undefined;

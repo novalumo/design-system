@@ -5,17 +5,17 @@
   import Icon from './Icon.svelte';
 
   type Props = Omit<HTMLDialogAttributes, 'open' | 'title'> & {
-    /** bind:open で開閉する */
+    /** Opened and closed with bind:open */
     open?: boolean;
     title: string;
-    /** end（右から、既定）・start（左から）・bottom（下から）・full（全画面メニュー） */
+    /** end (from the right, the default), start (from the left), bottom (from the bottom) or full (a full-screen menu) */
     placement?: DrawerPlacement;
     glass?: boolean;
-    /** 閉じるボタンの読み上げ名 */
+    /** Accessible name of the close button */
     closeLabel?: string;
   };
   const t = useMessages();
-  /** ドロワー。ネイティブの <dialog> を showModal() で開く。閉じるボタン・Esc・背景で閉じる */
+  /** Drawer. Opens a native <dialog> with showModal(). Closed by the close button, Esc or the backdrop */
   let { open = $bindable(false), title, placement = 'end', glass = true, closeLabel = t.close, class: className, children, onclose, onclick, ...rest }: Props = $props();
   let el: HTMLDialogElement | undefined = $state();
   const uid = $props.id();

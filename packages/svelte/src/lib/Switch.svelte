@@ -3,8 +3,8 @@
   import { cx } from '@novalumo/ui-core';
 
   /**
-   * スイッチ（押すとすぐ反映される設定）。名前は aria-label か aria-labelledby で付ける。
-   * bind:checked で値を受け渡す
+   * Switch (a setting that applies immediately). Name it with aria-label or aria-labelledby.
+   * bind:checked passes the value
    */
   let { checked = $bindable(false), onCheckedChange, onclick, class: className, ...rest }: Omit<HTMLButtonAttributes, 'children'> & { checked?: boolean; onCheckedChange?: (checked: boolean) => void } = $props();
 </script>

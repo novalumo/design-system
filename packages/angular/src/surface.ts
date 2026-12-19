@@ -14,7 +14,7 @@ import { NvArrow, NvIcon } from './icon.ts';
 import { injectMessages } from './locale.ts';
 import { NvDot } from './marks.ts';
 
-/** 色面のカード。`<article nvCard tone="sky">`。arrow で右下に丸い矢印（カード全体をリンクにするとき） */
+/** Colour-surface card. `<article nvCard tone="sky">`. arrow adds a round arrow at the bottom right (when the whole card is a link) */
 @Component({
   selector: 'article[nvCard], section[nvCard], div[nvCard], li[nvCard]',
   imports: [NvArrow],
@@ -25,7 +25,7 @@ import { NvDot } from './marks.ts';
 })
 export class NvCard {
   readonly tone = input<CardTone>('');
-  /** true・''（属性だけ）で地に合う矢印、または矢印の種類 */
+  /** true or '' (attribute only) for an arrow that suits the background, or an arrow variant */
   readonly arrow = input<boolean | ArrowVariant | 'true'>(false);
   protected readonly cls = computed(() => cardClass(this.tone()));
   protected readonly arrowVariant = computed<ArrowVariant | '' | null>(() => {
@@ -36,7 +36,7 @@ export class NvCard {
   });
 }
 
-/** カードの見出し。href を渡すとカード全体がこのリンクになる */
+/** Card heading. With href, the whole card becomes this link */
 @Component({
   selector: 'h2[nvCardTitle], h3[nvCardTitle], h4[nvCardTitle]',
   imports: [NgTemplateOutlet],
@@ -55,11 +55,11 @@ export class NvCardText {}
 @Directive({ selector: 'div[nvCardMedia]', host: { class: 'nv-card__media' } })
 export class NvCardMedia {}
 
-/** 日付・タグなどの小さな情報の並び */
+/** A row of small details such as date and tags */
 @Directive({ selector: '[nvMeta]', host: { class: 'nv-meta' } })
 export class NvMeta {}
 
-/** お知らせの帯。1 行で「点・ことば・リンク」 */
+/** Notice band: a dot, words and a link on one line */
 @Component({
   selector: 'a[nvNotice]',
   imports: [NvDot],
@@ -70,11 +70,11 @@ export class NvMeta {}
 })
 export class NvNotice {
   readonly tone = input<DotTone>('');
-  /** 右端のリンクの文言 */
+  /** Text of the link at the right end */
   readonly more = input(injectMessages().more);
 }
 
-/** アラート: 操作の結果や注意。種類は色・アイコン・見出しで伝える */
+/** Alert: the result of an action, or a caution. The variant is conveyed by colour, icon and heading */
 @Component({
   selector: 'div[nvAlert]',
   imports: [NvIcon],
@@ -85,9 +85,9 @@ export class NvNotice {
 })
 export class NvAlert {
   readonly variant = input<AlertVariant>('info');
-  /** 見出し */
+  /** Heading */
   readonly heading = input.required<string>();
-  /** 既定は種類に合わせる（成功は status、失敗は alert、ほかは note） */
+  /** Defaults by variant (status for success, alert for errors, note otherwise) */
   readonly role = input<string>();
   protected readonly cls = computed(() => alertClass(this.variant()));
   protected readonly defaultRole = computed(() => alertRole(this.variant()));

@@ -3,8 +3,8 @@ import type { StepState } from './types.ts';
 export type PageItem = { type: 'page'; page: number; current: boolean } | { type: 'gap'; key: string };
 
 /**
- * ページ送りに出す番号。最初・最後・いまのページとその前後を出し、間は「…」にする。
- * 例: current 6 / total 12 → 1 … 5 6 7 … 12
+ * Page numbers for pagination: the first, the last, the current page and its neighbours, with “…” in between.
+ * Example: current 6 / total 12 → 1 … 5 6 7 … 12
  */
 export const paginationItems = (current: number, total: number, siblings = 1): PageItem[] => {
   if (total < 1) return [];
@@ -23,22 +23,22 @@ export const paginationItems = (current: number, total: number, siblings = 1): P
   return items;
 };
 
-/** ページ送りの「前へ」「次へ」の行き先。端では null */
+/** Targets of pagination's previous and next links; null at the ends */
 export const paginationSteps = (current: number, total: number): { prev: number | null; next: number | null } => {
   if (total < 1) return { prev: null, next: null };
   const c = Math.min(Math.max(1, Math.trunc(current)), total);
   return { prev: c > 1 ? c - 1 : null, next: c < total ? c + 1 : null };
 };
 
-/** 手順の状態。current は 1 から数える */
+/** State of a step. current counts from 1 */
 export const stepState = (index: number, current: number): StepState =>
   index + 1 < current ? 'done' : index + 1 === current ? 'current' : 'upcoming';
 
-/** 手順の <li> に付ける属性 */
+/** Attributes for a step's <li> */
 export const stepAttrs = (state: StepState): Record<string, string> =>
   state === 'done' ? { 'data-done': '' } : state === 'current' ? { 'aria-current': 'step' } : {};
 
-/** タブのキー操作: 左右・Home・End で次に選ぶ位置。対象外のキーは null */
+/** Tab keys: the next position for left, right, Home and End; null for other keys */
 export const nextTabIndex = (key: string, index: number, length: number): number | null => {
   if (length === 0) return null;
   switch (key) {
@@ -55,13 +55,13 @@ export const nextTabIndex = (key: string, index: number, length: number): number
   }
 };
 
-/** 進み具合（%）を 0〜100 に丸める */
+/** Clamps progress (%) to 0–100 */
 export const clampPercent = (value: number): number => Math.min(100, Math.max(0, Number.isFinite(value) ? value : 0));
 
 let counter = 0;
-/** SSR のない場面で使う id。フレームワークに id の仕組みがあればそちらを使う */
+/** An id for places without SSR. Use the framework's own id mechanism when there is one */
 export const uid = (prefix = 'nv'): string => `${prefix}-${(++counter).toString(36)}`;
 
-/** スライダーの塗りの割合（0〜100）。min と max が同じなら 0 */
+/** Fill percentage of a slider (0–100); 0 when min equals max */
 export const sliderPercent = (value: number, min = 0, max = 100): number =>
   max === min ? 0 : clampPercent(((value - min) / (max - min)) * 100);

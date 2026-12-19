@@ -2,7 +2,7 @@
   import type { HTMLAnchorAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** LinkGroup の 1 行。description は下に小さく添える説明 */
+  /** One LinkGroup row. description is small text underneath */
   let { current = false, description, class: className, children, ...rest }: HTMLAnchorAttributes & { current?: boolean; description?: string } = $props();
 </script>
 

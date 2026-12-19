@@ -1,5 +1,5 @@
 /**
- * バンドラーなしで <script type="module" src="…/novalumo-ui.js"> と読み込む 1 ファイル版（core を中に含む）
+ * The single-file build loaded without a bundler as <script type="module" src="…/novalumo-ui.js"> (core included)
  */
 import { start } from './start.ts';
 

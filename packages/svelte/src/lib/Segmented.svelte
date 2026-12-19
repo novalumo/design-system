@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** セグメント: 1 つだけ選ぶ短い選択肢の並び。中に Segment を置き、同じ bind:group で束ねる（矢印キーで選べる） */
+  /** Segmented: a row of short single-choice options. Put Segments inside, grouped by the same bind:group (arrow keys choose) */
   let { label, class: className, children, ...rest }: HTMLAttributes<HTMLDivElement> & { label: string } = $props();
 </script>
 

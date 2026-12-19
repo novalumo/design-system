@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { cx, dotClass, type DotTone } from '@novalumo/ui-core';
 
-  /** ページの見出し: ラベル（点＋ことば）・h1・補足文。children は補足のあと（検索欄など） */
+  /** Page header: label (dot plus words), h1 and lead. children follow the lead (a search field and so on) */
   let {
     title,
     eyebrow,

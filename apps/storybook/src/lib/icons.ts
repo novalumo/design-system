@@ -1,5 +1,5 @@
 /**
- * 部品の見本で使うアイコン。どれも 24px の格子・太さ 3・丸い端（ロゴのモノラインに合わせる）
+ * Icons used in component samples: a 24px grid, stroke width 3, round caps (matching the logo's monoline)
  */
 const line = (d: string): string =>
   `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -19,9 +19,9 @@ export const icon = {
 
 export type IconName = keyof typeof icon;
 
-/** 丸い矢印。ボタン・カード・一覧の行の「進む」に付ける */
+/** Round arrow for “go forward” on buttons, cards and list rows */
 export const arrow = (variant: '' | 'ink' | 'plain' = ''): string =>
   `<span class="nv-arrow${variant ? ` nv-arrow--${variant}` : ''}">${icon.arrow}</span>`;
 
-/** 円の飾りが参照するブランドのグラデーション（fill="url(#nv-brand)"） */
+/** The brand gradient referenced by circle decorations (fill="url(#nv-brand)") */
 export const svgDefs = `<svg id="nv-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="nv-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--nv-brand-from)"/><stop offset="1" stop-color="var(--nv-brand-to)"/></linearGradient></defs></svg>`;

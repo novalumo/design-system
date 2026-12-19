@@ -16,7 +16,7 @@ import { bindCarousel, type IconName, type IconNavVariant } from '@novalumo/ui-c
 import { NvIcon } from './icon.ts';
 import { injectMessages } from './locale.ts';
 
-/** アイコン付きのナビ。`<nav nvIconNav variant="bottom">`。中に `<li><a nvIconNavLink></a></li>` を 3〜5 個。rail の上に置くもの（FAB など）は nvIconNavLead を付ける */
+/** Icon navigation. `<nav nvIconNav variant="bottom">` with 3–5 `<li><a nvIconNavLink></a></li>`. Content above the rail (a FAB and so on) gets nvIconNavLead */
 @Component({
   selector: 'nav[nvIconNav]',
   encapsulation: ViewEncapsulation.None,
@@ -35,7 +35,7 @@ export class NvIconNav {
   );
 }
 
-/** NvIconNav の 1 項目。ことばは短く。アイコンを差し替えるときは中に <svg> を置く */
+/** One NvIconNav item. Keep the words short. Put an <svg> inside to replace the icon */
 @Component({
   selector: 'a[nvIconNavLink]',
   imports: [NvIcon],
@@ -49,7 +49,7 @@ export class NvIconNavLink {
   readonly current = input(false, { transform: booleanAttribute });
 }
 
-/** カルーセル。`<section nvCarousel label="特集" [per]="2">` の中に `<div nvCarouselItem>` を並べる。自動では送らない */
+/** Carousel. `<div nvCarouselItem>` elements inside `<section nvCarousel label="Featured" [per]="2">`. Never advances on its own */
 @Component({
   selector: 'section[nvCarousel]',
   imports: [NvIcon],
@@ -61,7 +61,7 @@ export class NvIconNavLink {
     '[attr.aria-label]': 'label()',
     '[style.--_per]': 'per()',
   },
-  // 横にスクロールする帯をキーボードで動かせるよう、帯に tabindex="0" を付ける（WCAG 2.1.1）
+  // Give the horizontally scrolling strip tabindex="0" so the keyboard can move it (WCAG 2.1.1)
   template: `<div class="nv-carousel__controls"><button type="button" class="nv-carousel__prev" [attr.aria-label]="prevLabel()"><svg nvIcon="arrow"></svg></button ><button type="button" class="nv-carousel__next" [attr.aria-label]="nextLabel()"><svg nvIcon="arrow"></svg></button></div><div class="nv-carousel__track" tabindex="0"><ng-content /></div>`,
 })
 export class NvCarousel {
@@ -78,6 +78,6 @@ export class NvCarousel {
   }
 }
 
-/** カルーセルの 1 枚 */
+/** One carousel item */
 @Directive({ selector: 'div[nvCarouselItem]', host: { class: 'nv-carousel__item' } })
 export class NvCarouselItem {}

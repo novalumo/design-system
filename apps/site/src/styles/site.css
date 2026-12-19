@@ -1,4 +1,4 @@
-/* ブランドページの CSS。利用側のサイトと同じく Tailwind v4 の上に部品を載せる */
+/* CSS for the brand page. Components sit on top of Tailwind v4, as on consumer sites */
 @import 'tailwindcss';
 @import '@novalumo/ui-css';
 @source '../';

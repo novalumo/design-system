@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 import { cx, featureIconClass, type FeatureTone, type IconName } from '@novalumo/ui-core';
 import Icon from './Icon.astro';
 
-/** 特長: 丸いアイコン・見出し・説明（slot）。アイコンは icon か slot="icon"。level は見出しの段（既定は 3） */
+/** Feature: a round icon, heading and description (slot). The icon comes from icon or slot="icon". level is the heading level (3 by default) */
 type Props = Omit<HTMLAttributes<'div'>, 'title'> & { title: string; icon?: IconName; tone?: FeatureTone; level?: 2 | 3 | 4 };
 const { title, icon = 'check', tone = '', level = 3, class: className, ...rest } = Astro.props;
 const H = level === 2 ? 'h2' : level === 4 ? 'h4' : 'h3';

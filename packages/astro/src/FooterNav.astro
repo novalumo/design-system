@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 import { messagesFor } from './locale.ts';
 
-/** フッターのリンクの列（LinkGroup を並べる）。label はナビの名前 */
+/** The footer's link columns (LinkGroups). label names the nav */
 type Props = HTMLAttributes<'nav'> & { label?: string };
 const t = messagesFor(Astro);
 const { label = t.footer, class: className, ...rest } = Astro.props;

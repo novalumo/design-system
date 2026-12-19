@@ -2,7 +2,7 @@
   import type { HTMLInputAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** セグメントの 1 つ（ネイティブのラジオ）。bind:group で値を受け渡す */
+  /** One segment (a native radio). bind:group passes the value */
   let { label, class: className, group = $bindable(), ...rest }: Omit<HTMLInputAttributes, 'type'> & { label: string; group?: unknown } = $props();
 </script>
 

@@ -4,7 +4,7 @@
   import { cx } from '@novalumo/ui-core';
 
   const t = useMessages();
-  /** くるくる（読み込み中） */
+  /** Spinner (loading) */
   let { label = t.loading, class: className, ...rest }: HTMLAttributes<HTMLSpanElement> & { label?: string } = $props();
 </script>
 

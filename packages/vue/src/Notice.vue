@@ -3,7 +3,7 @@ import { useMessages } from './locale.ts';
 import type { DotTone } from '@novalumo/ui-core';
 import Dot from './Dot.vue';
 
-/** お知らせの帯。1 行で「点・ことば・リンク」 */
+/** Notice band: a dot, words and a link on one line */
 withDefaults(defineProps<{ href: string; tone?: DotTone; more?: string }>(), { tone: '', more: () => useMessages().more });
 </script>
 

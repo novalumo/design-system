@@ -1,7 +1,7 @@
 /**
- * SNS のアイコン（塗り、24px の格子）。形は Simple Icons 16.41.0（CC0 1.0）から。
- * LinkedIn は 16 系にないため、同じ CC0 の Simple Icons 9.21.0 から取った。
- * 各フレームワークの SocialLink は <svg viewBox="0 0 24 24"><path d=… fill="currentColor" /></svg> として描く
+ * Social icons (filled, 24px grid). Shapes from Simple Icons 16.41.0 (CC0 1.0).
+ * LinkedIn isn't in 16.x, so it comes from Simple Icons 9.21.0, also CC0.
+ * Each framework's SocialLink draws them as <svg viewBox="0 0 24 24"><path d=… fill="currentColor" /></svg>
  */
 export const socialPaths = {
   x: 'M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z',
@@ -35,7 +35,7 @@ export const socialPaths = {
 
 export type SocialNetwork = keyof typeof socialPaths;
 
-/** 既定の読み上げ名（aria-label） */
+/** Default accessible names (aria-label) */
 export const socialLabels: Record<SocialNetwork, string> = {
   x: 'X',
   github: 'GitHub',

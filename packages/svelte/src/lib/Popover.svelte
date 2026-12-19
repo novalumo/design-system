@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { bindPopover, cx } from '@novalumo/ui-core';
 
-  /** ポップオーバー。開くボタンに popovertarget="同じ id" を付ける。外を押す・Esc で閉じる */
+  /** Popover. Put popovertarget="the same id" on the opener. An outside click or Esc closes it */
   let { id, glass = true, class: className, children, ...rest }: HTMLAttributes<HTMLDivElement> & { id: string; glass?: boolean } = $props();
   let el: HTMLDivElement | undefined = $state();
   $effect(() => (el ? bindPopover(el) : undefined));

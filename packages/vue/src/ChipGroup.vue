@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** チップの並び */
+/** A group of chips */
 defineProps<{ label: string }>();
 </script>
 

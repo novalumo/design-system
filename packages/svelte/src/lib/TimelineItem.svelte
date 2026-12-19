@@ -2,7 +2,7 @@
   import type { HTMLLiAttributes } from 'svelte/elements';
   import { cx, dotClass, type DotTone } from '@novalumo/ui-core';
 
-  /** タイムラインの 1 件。点・日時・見出し・本文（children）を縦の線でつなぐ。time は見せる日時、datetime は time 要素の値 */
+  /** One timeline entry: a dot, date, heading and body (children) joined by a vertical line. time is the displayed date, datetime the time element's value */
   let {
     title,
     time,

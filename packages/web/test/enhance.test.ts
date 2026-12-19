@@ -10,7 +10,7 @@ const mount = (html: string) => {
 const flush = () => new Promise((r) => setTimeout(r, 0));
 
 beforeAll(() => {
-  // jsdom には showModal と close がない
+  // jsdom has no showModal or close
   HTMLDialogElement.prototype.showModal = function () {
     this.setAttribute('open', '');
   };
@@ -115,7 +115,7 @@ describe('enhance', () => {
 });
 
 describe('ポップオーバーとメニュー', () => {
-  // jsdom には Popover API がない
+  // jsdom has no Popover API
   const stubPopover = () => {
     const proto = HTMLElement.prototype as HTMLElement & { _open?: boolean };
     proto.showPopover = function (this: HTMLElement) {
@@ -148,7 +148,7 @@ describe('ポップオーバーとメニュー', () => {
     mount(cases.menuPopover);
     const menu = document.querySelector<HTMLElement>('.nv-menu')!;
     const item = document.querySelector<HTMLButtonElement>('[role="menuitem"]')!;
-    // jsdom は閉じた [popover] の中にフォーカスを移さないので、呼ばれたかで確かめる
+    // jsdom doesn't move focus into a closed [popover], so check that it was called
     const focus = vi.spyOn(item, 'focus');
     menu.showPopover();
     expect(focus).toHaveBeenCalled();
@@ -301,7 +301,7 @@ describe('ツリー', () => {
     start.focus();
     key(start, 'ArrowDown');
     expect(document.activeElement).toBe(item('docs'));
-    // 閉じている docs の中の README.md は飛ばす
+    // Skip README.md inside closed docs
     key(item('docs'), 'ArrowDown');
     expect(document.activeElement).toBe(item('LICENSE'));
     key(item('LICENSE'), 'ArrowUp');
@@ -419,7 +419,7 @@ describe('カレンダー', () => {
     key(document.activeElement!, 'ArrowDown');
     expect(title()).toBe('January 2027');
     expect(document.activeElement?.getAttribute('data-date')).toBe('2027-01-02');
-    // 選べる最初の日（12/3）より前へは移らない
+    // Doesn't move before the first day that can be chosen (12/3)
     key(document.activeElement!, 'PageUp');
     expect(title()).toBe('January 2027');
     key(document.activeElement!, 'ArrowUp');

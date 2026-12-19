@@ -3,7 +3,7 @@ import { stepAttrs, stepState } from '@novalumo/ui-core';
 
 export type StepItem = { title: string; description?: string };
 
-/** 手順。current は 1 から数える。済んだ手順は墨、いまの手順はグラデーションで塗る */
+/** Steps. current counts from 1. Done steps are filled with ink, the current one with the gradient */
 defineProps<{ items: StepItem[]; current: number }>();
 </script>
 

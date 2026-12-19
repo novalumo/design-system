@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { dotClass, type DotTone } from '@novalumo/ui-core';
 
-/** 点。色は必ず隣の文字と一緒に使う */
+/** Dot. Colour always goes with adjacent text */
 withDefaults(defineProps<{ tone?: DotTone }>(), { tone: '' });
 </script>
 

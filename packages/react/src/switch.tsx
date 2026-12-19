@@ -8,8 +8,8 @@ export type SwitchProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onChang
 };
 
 /**
- * スイッチ（押すとすぐ反映される設定）。名前は aria-label か aria-labelledby で付ける。
- * checked を渡すと制御、渡さなければ defaultChecked から内部で持つ
+ * Switch (a setting that applies immediately). Name it with aria-label or aria-labelledby.
+ * Controlled when checked is passed; otherwise it keeps its own state from defaultChecked
  */
 export function Switch({ checked, defaultChecked = false, onCheckedChange, onClick, className, ...rest }: SwitchProps) {
   const [inner, setInner] = useState(defaultChecked);

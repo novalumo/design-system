@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input } from '@angular/core';
 import { arrowClass, iconPaths, type ArrowVariant, type IconName } from '@novalumo/ui-core';
 
-/** 線のアイコン（飾り。意味は隣の文字か aria-label で伝える）。`<svg nvIcon="check"></svg>` */
+/** Line icon (decorative; meaning comes from adjacent text or aria-label). `<svg nvIcon="check"></svg>` */
 @Component({
   selector: 'svg[nvIcon]',
   encapsulation: ViewEncapsulation.None,
@@ -14,7 +14,7 @@ export class NvIcon {
   protected readonly d = computed(() => iconPaths[this.nvIcon()]);
 }
 
-/** 丸い矢印。「進む」操作にだけ付ける。`<span nvArrow></span>`・`<span nvArrow="ink"></span>` */
+/** Round arrow, only for “go forward” actions. `<span nvArrow></span>`, `<span nvArrow="ink"></span>` */
 @Component({
   selector: 'span[nvArrow]',
   imports: [NvIcon],

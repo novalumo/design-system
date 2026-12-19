@@ -1,13 +1,13 @@
 /*
- * @novalumo/ui-css（Tailwind v4 の上に載せる入口）
+ * @novalumo/ui-css (the entry point on top of Tailwind v4)
  *
  *   @import 'tailwindcss';
  *   @import '@novalumo/ui-css';
  *
- * - リセットは Tailwind の preflight に任せる
- * - トークンを Tailwind のテーマとして登録する（bg-surface・text-fg・rounded-lg・font-display など）
- * - 部品は base / components レイヤーに入る。utilities のほうが後なので、Tailwind のクラスで部品を上書きできる
- * Tailwind を使わないサイトは dist/standalone.css（preflight・トークン・部品を 1 つにしたもの）を読み込む
+ * - Resets are left to Tailwind's preflight
+ * - Registers the tokens as the Tailwind theme (bg-surface, text-fg, rounded-lg, font-display and so on)
+ * - Components go in the base / components layers. utilities come later, so Tailwind classes can override components
+ * Sites without Tailwind load dist/standalone.css (preflight, tokens and components in one)
  */
 @import '@novalumo/design-tokens/tailwind.css';
 @import './base.css';

@@ -3,7 +3,7 @@ import { useMessages } from './locale.ts';
 import FieldFrame from './FieldFrame.vue';
 import { useField } from './useField.ts';
 
-/** 1 行の入力欄（ラベル付き）。v-model で値を受け渡す。その他の属性は入力欄に付く */
+/** Single-line input (with label). v-model passes the value. Other attributes go on the input */
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(
   defineProps<{ label: string; hint?: string; error?: string; required?: boolean; requiredLabel?: string; id?: string }>(),

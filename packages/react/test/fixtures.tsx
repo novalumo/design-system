@@ -83,7 +83,7 @@ import {
   Toast,
 } from '../src/index.ts';
 
-/** test/parity/cases.ts と同じ組み立て */
+/** Built the same way as test/parity/cases.ts */
 export const fixtures: Record<CaseName, () => ReactElement> = {
   button: () => <Button>送る</Button>,
   buttonLink: () => (

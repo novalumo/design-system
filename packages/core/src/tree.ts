@@ -1,15 +1,15 @@
 /**
- * ツリー（入れ子の一覧から 1 つを選ぶ。WAI-ARIA の tree）。中身の HTML は core が作り、どのフレームワークも同じものを外側の要素に入れる。
- * 開け閉めは bindTree が DOM の aria-expanded を直接切り替える（選んだ値が外から変わっても描き直さず setTreeValue で合わせる）
+ * Tree (pick one item from a nested list; WAI-ARIA tree). core builds the inner HTML, and every framework puts the same markup in the outer element.
+ * bindTree toggles aria-expanded in the DOM directly (when the value changes from outside, setTreeValue syncs it without redrawing)
  */
 import { iconPaths } from './icons.ts';
 
 export type TreeNode = {
   label: string;
-  /** 選んだときに nv-change で渡す値。子を持つ項目は開け閉めだけで、選ばない */
+  /** The value passed with nv-change when chosen. Items with children only toggle and are never chosen */
   value?: string;
   children?: TreeNode[];
-  /** 最初から開いておく */
+  /** Start open */
   expanded?: boolean;
   disabled?: boolean;
 };
@@ -20,7 +20,7 @@ const CHEVRON = `<svg class="nv-tree__chevron" viewBox="0 0 24 24" aria-hidden="
 
 const contains = (node: TreeNode, value: string): boolean => node.value === value || (node.children ?? []).some((c) => contains(c, value));
 
-/** 選んだ項目の上の段はすべて開く。最初に Tab で入る項目は、選んだ項目か一番上の項目 */
+/** Every level above the chosen item is open. The first Tab stop is the chosen item, or the top item */
 export const treeHTML = (nodes: TreeNode[], value?: string | null): string => {
   const hasValue = value != null && nodes.some((n) => contains(n, value));
   let first = true;
@@ -45,7 +45,7 @@ export const treeHTML = (nodes: TreeNode[], value?: string | null): string => {
 
 const items = (root: Element) => [...root.querySelectorAll<HTMLElement>('[role="treeitem"]')];
 
-/** 閉じた項目の中にない（目に見えている）項目を上から順に */
+/** The items not inside a closed item (the visible ones), from the top */
 export const visibleTreeItems = (root: Element): HTMLElement[] =>
   items(root).filter((el) => {
     for (let p = el.parentElement?.closest('[role="treeitem"]'); p && root.contains(p); p = p.parentElement?.closest('[role="treeitem"]'))
@@ -53,13 +53,13 @@ export const visibleTreeItems = (root: Element): HTMLElement[] =>
     return true;
   });
 
-/** Tab で入る項目を 1 つにする */
+/** Keep a single Tab stop */
 export const focusTreeItem = (root: Element, target: HTMLElement, move = true): void => {
   for (const el of items(root)) el.setAttribute('tabindex', el === target ? '0' : '-1');
   if (move) target.focus();
 };
 
-/** 外から選んだ値に合わせる。上の段を開き、Tab で入る項目もそこにする */
+/** Sync to a value chosen from outside: open the levels above and make it the Tab stop */
 export const setTreeValue = (root: HTMLElement, value: string | null | undefined): void => {
   root.setAttribute('data-nv-value', value ?? '');
   let picked: HTMLElement | undefined;

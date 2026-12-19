@@ -1,9 +1,9 @@
 /*
- * 「まる」の部品。ロゴの o（正円）から取った形で、システム全体のしるしになる。
- * 矢印の円・点・ドットの格子・重なる円の飾り
+ * The “circle” components. The shape comes from the logo's o (a perfect circle) and marks the whole system.
+ * Arrow circles, dots, a dot grid and overlapping circle decorations
  */
 @layer components {
-  /* 丸い矢印: <span class="nv-arrow"><svg …/></span>。ボタン・カード・一覧の行の「進む」に使う */
+  /* Round arrow: <span class="nv-arrow"><svg …/></span>, for “go forward” on buttons, cards and list rows */
   .nv-arrow {
     --_size: 32px;
     --_bg: var(--nv-brand-from);
@@ -30,7 +30,7 @@
     --_fg: var(--nv-color-fg);
   }
 
-  /* 点: 状態や分類を小さな円の色で添える（文字が必ず隣にあること） */
+  /* Dot: adds state or category as a small coloured circle (always next to text) */
   .nv-dot {
     --_c: var(--nv-brand-to);
     display: inline-block;
@@ -56,7 +56,7 @@
     --_c: var(--nv-color-border-strong);
   }
 
-  /* ドットの格子（飾り）。aria-hidden を付ける */
+  /* Dot grid (decoration). Add aria-hidden */
   .nv-dots {
     --_gap: 22px;
     --_c: color-mix(in srgb, var(--nv-color-fg) 45%, transparent);
@@ -66,7 +66,7 @@
     background-size: var(--_gap) var(--_gap);
   }
 
-  /* 円の飾り用の塗り */
+  /* Fills for circle decorations */
   .nv-fill-brand {
     fill: url(#nv-brand);
     background: var(--nv-brand-gradient);

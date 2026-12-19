@@ -2,7 +2,7 @@
   import type { HTMLInputAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** チェックボックス。bind:checked で値を受け渡す */
+  /** Checkbox. bind:checked passes the value */
   let { label, class: className, checked = $bindable(), ...rest }: Omit<HTMLInputAttributes, 'type'> & { label: string } = $props();
 </script>
 

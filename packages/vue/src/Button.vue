@@ -3,15 +3,15 @@ import { computed } from 'vue';
 import { buttonClass, type ButtonVariant, type ControlSize } from '@novalumo/ui-core';
 import Arrow from './Arrow.vue';
 
-/** ボタン。href を渡すと <a> になる */
+/** Button. Becomes an <a> when given href */
 const props = withDefaults(
   defineProps<{
     variant?: ButtonVariant;
     size?: ControlSize;
     block?: boolean;
-    /** 末尾に丸い矢印を付ける（「進む」操作だけ） */
+    /** Adds a trailing round arrow (only for “go forward” actions) */
     arrow?: boolean;
-    /** アイコンだけの丸いボタン。aria-label を必ず付ける */
+    /** Round icon-only button. Always give it an aria-label */
     iconOnly?: boolean;
     href?: string;
     type?: 'button' | 'submit' | 'reset';

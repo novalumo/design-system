@@ -1,8 +1,8 @@
 /*
- * ページとセクションの見出し・項目と内容の一覧（会社概要・募集要項など）
+ * Page and section headers, and description lists (company profiles, job postings and so on)
  */
 @layer components {
-  /* ページの見出し: 点＋ことばのラベル・h1・補足文。補足のあとに検索欄などを置ける */
+  /* Page header: a dot-and-word label, h1 and lead. A search field and so on can follow the lead */
   .nv-page-header {
     display: flex;
     flex-direction: column;
@@ -23,7 +23,7 @@
     line-height: 1.8;
   }
 
-  /* セクションの見出し: 見出し・補足文と、右に寄せる操作（「すべて見る」など）。狭い幅では操作が下に回る */
+  /* Section header: a heading, lead and an action on the right (“See all” and so on). When narrow, the action moves below */
   .nv-section-header {
     display: flex;
     flex-wrap: wrap;
@@ -46,8 +46,8 @@
   }
 
   /*
-   * 項目と内容の一覧: <dl class="nv-dl"><div class="nv-dl__row"><dt class="nv-dl__term">…</dt><dd class="nv-dl__desc">…</dd></div></dl>。
-   * 置いた場所の幅が 36rem 以上なら項目と内容を横に並べる（画面の幅ではなく、置いた場所の幅で決める）
+   * Description list: <dl class="nv-dl"><div class="nv-dl__row"><dt class="nv-dl__term">…</dt><dd class="nv-dl__desc">…</dd></div></dl>.
+   * Terms and descriptions sit side by side when the container is 36rem or wider (decided by the container, not the viewport)
    */
   .nv-dl {
     container-type: inline-size;

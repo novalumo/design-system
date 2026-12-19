@@ -1,8 +1,8 @@
 /*
- * 浮く部品: ダイアログ・コマンドパレット・メニュー・ポップオーバー・トースト。すりガラス（.nv-glass）と組み合わせる。影を持つのはこの 3 つとナビだけ
+ * Floating components: dialogs, command palette, menus, popovers, toasts, combined with frosted glass (.nv-glass). Only these three and the navbar have shadows
  */
 @layer components {
-  /* コマンドパレット: <dialog class="nv-command nv-glass">。上に検索欄、下に操作の一覧。今の項目は地の色と aria-selected */
+  /* Command palette: <dialog class="nv-command nv-glass">. A search field on top, a list of actions below. The active item has a background colour and aria-selected */
   .nv-command {
     width: min(100% - 32px, 560px);
     margin: 12vh auto auto;
@@ -24,7 +24,7 @@
     padding: 0 var(--nv-space-5);
     border-bottom: 1px solid var(--nv-color-border);
   }
-  /* 入力欄の輪の代わりに、検索欄の下の線をフォーカスの色にする（入力欄が唯一の操作先なので常に分かる） */
+  /* Instead of a ring on the input, the line under the search field takes the focus colour (the input is the only target, so focus is always clear) */
   .nv-command__search:has(.nv-command__input:focus-visible) {
     box-shadow: inset 0 -2px 0 var(--nv-color-focus);
   }
@@ -138,7 +138,7 @@
     margin-top: var(--nv-space-6);
   }
 
-  /* トースト: 置き場所に role="status"（重要なものは role="alert"）を付ける */
+  /* Toast: put role="status" (role="alert" for important ones) on the container */
   .nv-toast {
     display: flex;
     align-items: center;
@@ -196,7 +196,7 @@
     background: var(--nv-color-border);
   }
 
-  /* ポップオーバー: <div popover="auto" class="nv-popover nv-glass">。開くボタンに popovertarget を付ける */
+  /* Popover: <div popover="auto" class="nv-popover nv-glass">. Put popovertarget on the opener */
   .nv-popover {
     width: max-content;
     max-width: min(100vw - 16px, 360px);
@@ -207,7 +207,7 @@
     line-height: var(--nv-text-sm-lh);
   }
 
-  /* Popover API の面は、開くボタンの位置（core の bindPopover が --_x・--_y に入れる）に置く */
+  /* The Popover API panel is placed at the opener's position (core's bindPopover sets --_x and --_y) */
   .nv-popover[popover],
   .nv-menu[popover] {
     position: fixed;

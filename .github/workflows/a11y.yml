@@ -1,7 +1,7 @@
 name: Accessibility
 
-# ドキュメントのサイトの全ページを、ライトとダークで axe（WCAG 2.2 AA まで）にかける。
-# 毎週月曜 9:00（日本時間）と、見た目に関わるファイルを変える PR で動く
+# Runs axe (up to WCAG 2.2 AA) on every page of the docs site, in light and dark.
+# Runs every Monday at 9:00 JST and on PRs that change files affecting the look
 on:
   schedule:
     - cron: '0 0 * * 1'

@@ -2,7 +2,7 @@
   import type { HTMLOlAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** タイムライン。中は TimelineItem */
+  /** Timeline. Holds TimelineItems */
   let { class: className, children, ...rest }: HTMLOlAttributes = $props();
 </script>
 

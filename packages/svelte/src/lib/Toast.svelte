@@ -3,7 +3,7 @@
   import { cx } from '@novalumo/ui-core';
   import Icon from './Icon.svelte';
 
-  /** トースト。置き場所に role="status"（急ぎは role="alert"） */
+  /** Toast. Put role="status" on its container (role="alert" when urgent) */
   let { glass = true, icon = true, role = 'status', class: className, children, ...rest }: HTMLAttributes<HTMLDivElement> & { glass?: boolean; icon?: boolean } = $props();
 </script>
 

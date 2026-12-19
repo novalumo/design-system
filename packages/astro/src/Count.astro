@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { countClass, cx } from '@novalumo/ui-core';
 
-/** 件数や NEW の小さな塗り。分類には使わない */
+/** A small fill for a count or NEW. Not for categories */
 type Props = HTMLAttributes<'span'> & { brand?: boolean };
 const { brand = false, class: className, ...rest } = Astro.props;
 ---

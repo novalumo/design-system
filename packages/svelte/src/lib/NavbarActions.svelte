@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** ナビの右端のボタン類 */
+  /** Buttons at the right of the navbar */
   let { class: className, children, ...rest }: HTMLAttributes<HTMLDivElement> = $props();
 </script>
 

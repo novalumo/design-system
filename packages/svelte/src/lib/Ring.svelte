@@ -6,11 +6,11 @@
   type Props = HTMLAttributes<HTMLSpanElement> & {
     /** 0〜100 */
     value: number;
-    /** 読み上げ用の説明。省略すると「72 パーセント」 */
+    /** Accessible description. Defaults to “72 percent” */
     label?: string;
   };
   const t = useMessages();
-  /** 進み具合の輪。数値は中の文字でも示す（children で差し替えられる） */
+  /** Progress ring. The number is also shown as text inside (replaceable with children) */
   let { value, label, class: className, style, children, ...rest }: Props = $props();
   const v = $derived(clampPercent(value));
 </script>

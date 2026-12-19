@@ -9,16 +9,16 @@
   type Props = Omit<HTMLInputAttributes, 'value'> &
     FieldOwn & {
       options: Option[];
-      /** 選んでいる候補の value（bind:value）。入力欄には候補の文字が入る */
+      /** value of the chosen suggestion (bind:value). The input shows the suggestion's text */
       value?: string;
-      /** 候補を選んだとき */
+      /** When a suggestion is chosen */
       onValueChange?: (value: string) => void;
-      /** 候補の一覧の読み上げ名 */
+      /** Accessible name of the suggestion list */
       listLabel?: string;
     };
 
   const t = useMessages();
-  /** コンボボックス: 入力して候補から選ぶ。打った文字を含む候補だけが出て、上下キーと Enter で選べる */
+  /** Combobox: type and pick a suggestion. Only suggestions containing the typed text show; Up, Down and Enter choose */
   let { label, hint, error, requiredLabel = t.required, fieldClass, id, class: className, required, options, value = $bindable(), onValueChange, listLabel = t.suggestions, ...rest }: Props = $props();
   const auto = $props.id();
   const f = $derived(fieldIds(id ?? `nv-${auto}`, hint, error));

@@ -4,7 +4,7 @@
   import { cx } from '@novalumo/ui-core';
 
   const t = useMessages();
-  /** SNS のアイコンの並び */
+  /** A row of social icons */
   let { label = t.social, class: className, children, ...rest }: HTMLAttributes<HTMLUListElement> & { label?: string } = $props();
 </script>
 

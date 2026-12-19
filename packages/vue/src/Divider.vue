@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** 区切り線。label で真ん中に文字 */
+/** Divider. label puts text in the middle */
 defineProps<{ label?: string }>();
 </script>
 

@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 import Icon from './Icon.astro';
 
-/** トースト。置き場所に role="status"（急ぎは role="alert"） */
+/** Toast. Put role="status" on its container (role="alert" when urgent) */
 type Props = HTMLAttributes<'div'> & { glass?: boolean; icon?: boolean };
 const { glass = true, icon = true, role = 'status', class: className, ...rest } = Astro.props;
 ---

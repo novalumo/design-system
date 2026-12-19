@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { bindToolbar, cx } from '@novalumo/ui-core';
 
-  /** ツールバー: 操作ボタンの帯。Tab で入るのは 1 つで、中は左右・Home・End で移る。中は Button と ToolbarSeparator */
+  /** Toolbar: a strip of action buttons with one Tab stop; left, right, Home and End move inside. Contains Buttons and ToolbarSeparators */
   let { label, class: className, children, ...rest }: HTMLAttributes<HTMLDivElement> & { label: string } = $props();
   let el: HTMLDivElement | undefined = $state();
   $effect(() => (el ? bindToolbar(el) : undefined));

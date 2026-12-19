@@ -5,16 +5,16 @@ import Icon from './Icon.astro';
 import { messagesFor } from './locale.ts';
 
 /**
- * ドロワー。placement: end（右から、既定）・start（左から）・bottom（下から）・full（全画面メニュー）。
- * ネイティブの <dialog> を showModal() で開く。id を付け、開くボタンに data-nv-dialog-open="その id" と aria-controls を付ける。
- * 右上の閉じるボタン・Esc・背景で閉じる
+ * Drawer. placement: end (from the right, the default), start (from the left), bottom (from the bottom) or full (a full-screen menu).
+ * Opens a native <dialog> with showModal(). Give it an id and put data-nv-dialog-open="its id" and aria-controls on the opener.
+ * Closed by the close button at the top right, Esc or the backdrop
  */
 type Props = Omit<HTMLAttributes<'dialog'>, 'title' | 'open'> & {
   id: string;
   title: string;
   placement?: DrawerPlacement;
   glass?: boolean;
-  /** 閉じるボタンの読み上げ名 */
+  /** Accessible name of the close button */
   closeLabel?: string;
 };
 const t = messagesFor(Astro);

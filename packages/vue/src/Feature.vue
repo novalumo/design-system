@@ -2,7 +2,7 @@
 import { featureIconClass, type FeatureTone, type IconName } from '@novalumo/ui-core';
 import Icon from './Icon.vue';
 
-/** 特長: 丸いアイコン・見出し・説明（slot）。アイコンは icon か icon の slot。level は見出しの段（既定は 3） */
+/** Feature: a round icon, heading and description (slot). The icon comes from icon or the icon slot. level is the heading level (3 by default) */
 withDefaults(defineProps<{ title: string; icon?: IconName; tone?: FeatureTone; level?: 2 | 3 | 4 }>(), {
   icon: 'check',
   tone: '',

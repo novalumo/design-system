@@ -1,8 +1,8 @@
 /*
- * ナビから開くもの: ドロップダウン・メガメニュー・ドロワー・全画面メニュー、リンクのまとまり、SNS のアイコン
+ * Things opened from the navbar: dropdowns, mega menus, drawers, full-screen menus, link groups, social icons
  */
 @layer components {
-  /* ドロップダウン: <li class="nv-navbar__item"><details class="nv-dropdown"><summary class="nv-navbar__link">… */
+  /* Dropdown: <li class="nv-navbar__item"><details class="nv-dropdown"><summary class="nv-navbar__link">… */
   .nv-navbar__item {
     position: relative;
   }
@@ -44,7 +44,7 @@
     box-shadow: var(--nv-shadow-overlay);
     animation: nv-pop-in var(--nv-duration-fast) var(--nv-ease);
   }
-  /* メガメニュー: ナビの幅いっぱいに列を並べる */
+  /* Mega menu: columns across the full width of the navbar */
   .nv-dropdown--mega > .nv-dropdown__panel {
     right: 0;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -52,7 +52,7 @@
     padding: var(--nv-space-6);
     border-radius: var(--nv-radius-xl);
   }
-  /* 画面の右端からはみ出すときは右端にそろえる（bindDropdown が付ける） */
+  /* Right-aligned when it would overflow the right edge of the screen (set by bindDropdown) */
   .nv-dropdown[data-nv-align='end'] > .nv-dropdown__panel {
     right: 0;
     left: auto;
@@ -67,7 +67,7 @@
     }
   }
 
-  /* リンクのまとまり（見出し + リンクの並び）。ドロップダウン・メガメニュー・ドロワー・フッターで同じ部品を使い、置き場所で見た目を変える */
+  /* Link group (a heading plus links). The same component serves dropdowns, mega menus, drawers and footers, and looks different by placement */
   .nv-linkgroup {
     display: grid;
     align-content: start;
@@ -116,7 +116,7 @@
     font-weight: var(--nv-font-weight-regular);
   }
 
-  /* SNS のアイコン: 丸いボタンに塗りのロゴ */
+  /* Social icons: filled logos in round buttons */
   .nv-social {
     display: flex;
     flex-wrap: wrap;
@@ -149,7 +149,7 @@
     outline-offset: 1px;
   }
 
-  /* ドロワー: <dialog class="nv-drawer nv-drawer--end nv-glass">。横（end / start）・下（bottom）から出る面と、全画面メニュー（full） */
+  /* Drawer: <dialog class="nv-drawer nv-drawer--end nv-glass">. A panel from the side (end / start) or bottom, or a full-screen menu (full) */
   .nv-drawer {
     position: fixed;
     max-width: none;
@@ -192,7 +192,7 @@
     border-radius: var(--nv-radius-xl);
     animation: nv-drawer-bottom var(--nv-duration-slow) var(--nv-ease);
   }
-  /* 全画面メニュー: 不透明な面に大きなリンク */
+  /* Full-screen menu: large links on an opaque surface */
   .nv-drawer.nv-drawer--full {
     inset: 0;
     width: 100%;
@@ -257,7 +257,7 @@
     font-weight: var(--nv-font-weight-extrabold);
     border-radius: var(--nv-radius-lg);
   }
-  /* 全画面: いまのページはブランドの丸で示す */
+  /* Full screen: the current page is marked with a brand circle */
   .nv-drawer--full .nv-linkgroup__link[aria-current='page'] {
     background: none;
   }

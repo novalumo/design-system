@@ -1,6 +1,6 @@
 /**
- * 書いたままの nv- の HTML に動きを付ける。@novalumo/ui-web と Astro の部品が使う。
- * React・Vue などの部品は自分で動きを持つので、同じ要素に重ねて使わない
+ * Adds behaviour to hand-written nv- HTML. Used by @novalumo/ui-web and the Astro components.
+ * React, Vue and the other components bring their own behaviour, so don't use both on the same element
  */
 import {
   bindCalendar,
@@ -22,11 +22,11 @@ import {
 import { nextTabIndex } from './logic.ts';
 
 export type EnhanceOptions = {
-  /** 動かすスイッチ。既定は `.nv-switch[role="switch"]` */
+  /** Switches to drive. Defaults to `.nv-switch[role="switch"]` */
   switch?: string;
-  /** 動かすタブの並び。既定は `.nv-tabs[role="tablist"]` */
+  /** Tab lists to drive. Defaults to `.nv-tabs[role="tablist"]` */
   tabs?: string;
-  /** あとから足された要素（Ajax・ページ遷移）にも付ける。既定は true */
+  /** Also bind elements added later (Ajax, page transitions). Defaults to true */
   observe?: boolean;
 };
 
@@ -52,7 +52,7 @@ const BINDERS: Binder[] = [
 const running = new WeakMap<Document, () => void>();
 
 /**
- * 文書に動きを付け、外す関数を返す。同じ文書に 2 回呼んでも 1 回ぶんしか付けない
+ * Adds behaviour to the document and returns a cleanup. Calling it twice on the same document binds once
  */
 export const enhance = (doc: Document = document, options: EnhanceOptions = {}): (() => void) => {
   const existing = running.get(doc);
@@ -126,7 +126,7 @@ export const enhance = (doc: Document = document, options: EnhanceOptions = {}):
     if (e.target instanceof HTMLInputElement && e.target.classList.contains('nv-slider')) syncSlider(e.target);
   };
 
-  // 要素ごとに付ける動き（外のクリックや大きさの変化を見るもの）。外された要素の分は外す
+  // Per-element behaviour (watching outside clicks or size changes). Removed elements are unbound
   const bound = new Map<Element, () => void>();
   const scan = (root: ParentNode) => {
     for (const { selector, bind } of BINDERS) {

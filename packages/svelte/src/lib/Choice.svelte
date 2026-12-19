@@ -5,10 +5,10 @@
   type Props = Omit<HTMLInputAttributes, 'type' | 'title'> & {
     title: string;
     description?: string;
-    /** 既定は radio */
+    /** Defaults to radio */
     type?: 'radio' | 'checkbox';
   };
-  /** 選択カード: 説明を添えて選ばせるラジオ（またはチェックボックス） */
+  /** Choice card: a radio (or checkbox) with a description */
   let { title, description, type = 'radio', class: className, ...rest }: Props = $props();
 </script>
 

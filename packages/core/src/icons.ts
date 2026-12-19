@@ -1,6 +1,6 @@
 /**
- * アイコンの線。24px の格子・太さ 3・丸い端（ロゴのモノラインに合わせる）。
- * 各フレームワークの Icon 部品は <svg viewBox="0 0 24 24"><path d=… /></svg> として描く
+ * Icon paths: a 24px grid, stroke width 3, round caps (matching the logo's monoline).
+ * Each framework's Icon component draws them as <svg viewBox="0 0 24 24"><path d=… /></svg>
  */
 export const iconPaths = {
   arrow: 'M5 12h14M13 6l6 6-6 6',
@@ -36,5 +36,5 @@ export const iconPathAttrs = {
   'stroke-linejoin': 'round',
 } as const;
 
-/** アラートの種類ごとのアイコン */
+/** Icon per alert variant */
 export const alertIcon = { info: 'info', success: 'check', warning: 'info', danger: 'bang' } as const satisfies Record<string, IconName>;

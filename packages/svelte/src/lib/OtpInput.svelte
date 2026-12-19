@@ -6,7 +6,7 @@
   import { fieldIds, type FieldOwn } from './field.js';
 
   const t = useMessages();
-  /** ワンタイムコードの入力欄。1 つの入力欄なので、貼り付けと SMS の自動入力がそのまま効く。bind:value で値を受け渡す */
+  /** One-time code input. It is a single input, so pasting and SMS autofill just work. bind:value passes the value */
   let {
     label,
     hint,

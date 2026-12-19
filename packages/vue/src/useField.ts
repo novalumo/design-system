@@ -1,6 +1,6 @@
 import { computed, useId, type Ref } from 'vue';
 
-/** ラベル・補足・エラーと入力欄をつなぐ id と aria 属性 */
+/** The ids and aria attributes linking the label, hint and error to the input */
 export const useField = (props: { id?: string; hint?: string; error?: string }) => {
   const auto = useId();
   const controlId = computed(() => props.id ?? `nv-${auto}`);

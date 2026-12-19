@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 
-// 部品ごとにファイルを分けて出す（使う部品だけが読み込まれる）。Vue と共通部品は外に出す
+// One file per component (only the components used are loaded). Vue and shared packages are external
 export default defineConfig({
   plugins: [vue()],
   build: {

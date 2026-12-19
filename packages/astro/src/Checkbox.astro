@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 
-/** チェックボックス */
+/** Checkbox */
 type Props = Omit<HTMLAttributes<'input'>, 'type'> & { label: string };
 const { label, class: className, ...rest } = Astro.props;
 ---

@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 
-/** セクションの見出し: 見出し・補足文。slot は右に寄せる操作（「すべて見る」の Button など）。level は見出しの段（既定は 2） */
+/** Section header: heading and lead. The slot holds actions on the right (a “See all” Button and so on). level is the heading level (2 by default) */
 type Props = Omit<HTMLAttributes<'div'>, 'title'> & { title: string; level?: 2 | 3; lead?: string };
 const { title, level = 2, lead, class: className, ...rest } = Astro.props;
 const H = level === 3 ? 'h3' : 'h2';

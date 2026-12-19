@@ -6,11 +6,11 @@ import { messagesFor } from './locale.ts';
 type Props = HTMLAttributes<'span'> & {
   /** 0〜100 */
   value: number;
-  /** 読み上げ用の説明。省略すると「72 パーセント」 */
+  /** Accessible description. Defaults to “72 percent” */
   label?: string;
 };
 const t = messagesFor(Astro);
-/** 進み具合の輪。数値は中の文字でも示す（slot で差し替えられる） */
+/** Progress ring. The number is also shown as text inside (replaceable with the slot) */
 const { value, label, class: className, style, ...rest } = Astro.props;
 const v = clampPercent(value);
 const s = [`--value: ${v}`, typeof style === 'string' ? style : ''].filter(Boolean).join('; ');

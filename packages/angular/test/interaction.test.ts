@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// 部分コンパイルされた @angular/common を動かすため、ほかより先に JIT コンパイラーを読む
+// Load the JIT compiler before anything else, to run the partially compiled @angular/common
 import '@angular/compiler';
 import { Component, provideZonelessChangeDetection, signal, type ApplicationRef } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';

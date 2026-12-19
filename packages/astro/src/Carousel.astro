@@ -5,8 +5,8 @@ import Icon from './Icon.astro';
 import { messagesFor } from './locale.ts';
 
 /**
- * カルーセル。中に CarouselItem を並べる。per は 1 画面に見せる数（狭い画面では 1 枚 + 次の端）。
- * 自動では送らない。前へ・次へのボタン、横スクロール、キーボード（帯にフォーカスして左右キー）で動く
+ * Carousel holding CarouselItems. per is how many show at once (one plus a peek of the next on narrow screens).
+ * Never advances on its own. Moves with the previous and next buttons, horizontal scrolling and the keyboard (left/right with focus on the strip)
  */
 type Props = HTMLAttributes<'section'> & { label: string; per?: number; prevLabel?: string; nextLabel?: string };
 const t = messagesFor(Astro);

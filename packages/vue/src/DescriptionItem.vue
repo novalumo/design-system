@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** 一覧の 1 行。term が項目、slot が内容 */
+/** One row: term is the term, the slot the description */
 defineProps<{ term: string }>();
 </script>
 

@@ -4,7 +4,7 @@
   import { cx, featureIconClass, type FeatureTone, type IconName } from '@novalumo/ui-core';
   import Icon from './Icon.svelte';
 
-  /** 特長: 丸いアイコン・見出し・説明（children）。level は見出しの段（既定は 3） */
+  /** Feature: a round icon, heading and description (children). level is the heading level (3 by default) */
   let {
     title,
     icon = 'check',

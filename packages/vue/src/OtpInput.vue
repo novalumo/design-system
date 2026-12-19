@@ -3,7 +3,7 @@ import { useMessages } from './locale.ts';
 import FieldFrame from './FieldFrame.vue';
 import { useField } from './useField.ts';
 
-/** ワンタイムコードの入力欄。1 つの入力欄なので、貼り付けと SMS の自動入力がそのまま効く。その他の属性は入力欄に付く */
+/** One-time code input. It is a single input, so pasting and SMS autofill just work. Other attributes go on the input */
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(
   defineProps<{ label: string; hint?: string; error?: string; required?: boolean; requiredLabel?: string; id?: string; length?: number }>(),

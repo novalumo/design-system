@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitest/config';
 
-// パッケージごとに設定が違う（JSX・Vue・Svelte・Angular・Astro のコンパイル）ので project に分ける
+// Packages need different setups (compiling JSX, Vue, Svelte, Angular, Astro), so each is its own project
 export default defineConfig({
   test: {
     projects: [
@@ -12,7 +12,7 @@ export default defineConfig({
       'packages/solid/vitest.config.ts',
       'packages/solid/vitest.dom.config.ts',
       'packages/web',
-      // ngc でコンパイルした出力を動かす（ルートの pnpm test が先にコンパイルする）
+      // Runs the ngc-compiled output (the root pnpm test compiles first)
       'packages/angular',
       'packages/astro',
     ],

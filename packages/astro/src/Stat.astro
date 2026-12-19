@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 
-/** 大きな数字と単位、下にラベル */
+/** A large number and unit, with a label below */
 type Props = HTMLAttributes<'div'> & { value: string | number; unit?: string; label: string };
 const { value, unit, label, class: className, ...rest } = Astro.props;
 ---

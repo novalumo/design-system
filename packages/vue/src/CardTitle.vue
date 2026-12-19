@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** カードの見出し。href を渡すとカード全体がこのリンクになる */
+/** Card heading. With href, the whole card becomes this link */
 withDefaults(defineProps<{ level?: 2 | 3 | 4; href?: string }>(), { level: 3 });
 </script>
 

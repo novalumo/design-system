@@ -1,21 +1,21 @@
-/** HTML 文字列から要素を 1 つ作る。動きを付けたい見本で使う */
+/** Creates one element from an HTML string, for samples that need behaviour */
 export const el = <T extends HTMLElement = HTMLElement>(html: string): T => {
   const t = document.createElement('template');
   t.innerHTML = html.trim();
   return t.content.firstElementChild as T;
 };
 
-/** クラス名をつなぐ（偽の値は飛ばす） */
+/** Joins class names (skipping falsy values) */
 export const cx = (...names: Array<string | false | null | undefined>): string => names.filter(Boolean).join(' ');
 
-/** スイッチ（role="switch"）を押したら aria-checked を切り替える */
+/** Toggles aria-checked when a switch (role="switch") is pressed */
 export const wireSwitches = (root: ParentNode): void => {
   for (const s of root.querySelectorAll<HTMLButtonElement>('.nv-switch')) {
     s.addEventListener('click', () => s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true')));
   }
 };
 
-/** タブ（role="tablist"）: クリックと左右キーで選ぶ */
+/** Tabs (role="tablist"): chosen by click and the left/right keys */
 export const wireTabs = (root: ParentNode): void => {
   for (const list of root.querySelectorAll('[role=tablist]')) {
     const tabs = [...list.querySelectorAll<HTMLElement>('[role=tab]')];

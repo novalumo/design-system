@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** リンクのまとまり（見出し + LinkGroupItem の並び） */
+  /** Link group (a heading plus LinkGroupItems) */
   let { title, class: className, children, ...rest }: HTMLAttributes<HTMLDivElement> & { title?: string } = $props();
 </script>
 

@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** 大きな数字と単位、下にラベル */
+  /** A large number and unit, with a label below */
   let { value, unit, label, class: className, ...rest }: HTMLAttributes<HTMLDivElement> & { value: string | number; unit?: string; label: string } = $props();
 </script>
 

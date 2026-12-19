@@ -1,11 +1,11 @@
 /*
- * サイトの顔になる部品（コーポレートサイト・製品の紹介ページ）: ヒーロー・CTA の帯・特長の一覧・フォームの組み方
+ * Components that front a site (corporate sites, product pages): hero, CTA band, feature list, form layout
  */
 @layer components {
   /*
-   * ヒーロー: <section class="nv-hero"><div class="nv-hero__text">ラベル・h1・補足</div>ボタン…</section>。
-   * 文字のまとまりのあとに置いたボタンは横に並び、狭い幅では折り返す。
-   * 地は canvas なので、data-theme="dark" を付ければ暗い帯になる
+   * Hero: <section class="nv-hero"><div class="nv-hero__text">label, h1, lead</div>buttons…</section>.
+   * Buttons placed after the text block sit side by side and wrap when narrow.
+   * The background is canvas, so data-theme="dark" makes it a dark band
    */
   .nv-hero {
     position: relative;
@@ -47,7 +47,7 @@
   .nv-hero--center > .nv-hero__text {
     align-items: center;
   }
-  /* まるとドット: 右にブランドの大きな円と墨の小さな点を置く。文字の後ろに回るので、円は淡くして文字の読みやすさを変えない */
+  /* Circle and dot: a large brand circle and a small ink dot on the right. They sit behind the text, so the circle is pale to keep the text readable */
   .nv-hero--decor::before,
   .nv-hero--decor::after {
     content: '';
@@ -65,11 +65,11 @@
     background: var(--nv-brand-gradient);
     opacity: 0.28;
   }
-  /* 点は円と同じ箱に描き、円の上の縁に載せる（文字から離すため、左寄りの縁は避ける） */
+  /* The dot is drawn in the circle's box, on its upper edge (avoiding the left side to keep it away from the text) */
   .nv-hero--decor::after {
     background: radial-gradient(circle at 32% 7%, var(--nv-color-fg) 0 7px, transparent 7.5px);
   }
-  /* 狭い幅では点が文字に重なるので、円だけにする */
+  /* When narrow the dot would overlap the text, so only the circle remains */
   @media (max-width: 48rem) {
     .nv-hero--decor::after {
       display: none;
@@ -77,9 +77,9 @@
   }
 
   /*
-   * CTA の帯: <section class="nv-cta"><div class="nv-cta__text">h2・補足</div>ボタン…</section>。
-   * 置いた場所の幅が広ければ文字の右にボタン、狭ければ下に回る。
-   * 既定はブランドのグラデーション。上に載る文字・主ボタン・フォーカスの輪は ink にそろえる（両端とも 4.5:1 以上）
+   * CTA band: <section class="nv-cta"><div class="nv-cta__text">h2, lead</div>buttons…</section>.
+   * In a wide container the buttons sit to the right of the text; in a narrow one they move below.
+   * The default is the brand gradient. Text, the primary button and the focus ring on it are ink (4.5:1 or more at both ends)
    */
   .nv-cta {
     --nv-color-fg: var(--nv-brand-ink);
@@ -116,7 +116,7 @@
     color: var(--nv-color-fg-muted);
     line-height: 1.8;
   }
-  /* 色面の帯: テーマの文字色に戻す */
+  /* Colour-surface band: back to the theme's text colours */
   .nv-cta:is(.nv-cta--mint, .nv-cta--sky, .nv-cta--peach, .nv-cta--muted) {
     --nv-color-fg: inherit;
     --nv-color-fg-muted: inherit;
@@ -138,8 +138,8 @@
   }
 
   /*
-   * 特長: 丸いアイコン・見出し・説明。サービスや製品の紹介で並べる。
-   * 並べるときは .nv-feature-grid に入れる（置いた場所の幅に合わせて列の数が変わる）
+   * Feature: a round icon, a heading and a description, listed when presenting a service or product.
+   * To list them, put them in .nv-feature-grid (the number of columns follows the container width)
    */
   .nv-feature-grid {
     display: grid;
@@ -200,9 +200,9 @@
   }
 
   /*
-   * フォームの組み方: <form class="nv-form">に .nv-field を縦に積む。
-   * .nv-form__row は置いた場所が 32rem 以上なら中の欄を横に並べる（姓と名・郵便番号と都道府県など）。
-   * .nv-form__actions は送信ボタンなど。幅の狭いフォームでも 1 行目に主の操作が来るよう、並びは HTML の順
+   * Form layout: stack .nv-field elements in <form class="nv-form">.
+   * .nv-form__row puts its fields side by side when its container is 32rem or wider (family and given name, postcode and prefecture and so on).
+   * .nv-form__actions holds the submit button and so on. The order follows the HTML, so the main action comes first even in a narrow form
    */
   .nv-form {
     container-type: inline-size;

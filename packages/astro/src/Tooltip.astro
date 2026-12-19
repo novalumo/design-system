@@ -3,8 +3,8 @@ import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 
 /**
- * ツールチップ。中のボタンなどに aria-describedby="同じ id" を付ける。ポインターかフォーカスで出て、Esc で隠せる。
- * 名前（aria-label）の代わりにはしない
+ * Tooltip. Put aria-describedby="the same id" on the button inside. Shown on pointer or focus, hidden with Esc.
+ * Never a substitute for a name (aria-label)
  */
 type Props = HTMLAttributes<'span'> & { id: string; text: string };
 const { id, text, class: className, ...rest } = Astro.props;

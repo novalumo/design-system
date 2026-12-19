@@ -1,4 +1,4 @@
-/** WCAG 2.x のコントラスト比の計算（sRGB の相対輝度） */
+/** WCAG 2.x contrast ratio (relative luminance in sRGB) */
 
 export type RGB = readonly [number, number, number];
 
@@ -22,7 +22,7 @@ export function contrast(a: string | RGB, b: string | RGB): number {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
-/** 半透明の色（tint・alpha）を backdrop の上に重ねた結果 */
+/** The result of a translucent colour (tint, alpha) over a backdrop */
 export function composite(tint: RGB, alpha: number, backdrop: RGB): RGB {
   return tint.map((c, i) => Math.round(c * alpha + backdrop[i]! * (1 - alpha))) as unknown as RGB;
 }

@@ -1,7 +1,7 @@
 import solid from '@solidjs/vite-plugin';
 import { defineProject } from 'vitest/config';
 
-// 見本との比較はサーバー用にコンパイルし、@solidjs/web もサーバー用の build を読む
+// Sample comparisons compile for the server, and @solidjs/web loads its server build
 export default defineProject({
   plugins: [solid({ ssr: true })],
   resolve: { conditions: ['solid', 'node'] },

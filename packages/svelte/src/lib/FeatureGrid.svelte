@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** 特長を並べる。置いた場所の幅に合わせて列の数が変わる */
+  /** Lists features. The number of columns follows the container width */
   let { class: className, children, ...rest }: HTMLAttributes<HTMLDivElement> = $props();
 </script>
 

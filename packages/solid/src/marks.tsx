@@ -6,7 +6,7 @@ import { useMessages } from './locale.tsx';
 
 export type DotProps = { tone?: DotTone; class?: string };
 
-/** 点。色は必ず隣の文字と一緒に使う */
+/** Dot. Colour always goes with adjacent text */
 export function Dot(props: DotProps) {
   return <span class={cx(dotClass(props.tone ?? ''), props.class)} aria-hidden="true" />;
 }
@@ -16,7 +16,7 @@ export type TagProps = { tone?: DotTone } & (
   | (JSX.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string })
 );
 
-/** タグ: 点 + ことば。分類と状態はこれだけで示す。href を渡すとリンク（タグの一覧へ）になる */
+/** Tag: a dot plus words, the only way to show category and state. With href it becomes a link (to a tag listing) */
 export function Tag(props: TagProps) {
   const rest = omit(props, 'tone', 'class', 'children');
   if (typeof props.href === 'string') {
@@ -37,7 +37,7 @@ export function Tag(props: TagProps) {
 
 export type CountProps = JSX.HTMLAttributes<HTMLSpanElement> & { brand?: boolean };
 
-/** 件数や NEW の小さな塗り。分類には使わない */
+/** A small fill for a count or NEW. Not for categories */
 export function Count(props: CountProps) {
   const rest = omit(props, 'brand', 'class');
   return <span class={cx(countClass(props.brand ?? false), props.class as string)} {...rest} />;
@@ -45,14 +45,14 @@ export function Count(props: CountProps) {
 
 export type AvatarProps = JSX.HTMLAttributes<HTMLSpanElement> & {
   tone?: AvatarTone;
-  /** 直径（px） */
+  /** Diameter (px) */
   size?: number;
   src?: string;
-  /** 画像の代替テキスト、または頭文字だけのときの名前 */
+  /** Alt text for the image, or the name when only initials are shown */
   name?: string;
 };
 
-/** 丸いアバター。画像がなければ頭文字を出す */
+/** Round avatar. Shows initials without an image */
 export function Avatar(props: AvatarProps) {
   const rest = omit(props, 'tone', 'size', 'src', 'name', 'class', 'style', 'children');
   const named = () => (!props.src && props.name ? { role: 'img' as const, 'aria-label': props.name } : {});
@@ -68,7 +68,7 @@ export function Avatar(props: AvatarProps) {
   );
 }
 
-/** アバターを重ねて並べる */
+/** Overlapping stack of avatars */
 export function AvatarGroup(props: JSX.HTMLAttributes<HTMLSpanElement>) {
   const rest = omit(props, 'class');
   return <span class={cx('nv-avatars', props.class as string)} {...rest} />;
@@ -77,13 +77,13 @@ export function AvatarGroup(props: JSX.HTMLAttributes<HTMLSpanElement>) {
 export type RingProps = Omit<JSX.HTMLAttributes<HTMLSpanElement>, 'children'> & {
   /** 0〜100 */
   value: number;
-  /** 読み上げ用の説明。省略すると「72 パーセント」 */
+  /** Accessible description. Defaults to “72 percent” */
   label?: string;
-  /** 中に出す文字。省略すると「72%」 */
+  /** Text shown inside. Defaults to “72%” */
   children?: JSX.Element;
 };
 
-/** 進み具合の輪。数値は中の文字でも示す */
+/** Progress ring. The number is also shown as text inside */
 export function Ring(props: RingProps) {
   const t = useMessages();
   const rest = omit(props, 'value', 'label', 'class', 'style', 'children');
@@ -107,7 +107,7 @@ export type StatProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children'> & {
   label: JSX.Element;
 };
 
-/** 大きな数字と単位、下にラベル */
+/** A large number and unit, with a label below */
 export function Stat(props: StatProps) {
   const rest = omit(props, 'value', 'unit', 'label', 'class');
   return (

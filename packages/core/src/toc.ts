@@ -1,24 +1,24 @@
 /**
- * 目次（ページ内の見出しへのリンク）。中身の HTML は core が作り、どのフレームワークも同じものを外側の nav に入れる。
- * いまの見出しは bindToc がスクロールに合わせて aria-current="location" で示す
+ * Table of contents (links to headings on the page). core builds the inner HTML, and every framework puts the same markup in the outer nav.
+ * bindToc marks the current heading with aria-current="location" as the page scrolls
  */
 
 export type TocItem = {
-  /** 見出しの id（href は #id になる） */
+  /** Heading id (href becomes #id) */
   id: string;
   label: string;
-  /** 見出しの段（h2 なら 2）。いちばん浅い段より深い項目は字下げする */
+  /** Heading level (2 for h2). Items deeper than the shallowest level are indented */
   depth?: number;
 };
 
 export type TocOptions = {
-  /** nav の名前。collapsible で title がないときは開け閉めの題にも使う */
+  /** Name of the nav. With collapsible and no title, also the disclosure's title */
   label: string;
-  /** 目に見える題 */
+  /** Visible title */
   title?: string;
-  /** 開け閉めできる形（nv-accordion）にする。狭い画面で本文の前に置く向け */
+  /** Make it collapsible (nv-accordion), for placing before the content on narrow screens */
   collapsible?: boolean;
-  /** collapsible のとき最初に開いておく。既定は true */
+  /** With collapsible, start open. Defaults to true */
   open?: boolean;
 };
 

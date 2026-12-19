@@ -1,5 +1,5 @@
 // @vitest-environment node
-// 部分コンパイルされた @angular/common を動かすため、ほかより先に JIT コンパイラーを読む
+// Load the JIT compiler before anything else, to run the partially compiled @angular/common
 import '@angular/compiler';
 import { describe, expect, it } from 'vitest';
 import { caseNames, cases } from '../../../test/parity/cases.ts';

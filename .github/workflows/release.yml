@@ -1,8 +1,8 @@
 name: Release
 
-# main に入った版のうち、まだ npm にないものを公開する（scripts/publish.ts）。
-# 認証は npm の Trusted Publishing（OIDC）。npm 側で 7 パッケージそれぞれに、このリポジトリの
-# release.yml・環境 npm を Trusted Publisher として登録してある。トークンは使わない
+# Publishes the versions on main that aren't on npm yet (scripts/publish.ts).
+# Authentication is npm Trusted Publishing (OIDC). On npm, each package has this repository's
+# release.yml and the npm environment registered as its Trusted Publisher. No token is used
 on:
   push:
     branches:
@@ -43,10 +43,10 @@ jobs:
         with:
           node-version-file: package.json
           registry-url: https://registry.npmjs.org
-          # 公開物はキャッシュを使わずに作る
+          # Build what we publish without the cache
           package-manager-cache: false
 
-      # Trusted Publishing には npm CLI 11.5.1 以上が要る
+      # Trusted Publishing needs npm CLI 11.5.1 or later
       - name: Update npm
         run: npm install -g npm@^11.5.1
 
@@ -59,8 +59,8 @@ jobs:
       - name: Test
         run: pnpm test
 
-      # npm にまだないパッケージの初回だけトークンを使う（Trusted Publisher は既存のパッケージにしか設定できない）。
-      # secret NPM_TOKEN を消せば、すべて OIDC に戻る
+      # Use a token only for the first publish of a package not yet on npm (a Trusted Publisher can only be set on existing packages).
+      # Delete the NPM_TOKEN secret and everything goes back to OIDC
       - name: Publish
         run: pnpm release
         env:

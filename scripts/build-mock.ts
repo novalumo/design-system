@@ -1,7 +1,7 @@
 /**
- * モックを 1 ファイルで開ける HTML にする。
- * - docs/mock/index.html      … template.html に dist/standalone.css とロゴを埋め込む
- * - docs/mock/directions.html … 方向性の比較ページ（検討の記録）
+ * Turns the mock into HTML that opens as a single file.
+ * - docs/mock/index.html      … template.html with dist/standalone.css and the logo embedded
+ * - docs/mock/directions.html … the direction comparison page (a record of the discussion)
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

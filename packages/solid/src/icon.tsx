@@ -4,10 +4,10 @@ import { arrowClass, cx, iconPaths, type ArrowVariant, type IconName } from '@no
 
 export type IconProps = Omit<JSX.SvgSVGAttributes<SVGSVGElement>, 'children'> & { name: IconName };
 
-// Solid の型に focusable がない。IE と古い Edge で SVG にフォーカスが入らないようにする属性
+// Solid's types lack focusable, the attribute that keeps IE and old Edge from focusing an SVG
 const FOCUSABLE = { focusable: 'false' } as JSX.SvgSVGAttributes<SVGSVGElement>;
 
-/** 線のアイコン（飾り。意味は隣の文字か aria-label で伝える） */
+/** Line icon (decorative; meaning comes from adjacent text or aria-label) */
 export function Icon(props: IconProps) {
   const rest = omit(props, 'name');
   return (
@@ -19,7 +19,7 @@ export function Icon(props: IconProps) {
 
 export type ArrowProps = { variant?: ArrowVariant; class?: string };
 
-/** 丸い矢印。「進む」操作にだけ付ける */
+/** Round arrow, only for “go forward” actions */
 export function Arrow(props: ArrowProps) {
   return (
     <span class={cx(arrowClass(props.variant ?? ''), props.class)}>

@@ -4,16 +4,16 @@
   import { cx } from '@novalumo/ui-core';
 
   type Props = Omit<HTMLDialogAttributes, 'open' | 'title'> & {
-    /** bind:open で開閉する */
+    /** Opened and closed with bind:open */
     open?: boolean;
     title: string;
-    /** 下に並べるボタン */
+    /** Buttons along the bottom */
     actions?: Snippet;
     glass?: boolean;
-    /** 取り消せない操作の確認（role="alertdialog"） */
+    /** Confirmation of an action that can't be undone (role="alertdialog") */
     alert?: boolean;
   };
-  /** ダイアログ。ネイティブの <dialog> を showModal() で開く（フォーカスの閉じ込めと Esc はブラウザが行う） */
+  /** Dialog. Opens a native <dialog> with showModal() (the browser handles focus trapping and Esc) */
   let { open = $bindable(false), title, actions, glass = true, alert = false, class: className, children, onclose, ...rest }: Props = $props();
   let el: HTMLDialogElement | undefined = $state();
   const uid = $props.id();

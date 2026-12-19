@@ -4,7 +4,7 @@ import { useMessages } from './locale.tsx';
 
 export type DotProps = { tone?: DotTone; className?: string };
 
-/** 点。色は必ず隣の文字と一緒に使う */
+/** Dot. Colour always goes with adjacent text */
 export function Dot({ tone = '', className }: DotProps) {
   return <span className={cx(dotClass(tone), className)} aria-hidden="true" />;
 }
@@ -14,7 +14,7 @@ export type TagProps = { tone?: DotTone } & (
   | (AnchorHTMLAttributes<HTMLAnchorElement> & { href: string })
 );
 
-/** タグ: 点 + ことば。分類と状態はこれだけで示す。href を渡すとリンク（タグの一覧へ）になる */
+/** Tag: a dot plus words, the only way to show category and state. With href it becomes a link (to a tag listing) */
 export function Tag({ tone = '', className, children, ...rest }: TagProps) {
   if (typeof rest.href === 'string') {
     return (
@@ -34,21 +34,21 @@ export function Tag({ tone = '', className, children, ...rest }: TagProps) {
 
 export type CountProps = HTMLAttributes<HTMLSpanElement> & { brand?: boolean };
 
-/** 件数や NEW の小さな塗り。分類には使わない */
+/** A small fill for a count or NEW. Not for categories */
 export function Count({ brand = false, className, ...rest }: CountProps) {
   return <span className={cx(countClass(brand), className)} {...rest} />;
 }
 
 export type AvatarProps = HTMLAttributes<HTMLSpanElement> & {
   tone?: AvatarTone;
-  /** 直径（px） */
+  /** Diameter (px) */
   size?: number;
   src?: string;
-  /** 画像の代替テキスト、または頭文字だけのときの名前 */
+  /** Alt text for the image, or the name when only initials are shown */
   name?: string;
 };
 
-/** 丸いアバター。画像がなければ頭文字を出す */
+/** Round avatar. Shows initials without an image */
 export function Avatar({ tone = '', size, src, name, className, style, children, ...rest }: AvatarProps) {
   const s = size ? ({ '--_size': `${size}px`, ...style } as CSSProperties) : style;
   return (
@@ -58,7 +58,7 @@ export function Avatar({ tone = '', size, src, name, className, style, children,
   );
 }
 
-/** アバターを重ねて並べる */
+/** Overlapping stack of avatars */
 export function AvatarGroup({ className, ...rest }: HTMLAttributes<HTMLSpanElement>) {
   return <span className={cx('nv-avatars', className)} {...rest} />;
 }
@@ -66,13 +66,13 @@ export function AvatarGroup({ className, ...rest }: HTMLAttributes<HTMLSpanEleme
 export type RingProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
   /** 0〜100 */
   value: number;
-  /** 読み上げ用の説明。省略すると「72 パーセント」 */
+  /** Accessible description. Defaults to “72 percent” */
   label?: string;
-  /** 中に出す文字。省略すると「72%」 */
+  /** Text shown inside. Defaults to “72%” */
   children?: ReactNode;
 };
 
-/** 進み具合の輪。数値は中の文字でも示す */
+/** Progress ring. The number is also shown as text inside */
 export function Ring({ value, label, className, style, children, ...rest }: RingProps) {
   const v = clampPercent(value);
   const t = useMessages();
@@ -91,7 +91,7 @@ export function Ring({ value, label, className, style, children, ...rest }: Ring
 
 export type StatProps = HTMLAttributes<HTMLDivElement> & { value: ReactNode; unit?: ReactNode; label: ReactNode };
 
-/** 大きな数字と単位、下にラベル */
+/** A large number and unit, with a label below */
 export function Stat({ value, unit, label, className, ...rest }: StatProps) {
   return (
     <div className={cx('nv-stat', className)} {...rest}>

@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 
-/** 絞り込みのチップ（切り替えボタン）。selected を渡すと aria-pressed で選んだ状態を示す。リンクの分類には Tag を使う */
+/** Filter chip (a toggle button). selected shows the state with aria-pressed. Use Tag for linked categories */
 type Props = HTMLAttributes<'button'> & { selected?: boolean };
 const { selected, class: className, ...rest } = Astro.props;
 ---

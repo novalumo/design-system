@@ -2,8 +2,8 @@
 import { Code } from '@astrojs/starlight/components';
 
 /**
- * 部品の見本。上に実際の部品、下にコードを出す。
- * not-content で Starlight の本文の組み方（余白・リストの印など）を外す
+ * A component sample: the live component on top, the code below.
+ * not-content opts out of Starlight's content styles (margins, list markers and so on)
  */
 type Props = { code?: string; lang?: string; stack?: boolean; brand?: boolean };
 const { code, lang = 'astro', stack = false, brand = false } = Astro.props;

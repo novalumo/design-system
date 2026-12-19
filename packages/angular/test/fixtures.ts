@@ -5,8 +5,8 @@ import { NV_COMPONENTS } from '../src/index.ts';
 export const CASE = new InjectionToken<CaseName>('case');
 
 /**
- * test/parity/cases.ts と同じ組み立て。部品の入力は [x]="…" で渡す（静的に書くと Angular は属性としても残すため）。
- * HTML の属性（href・name・aria-* など）はそのまま書く
+ * Built the same way as test/parity/cases.ts. Inputs are passed as [x]="…" (written statically, Angular also keeps them as attributes).
+ * HTML attributes (href, name, aria-* and so on) are written as is
  */
 @Component({
   selector: 'test-root',

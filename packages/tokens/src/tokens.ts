@@ -1,17 +1,17 @@
 /**
- * Novalumo デザインシステムのトークン（唯一の定義元）。
+ * Tokens of the Novalumo design system (the single source).
  *
- * - palette: 生の色。部品から直接は使わず、semantic を経由する
- * - semantic: 役割ごとの色。light / dark の 2 テーマを持つ。部品と各サイトはこれだけを参照する
- * - それ以外（角丸・余白・文字・影・ガラス・動き）はテーマに依存しない
+ * - palette: raw colours. Components never use them directly, only through semantic
+ * - semantic: colours by role, with light and dark themes. Components and sites reference only these
+ * - everything else (radius, spacing, type, shadow, glass, motion) is theme-independent
  *
- * コントラストは test/contrast.test.ts で WCAG 2.2 AA を検証している。色を変えたらテストを通すこと。
+ * test/contrast.test.ts checks contrast against WCAG 2.2 AA. When you change a colour, make the test pass.
  */
 
 export const palette = {
   white: '#ffffff',
   black: '#000000',
-  /** ライトテーマのニュートラル。少しだけ黄みを含ませて、白ベースでも温かく見せる */
+  /** Light theme neutrals, slightly yellow so a white base still feels warm */
   sand: {
     25: '#fdfcfa',
     50: '#faf8f5',
@@ -26,7 +26,7 @@ export const palette = {
     900: '#1f1c18',
     950: '#13110e',
   },
-  /** ダークテーマのニュートラル。青みを強めてクールに見せる */
+  /** Dark theme neutrals, bluer for a cool look */
   slate: {
     25: '#f8fafd',
     50: '#f1f5fb',
@@ -41,7 +41,7 @@ export const palette = {
     900: '#121a2b',
     950: '#0a1020',
   },
-  /** ブランドの青（#009efd）を軸にした主色 */
+  /** Primary colours built around the brand blue (#009efd) */
   blue: {
     50: '#eef7ff',
     100: '#d9edff',
@@ -55,7 +55,7 @@ export const palette = {
     900: '#06386b',
     950: '#082442',
   },
-  /** ブランドのミント（#2af598） */
+  /** The brand mint (#2af598) */
   mint: {
     50: '#e9fef4',
     100: '#c9fbe3',
@@ -100,9 +100,9 @@ export const palette = {
 const p = palette;
 
 /**
- * ブランドのグラデーション（案 B: やわらかミント→スカイ）。テーマごとに色を変える。
- * ライトは明るく優しく、ダークは青緑→青に寄せてクールに。上に載せる文字は必ず ink（両端とも 4.5:1 以上）。
- * legacy はこれまでの色（#2af598 → #009efd）。既存サイトの移行が終わるまで参照用に残す。
+ * The brand gradient (option B: soft mint → sky), with colours per theme.
+ * Light is bright and gentle; dark leans teal → blue for a cool look. Text on it is always ink (4.5:1 or more at both ends).
+ * legacy is the previous colours (#2af598 → #009efd), kept for reference until existing sites have migrated.
  */
 export const brand = {
   light: { from: '#5fe8b9', to: '#38b6f8' },
@@ -117,10 +117,10 @@ export const brandGradient = (t: ThemeName) => `linear-gradient(${brand.angle}, 
 export type ThemeName = 'light' | 'dark';
 
 /**
- * 役割ごとの色。キーは CSS 変数 `--nv-color-<key>` と Tailwind の `bg-<key>` / `text-<key>` などになる。
- * 文字色（fg*・*-fg・link）は、それぞれ想定する背景に対して 4.5:1 以上。
- * 枠線のうち border-strong・focus は UI 部品の識別に使うので 3:1 以上（WCAG 1.4.11）。
- * border は装飾の区切り線で、コントラストの要件はない。
+ * Colours by role. Keys become the CSS variables `--nv-color-<key>` and Tailwind's `bg-<key>`, `text-<key>` and so on.
+ * Text colours (fg*, *-fg, link) are 4.5:1 or more against their intended backgrounds.
+ * Of the borders, border-strong and focus identify UI components, so they are 3:1 or more (WCAG 1.4.11).
+ * border is a decorative divider with no contrast requirement.
  */
 export const semantic = {
   light: {
@@ -129,7 +129,7 @@ export const semantic = {
     'surface-muted': p.sand[50],
     'surface-strong': p.sand[100],
     'surface-inverse': p.sand[900],
-    /* 色面（カード・帯の地）。文字は fg / fg-muted を載せる */
+    /* Colour surfaces (cards, band backgrounds). Text on them is fg / fg-muted */
     'tint-mint': '#d8f6e9',
     'tint-sky': '#dcedfe',
     'tint-peach': '#ffe9d6',
@@ -166,7 +166,7 @@ export const semantic = {
     'surface-muted': p.slate[800],
     'surface-strong': p.slate[700],
     'surface-inverse': p.slate[50],
-    /* ダークは寒色だけにする（peach は藍になる） */
+    /* Dark uses cool colours only (peach becomes indigo) */
     'tint-mint': '#0e3a3a',
     'tint-sky': '#11305c',
     'tint-peach': '#262c52',
@@ -202,9 +202,9 @@ export const semantic = {
 export type SemanticColor = keyof (typeof semantic)['light'];
 
 /**
- * 透明感（すりガラス）。文字を載せてよいのは alpha が minAlpha 以上の面だけ。
- * 背景が真っ黒・真っ白のどちらでも、fg / fg-muted が 4.5:1 を保てる値にしてある（テストで検証）。
- * prefers-reduced-transparency と backdrop-filter 非対応のブラウザでは不透明（solid）になる。
+ * Translucency (frosted glass). Text may only sit on surfaces whose alpha is at least minAlpha.
+ * The values keep fg / fg-muted at 4.5:1 over pure black or pure white (checked by tests).
+ * With prefers-reduced-transparency, or in browsers without backdrop-filter, it becomes opaque (solid).
  */
 export const glass = {
   light: { tint: [255, 255, 255], alpha: 0.82, solid: p.white, border: 'rgb(255 255 255 / 0.7)', hairline: 'rgb(46 42 36 / 0.08)' },
@@ -213,7 +213,7 @@ export const glass = {
   saturate: '180%',
 } as const;
 
-/** 角丸。操作部品は full（ボタン・1 行の入力欄・タグ）、面は xl、面の中の面は lg、複数行の入力欄は md */
+/** Radius: full for controls (buttons, single-line inputs, tags), xl for surfaces, lg for surfaces inside surfaces, md for multi-line inputs */
 export const radius = {
   xs: '6px',
   sm: '12px',
@@ -223,7 +223,7 @@ export const radius = {
   full: '9999px',
 } as const;
 
-/** 4px グリッド */
+/** 4px grid */
 export const space = {
   0: '0',
   0.5: '2px',
@@ -242,7 +242,7 @@ export const space = {
   24: '96px',
 } as const;
 
-/** 操作部品の高さ。最小でも 32px（WCAG 2.2 2.5.8 の 24px を上回る） */
+/** Control heights. At least 32px (above the 24px of WCAG 2.2 2.5.8) */
 export const controlSize = {
   sm: '32px',
   md: '40px',
@@ -251,12 +251,12 @@ export const controlSize = {
 
 export const font = {
   /**
-   * 本文。欧文 Figtree・和文 Noto Sans JP（novalumo.com・アカウントと同じ）。
-   * 欧文と和文は CSS 変数 `--nv-font-latin` / `--nv-font-ja` で差し替えられる。Astro の fonts API や
-   * next/font のようにフォント名へハッシュを付ける読み込み方では、そこに生成された変数を渡す
+   * Body text: Figtree for Latin, Noto Sans JP for Japanese (as on novalumo.com and the account).
+   * Latin and Japanese can be swapped with the CSS variables `--nv-font-latin` / `--nv-font-ja`. When font names get a hash,
+   * as with Astro's fonts API or next/font, pass the generated variables there
    */
   sans: "var(--nv-font-latin, 'Figtree'), var(--nv-font-ja, 'Noto Sans JP'), system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif",
-  /** 見出し。本文と同じ書体を太く組む（丸ゴシックにはしない。ロゴの丸みは形と線で受ける） */
+  /** Headings: the body typeface in bold (not a rounded face; shapes and strokes echo the logo's roundness) */
   display:
     "var(--nv-font-latin, 'Figtree'), var(--nv-font-ja, 'Noto Sans JP'), system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif",
   mono: "'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace",
@@ -270,7 +270,7 @@ export const fontWeight = {
   extrabold: '800',
 } as const;
 
-/** [font-size, line-height]。本文は日本語を前提に行間を広めにとる */
+/** [font-size, line-height]. Body text has generous line height for Japanese */
 export const fontSize = {
   xs: ['12px', '1.6'],
   sm: ['14px', '1.65'],
@@ -284,7 +284,7 @@ export const fontSize = {
   '6xl': ['60px', '1.08'],
 } as const;
 
-/** フラットが基本。影は浮いている面（メニュー・ダイアログ・トースト）にだけ使う */
+/** Flat by default. Shadows are only for floating surfaces (menus, dialogs, toasts) */
 export const shadow = {
   none: 'none',
   float: '0 1px 2px rgb(46 36 24 / 0.05), 0 8px 24px rgb(46 36 24 / 0.07)',

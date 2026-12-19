@@ -3,7 +3,7 @@ import { provideZonelessChangeDetection, type Provider, type Type } from '@angul
 import { bootstrapApplication, type BootstrapContext } from '@angular/platform-browser';
 import { provideServerRendering, renderApplication } from '@angular/platform-server';
 
-/** サーバーで描き、<test-root> の中の HTML を返す */
+/** Renders on the server and returns the HTML inside <test-root> */
 export const render = async (component: Type<unknown>, providers: Provider[] = []): Promise<string> => {
   const html = await renderApplication(
     (context: BootstrapContext) =>

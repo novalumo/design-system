@@ -32,7 +32,7 @@ import { injectMessages } from './locale.ts';
 
 let nextId = 0;
 
-/** 要素に動きを付け、部品がなくなったら外す（ブラウザーでだけ） */
+/** Binds behaviour to the element and unbinds it when the component goes away (in the browser only) */
 const bindOnRender = (bind: (el: HTMLElement) => () => void) => {
   const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   const destroyRef = inject(DestroyRef);
@@ -40,8 +40,8 @@ const bindOnRender = (bind: (el: HTMLElement) => () => void) => {
 };
 
 /**
- * メニュー（浮く面）。中に NvMenuItem・NvMenuSeparator。上下キーで項目を移る。
- * id と popover="auto" を付けると、popovertarget のボタンで開くメニューになる
+ * Menu (a floating surface) holding NvMenuItem and NvMenuSeparator. Up and Down move between items.
+ * With an id and popover="auto", a popovertarget button opens it
  */
 @Directive({
   selector: 'div[nvMenu]',
@@ -56,7 +56,7 @@ export class NvMenu {
   }
 }
 
-/** ポップオーバー。`<div nvPopover id="help">`。開くボタンに popovertarget="help" を付ける。外を押す・Esc で閉じる */
+/** Popover. `<div nvPopover id="help">`. Put popovertarget="help" on the opener. An outside click or Esc closes it */
 @Directive({
   selector: 'div[nvPopover]',
   host: { popover: 'auto', '[class.nv-popover]': 'true', '[class.nv-glass]': 'glass()' },
@@ -75,18 +75,18 @@ export class NvMenuItem {}
 @Directive({ selector: 'div[nvMenuSeparator]', host: { role: 'separator', class: 'nv-menu__sep' } })
 export class NvMenuSeparator {}
 
-/** ネイティブの <dialog> を open に合わせて showModal()・close() する。閉じたら open を false に戻す */
+/** Calls showModal() / close() on the native <dialog> to follow open, and sets open back to false when it closes */
 const syncDialog = (el: HTMLDialogElement, open: () => boolean) =>
   effect(() => {
-    // サーバーでは開け閉めしない（showModal がない）
+    // No opening or closing on the server (there is no showModal)
     if (typeof el.showModal !== 'function') return;
     if (open() && !el.open) el.showModal();
     if (!open() && el.open) el.close();
   });
 
 /**
- * ダイアログ。`<dialog nvDialog [(open)]="open" heading="確認">`。フォーカスの閉じ込めと Esc はブラウザが行う。
- * 下に並べるボタンは `<div nvDialogActions>` に入れる
+ * Dialog. `<dialog nvDialog [(open)]="open" heading="Confirm">`. The browser handles focus trapping and Esc.
+ * Buttons along the bottom go in `<div nvDialogActions>`
  */
 @Component({
   selector: 'dialog[nvDialog]',
@@ -105,7 +105,7 @@ export class NvDialog {
   readonly open = model(false);
   readonly heading = input.required<string>();
   readonly glass = input(true, { transform: booleanAttribute });
-  /** 取り消せない操作の確認（role="alertdialog"） */
+  /** Confirmation of an action that can't be undone (role="alertdialog") */
   readonly alert = input(false, { transform: booleanAttribute });
   protected readonly titleId = `nv-dialog-${++nextId}-title`;
 
@@ -114,11 +114,11 @@ export class NvDialog {
   }
 }
 
-/** ダイアログの下に並べるボタン */
+/** Buttons along the bottom of a dialog */
 @Directive({ selector: 'div[nvDialogActions]', host: { class: 'nv-dialog__actions' } })
 export class NvDialogActions {}
 
-/** トースト。置き場所に role="status"（急ぎは role="alert"） */
+/** Toast. Put role="status" on its container (role="alert" when urgent) */
 @Component({
   selector: 'div[nvToast]',
   imports: [NvIcon],
@@ -134,8 +134,8 @@ export class NvToast {
 }
 
 /**
- * ドロワー。`<dialog nvDrawer [(open)]="open" heading="メニュー" placement="start">`。
- * 右上の閉じるボタン・Esc・背景で閉じる
+ * Drawer. `<dialog nvDrawer [(open)]="open" heading="Menu" placement="start">`.
+ * Closed by the close button at the top right, Esc or the backdrop
  */
 @Component({
   selector: 'dialog[nvDrawer]',
@@ -153,10 +153,10 @@ export class NvToast {
 export class NvDrawer {
   readonly open = model(false);
   readonly heading = input.required<string>();
-  /** end（右から、既定）・start（左から）・bottom（下から）・full（全画面メニュー） */
+  /** end (from the right, the default), start (from the left), bottom (from the bottom) or full (a full-screen menu) */
   readonly placement = input<DrawerPlacement>('end');
   readonly glass = input(true, { transform: booleanAttribute });
-  /** 閉じるボタンの読み上げ名 */
+  /** Accessible name of the close button */
   readonly closeLabel = input(injectMessages().close);
   protected readonly el = inject<ElementRef<HTMLDialogElement>>(ElementRef).nativeElement;
   protected readonly titleId = `nv-drawer-${++nextId}-title`;
@@ -173,8 +173,8 @@ export class NvDrawer {
 }
 
 /**
- * コマンドパレット: `<dialog nvCommandPalette [items]="items" [(open)]="open" hotkey="k" (valueChange)="run($event)"></dialog>`。
- * 打って絞り込み、上下で移り Enter・クリックで操作を選ぶ。選ぶと閉じる。中身は core が描く
+ * Command palette: `<dialog nvCommandPalette [items]="items" [(open)]="open" hotkey="k" (valueChange)="run($event)"></dialog>`.
+ * Filter by typing, move with Up/Down and pick an action with Enter or a click. Choosing closes it. core draws the contents
  */
 @Directive({
   selector: 'dialog[nvCommandPalette]',
@@ -196,17 +196,17 @@ export class NvCommandPalette {
   readonly inputLabel = input<string>();
   readonly placeholder = input<string>();
   readonly emptyText = input<string>();
-  /** Ctrl・⌘ と一緒に押すと開け閉めするキー（例: k） */
+  /** Key that toggles it together with Ctrl/⌘ (for example k) */
   readonly hotkey = input<string>();
   readonly glass = input(true, { transform: booleanAttribute });
-  /** 項目を選んだとき（value） */
+  /** When an item is chosen (value) */
   readonly valueChange = output<string>();
   protected readonly cid = inject(new HostAttributeToken('id'), { optional: true }) ?? `nv-command-${++nextId}`;
 
   constructor() {
     const el = inject<ElementRef<HTMLDialogElement>>(ElementRef).nativeElement;
     const renderer = inject(Renderer2);
-    // テンプレートの [innerHTML] はサニタイザーが属性を落とすので Renderer で入れる
+    // The template's [innerHTML] sanitizer drops attributes, so Renderer sets it
     effect(() => {
       const html = commandHTML({
         id: this.cid,

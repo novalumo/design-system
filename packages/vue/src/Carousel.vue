@@ -4,7 +4,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { bindCarousel } from '@novalumo/ui-core';
 import Icon from './Icon.vue';
 
-/** カルーセル。中に CarouselItem を並べる。自動では送らない（ボタン・横スクロール・左右キー） */
+/** Carousel. Holds CarouselItems. Never advances on its own (buttons, horizontal scrolling, left/right keys) */
 withDefaults(defineProps<{ label: string; per?: number; prevLabel?: string; nextLabel?: string }>(), {
   per: 3,
   prevLabel: () => useMessages().prev,

@@ -7,7 +7,7 @@
   import { fieldIds, type FieldOwn } from './field.js';
 
   const t = useMessages();
-  /** パスワードの入力欄。表示を切り替えるボタン付き（ボタンの名前は showLabel、状態は aria-pressed）。bind:value で値を受け渡す */
+  /** Password input with a visibility toggle (named by showLabel, state in aria-pressed). bind:value passes the value */
   let {
     label,
     hint,

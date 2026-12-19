@@ -1,6 +1,6 @@
 name: Deploy site
 
-# main に入った変更を https://designsystem.novalumo.com（ブランドページとドキュメント）に出す
+# Deploys changes on main to https://designsystem.novalumo.com (brand page and docs)
 on:
   push:
     branches:
@@ -18,7 +18,7 @@ on:
 permissions:
   contents: read
 
-# 新しいデプロイが来ても実行中のものは止めず、順番に出す
+# A new deploy doesn't cancel the running one; they go out in order
 concurrency:
   group: deploy-site
   cancel-in-progress: false
@@ -52,7 +52,7 @@ jobs:
           ASTRO_TELEMETRY_DISABLED: '1'
         run: pnpm build:site
 
-      # 静的ファイルだけの Worker として出す（アカウント ID などの設定は apps/site/wrangler.jsonc）
+      # Deploys as a static-assets-only Worker (account ID and other settings in apps/site/wrangler.jsonc)
       - name: Deploy to Cloudflare Workers
         working-directory: apps/site
         run: pnpm exec wrangler deploy

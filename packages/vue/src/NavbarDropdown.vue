@@ -3,7 +3,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { bindDropdown } from '@novalumo/ui-core';
 import Icon from './Icon.vue';
 
-/** ナビのドロップダウン（NavbarLinks の中に置く）。<details> で開閉し、外を押す・Esc で閉じる。mega でメガメニュー */
+/** Navbar dropdown (placed inside NavbarLinks). Opens with <details>; an outside click or Esc closes it. mega makes it a mega menu */
 withDefaults(defineProps<{ label: string; mega?: boolean }>(), { mega: false });
 const el = ref<HTMLDetailsElement>();
 let unbind: (() => void) | undefined;

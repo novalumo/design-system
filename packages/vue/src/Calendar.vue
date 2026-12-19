@@ -3,7 +3,7 @@ import { useMessages } from './locale.ts';
 import { computed, onBeforeUnmount, onMounted, ref, useId } from 'vue';
 import { bindCalendar, calendarHTML } from '@novalumo/ui-core';
 
-/** カレンダー: 月の表から日を選ぶ。v-model に選んだ日（YYYY-MM-DD）が入る。中身は core が描き、月を送るときも core が描き直す */
+/** Calendar: pick a day from a month grid. v-model gets the chosen day (YYYY-MM-DD). core draws the contents and redraws them when the month changes */
 const props = withDefaults(
   defineProps<{
     id?: string;
@@ -51,7 +51,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <!-- 中身は core が作る HTML（日付と、渡したラベルだけから作る） -->
+  <!-- The contents are HTML built by core (only from dates and the labels passed in) -->
   <!-- eslint-disable-next-line vue/no-v-html -->
   <div
     :id="cid"

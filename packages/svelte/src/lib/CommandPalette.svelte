@@ -5,23 +5,23 @@
 
   type Props = Omit<HTMLDialogAttributes, 'open' | 'children'> & {
     items: CommandItem[];
-    /** bind:open で開閉する */
+    /** Opened and closed with bind:open */
     open?: boolean;
     label?: string;
     inputLabel?: string;
     placeholder?: string;
     emptyText?: string;
-    /** Ctrl・⌘ と一緒に押すと開け閉めするキー（例: k） */
+    /** Key that toggles it together with Ctrl/⌘ (for example k) */
     hotkey?: string;
     glass?: boolean;
-    /** 項目を選んだとき（value） */
+    /** When an item is chosen (value) */
     onValueChange?: (value: string) => void;
   };
 
   const t = useMessages();
   /**
-   * コマンドパレット: 打って絞り込み、上下で移り Enter・クリックで操作を選ぶダイアログ。選ぶと閉じる。
-   * hotkey="k" で Ctrl・⌘＋K でも開け閉めする。中身は core が描く
+   * Command palette: a dialog to filter by typing, move with Up/Down and pick an action with Enter or a click. Choosing closes it.
+   * With hotkey="k", Ctrl/⌘+K also toggles it. core draws the contents
    */
   let {
     id,
@@ -60,7 +60,7 @@
   });
 </script>
 
-<!-- 中身は core が作る HTML（ラベルなどは core がエスケープする） -->
+<!-- The contents are HTML built by core (core escapes labels and the like) -->
 <dialog
   bind:this={el}
   id={cid}

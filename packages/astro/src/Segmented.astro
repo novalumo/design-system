@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 
-/** セグメント: 1 つだけ選ぶ短い選択肢の並び。中に Segment を置き、同じ name で束ねる（矢印キーで選べる） */
+/** Segmented: a row of short single-choice options. Put Segments inside, grouped by the same name (arrow keys choose) */
 type Props = HTMLAttributes<'div'> & { label: string };
 const { label, class: className, ...rest } = Astro.props;
 ---

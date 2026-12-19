@@ -1,14 +1,14 @@
 /**
- * npm に出す tarball を、使う人と同じ形で確かめる（CI と `pnpm check:packages` から呼ぶ。先に `pnpm build` が要る）。
+ * Checks the tarballs we publish the way consumers use them (called from CI and `pnpm check:packages`; needs `pnpm build` first).
  *
- * 1. packages/* を `pnpm pack` し、中の package.json の exports が指すファイルが tarball に入っているか・workspace: が残っていないかを見る
- * 2. リポジトリの外に空の利用側を作り、tarball とフレームワークを入れる（@novalumo/* は overrides で tarball に向ける）
- * 3. 利用側で次を確かめる
- *    - Node から読み込めるパッケージを import し、主な名前が出ていること
- *    - TypeScript から全パッケージの型が解決できること
- *    - Astro + Tailwind で ui-astro・ui-css を使ったページがビルドでき、部品のクラスが CSS に入ること
+ * 1. `pnpm pack` packages/* and check that the files the inner package.json's exports point to are in the tarball and no workspace: is left
+ * 2. Create an empty consumer outside the repository and install the tarballs and frameworks (@novalumo/* point at the tarballs through overrides)
+ * 3. In the consumer, check that
+ *    - packages loadable from Node import and export their main names
+ *    - TypeScript resolves the types of every package
+ *    - an Astro + Tailwind page using ui-astro and ui-css builds and the component classes end up in the CSS
  *
- * リポジトリの中ではワークスペースのリンクで動くので、files の漏れや exports の誤りはここでしか見つからない
+ * Inside the repository workspace links make everything work, so missing files or wrong exports only show up here
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -40,7 +40,7 @@ const fail = (message: string) => {
   console.error(`✗ ${message}`);
 };
 
-// exports の値（文字列・条件の入れ子）から、指しているパスをすべて取り出す
+// Collects every path an exports value points to (strings and nested conditions)
 const targets = (value: unknown): string[] => {
   if (typeof value === 'string') return [value];
   if (value && typeof value === 'object') return Object.values(value).flatMap(targets);
@@ -49,7 +49,7 @@ const targets = (value: unknown): string[] => {
 
 const globToRegExp = (pattern: string): RegExp => new RegExp(`^${pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.+')}$`);
 
-// 1. pack と tarball の中身
+// 1. pack and the tarball contents
 const packed = new Map<string, { file: string; manifest: Manifest }>();
 for (const dir of readdirSync(join(root, 'packages'))) {
   const cwd = join(root, 'packages', dir);
@@ -68,23 +68,23 @@ for (const dir of readdirSync(join(root, 'packages'))) {
   for (const target of targets(manifest.exports)) {
     const path = target.replace(/^\.\//, '');
     const ok = path.includes('*') ? files.some((f) => globToRegExp(path).test(f)) : files.includes(path);
-    if (!ok) fail(`${manifest.name}: exports の ${target} が tarball にない`);
+    if (!ok) fail(`${manifest.name}: ${target} from exports is not in the tarball`);
   }
   for (const [dep, range] of Object.entries({ ...manifest.dependencies, ...manifest.peerDependencies })) {
-    if (range.startsWith('workspace:') || range.startsWith('catalog:')) fail(`${manifest.name}: ${dep} が ${range} のまま`);
+    if (range.startsWith('workspace:') || range.startsWith('catalog:')) fail(`${manifest.name}: ${dep} is still ${range}`);
   }
   const leaked = files.filter((f) => /(^|\/)(test|tests|__tests__|fixtures)\//.test(f) || f.endsWith('.test.ts'));
-  if (leaked.length > 0) fail(`${manifest.name}: テスト用のファイルが入っている（${leaked.slice(0, 3).join(', ')}）`);
-  console.log(`✓ ${manifest.name}@${manifest.version}（${files.length} ファイル）`);
+  if (leaked.length > 0) fail(`${manifest.name}: contains test files (${leaked.slice(0, 3).join(', ')})`);
+  console.log(`✓ ${manifest.name}@${manifest.version} (${files.length} files)`);
 }
 
-// 2. 利用側。フレームワークの版はリポジトリで入れて確かめている版にそろえる
+// 2. The consumer. Framework versions match the ones the repository installs and tests
 const installed = (name: string): string => {
   for (const base of [root, ...readdirSync(join(root, 'packages')).map((d) => join(root, 'packages', d)), join(root, 'apps', 'site')]) {
     const manifest = join(base, 'node_modules', name, 'package.json');
     if (existsSync(manifest)) return (JSON.parse(readFileSync(manifest, 'utf8')) as { version: string }).version;
   }
-  throw new Error(`${name} がリポジトリに入っていない`);
+  throw new Error(`${name} is not installed in the repository`);
 };
 const peers = new Set([...packed.values()].flatMap(({ manifest }) => Object.keys(manifest.peerDependencies ?? {})));
 const tools = ['typescript', '@tailwindcss/vite', 'astro', 'tailwindcss', '@types/react'];
@@ -103,7 +103,7 @@ writeFileSync(
     2,
   ),
 );
-// リポジトリと同じ守り（公開から 1 週間・provenance の後退・git の依存）で入れる
+// Install with the same guards as the repository (one week since release, provenance downgrades, git dependencies)
 writeFileSync(
   join(app, 'pnpm-workspace.yaml'),
   [
@@ -118,7 +118,7 @@ writeFileSync(
 );
 run('pnpm', ['install', '--prefer-offline', '--config.confirmModulesPurge=false'], app);
 
-// 3a. Node から読み込む（.svelte・.astro・Solid の JSX のまま出す dist・Angular の部分コンパイル済みは Node ではそのまま読めないので型とビルドで見る）
+// 3a. Load from Node (.svelte, .astro, Solid's JSX dist and Angular's partially compiled output can't be read by Node as is, so types and the build cover them)
 writeFileSync(
   join(app, 'node-check.mjs'),
   `
@@ -135,7 +135,7 @@ for (const [spec, names] of Object.entries(checks)) {
   try {
     const mod = await import(spec);
     const missing = names.filter((n) => !(n in mod));
-    if (missing.length) { bad++; console.error('✗ ' + spec + ' に ' + missing.join(', ') + ' がない'); }
+    if (missing.length) { bad++; console.error('✗ ' + spec + ' is missing ' + missing.join(', ')); }
     else console.log('✓ import ' + spec);
   } catch (error) { bad++; console.error('✗ import ' + spec + ': ' + error.message); }
 }
@@ -145,10 +145,10 @@ process.exit(bad ? 1 : 0);
 try {
   console.log(run('node', ['node-check.mjs'], app).trim());
 } catch {
-  fail('Node からの import');
+  fail('import from Node');
 }
 
-// 3b. 型
+// 3b. Types
 writeFileSync(
   join(app, 'types.ts'),
   `
@@ -181,12 +181,12 @@ writeFileSync(
 );
 try {
   run('pnpm', ['exec', 'tsc', '-p', 'tsconfig.json'], app);
-  console.log('✓ 型が解決できる');
+  console.log('✓ Types resolve');
 } catch {
-  fail('型の解決（tsc）');
+  fail('type resolution (tsc)');
 }
 
-// 3c. Astro + Tailwind のページ
+// 3c. An Astro + Tailwind page
 writeFileSync(
   join(app, 'astro.config.mjs'),
   `import { defineConfig } from 'astro/config';\nimport tailwindcss from '@tailwindcss/vite';\nexport default defineConfig({ vite: { plugins: [tailwindcss()] } });\n`,
@@ -199,9 +199,9 @@ import { Button, Prose, Toc } from '@novalumo/ui-astro';
 import '../global.css';
 ---
 <html lang="ja" data-theme="light"><body>
-  <Toc label="目次" items={[{ id: 'a', label: 'はじめに' }]} />
-  <Prose><h2 id="a">はじめに</h2><p>本文</p></Prose>
-  <Button>送る</Button>
+  <Toc label="Contents" items={[{ id: 'a', label: 'Introduction' }]} />
+  <Prose><h2 id="a">Introduction</h2><p>Body</p></Prose>
+  <Button>Send</Button>
 </body></html>
 `,
 );
@@ -214,17 +214,17 @@ try {
     .map((f) => readFileSync(join(dist, '_astro', f), 'utf8'))
     .join('');
   for (const needle of ['nv-toc__link', 'nv-prose', 'nv-button']) {
-    if (!html.includes(needle)) fail(`Astro のページに ${needle} が出ていない`);
-    if (!css.includes(`.${needle}`)) fail(`CSS に .${needle} がない`);
+    if (!html.includes(needle)) fail(`${needle} is missing from the Astro page`);
+    if (!css.includes(`.${needle}`)) fail(`.${needle} is missing from the CSS`);
   }
-  if (!css.includes('--nv-color-primary')) fail('CSS にトークン（--nv-color-primary）がない');
-  console.log('✓ Astro + Tailwind でビルドできる');
+  if (!css.includes('--nv-color-primary')) fail('The tokens (--nv-color-primary) are missing from the CSS');
+  console.log('✓ Astro + Tailwind builds');
 } catch (error) {
-  fail(`Astro のビルド: ${(error as Error).message.split('\n')[0]}`);
+  fail(`Astro build: ${(error as Error).message.split('\n')[0]}`);
 }
 
 if (failures.length > 0) {
-  console.error(`\n${failures.length} 件の問題（作業場所: ${work}）`);
+  console.error(`\n${failures.length} problems (work dir: ${work})`);
   process.exit(1);
 }
-console.log('\nパッケージの中身は問題なし');
+console.log('\nPackage contents look good');
