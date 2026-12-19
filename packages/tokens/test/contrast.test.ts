@@ -8,7 +8,7 @@ const UI = 3; // WCAG 1.4.11（UI 部品・フォーカス表示）
 /** [前景, 背景, 必要な比] */
 type Pair = [fg: string, bg: string, min: number];
 
-const pairsFor = (t: ThemeName): Pair[] => [
+const pairsFor = (_theme: ThemeName): Pair[] => [
   // 本文・補足文字は、ページの地・面・弱い面のどれに載っても読める
   ...(['fg', 'fg-muted', 'fg-subtle'] as const).flatMap((fg) =>
     (['canvas', 'surface', 'surface-muted'] as const).map((bg): Pair => [fg, bg, TEXT]),

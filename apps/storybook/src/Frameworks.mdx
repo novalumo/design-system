@@ -72,10 +72,10 @@ const on = ref(true);
 
 ## 状態の受け渡し
 
-| 部品 | React | Vue | Svelte | Astro |
-| --- | --- | --- | --- | --- |
-| Switch | `checked` / `onCheckedChange` | `v-model` | `bind:checked` | `nv-change`（`detail.checked`） |
-| Tabs | `value` / `onValueChange` | `v-model` | `bind:value` | `nv-change`（`detail.value`）。`aria-controls` のパネルの表示も切り替える |
-| Dialog | `open` / `onClose` | `v-model:open` | `bind:open` | `data-nv-dialog-open` / `data-nv-dialog-close` |
+| 部品   | React                         | Vue            | Svelte         | Astro                                                                     |
+| ------ | ----------------------------- | -------------- | -------------- | ------------------------------------------------------------------------- |
+| Switch | `checked` / `onCheckedChange` | `v-model`      | `bind:checked` | `nv-change`（`detail.checked`）                                           |
+| Tabs   | `value` / `onValueChange`     | `v-model`      | `bind:value`   | `nv-change`（`detail.value`）。`aria-controls` のパネルの表示も切り替える |
+| Dialog | `open` / `onClose`            | `v-model:open` | `bind:open`    | `data-nv-dialog-open` / `data-nv-dialog-close`                            |
 
 入力欄（Input・Textarea・Select）は `label` を必ず取り、`hint` と `error` を渡すと `aria-describedby` と `aria-invalid` を付けます。Switch と Tabs には名前（`aria-label` か `label`）を付けてください。

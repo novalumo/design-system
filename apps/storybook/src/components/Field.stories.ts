@@ -44,7 +44,16 @@ const field = (a: Args): string => {
 const meta = {
   title: '部品/入力欄',
   render: field,
-  args: { label: '会社名', type: 'text', placeholder: '例: 株式会社サンプル', value: '', required: true, hint: '', error: '', disabled: false },
+  args: {
+    label: '会社名',
+    type: 'text',
+    placeholder: '例: 株式会社サンプル',
+    value: '',
+    required: true,
+    hint: '',
+    error: '',
+    disabled: false,
+  },
   argTypes: {
     label: { name: 'ラベル' },
     type: { name: '種類', control: 'inline-radio', options: ['text', 'email', 'textarea', 'select'] },
@@ -70,7 +79,14 @@ type Story = StoryObj<Args>;
 
 export const 基本: Story = {};
 export const エラー: Story = {
-  args: { label: 'メールアドレス', type: 'email', value: 'hello@', required: false, placeholder: '', error: '「@」のあとにドメインを入力してください（例: example.com）' },
+  args: {
+    label: 'メールアドレス',
+    type: 'email',
+    value: 'hello@',
+    required: false,
+    placeholder: '',
+    error: '「@」のあとにドメインを入力してください（例: example.com）',
+  },
 };
 export const 複数行: Story = {
   args: { label: 'ご相談の内容', type: 'textarea', required: false, placeholder: '', hint: '決まっていない部分は空欄のままで大丈夫です。' },

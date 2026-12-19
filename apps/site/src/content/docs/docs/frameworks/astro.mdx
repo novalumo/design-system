@@ -43,11 +43,11 @@ import { Button, Card, CardTitle, CardText } from '@novalumo/ui-astro';
 
 ## 状態を持つ部品
 
-| 部品 | 書き方 |
-| --- | --- |
-| `Switch` | `checked` で初期値。押すと `aria-checked` が切り替わり、`nv-change` イベント（`detail.checked`）を出す |
-| `Tabs` | `value` で初期値。選ぶと `nv-change`（`detail.value`）を出し、`controls` のパネルの `hidden` を切り替える |
-| `Dialog` | `id` を付け、開くボタンに `data-nv-dialog-open="id"`、閉じるボタンに `data-nv-dialog-close` |
+| 部品     | 書き方                                                                                                    |
+| -------- | --------------------------------------------------------------------------------------------------------- |
+| `Switch` | `checked` で初期値。押すと `aria-checked` が切り替わり、`nv-change` イベント（`detail.checked`）を出す    |
+| `Tabs`   | `value` で初期値。選ぶと `nv-change`（`detail.value`）を出し、`controls` のパネルの `hidden` を切り替える |
+| `Dialog` | `id` を付け、開くボタンに `data-nv-dialog-open="id"`、閉じるボタンに `data-nv-dialog-close`               |
 
 ```astro
 <Switch id="notify" aria-label="通知" checked />

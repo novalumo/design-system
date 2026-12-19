@@ -26,13 +26,15 @@ import { radius, space, controlSize, shadow } from '@novalumo/design-tokens';
 4px の格子です。
 
 <div class="not-content my-6 grid gap-1.5">
-  {Object.entries(space).filter(([k]) => k !== '0').map(([k, v]) => (
-    <div class="flex items-center gap-3 text-xs">
-      <code class="w-10 font-mono">{k}</code>
-      <span class="h-3 rounded-full bg-primary" style={`width:${v}`}></span>
-      <span class="text-fg-muted">{v}</span>
-    </div>
-  ))}
+  {Object.entries(space)
+    .filter(([k]) => k !== '0')
+    .map(([k, v]) => (
+      <div class="flex items-center gap-3 text-xs">
+        <code class="w-10 font-mono">{k}</code>
+        <span class="h-3 rounded-full bg-primary" style={`width:${v}`}></span>
+        <span class="text-fg-muted">{v}</span>
+      </div>
+    ))}
 </div>
 
 ## 操作部品の高さ
@@ -54,7 +56,11 @@ import { radius, space, controlSize, shadow } from '@novalumo/design-tokens';
 フラットが基本です。影は浮いている面（メニュー・ダイアログ・トースト）にだけ付けます。
 
 <div class="not-content my-6 flex flex-wrap gap-6 rounded-lg bg-surface-muted p-8">
-  {Object.entries(shadow).filter(([k]) => k !== 'none').map(([k, v]) => (
-    <div class="grid size-32 place-items-center rounded-lg bg-surface text-sm" style={`box-shadow:${v}`}><code class="font-mono">{k}</code></div>
-  ))}
+  {Object.entries(shadow)
+    .filter(([k]) => k !== 'none')
+    .map(([k, v]) => (
+      <div class="grid size-32 place-items-center rounded-lg bg-surface text-sm" style={`box-shadow:${v}`}>
+        <code class="font-mono">{k}</code>
+      </div>
+    ))}
 </div>

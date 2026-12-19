@@ -8,24 +8,33 @@ sidebar:
 import { Card, CardMedia, CardText, CardTitle, Meta, Tag } from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
 
-<Example stack code={`<Card tone="mint" arrow>
+<Example
+  stack
+  code={`<Card tone="mint" arrow>
   <Meta><Tag tone="mint">サービス</Tag></Meta>
   <CardTitle href="/services/web">Web 制作</CardTitle>
   <CardText>企画から公開・運用まで。</CardText>
-</Card>`}>
+</Card>`}
+>
   <div class="grid gap-3 sm:grid-cols-3">
     <Card tone="mint" arrow>
-      <Meta><Tag tone="mint">サービス</Tag></Meta>
+      <Meta>
+        <Tag tone="mint">サービス</Tag>
+      </Meta>
       <CardTitle href="#">Web 制作</CardTitle>
       <CardText>企画から公開・運用まで。</CardText>
     </Card>
     <Card tone="sky" arrow>
-      <Meta><Tag>サービス</Tag></Meta>
+      <Meta>
+        <Tag>サービス</Tag>
+      </Meta>
       <CardTitle href="#">アプリ開発</CardTitle>
       <CardText>iOS・Android・Web アプリ。</CardText>
     </Card>
     <Card tone="peach" arrow>
-      <Meta><Tag tone="warning">相談</Tag></Meta>
+      <Meta>
+        <Tag tone="warning">相談</Tag>
+      </Meta>
       <CardTitle href="#">技術顧問</CardTitle>
       <CardText>選定やレビューを伴走で。</CardText>
     </Card>
@@ -42,22 +51,28 @@ import Example from '../../../../components/Example.astro';
 
 `tone="plain"` は面を持たないカードです。画像と文字だけで、並べたときの区切りは余白で付けます。記事の一覧など、色面が続くとうるさいときに使います。
 
-<Example code={`<Card tone="sky">
+<Example
+  code={`<Card tone="sky">
   <CardMedia><img src="/cover.jpg" alt="" /></CardMedia>
   <Tag>Engineering</Tag>
   <CardTitle href="/articles/1">見出し</CardTitle>
   <CardText>本文の抜粋。</CardText>
 </Card>
-<Card tone="plain">…</Card>`}>
+<Card tone="plain">…</Card>`}
+>
   <div class="grid w-full gap-6 sm:grid-cols-2">
     <Card tone="sky">
-      <CardMedia><div class="size-full bg-brand-gradient" /></CardMedia>
+      <CardMedia>
+        <div class="size-full bg-brand-gradient" />
+      </CardMedia>
       <Tag>Engineering</Tag>
       <CardTitle href="#">色面のカード</CardTitle>
       <CardText>画像のまわりに 12px のすき間。</CardText>
     </Card>
     <Card tone="plain">
-      <CardMedia><div class="size-full bg-brand-gradient" /></CardMedia>
+      <CardMedia>
+        <div class="size-full bg-brand-gradient" />
+      </CardMedia>
       <Tag>Engineering</Tag>
       <CardTitle href="#">面なしのカード</CardTitle>
       <CardText>画像と文字だけ。</CardText>
@@ -71,8 +86,8 @@ import Example from '../../../../components/Example.astro';
 
 ## 属性
 
-| 部品 | 属性 |
-| --- | --- |
-| `Card` | `tone`・`as`（`article` `section` `div` `li`）・`arrow` |
-| `CardTitle` | `level`（2〜4、既定 3）・`href` |
-| `CardText`・`CardMedia`・`Meta` | なし |
+| 部品                            | 属性                                                    |
+| ------------------------------- | ------------------------------------------------------- |
+| `Card`                          | `tone`・`as`（`article` `section` `div` `li`）・`arrow` |
+| `CardTitle`                     | `level`（2〜4、既定 3）・`href`                         |
+| `CardText`・`CardMedia`・`Meta` | なし                                                    |

@@ -1,3 +1,5 @@
 <template>
-  <ul class="nv-list"><slot /></ul>
+  <ul class="nv-list">
+    <slot />
+  </ul>
 </template>

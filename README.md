@@ -52,15 +52,15 @@ Vue は `v-model`、Svelte は `bind:`、Astro は属性とイベント（`nv-ch
 
 ## パッケージ
 
-| パッケージ | 中身 |
-| --- | --- |
+| パッケージ                                   | 中身                                                              |
+| -------------------------------------------- | ----------------------------------------------------------------- |
 | [`@novalumo/design-tokens`](packages/tokens) | トークン（色・文字・形・余白）。CSS 変数・Tailwind のテーマ・JSON |
-| [`@novalumo/ui-css`](packages/css) | 部品の CSS（`nv-` クラス） |
-| [`@novalumo/ui-core`](packages/core) | クラス名の組み立て・アイコン・キー操作などの共通処理 |
-| [`@novalumo/ui-astro`](packages/astro) | Astro の部品 |
-| [`@novalumo/ui-react`](packages/react) | React 19 の部品 |
-| [`@novalumo/ui-vue`](packages/vue) | Vue 3.5 の部品 |
-| [`@novalumo/ui-svelte`](packages/svelte) | Svelte 5 の部品 |
+| [`@novalumo/ui-css`](packages/css)           | 部品の CSS（`nv-` クラス）                                        |
+| [`@novalumo/ui-core`](packages/core)         | クラス名の組み立て・アイコン・キー操作などの共通処理              |
+| [`@novalumo/ui-astro`](packages/astro)       | Astro の部品                                                      |
+| [`@novalumo/ui-react`](packages/react)       | React 19 の部品                                                   |
+| [`@novalumo/ui-vue`](packages/vue)           | Vue 3.5 の部品                                                    |
+| [`@novalumo/ui-svelte`](packages/svelte)     | Svelte 5 の部品                                                   |
 
 7 つとも同じ版で npm に公開しています（MIT、provenance 付き）。
 

@@ -35,7 +35,10 @@ export const 大きさと行間: Story = {
 export const 太さ: Story = {
   render: () =>
     `<div style="display:grid;gap:12px">${Object.entries(fontWeight)
-      .map(([k, w]) => `<p style="margin:0;font-size:20px;font-weight:${w}"><code style="display:inline-block;width:120px;font-size:12px;font-weight:400;color:var(--nv-color-fg-muted)">${k} ${w}</code>${sample}</p>`)
+      .map(
+        ([k, w]) =>
+          `<p style="margin:0;font-size:20px;font-weight:${w}"><code style="display:inline-block;width:120px;font-size:12px;font-weight:400;color:var(--nv-color-fg-muted)">${k} ${w}</code>${sample}</p>`,
+      )
       .join('')}</div>`,
 };
 

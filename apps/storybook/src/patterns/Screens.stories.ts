@@ -107,7 +107,8 @@ export const アカウントのセキュリティ: Story = {
 };
 
 export const よくある質問と相談: Story = {
-  render: () => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;max-width:1040px;padding:20px;border-radius:36px;background:var(--nv-color-surface-muted)">
+  render:
+    () => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;max-width:1040px;padding:20px;border-radius:36px;background:var(--nv-color-surface-muted)">
     <div>
       <details class="nv-accordion" open><summary>見積りは無料ですか？</summary><div>はい、無料です。内容をうかがってから、数日でお出しします。</div></details>
       <details class="nv-accordion"><summary>遠方でも依頼できますか？</summary><div>オンラインでの打ち合わせに対応しています。</div></details>

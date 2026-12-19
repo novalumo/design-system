@@ -43,7 +43,9 @@ export default meta;
 type Story = StoryObj<Args>;
 
 export const ミント: Story = {};
-export const スカイ: Story = { args: { tone: 'sky', title: 'システム開発', text: '業務に合わせた Web システムを、小さく始めて育てます。' } };
+export const スカイ: Story = {
+  args: { tone: 'sky', title: 'システム開発', text: '業務に合わせた Web システムを、小さく始めて育てます。' },
+};
 export const ピーチ: Story = { args: { tone: 'peach', title: '保守・運用', text: '監視・更新・改善を、公開後も同じチームが続けます。' } };
 export const 白: Story = { args: { tone: '', link: false } };
 export const 墨: Story = { args: { tone: 'ink', title: 'まずは、気軽にご相談ください', text: '内容が固まっていなくても大丈夫です。' } };
@@ -55,5 +57,8 @@ export const 記事: StoryObj = {
     <h3 class="nv-card__title"><a class="nv-card__link" href="#">Astro・Vue・React・Svelte で同じ見た目を保つ CSS ファーストの部品設計</a></h3>
     <div style="display:flex;align-items:center;justify-content:space-between"><span style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700"><span class="nv-avatar" style="--_size:32px">K</span>Kento</span>${arrow('ink')}</div>
   </article>`,
-  parameters: { controls: { disable: true }, docs: { description: { story: '画像（nv-card__media）は面の内側に少し余白を残して置きます。' } } },
+  parameters: {
+    controls: { disable: true },
+    docs: { description: { story: '画像（nv-card__media）は面の内側に少し余白を残して置きます。' } },
+  },
 };

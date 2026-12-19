@@ -54,7 +54,8 @@ export const スイッチ: StoryObj<SwitchArgs> = {
   parameters: {
     docs: {
       description: {
-        story: '`<button role="switch" aria-checked>`。押すとすぐ反映される設定に使い、送信が必要なフォームではチェックボックスを使います。',
+        story:
+          '`<button role="switch" aria-checked>`。押すとすぐ反映される設定に使い、送信が必要なフォームではチェックボックスを使います。',
       },
     },
   },
@@ -69,6 +70,8 @@ export const 選択カード: Story = {
     </div>
   </fieldset>`,
   parameters: {
-    docs: { description: { story: '説明を添えて選ばせたいときのラジオ。`input` は見えないだけで、キーボードと読み上げでそのまま使えます。' } },
+    docs: {
+      description: { story: '説明を添えて選ばせたいときのラジオ。`input` は見えないだけで、キーボードと読み上げでそのまま使えます。' },
+    },
   },
 };

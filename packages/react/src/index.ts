@@ -9,6 +9,18 @@ export * from './overlay.tsx';
 export * from './controls.tsx';
 export * from './layout.tsx';
 export type {
-  AlertVariant, ArrowVariant, AvatarTone, ButtonVariant, CardTone, ControlSize, DotTone, DrawerPlacement, FooterTone, FooterVariant, IconName, IconNavVariant, NavbarVariant,
+  AlertVariant,
+  ArrowVariant,
+  AvatarTone,
+  ButtonVariant,
+  CardTone,
+  ControlSize,
+  DotTone,
+  DrawerPlacement,
+  FooterTone,
+  FooterVariant,
+  IconName,
+  IconNavVariant,
+  NavbarVariant,
   SocialNetwork,
 } from '@novalumo/ui-core';

@@ -6,7 +6,10 @@ import { Switch, Tabs } from '../src/index.ts';
 
 describe('操作', () => {
   it('Switch は押すと v-model が切り替わる', async () => {
-    const w = mount(Switch, { props: { modelValue: false, 'onUpdate:modelValue': (v: boolean) => w.setProps({ modelValue: v }) }, attrs: { 'aria-label': '通知' } });
+    const w = mount(Switch, {
+      props: { modelValue: false, 'onUpdate:modelValue': (v: boolean) => w.setProps({ modelValue: v }) },
+      attrs: { 'aria-label': '通知' },
+    });
     await w.trigger('click');
     expect(w.attributes('aria-checked')).toBe('true');
     expect(w.emitted('update:modelValue')?.[0]).toEqual([true]);
@@ -14,9 +17,16 @@ describe('操作', () => {
 
   it('Tabs は矢印キーと End で選び直す', async () => {
     const value = ref('d');
-    const items = [{ value: 'd', label: '日' }, { value: 'm', label: '月' }, { value: 'y', label: '年' }];
+    const items = [
+      { value: 'd', label: '日' },
+      { value: 'm', label: '月' },
+      { value: 'y', label: '年' },
+    ];
     const w = mount(
-      defineComponent(() => () => h(Tabs, { label: '期間', items, modelValue: value.value, 'onUpdate:modelValue': (v?: string) => (value.value = v ?? '') })),
+      defineComponent(
+        () => () =>
+          h(Tabs, { label: '期間', items, modelValue: value.value, 'onUpdate:modelValue': (v?: string) => (value.value = v ?? '') }),
+      ),
       { attachTo: document.body },
     );
     const tabs = () => w.findAll('[role="tab"]');

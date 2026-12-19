@@ -38,7 +38,12 @@ export const アラート: StoryObj<AlertArgs> = {
     `<div class="nv-alert${a.variant !== 'info' ? ` nv-alert--${a.variant}` : ''}" role="${alertRole[a.variant]}" style="max-width:480px">${alertIcon[a.variant]}<p class="nv-alert__title">${a.title}</p><span>${a.body}</span></div>`,
   args: { variant: 'success', title: '送信しました', body: '2 営業日以内に担当からご連絡します。' },
   argTypes: {
-    variant: { name: '種類', control: 'inline-radio', options: ['info', 'success', 'warning', 'danger'], description: '色だけでなくアイコンと見出しでも種類を伝える' },
+    variant: {
+      name: '種類',
+      control: 'inline-radio',
+      options: ['info', 'success', 'warning', 'danger'],
+      description: '色だけでなくアイコンと見出しでも種類を伝える',
+    },
     title: { name: '見出し' },
     body: { name: '本文' },
   },

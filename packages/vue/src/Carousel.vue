@@ -18,5 +18,11 @@ onBeforeUnmount(() => unbind?.());
 </script>
 
 <template>
-  <section ref="el" class="nv-carousel" aria-roledescription="カルーセル" :aria-label="label" :style="`--_per: ${per}`"><div class="nv-carousel__controls"><button type="button" class="nv-carousel__prev" :aria-label="prevLabel"><Icon name="arrow" /></button><button type="button" class="nv-carousel__next" :aria-label="nextLabel"><Icon name="arrow" /></button></div><div class="nv-carousel__track" tabindex="0"><slot /></div></section>
+  <section ref="el" class="nv-carousel" aria-roledescription="カルーセル" :aria-label="label" :style="`--_per: ${per}`">
+    <div class="nv-carousel__controls">
+      <button type="button" class="nv-carousel__prev" :aria-label="prevLabel"><Icon name="arrow" /></button
+      ><button type="button" class="nv-carousel__next" :aria-label="nextLabel"><Icon name="arrow" /></button>
+    </div>
+    <div class="nv-carousel__track" tabindex="0"><slot /></div>
+  </section>
 </template>

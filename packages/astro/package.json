@@ -3,33 +3,33 @@
   "version": "0.4.0",
   "description": "Novalumo デザインシステムの Astro 部品",
   "keywords": [
-    "novalumo",
-    "design-system",
     "astro",
     "astro-component",
+    "design-system",
+    "novalumo",
     "withastro"
   ],
   "homepage": "https://designsystem.novalumo.com",
+  "license": "MIT",
+  "author": "Novalumo",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/novalumo/design-system.git",
     "directory": "packages/astro"
   },
-  "license": "MIT",
-  "author": "Novalumo",
+  "files": [
+    "src"
+  ],
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
     "./*.astro": "./src/*.astro"
   },
-  "files": [
-    "src"
-  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "typecheck": "astro check --root . --tsconfig tsconfig.json"
-  },
-  "peerDependencies": {
-    "astro": ">=5.0.0"
   },
   "dependencies": {
     "@novalumo/ui-core": "workspace:*",
@@ -40,7 +40,7 @@
     "astro": "^7.5.1",
     "typescript": "^5.9.3"
   },
-  "publishConfig": {
-    "access": "public"
+  "peerDependencies": {
+    "astro": ">=5.0.0"
   }
 }

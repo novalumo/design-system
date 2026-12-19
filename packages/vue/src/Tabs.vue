@@ -39,6 +39,8 @@ const onKeydown = (e: KeyboardEvent, i: number) => {
       :disabled="item.disabled"
       @click="select(i)"
       @keydown="onKeydown($event, i)"
-    >{{ item.label }}</button>
+    >
+      {{ item.label }}
+    </button>
   </div>
 </template>

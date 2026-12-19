@@ -4,5 +4,8 @@ defineProps<{ summary: string; open?: boolean }>();
 </script>
 
 <template>
-  <details class="nv-accordion" :open="open || undefined"><summary>{{ summary }}</summary><div><slot /></div></details>
+  <details class="nv-accordion" :open="open || undefined">
+    <summary>{{ summary }}</summary>
+    <div><slot /></div>
+  </details>
 </template>

@@ -2,12 +2,12 @@
 
 人にもエージェントにも向けた、このリポジトリで作業するための資料です。まずルートの [AGENTS.md](../AGENTS.md) を読み、作業に要るものを読んでください。
 
-| ファイル | 中身 |
-| --- | --- |
-| [architecture.md](architecture.md) | トークン・CSS・core・部品の層と、同じ HTML を保つ仕組み |
-| [components.md](components.md) | 部品を足す・直すときの手順と確認 |
-| [pitfalls.md](pitfalls.md) | 実際に時間を取られた落とし穴（フレームワーク・ブラウザ・道具ごと） |
-| [releasing.md](releasing.md) | Changesets・版上げ・npm への公開・サイトと Storybook の公開 |
+| ファイル                           | 中身                                                               |
+| ---------------------------------- | ------------------------------------------------------------------ |
+| [architecture.md](architecture.md) | トークン・CSS・core・部品の層と、同じ HTML を保つ仕組み            |
+| [components.md](components.md)     | 部品を足す・直すときの手順と確認                                   |
+| [pitfalls.md](pitfalls.md)         | 実際に時間を取られた落とし穴（フレームワーク・ブラウザ・道具ごと） |
+| [releasing.md](releasing.md)       | Changesets・版上げ・npm への公開・サイトと Storybook の公開        |
 
 ## リポジトリの構成
 
@@ -39,6 +39,8 @@ docs/mock/    ビルドした CSS を埋め込んだ 1 ファイルのモック
 ## マージ前の確認
 
 ```sh
+pnpm lint
+pnpm format:check
 pnpm build
 pnpm test
 pnpm typecheck
@@ -47,6 +49,12 @@ pnpm release --dry-run
 ```
 
 CI（`.github/workflows/ci.yml`）も同じことに加え、`docs/mock` がコミット済みか、Storybook がビルドできるかを確かめます。
+
+## lint と整形
+
+- **oxlint**（`.oxlintrc.json`）: correctness は error、suspicious は warn で、`pnpm lint` は警告も落とします。TypeScript・React・Vue・jsx-a11y・import・unicorn・vitest の規則を使います。規則を切るときは、その場で `oxlint-disable-next-line` と理由を書きます。全体で切るのは、部品の形で誤検知するものだけです。
+- **oxfmt**（`.oxfmtrc.json`）: TypeScript・CSS・JSON・Markdown・MDX・Vue を整形します。`.astro` と `.svelte` は整形しません（下の落とし穴を参照）。
+- エディターは VS Code なら Oxc の拡張（`.vscode/extensions.json` で推奨）を入れると、保存時に整形と lint が効きます。
 
 ## 依存パッケージ
 

@@ -12,5 +12,10 @@ const isGlass = computed(() => props.glass ?? props.variant === 'bottom');
 </script>
 
 <template>
-  <nav :aria-label="label" :class="['nv-iconnav', `nv-iconnav--${variant}`, isGlass && 'nv-glass']"><slot name="lead" /><ul><slot /></ul></nav>
+  <nav :aria-label="label" :class="['nv-iconnav', `nv-iconnav--${variant}`, isGlass && 'nv-glass']">
+    <slot name="lead" />
+    <ul>
+      <slot />
+    </ul>
+  </nav>
 </template>

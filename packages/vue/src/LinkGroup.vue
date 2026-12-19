@@ -6,6 +6,8 @@ defineProps<{ title?: string }>();
 <template>
   <div class="nv-linkgroup">
     <p v-if="title" class="nv-linkgroup__title">{{ title }}</p>
-    <ul class="nv-linkgroup__list"><slot /></ul>
+    <ul class="nv-linkgroup__list">
+      <slot />
+    </ul>
   </div>
 </template>

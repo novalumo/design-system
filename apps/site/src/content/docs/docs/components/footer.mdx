@@ -18,7 +18,9 @@ import Example from '../../../../components/Example.astro';
 - `simple`: 1 段。リンクは横に並べ、列の見出しは読み上げだけに残します
 - `centered`: すべて中央にそろえて縦に積みます
 
-<Example stack code={`<Footer>
+<Example
+  stack
+  code={`<Footer>
   <FooterBrand>
     <strong>Novalumo</strong>
     <p>岩手県大船渡市の「新世界創造企業」です。</p>
@@ -31,7 +33,8 @@ import Example from '../../../../components/Example.astro';
     <LinkGroup title="会社">…</LinkGroup>
   </FooterNav>
   <p slot="bottom">© 2026 Novalumo</p>
-</Footer>`}>
+</Footer>`}
+>
   <Footer class="w-full">
     <FooterBrand>
       <strong class="text-lg text-fg">Novalumo</strong>
@@ -58,7 +61,9 @@ import Example from '../../../../components/Example.astro';
     <p slot="bottom">© 2026 Novalumo</p>
   </Footer>
   <Footer variant="simple" class="w-full">
-    <FooterBrand><strong class="text-fg">Novalumo</strong></FooterBrand>
+    <FooterBrand>
+      <strong class="text-fg">Novalumo</strong>
+    </FooterBrand>
     <FooterNav>
       <LinkGroup title="リンク">
         <LinkGroupItem href="#">会社概要</LinkGroupItem>
@@ -91,8 +96,11 @@ import Example from '../../../../components/Example.astro';
 
 `tone` で面を変えます。なし（上に細い線）・`muted`（淡い色面）・`ink`（濃い面）。`muted` と `ink` は角丸の面になるので、ページの横幅の中に置きます。`ink` は `data-theme="dark"` を付けるので、中の部品は暗い地向けの色になります。
 
-<Example stack code={`<Footer tone="muted">…</Footer>
-<Footer tone="ink">…</Footer>`}>
+<Example
+  stack
+  code={`<Footer tone="muted">…</Footer>
+<Footer tone="ink">…</Footer>`}
+>
   {['muted', 'ink'].map((tone) => (
     <Footer tone={tone} class="w-full">
       <FooterBrand>
@@ -120,8 +128,8 @@ import Example from '../../../../components/Example.astro';
 
 ## 属性
 
-| 部品 | 属性 |
-| --- | --- |
-| `Footer` | `variant`（`columns` `simple` `centered`）・`tone`（`muted` `ink`）・`bottom`（React） |
-| `FooterBrand` | なし |
-| `FooterNav` | `label`（既定「フッター」） |
+| 部品          | 属性                                                                                   |
+| ------------- | -------------------------------------------------------------------------------------- |
+| `Footer`      | `variant`（`columns` `simple` `centered`）・`tone`（`muted` `ink`）・`bottom`（React） |
+| `FooterBrand` | なし                                                                                   |
+| `FooterNav`   | `label`（既定「フッター」）                                                            |

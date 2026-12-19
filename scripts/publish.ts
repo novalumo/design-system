@@ -20,7 +20,10 @@ type Manifest = { name: string; version: string; private?: boolean };
 
 const isPublished = (name: string, version: string): boolean => {
   try {
-    const out = execFileSync('npm', ['view', `${name}@${version}`, 'version', '--json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    const out = execFileSync('npm', ['view', `${name}@${version}`, 'version', '--json'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
     return out.trim() !== '';
   } catch (error) {
     const stderr = String((error as { stderr?: unknown }).stderr ?? '');
@@ -31,7 +34,8 @@ const isPublished = (name: string, version: string): boolean => {
 
 const dirs = readdirSync(join(root, 'packages'));
 const unknown = dirs.filter((d) => !order.includes(d));
-if (unknown.length > 0) throw new Error(`公開する順が決まっていないパッケージ: ${unknown.join(', ')}（scripts/publish.ts の order に足す）`);
+if (unknown.length > 0)
+  throw new Error(`公開する順が決まっていないパッケージ: ${unknown.join(', ')}（scripts/publish.ts の order に足す）`);
 
 const out = mkdtempSync(join(tmpdir(), 'nv-publish-'));
 let published = 0;

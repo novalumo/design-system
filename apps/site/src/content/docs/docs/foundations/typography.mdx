@@ -14,12 +14,20 @@ import { fontSize } from '@novalumo/design-tokens';
 本文は日本語を前提に、行間を広めにとっています。
 
 <div class="not-content my-6 grid gap-3">
-  {Object.entries(fontSize).reverse().map(([k, [size, lh]]) => (
-    <div class="grid items-baseline gap-4 border-t border-border pt-3 sm:grid-cols-[120px_1fr]">
-      <code class="font-mono text-xs text-fg-muted">text-{k}<br />{size} / {lh}</code>
-      <span class={Number.parseInt(size) >= 24 ? 'nv-heading' : ''} style={`font-size:${size};line-height:${lh}`}>ロゴの「o」をしるしに。Novalumo 2026</span>
-    </div>
-  ))}
+  {Object.entries(fontSize)
+    .reverse()
+    .map(([k, [size, lh]]) => (
+      <div class="grid items-baseline gap-4 border-t border-border pt-3 sm:grid-cols-[120px_1fr]">
+        <code class="font-mono text-xs text-fg-muted">
+          text-{k}
+          <br />
+          {size} / {lh}
+        </code>
+        <span class={Number.parseInt(size) >= 24 ? 'nv-heading' : ''} style={`font-size:${size};line-height:${lh}`}>
+          ロゴの「o」をしるしに。Novalumo 2026
+        </span>
+      </div>
+    ))}
 </div>
 
 ```css

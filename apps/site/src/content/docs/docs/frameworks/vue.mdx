@@ -36,12 +36,12 @@ const open = ref(false);
 
 ## 状態を持つ部品
 
-| 部品 | 書き方 |
-| --- | --- |
-| `Switch`・`Checkbox` | `v-model`（真偽値） |
-| `Radio`・`Choice` | `v-model`（選んだ `value`） |
-| `Tabs` | `v-model`（選んだ `value`） |
-| `Dialog` | `v-model:open`、下のボタンは `#actions` |
-| 入力欄 | `v-model` |
+| 部品                 | 書き方                                  |
+| -------------------- | --------------------------------------- |
+| `Switch`・`Checkbox` | `v-model`（真偽値）                     |
+| `Radio`・`Choice`    | `v-model`（選んだ `value`）             |
+| `Tabs`               | `v-model`（選んだ `value`）             |
+| `Dialog`             | `v-model:open`、下のボタンは `#actions` |
+| 入力欄               | `v-model`                               |
 
 `ListItem` の上の情報は `#meta` の slot で渡します。

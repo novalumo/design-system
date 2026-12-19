@@ -27,7 +27,23 @@ const groups: Array<[string, SemanticColor[]]> = [
   ['文字', ['fg', 'fg-muted', 'fg-subtle', 'fg-inverse', 'link']],
   ['線とフォーカス', ['border', 'border-strong', 'focus']],
   ['主色（選択・リンク）', ['primary', 'primary-hover', 'primary-subtle', 'primary-subtle-fg']],
-  ['状態', ['success', 'success-subtle', 'success-fg', 'warning', 'warning-subtle', 'warning-fg', 'danger', 'danger-subtle', 'danger-fg', 'info', 'info-subtle', 'info-fg']],
+  [
+    '状態',
+    [
+      'success',
+      'success-subtle',
+      'success-fg',
+      'warning',
+      'warning-subtle',
+      'warning-fg',
+      'danger',
+      'danger-subtle',
+      'danger-fg',
+      'info',
+      'info-subtle',
+      'info-fg',
+    ],
+  ],
 ];
 
 const chip = (name: string, value: string): string => `<div style="display:grid;gap:6px">

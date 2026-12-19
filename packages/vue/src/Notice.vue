@@ -7,5 +7,7 @@ withDefaults(defineProps<{ href: string; tone?: DotTone; more?: string }>(), { t
 </script>
 
 <template>
-  <a class="nv-notice" :href="href"><Dot :tone="tone" /><span><slot /></span><span class="nv-notice__more">{{ more }}</span></a>
+  <a class="nv-notice" :href="href"
+    ><Dot :tone="tone" /><span><slot /></span><span class="nv-notice__more">{{ more }}</span></a
+  >
 </template>

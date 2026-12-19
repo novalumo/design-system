@@ -7,6 +7,8 @@ defineProps<{ href: string; title: string }>();
 
 <template>
   <li>
-    <a class="nv-list__row" :href="href"><span v-if="$slots.meta" class="nv-meta"><slot name="meta" /></span><span class="nv-list__title">{{ title }}</span><Arrow /></a>
+    <a class="nv-list__row" :href="href"
+      ><span v-if="$slots.meta" class="nv-meta"><slot name="meta" /></span><span class="nv-list__title">{{ title }}</span><Arrow
+    /></a>
   </li>
 </template>

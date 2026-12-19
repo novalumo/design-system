@@ -145,8 +145,12 @@
     outline-offset: 2px;
   }
   @media (forced-colors: active) {
-    .nv-check input:checked { background: Highlight; }
-    .nv-check input::after { background: HighlightText; }
+    .nv-check input:checked {
+      background: Highlight;
+    }
+    .nv-check input::after {
+      background: HighlightText;
+    }
   }
 
   /* 選べるカード: <label class="nv-choice"><input type="radio" class="nv-visually-hidden">…</label> */
@@ -231,7 +235,11 @@
     outline-offset: 2px;
   }
   @media (forced-colors: active) {
-    .nv-switch[aria-checked='true'] { background: Highlight; }
-    .nv-switch::after { background: ButtonText; }
+    .nv-switch[aria-checked='true'] {
+      background: Highlight;
+    }
+    .nv-switch::after {
+      background: ButtonText;
+    }
   }
 }

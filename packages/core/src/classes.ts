@@ -4,7 +4,17 @@
  */
 import { cx } from './cx.ts';
 import type {
-  AlertVariant, ArrowVariant, AvatarTone, ButtonVariant, CardTone, ControlSize, DotTone, DrawerPlacement, FooterTone, FooterVariant, NavbarVariant,
+  AlertVariant,
+  ArrowVariant,
+  AvatarTone,
+  ButtonVariant,
+  CardTone,
+  ControlSize,
+  DotTone,
+  DrawerPlacement,
+  FooterTone,
+  FooterVariant,
+  NavbarVariant,
 } from './types.ts';
 
 export const buttonClass = (o: { variant?: ButtonVariant; size?: ControlSize; block?: boolean; iconOnly?: boolean } = {}): string =>

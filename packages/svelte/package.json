@@ -3,19 +3,24 @@
   "version": "0.4.0",
   "description": "Novalumo デザインシステムの Svelte 5 部品",
   "keywords": [
-    "novalumo",
     "design-system",
+    "novalumo",
     "svelte"
   ],
   "homepage": "https://designsystem.novalumo.com",
+  "license": "MIT",
+  "author": "Novalumo",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/novalumo/design-system.git",
     "directory": "packages/svelte"
   },
-  "license": "MIT",
-  "author": "Novalumo",
+  "files": [
+    "dist"
+  ],
   "type": "module",
+  "sideEffects": false,
+  "svelte": "./dist/index.js",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -23,17 +28,12 @@
       "default": "./dist/index.js"
     }
   },
-  "svelte": "./dist/index.js",
-  "files": [
-    "dist"
-  ],
-  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "svelte-package -i src/lib -o dist",
     "typecheck": "svelte-check --tsconfig ./tsconfig.json --threshold error"
-  },
-  "peerDependencies": {
-    "svelte": "^5.0.0"
   },
   "dependencies": {
     "@novalumo/ui-core": "workspace:*",
@@ -48,7 +48,7 @@
     "svelte-check": "^4.7.9",
     "typescript": "^6.0.3"
   },
-  "publishConfig": {
-    "access": "public"
+  "peerDependencies": {
+    "svelte": "^5.0.0"
   }
 }

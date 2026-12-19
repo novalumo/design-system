@@ -67,6 +67,18 @@ export type { TabItem } from './Tabs.vue';
 export type { BreadcrumbItem } from './Breadcrumb.vue';
 export type { StepItem } from './Steps.vue';
 export type {
-  AlertVariant, ArrowVariant, AvatarTone, ButtonVariant, CardTone, ControlSize, DotTone, DrawerPlacement, FooterTone, FooterVariant, IconName, IconNavVariant, NavbarVariant,
+  AlertVariant,
+  ArrowVariant,
+  AvatarTone,
+  ButtonVariant,
+  CardTone,
+  ControlSize,
+  DotTone,
+  DrawerPlacement,
+  FooterTone,
+  FooterVariant,
+  IconName,
+  IconNavVariant,
+  NavbarVariant,
   SocialNetwork,
 } from '@novalumo/ui-core';

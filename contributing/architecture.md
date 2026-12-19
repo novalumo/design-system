@@ -24,24 +24,24 @@
 
 `packages/core/src` はフレームワークに依存しない共通処理です。
 
-| ファイル | 中身 |
-| --- | --- |
-| `classes.ts` | 部品のクラス名を組み立てる関数（`buttonClass` など） |
-| `types.ts` | 部品の種類の型（`ButtonVariant` など）。各フレームワークの index からも出す |
-| `icons.ts` | 線のアイコンの path。`social.ts` は SNS のロゴ（Simple Icons、CC0） |
-| `logic.ts` | ページ送りの番号・割合などの計算 |
+| ファイル      | 中身                                                                                                         |
+| ------------- | ------------------------------------------------------------------------------------------------------------ |
+| `classes.ts`  | 部品のクラス名を組み立てる関数（`buttonClass` など）                                                         |
+| `types.ts`    | 部品の種類の型（`ButtonVariant` など）。各フレームワークの index からも出す                                  |
+| `icons.ts`    | 線のアイコンの path。`social.ts` は SNS のロゴ（Simple Icons、CC0）                                          |
+| `logic.ts`    | ページ送りの番号・割合などの計算                                                                             |
 | `behavior.ts` | ブラウザでの動き（`bindDropdown`・`bindTooltip`・`bindCarousel` など）。要素を受け取り、外すための関数を返す |
 
 ## 部品
 
 4 つのフレームワークの部品は、どれも core を呼んで同じ HTML を出します。
 
-| | 状態の受け渡し | 動き |
-| --- | --- | --- |
-| Astro | 属性と `nv-change` イベント | `src/client.ts` を `<script>` で読み、`[data-nv-*]` やクラスで要素を探して `bind*` を呼ぶ。`astro:page-load` で付け直す |
-| React | `value` / `onValueChange` など（`default*` も可） | `useEffect` で `bind*` を呼び、返った関数で外す |
-| Vue | `v-model` | `onMounted` で `bind*`、`onBeforeUnmount` で外す |
-| Svelte | `bind:` | `$effect` で `bind*` を呼ぶ |
+|        | 状態の受け渡し                                    | 動き                                                                                                                    |
+| ------ | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Astro  | 属性と `nv-change` イベント                       | `src/client.ts` を `<script>` で読み、`[data-nv-*]` やクラスで要素を探して `bind*` を呼ぶ。`astro:page-load` で付け直す |
+| React  | `value` / `onValueChange` など（`default*` も可） | `useEffect` で `bind*` を呼び、返った関数で外す                                                                         |
+| Vue    | `v-model`                                         | `onMounted` で `bind*`、`onBeforeUnmount` で外す                                                                        |
+| Svelte | `bind:`                                           | `$effect` で `bind*` を呼ぶ                                                                                             |
 
 ## 同じ HTML を保つ
 
