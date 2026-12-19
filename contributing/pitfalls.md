@@ -1,0 +1,27 @@
+# 落とし穴
+
+実際に時間を取られたことの記録です。同じことで困ったら、ここに足してください。
+
+## CSS とフォント
+
+- **利用側のリセットは `@layer` に勝つ。** レイヤーの外にある `* { box-sizing: … }` などは、レイヤーの中の部品の指定より強くなります。部品は `border-box` を前提に書きます。
+- **Figtree は文字が上に寄って見える。** 上下の余白に差があり、14px で約 1px ずれます。1 行のラベルは `--nv-text-shift`（既定 0.08em）で下げ、アイコンや矢印では打ち消します。
+- **フォント名のハッシュ。** Astro の fonts API や next/font はフォント名にハッシュを付けます。生成された変数を `--nv-font-latin`・`--nv-font-ja` に渡し、`fallbacks: []` にします。途中に `sans-serif` があると、和文がそこで OS の書体になります。
+- **サイト独自の `@theme` 変数はダークで切り替わらない。** inline でない `@theme` の変数は `:root` で解決されるので、`data-theme="dark"` の要素の中でも値が変わりません。
+- **`.nv-gradient-text` はライトで 3:1 未満。** 見出しには `.nv-gradient-mark` を使います。
+
+## フレームワーク
+
+- **Astro のテストはビルド済みの core を読む。** core を直したら `pnpm --filter @novalumo/ui-core build` を実行します。しないと「〜 is not a function」で落ちます。
+- **Astro の JSX の三項演算子の中に HTML コメントを書くと構文エラーになる。** 説明は frontmatter に書きます。
+- **React 19 は `<img>` に preload の `<link>` を足す。** parity の見本に画像を入れると HTML が合わなくなるので、見本の中身は文字にします。
+- **Vue の `aria-pressed` などは `'true' | 'false'` の文字列で渡す。** boolean だと型が合いません。
+- **Svelte は TypeScript 6 を使う。** `@sveltejs/package` 3 の要求で、Svelte のパッケージだけ版が違います。
+- **Svelte の `tabindex` の警告。** 横にスクロールする帯のように、キーボードで動かすために `tabindex="0"` が要る場所では `svelte-ignore` を理由と一緒に書きます。
+
+## ドキュメントと道具
+
+- **MDX の中では TypeScript の `as const` が使えない。**
+- **Storybook 11 では、サイドバーの並びは `main.ts` の `storySorts` で決める。** `preview` の `options.storySort` は効きません。themes のキーは ASCII（`light` / `dark`）にしないと、URL の globals が効きません。
+- **`docs/mock/index.html` は `pnpm build` で作り直される。** コミットし忘れると CI が落ちます。`packages/svelte/.svelte-kit` の変更は戻します。
+- **npm への反映は数分ずれる。** 公開直後の `npm view` では前の版が出ることがあります。

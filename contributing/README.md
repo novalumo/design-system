@@ -1,0 +1,53 @@
+# 開発の手引き
+
+人にもエージェントにも向けた、このリポジトリで作業するための資料です。まずルートの [AGENTS.md](../AGENTS.md) を読み、作業に要るものを読んでください。
+
+| ファイル | 中身 |
+| --- | --- |
+| [architecture.md](architecture.md) | トークン・CSS・core・部品の層と、同じ HTML を保つ仕組み |
+| [components.md](components.md) | 部品を足す・直すときの手順と確認 |
+| [pitfalls.md](pitfalls.md) | 実際に時間を取られた落とし穴（フレームワーク・ブラウザ・道具ごと） |
+| [releasing.md](releasing.md) | Changesets・版上げ・npm への公開・サイトと Storybook の公開 |
+
+## リポジトリの構成
+
+```
+packages/
+  tokens/     トークンの定義（src/tokens.ts）と生成物
+  css/        部品の CSS（nv- クラス）
+  core/       クラス名・型・アイコン・ブラウザでの動き
+  astro/      Astro の部品（.astro のまま配る）
+  react/      React 19 の部品
+  vue/        Vue 3.5 の部品
+  svelte/     Svelte 5 の部品
+apps/
+  site/       ブランドページ（/）とドキュメント（/docs/、Starlight）
+  storybook/  HTML の Storybook
+test/parity/  4 つのフレームワークで同じ HTML を出すための見本
+scripts/      モックの生成（build-mock.ts）と npm への公開（publish.ts）
+docs/mock/    ビルドした CSS を埋め込んだ 1 ファイルのモック
+```
+
+## 進め方
+
+- **小さく、毎回緑に。** 変更はそれを確かめるテストと一緒に入れます。不具合の修正には、直す前に落ちるテストを付けます。
+- **既にある部品から始める。** 新しい部品は、形の近い部品（例: 開くものなら Drawer、切り替えなら Tabs）を写して作ります。
+- **4 つのフレームワークを同時に。** 1 つのフレームワークにだけ合う形なら、形が間違っています。
+- **見た目を変えるときは画面で確かめる。** ドキュメントのプレビュー（`pnpm build:site` のあと `apps/site` で `npx astro preview`）を Playwright で撮り、ライト・ダーク・狭い幅で見ます。
+- **PR は小さく分ける。** 1 つの PR では 1 つのことを変えます。
+
+## マージ前の確認
+
+```sh
+pnpm build
+pnpm test
+pnpm typecheck
+pnpm build:site
+pnpm release --dry-run
+```
+
+CI（`.github/workflows/ci.yml`）も同じことに加え、`docs/mock` がコミット済みか、Storybook がビルドできるかを確かめます。
+
+## 依存パッケージ
+
+`pnpm-workspace.yaml` の `minimumReleaseAge` で、公開から 1 週間たっていない版は入れません。急ぎで入れる版は、理由を書いたうえで `minimumReleaseAgeExclude` に足します。インストール時にスクリプトを実行してよい依存は `onlyBuiltDependencies` に並べたものだけです。
