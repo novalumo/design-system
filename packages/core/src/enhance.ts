@@ -4,6 +4,7 @@
  */
 import {
   bindCalendar,
+  bindToolbar,
   bindCarousel,
   bindCombobox,
   bindDropdown,
@@ -39,6 +40,7 @@ const BINDERS: Binder[] = [
   { selector: '.nv-number', bind: (el) => bindNumber(el as HTMLElement) },
   { selector: '.nv-combobox', bind: (el) => bindCombobox(el as HTMLElement) },
   { selector: '.nv-calendar', bind: (el) => bindCalendar(el as HTMLElement) },
+  { selector: '.nv-toolbar', bind: (el) => bindToolbar(el as HTMLElement) },
 ];
 
 const running = new WeakMap<Document, () => void>();

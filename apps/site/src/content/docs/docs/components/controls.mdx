@@ -1,6 +1,6 @@
 ---
 title: チップ・進み具合・そのほか
-description: 絞り込みのチップ・進み具合（線とくるくる）・スライダー・ツールチップ・区切り線・バッジ・FAB・検索欄。
+description: 絞り込みのチップ・進み具合（線とくるくる）・スライダー・ツールチップ・区切り線・バッジ・ツールバー・FAB・検索欄。
 sidebar:
   order: 11
 ---
@@ -18,6 +18,8 @@ import {
   SearchField,
   Slider,
   Spinner,
+  Toolbar,
+  ToolbarSeparator,
   Tooltip,
 } from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
@@ -111,6 +113,32 @@ import Example from '../../../../components/Example.astro';
       <Dot tone="danger" />
     </span>
   </div>
+</Example>
+
+## ツールバー
+
+編集画面の書式ボタンのように、関係する操作をひとまとめにします。Tab で入るのは 1 つだけで、中は左右・Home・End で移ります（押せないボタンは飛ばします）。押したままの切り替えは `aria-pressed` で示し、白い面が浮きます。`label` で帯の名前を付けます。
+
+<Example
+  code={`<Toolbar label="書式">
+  <Button variant="ghost" aria-pressed="true">太字</Button>
+  <Button variant="ghost" aria-pressed="false">斜体</Button>
+  <ToolbarSeparator />
+  <Button variant="ghost">リンク</Button>
+  <Button variant="ghost">元に戻す</Button>
+</Toolbar>`}
+>
+  <Toolbar label="書式">
+    <Button variant="ghost" aria-pressed="true">
+      太字
+    </Button>
+    <Button variant="ghost" aria-pressed="false">
+      斜体
+    </Button>
+    <ToolbarSeparator />
+    <Button variant="ghost">リンク</Button>
+    <Button variant="ghost">元に戻す</Button>
+  </Toolbar>
 </Example>
 
 ## FAB

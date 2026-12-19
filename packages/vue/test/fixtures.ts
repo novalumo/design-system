@@ -44,6 +44,8 @@ import {
   LinkGroupItem,
   ListItem,
   Timeline,
+  Toolbar,
+  ToolbarSeparator,
   TimelineItem,
   Navbar,
   NavbarActions,
@@ -151,6 +153,12 @@ export const fixtures: Record<CaseName, () => VNode> = {
       ],
     }),
   calendar: () => h(Calendar, { id: 'cal', modelValue: '2026-12-19', today: '2026-12-19', min: '2026-12-03' }),
+  toolbar: () =>
+    h(Toolbar, { label: '書式' }, () => [
+      h(Button, { variant: 'ghost', 'aria-pressed': 'true' }, () => '太字'),
+      h(ToolbarSeparator),
+      h(Button, { variant: 'ghost' }, () => 'リンク'),
+    ]),
   timeline: () =>
     h(Timeline, null, () => [
       h(TimelineItem, { tone: 'mint', time: '2026.12.19', datetime: '2026-12-19', title: '0.6.0 を公開' }, () => '部品を足した'),

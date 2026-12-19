@@ -6,6 +6,8 @@ export { default as AvatarGroup } from './AvatarGroup.astro';
 export { default as Breadcrumb } from './Breadcrumb.astro';
 export { default as Button } from './Button.astro';
 export { default as Calendar } from './Calendar.astro';
+export { default as Toolbar } from './Toolbar.astro';
+export { default as ToolbarSeparator } from './ToolbarSeparator.astro';
 export { default as Card } from './Card.astro';
 export { default as CardMedia } from './CardMedia.astro';
 export { default as CardText } from './CardText.astro';
