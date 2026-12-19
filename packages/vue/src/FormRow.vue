@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** フォームの 1 行に入力欄を横に並べる（置いた場所が 32rem 以上のとき） */
+/** Puts inputs side by side in one form row (when the container is 32rem or wider) */
 </script>
 
 <template>

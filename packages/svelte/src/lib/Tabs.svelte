@@ -5,13 +5,13 @@
   export type TabItem = { value: string; label: string; disabled?: boolean; controls?: string };
   type Props = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
     items: TabItem[];
-    /** タブの並びの名前 */
+    /** Name of the tab list */
     label: string;
-    /** 選んでいるタブ。bind:value で受け渡す */
+    /** The selected tab, passed with bind:value */
     value?: string;
     onValueChange?: (value: string) => void;
   };
-  /** タブ（セグメント）。クリックと左右・Home・End キーで選ぶ */
+  /** Tabs (segment). Chosen by click and the left, right, Home and End keys */
   let { items, label, value = $bindable(), onValueChange, class: className, ...rest }: Props = $props();
   const buttons: HTMLButtonElement[] = [];
   const current = $derived(value ?? items[0]?.value);

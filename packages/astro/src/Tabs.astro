@@ -5,14 +5,14 @@ import { cx } from '@novalumo/ui-core';
 export type TabItem = { value: string; label: string; disabled?: boolean; controls?: string };
 type Props = Omit<HTMLAttributes<'div'>, 'children'> & {
   items: TabItem[];
-  /** タブの並びの名前 */
+  /** Name of the tab list */
   label: string;
-  /** 最初に選んでおくタブ */
+  /** The tab selected at first */
   value?: string;
 };
 /**
- * タブ（セグメント）。クリックと左右・Home・End キーで選ぶ。
- * controls に渡したパネルは選んでいないとき hidden にする。選ぶと "nv-change" イベント（detail.value）を出す
+ * Tabs (segment). Chosen by click and the left, right, Home and End keys.
+ * Panels named in controls are hidden when not selected. Choosing fires an "nv-change" event (detail.value)
  */
 const { items, label, value, class: className, ...rest } = Astro.props;
 const current = value ?? items[0]?.value;

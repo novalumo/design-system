@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { clampPercent } from '@novalumo/ui-core';
 
-/** 進み具合の線。value（0〜100）を省くと流れる帯 */
+/** Progress bar. Without value (0–100), a moving band */
 const props = defineProps<{ value?: number; label: string }>();
 const v = computed(() => (props.value === undefined ? undefined : clampPercent(props.value)));
 </script>

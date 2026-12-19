@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** セグメント: 1 つだけ選ぶ短い選択肢の並び。中に Segment を置き、同じ v-model で束ねる（矢印キーで選べる） */
+/** Segmented: a row of short single-choice options. Put Segments inside, grouped by the same v-model (arrow keys choose) */
 defineProps<{ label: string }>();
 </script>
 

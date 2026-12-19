@@ -4,8 +4,8 @@ import { cx, navbarClass, type NavbarVariant } from '@novalumo/ui-core';
 import { messagesFor } from './locale.ts';
 
 /**
- * ナビ。variant: floating（浮いた pill、既定）・bar（画面幅の帯）・plain（面なし）。
- * center でリンクを真ん中に置く。label は aria-label（既定「メイン」）、glass はすりガラス（省くと variant に合わせる）
+ * Navbar. variant: floating (a floating pill, the default), bar (a full-width band) or plain (no surface).
+ * center centres the links. label is the aria-label (“Main” by default); glass is frosted glass (defaults by variant)
  */
 type Props = HTMLAttributes<'nav'> & { label?: string; variant?: NavbarVariant; center?: boolean; glass?: boolean };
 const t = messagesFor(Astro);

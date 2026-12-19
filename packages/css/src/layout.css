@@ -1,8 +1,8 @@
 /*
- * 第 3 弾: アイコン付きのナビ（下のバー・レール）・カルーセル・日付と時刻の入力
+ * Third batch: icon navigation (bottom bar, rail), carousel, date and time inputs
  */
 @layer components {
-  /* アイコン付きのナビ。リンクはアイコン + 短いことば。いまのページは塗りのピルで示す */
+  /* Icon navigation. Links are an icon plus a short word; the current page has a filled pill */
   .nv-iconnav > ul {
     display: flex;
     margin: 0;
@@ -50,7 +50,7 @@
     outline: 2px solid var(--nv-color-focus);
     outline-offset: 0;
   }
-  /* 下のバー: 画面の下に浮いた pill。スマホの主な移動先（3〜5 個）に */
+  /* Bottom bar: a pill floating at the bottom of the screen, for a phone's main destinations (3–5) */
   .nv-iconnav--bottom {
     position: fixed;
     inset: auto var(--nv-space-3) max(var(--nv-space-3), env(safe-area-inset-bottom));
@@ -64,7 +64,7 @@
   .nv-iconnav--bottom > ul > li {
     flex: 1;
   }
-  /* レール: 画面左の縦の列。タブレット・PC の主な移動先に */
+  /* Rail: a vertical column on the left, for tablet and desktop main destinations */
   .nv-iconnav--rail {
     position: sticky;
     top: var(--nv-space-3);
@@ -80,7 +80,7 @@
     gap: var(--nv-space-2);
   }
 
-  /* カルーセル: 横スクロール（scroll-snap）の帯と、前へ・次へのボタン。--_per で 1 画面に見せる数 */
+  /* Carousel: a horizontally scrolling strip (scroll-snap) with previous and next buttons. --_per sets how many show at once */
   .nv-carousel {
     --_per: 3;
     --_gap: var(--nv-space-4);
@@ -144,14 +144,14 @@
     min-width: 0;
     scroll-snap-align: start;
   }
-  /* 狭い画面では 1 枚 + 次の端を少し見せる */
+  /* On narrow screens, one item plus a peek of the next */
   @media (width < 40rem) {
     .nv-carousel__item {
       flex-basis: 85%;
     }
   }
 
-  /* 日付と時刻: ネイティブの入力欄（type="date" / "time" / "datetime-local"）。選ぶ画面はブラウザのものを使う */
+  /* Date and time: native inputs (type="date" / "time" / "datetime-local"), using the browser's picker */
   .nv-input:is([type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week']) {
     min-width: 0;
     font-variant-numeric: tabular-nums;

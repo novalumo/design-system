@@ -17,13 +17,13 @@ import { useMessages } from './locale.tsx';
 
 export type CardProps = JSX.HTMLAttributes<HTMLElement> & {
   tone?: CardTone;
-  /** 外側の要素。既定は <article> */
+  /** Outer element. Defaults to <article> */
   as?: 'article' | 'section' | 'div' | 'li';
-  /** 右下に丸い矢印を出す（カード全体をリンクにするとき） */
+  /** Shows a round arrow at the bottom right (when the whole card is a link) */
   arrow?: boolean | ArrowVariant;
 };
 
-/** 色面のカード。区切りは色で付け、枠と影は付けない */
+/** Colour-surface card, separated by colour with no border or shadow */
 export function Card(props: CardProps) {
   const rest = omit(props, 'tone', 'as', 'arrow', 'class', 'children');
   const arrowVariant = (): ArrowVariant => (props.arrow === true ? (props.tone === 'ink' ? '' : 'ink') : props.arrow || '');
@@ -36,9 +36,9 @@ export function Card(props: CardProps) {
 }
 
 export type CardTitleProps = JSX.HTMLAttributes<HTMLHeadingElement> & {
-  /** 見出しのレベル。既定は 3 */
+  /** Heading level. Defaults to 3 */
   level?: 2 | 3 | 4;
-  /** 渡すとカード全体がこのリンクになる */
+  /** When given, the whole card becomes this link */
   href?: string;
 };
 
@@ -67,7 +67,7 @@ export function CardMedia(props: JSX.HTMLAttributes<HTMLDivElement>) {
   return <div class={cx('nv-card__media', props.class as string)} {...rest} />;
 }
 
-/** 日付・タグなどの小さな情報の並び */
+/** A row of small details such as date and tags */
 export function Meta(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, 'class');
   return <div class={cx('nv-meta', props.class as string)} {...rest} />;
@@ -76,11 +76,11 @@ export function Meta(props: JSX.HTMLAttributes<HTMLDivElement>) {
 export type NoticeProps = JSX.AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
   tone?: DotTone;
-  /** 右端のリンクの文言 */
+  /** Text of the link at the right end */
   more?: JSX.Element;
 };
 
-/** お知らせの帯。1 行で「点・ことば・リンク」 */
+/** Notice band: a dot, words and a link on one line */
 export function Notice(props: NoticeProps) {
   const t = useMessages();
   const rest = omit(props, 'tone', 'more', 'class', 'children');
@@ -98,7 +98,7 @@ export type AlertProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, 'title'> & {
   title: JSX.Element;
 };
 
-/** アラート: 操作の結果や注意。種類は色・アイコン・見出しで伝える */
+/** Alert: the result of an action, or a caution. The variant is conveyed by colour, icon and heading */
 export function Alert(props: AlertProps) {
   const rest = omit(props, 'variant', 'title', 'role', 'class', 'children');
   const variant = () => props.variant ?? 'info';

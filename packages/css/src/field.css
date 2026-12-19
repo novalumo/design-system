@@ -1,6 +1,6 @@
 /*
- * 入力欄。1 行の入力欄は pill、複数行は角丸 18px。ラベルは常に見える位置に出す。
- * 枠は border-strong（地の色・色面のどちらに対しても 3:1 以上）。エラーは色に加えて文言とアイコンで伝える
+ * Inputs. Single-line inputs are pills, multi-line ones have an 18px radius. Labels are always visible.
+ * Borders are border-strong (3:1 or more against the background and colour surfaces). Errors are conveyed with text and an icon as well as colour
  */
 @layer components {
   .nv-field {
@@ -49,7 +49,7 @@
     border-radius: var(--nv-radius-full);
     background: var(--nv-color-surface);
     color: var(--nv-color-fg);
-    font-size: var(--nv-text-md); /* 16px 未満だと iOS がズームする */
+    font-size: var(--nv-text-md); /* iOS zooms in below 16px */
     line-height: 1.5;
     transition: border-color var(--nv-duration-fast) var(--nv-ease);
   }
@@ -88,7 +88,7 @@
     background-position: right var(--nv-space-5) center;
   }
 
-  /* ファイル: ネイティブの「ファイルを選択」ボタンを小さい pill にする。選んだファイル名はブラウザが出す */
+  /* File: turns the native “Choose file” button into a small pill. The browser shows the chosen file name */
   .nv-input[type='file'] {
     padding: var(--nv-space-1_5) var(--nv-space-4) var(--nv-space-1_5) var(--nv-space-1_5);
     color: var(--nv-color-fg-muted);
@@ -112,7 +112,7 @@
     background: var(--nv-color-border);
   }
 
-  /* パスワード・数値: 入力欄の中にボタンを重ねる。ボタンは 40px 四方（WCAG 2.5.8 の 24px を十分に超える） */
+  /* Password and number: buttons sit inside the input. They are 40px square (well above the 24px of WCAG 2.5.8) */
   .nv-password,
   .nv-number {
     position: relative;
@@ -184,11 +184,11 @@
     cursor: not-allowed;
   }
 
-  /* ワンタイムコード: 1 つの入力欄に、桁ごとの下線を背景で引く。貼り付け・自動入力（one-time-code）はそのまま効く */
+  /* One-time code: a single input with a per-digit underline drawn as the background. Pasting and autofill (one-time-code) keep working */
   .nv-otp {
     --_gap: 1.25ch;
     --_cell: calc(1ch + var(--_gap));
-    /* 字間は最後の字のあとにも付くので、中身の幅を桁数ちょうどにして横に流れないようにする */
+    /* Letter spacing also follows the last character, so the content width is exactly the digit count to stop sideways scrolling */
     width: calc(var(--_len, 6) * var(--_cell) + var(--nv-space-5) * 2 + 3px);
     padding-inline: calc(var(--nv-space-5) + var(--_gap) / 2) calc(var(--nv-space-5) - var(--_gap) / 2);
     border-radius: var(--nv-radius-md);
@@ -208,7 +208,7 @@
     background-position: var(--nv-space-5) calc(100% - var(--nv-space-2));
   }
 
-  /* コンボボックス: 入力欄の下に候補の一覧を浮かせる。今の候補（上下キー）は面の色、選んだものは太字とチェックで示す */
+  /* Combobox: a floating list of suggestions under the input. The active one (Up/Down) has a surface colour; the chosen one is bold with a check */
   .nv-combobox {
     position: relative;
   }
@@ -267,7 +267,7 @@
     cursor: not-allowed;
   }
 
-  /* チェックボックス・ラジオ。ネイティブ要素を描き直す。ラジオは円の中の円、チェックは丸い角の中にチェック */
+  /* Checkboxes and radios, redrawing the native elements: a circle in a circle for radios, a check in a rounded square for checkboxes */
   .nv-check {
     display: inline-flex;
     align-items: flex-start;
@@ -332,7 +332,7 @@
     }
   }
 
-  /* 選べるカード: <label class="nv-choice"><input type="radio" class="nv-visually-hidden">…</label> */
+  /* Choice card: <label class="nv-choice"><input type="radio" class="nv-visually-hidden">…</label> */
   .nv-choice {
     display: grid;
     gap: var(--nv-space-1);
@@ -377,7 +377,7 @@
     outline-offset: 2px;
   }
 
-  /* スイッチ: <button role="switch" aria-checked>。オフは灰色、オンは主色の地。つまみはどちらも白 */
+  /* Switch: <button role="switch" aria-checked>. Grey when off, primary when on, with a white thumb in both */
   .nv-switch {
     --_w: 48px;
     --_h: 28px;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** スイッチ（押すとすぐ反映される設定）。v-model で真偽値を受け渡す。名前は aria-label か aria-labelledby で付ける */
+/** Switch (a setting that applies immediately). v-model passes the boolean. Name it with aria-label or aria-labelledby */
 const checked = defineModel<boolean>({ default: false });
 </script>
 

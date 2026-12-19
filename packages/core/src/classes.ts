@@ -1,6 +1,6 @@
 /**
- * 部品のクラス名。各フレームワークの部品はここから組み立てるので、どこで使っても同じ見た目になる。
- * クラスの意味は @novalumo/ui-css を参照
+ * Component class names. Every framework builds its components from these, so they look the same everywhere.
+ * See @novalumo/ui-css for what the classes mean
  */
 import { cx } from './cx.ts';
 import type {
@@ -41,11 +41,11 @@ export const cardClass = (tone: CardTone = ''): string => cx('nv-card', tone && 
 
 export const alertClass = (variant: AlertVariant = 'info'): string => cx('nv-alert', variant !== 'info' && `nv-alert--${variant}`);
 
-/** アラートの種類ごとの既定の role。結果は status、失敗は alert（すぐ読み上げる）、注意と案内は note */
+/** Default role per alert variant: status for results, alert for failures (announced right away), note for warnings and info */
 export const alertRole = (variant: AlertVariant = 'info'): 'status' | 'alert' | 'note' =>
   variant === 'danger' ? 'alert' : variant === 'success' ? 'status' : 'note';
 
-/** ナビ。glass を省くと floating と bar はすりガラス、plain は面なし */
+/** Navbar. Without glass, floating and bar are frosted and plain has no surface */
 export const navbarClass = (o: { variant?: NavbarVariant; center?: boolean; glass?: boolean } = {}): string => {
   const variant = o.variant ?? 'floating';
   return cx(
@@ -56,14 +56,14 @@ export const navbarClass = (o: { variant?: NavbarVariant; center?: boolean; glas
   );
 };
 
-/** ドロワー（横・下から出る面と全画面メニュー）。全画面は不透明な面にするのですりガラスにしない */
+/** Drawer (a panel from the side or bottom, or a full-screen menu). Full screen is an opaque surface, so no frosted glass */
 export const drawerClass = (placement: DrawerPlacement = 'end', glass = true): string =>
   cx('nv-drawer', `nv-drawer--${placement}`, glass && placement !== 'full' && 'nv-glass');
 
 export const footerClass = (variant: FooterVariant = 'columns', tone: FooterTone = ''): string =>
   cx('nv-footer', variant !== 'columns' && `nv-footer--${variant}`, tone && `nv-footer--${tone}`);
 
-/** 濃いフッターは中の部品を暗い地向けにする */
+/** A dark footer switches the components inside to their dark-background versions */
 export const footerTheme = (tone: FooterTone = ''): 'dark' | undefined => (tone === 'ink' ? 'dark' : undefined);
 
 export const heroClass = (o: { align?: HeroAlign; decor?: boolean } = {}): string =>

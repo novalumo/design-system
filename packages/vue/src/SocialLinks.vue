@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useMessages } from './locale.ts';
-/** SNS のアイコンの並び */
+/** A row of social icons */
 withDefaults(defineProps<{ label?: string }>(), { label: () => useMessages().social });
 </script>
 

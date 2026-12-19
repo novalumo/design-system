@@ -1,6 +1,6 @@
 /**
- * フレームワーク間で同じ HTML が出ることを確かめる見本。
- * 各パッケージの test/fixtures が、ここの名前ごとに同じ部品を組み、出力をこの HTML と比べる
+ * Samples that check every framework outputs the same HTML.
+ * Each package's test fixtures build the same component for each name here and compare the output with this HTML
  */
 import { socialPaths } from '../../packages/core/src/social.ts';
 import { calendarHTML } from '../../packages/core/src/calendar.ts';
@@ -8,14 +8,14 @@ import { treeHTML, type TreeNode } from '../../packages/core/src/tree.ts';
 import { commandHTML, type CommandItem } from '../../packages/core/src/command.ts';
 import { tocHTML, type TocItem } from '../../packages/core/src/toc.ts';
 
-/** 目次の見本の項目（各フレームワークの fixture も使う） */
+/** Items for the TOC sample (also used by every framework's fixture) */
 export const tocItems: TocItem[] = [
   { id: 'intro', label: 'はじめに', depth: 2 },
   { id: 'setup', label: '入れ方', depth: 2 },
   { id: 'setup-astro', label: 'Astro の場合', depth: 3 },
 ];
 
-/** コマンドパレットの見本の項目（各フレームワークの fixture も使う） */
+/** Items for the command palette sample (also used by every framework's fixture) */
 export const commandItems: CommandItem[] = [
   { value: 'new', label: '記事を書く', hint: 'N' },
   { value: 'home', label: 'ホーム', group: '移動', keywords: ['top'] },
@@ -23,7 +23,7 @@ export const commandItems: CommandItem[] = [
   { value: 'delete', label: '削除する', group: '操作', disabled: true },
 ];
 
-/** ツリーの見本の項目（各フレームワークの fixture も使う） */
+/** Items for the tree sample (also used by every framework's fixture) */
 export const treeItems: TreeNode[] = [
   {
     label: 'src',

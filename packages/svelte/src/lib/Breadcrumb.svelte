@@ -4,7 +4,7 @@
 
   export type BreadcrumbItem = { label: string; href?: string };
   const t = useMessages();
-  /** パンくず。最後の項目がいまのページ */
+  /** Breadcrumbs. The last item is the current page */
   let { items, label = t.breadcrumb, ...rest }: HTMLAttributes<HTMLElement> & { items: BreadcrumbItem[]; label?: string } = $props();
 </script>
 

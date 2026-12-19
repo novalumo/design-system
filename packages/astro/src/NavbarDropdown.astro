@@ -4,8 +4,8 @@ import { cx } from '@novalumo/ui-core';
 import Icon from './Icon.astro';
 
 /**
- * ナビのドロップダウン（NavbarLinks の中に置く）。中には LinkGroup を入れる。
- * mega でナビの幅いっぱいのメガメニューにする。開閉は <details>（JS なしでも開く）、外を押す・Esc で閉じる
+ * Navbar dropdown (placed inside NavbarLinks), holding LinkGroups.
+ * mega makes it a mega menu across the navbar. It opens with <details> (works without JS); an outside click or Esc closes it
  */
 type Props = HTMLAttributes<'details'> & { label: string; mega?: boolean };
 const { label, mega = false, class: className, ...rest } = Astro.props;

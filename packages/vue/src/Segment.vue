@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** セグメントの 1 つ（ネイティブのラジオ）。v-model に選んだ value が入る */
+/** One segment (a native radio). v-model gets the chosen value */
 defineOptions({ inheritAttrs: false });
 defineProps<{ label: string; value: string }>();
 const model = defineModel<string>();

@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { bindToolbar } from '@novalumo/ui-core';
 
-/** ツールバー: 操作ボタンの帯。Tab で入るのは 1 つで、中は左右・Home・End で移る。中は Button と ToolbarSeparator */
+/** Toolbar: a strip of action buttons with one Tab stop; left, right, Home and End move inside. Contains Buttons and ToolbarSeparators */
 defineProps<{ label: string }>();
 const el = ref<HTMLDivElement>();
 let unbind: (() => void) | undefined;

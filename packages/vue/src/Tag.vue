@@ -2,7 +2,7 @@
 import type { DotTone } from '@novalumo/ui-core';
 import Dot from './Dot.vue';
 
-/** タグ: 点 + ことば。分類と状態はこれだけで示す。href を渡すとリンク（タグの一覧へ）になる */
+/** Tag: a dot plus words, the only way to show category and state. With href it becomes a link (to a tag listing) */
 withDefaults(defineProps<{ tone?: DotTone; href?: string }>(), { tone: '', href: undefined });
 </script>
 

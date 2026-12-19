@@ -1,4 +1,4 @@
-/** 読み込むだけで文書全体に動きを付ける */
+/** Loading it adds behaviour to the whole document */
 import { start } from './start.ts';
 
 start();

@@ -1,6 +1,6 @@
 /*
- * 土台。リセットは Tailwind の preflight に任せる（box-sizing・余白・リスト・ボタンの見た目など）。
- * ここでは要素セレクタには触れず、`.nv-root` を付けた範囲の文字組みと、共通のクラスだけを書く。
+ * Base. Resets are left to Tailwind's preflight (box-sizing, margins, lists, button styles and so on).
+ * No element selectors here: only typesetting inside `.nv-root` and shared classes.
  */
 @layer base {
   .nv-root {
@@ -14,7 +14,7 @@
     text-rendering: optimizeLegibility;
     font-feature-settings: 'palt' 0;
     font-kerning: normal;
-    /* 和文の行頭・行末の禁則を厳しめに。長い URL などは折り返す */
+    /* Strict Japanese line-breaking rules. Long URLs and the like wrap */
     line-break: strict;
     overflow-wrap: anywhere;
     text-size-adjust: 100%;
@@ -22,8 +22,8 @@
   }
 
   /*
-   * フォーカス表示（WCAG 2.4.7 / 2.4.13 の目安）。2px の線 + 2px の隙間。
-   * outline を使うので Windows の強制カラーモードでも消えない
+   * Focus indicator (per WCAG 2.4.7 / 2.4.13): a 2px line with a 2px gap.
+   * It uses outline, so it survives Windows forced colours
    */
   .nv-focusable:focus-visible,
   .nv-root :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
@@ -31,7 +31,7 @@
     outline-offset: 2px;
   }
 
-  /* 本文中のリンクは色だけに頼らず下線を出す（WCAG 1.4.1） */
+  /* Links in text are underlined rather than relying on colour alone (WCAG 1.4.1) */
   .nv-link {
     color: var(--nv-color-link);
     text-decoration-line: underline;
@@ -56,7 +56,7 @@
     border: 0;
   }
 
-  /* 見出し */
+  /* Headings */
   .nv-heading {
     font-family: var(--nv-font-display);
     font-weight: var(--nv-font-weight-extrabold);
@@ -64,8 +64,8 @@
   }
 
   /*
-   * 見出しと短い題の組み方。文節の途中で折り返さない（対応ブラウザのみ）。
-   * 行の長さもそろえて、最後の行に 1〜2 文字だけ残らないようにする
+   * Setting headings and short titles: no breaks in the middle of a phrase (where supported).
+   * Line lengths are balanced too, so the last line isn't left with one or two characters
    */
   .nv-heading,
   .nv-card__title,
@@ -76,15 +76,15 @@
     word-break: auto-phrase;
     text-wrap: balance;
   }
-  /* 約物の詰めは大きな見出しだけ（小さな題では「・」や「？」が詰まりすぎる） */
+  /* Punctuation is tightened only in large headings (in small titles “・” and “？” get too cramped) */
   .nv-heading {
     font-feature-settings: 'palt' 1;
     letter-spacing: 0.01em;
   }
 
   /*
-   * 文字をグラデーションで塗る。ライトの地では 3:1 に届かない（#5fe8b9 は約 1.6:1）ので、
-   * ライトでも使う見出しには .nv-gradient-mark（文字は fg のまま、下にグラデーションの線）を使う
+   * Fills text with the gradient. On light backgrounds it doesn't reach 3:1 (#5fe8b9 is about 1.6:1), so
+   * headings also used in light mode use .nv-gradient-mark (fg text with a gradient line underneath)
    */
   .nv-gradient-text {
     background: var(--nv-brand-gradient);
@@ -93,7 +93,7 @@
     color: transparent;
   }
 
-  /* 文字は fg のまま、字の下にグラデーションの太い線を引く。どちらのテーマでも文字のコントラストは変わらない */
+  /* Keeps the text fg and draws a thick gradient line under it. Text contrast is unchanged in both themes */
   .nv-gradient-mark {
     padding-bottom: 0.06em;
     background: var(--nv-brand-gradient) no-repeat 0 100% / 100% 0.14em;

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { socialLabels, socialPaths, type SocialNetwork } from '@novalumo/ui-core';
 
-/** SNS のアイコンのリンク。label を省くとサービス名を読み上げる */
+/** Social icon link. Without label, the service name is announced */
 defineProps<{ network: SocialNetwork; href: string; label?: string }>();
 </script>
 

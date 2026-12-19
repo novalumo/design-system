@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { countClass, cx } from '@novalumo/ui-core';
 
-  /** 件数や NEW の小さな塗り。分類には使わない */
+  /** A small fill for a count or NEW. Not for categories */
   let { brand = false, class: className, children, ...rest }: HTMLAttributes<HTMLSpanElement> & { brand?: boolean } = $props();
 </script>
 

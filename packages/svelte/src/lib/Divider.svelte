@@ -1,7 +1,7 @@
 <script lang="ts">
   import { cx } from '@novalumo/ui-core';
 
-  /** 区切り線。label で真ん中に文字 */
+  /** Divider. label puts text in the middle */
   let { label, class: className }: { label?: string; class?: string } = $props();
 </script>
 

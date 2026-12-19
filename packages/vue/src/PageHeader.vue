@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { dotClass, type DotTone } from '@novalumo/ui-core';
 
-/** ページの見出し: ラベル（点＋ことば）・h1・補足文。slot は補足のあと（検索欄など） */
+/** Page header: label (dot plus words), h1 and lead. The slot follows the lead (a search field and so on) */
 withDefaults(defineProps<{ title: string; eyebrow?: string; tone?: DotTone; lead?: string }>(), { tone: 'mint' });
 </script>
 

@@ -2,7 +2,7 @@
 import type { IconName } from '@novalumo/ui-core';
 import Icon from './Icon.vue';
 
-/** IconNav の 1 項目。アイコンは icon か icon の slot、ことばは短く */
+/** One IconNav item. The icon comes from icon or the icon slot; keep the words short */
 withDefaults(defineProps<{ href: string; icon?: IconName; current?: boolean }>(), { icon: 'home', current: false });
 </script>
 

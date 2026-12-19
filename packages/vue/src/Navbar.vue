@@ -2,7 +2,7 @@
 import { useMessages } from './locale.ts';
 import { navbarClass, type NavbarVariant } from '@novalumo/ui-core';
 
-/** ナビ。variant: floating（浮いた pill、既定）・bar（画面幅の帯）・plain（面なし）。center でリンクを真ん中に置く */
+/** Navbar. variant: floating (a floating pill, the default), bar (a full-width band) or plain (no surface). center centres the links */
 const props = withDefaults(defineProps<{ label?: string; variant?: NavbarVariant; center?: boolean; glass?: boolean }>(), {
   label: () => useMessages().main,
   variant: 'floating',

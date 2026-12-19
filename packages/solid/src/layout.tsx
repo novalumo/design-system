@@ -9,11 +9,11 @@ export type IconNavProps = JSX.HTMLAttributes<HTMLElement> & {
   label?: string;
   variant?: IconNavVariant;
   glass?: boolean;
-  /** rail の上に置くもの（FAB など） */
+  /** Content above the rail (a FAB and so on) */
   lead?: JSX.Element;
 };
 
-/** アイコン付きのナビ。variant: bottom（画面下に浮くバー）・rail（画面左の縦の列）。中に IconNavLink を 3〜5 個 */
+/** Icon navigation. variant: bottom (a bar floating at the bottom) or rail (a vertical column on the left). Holds 3–5 IconNavLinks */
 export function IconNav(props: IconNavProps) {
   const t = useMessages();
   const rest = omit(props, 'label', 'variant', 'glass', 'lead', 'class', 'children');
@@ -32,12 +32,12 @@ export function IconNav(props: IconNavProps) {
 
 export type IconNavLinkProps = JSX.AnchorHTMLAttributes<HTMLAnchorElement> & {
   icon?: IconName;
-  /** アイコンの代わりに置く要素 */
+  /** Element to use instead of the icon */
   iconNode?: JSX.Element;
   current?: boolean;
 };
 
-/** IconNav の 1 項目。ことばは短く */
+/** One IconNav item. Keep the words short */
 export function IconNavLink(props: IconNavLinkProps) {
   const rest = omit(props, 'icon', 'iconNode', 'current', 'class', 'children');
   return (
@@ -52,7 +52,7 @@ export function IconNavLink(props: IconNavLinkProps) {
 
 export type CarouselProps = JSX.HTMLAttributes<HTMLElement> & { label: string; per?: number; prevLabel?: string; nextLabel?: string };
 
-/** カルーセル。中に CarouselItem を並べる。自動では送らない（ボタン・横スクロール・左右キー） */
+/** Carousel. Holds CarouselItems. Never advances on its own (buttons, horizontal scrolling, left/right keys) */
 export function Carousel(props: CarouselProps) {
   const t = useMessages();
   const rest = omit(props, 'label', 'per', 'prevLabel', 'nextLabel', 'class', 'style', 'children');
@@ -75,7 +75,7 @@ export function Carousel(props: CarouselProps) {
           <Icon name="arrow" />
         </button>
       </div>
-      {/* 横にスクロールする帯をキーボードで動かせるようにする（WCAG 2.1.1） */}
+      {/* Makes the horizontally scrolling strip operable from the keyboard (WCAG 2.1.1) */}
       {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
       <div class="nv-carousel__track" tabindex={0}>
         {props.children}
@@ -86,7 +86,7 @@ export function Carousel(props: CarouselProps) {
 
 export type CarouselItemProps = JSX.HTMLAttributes<HTMLDivElement>;
 
-/** カルーセルの 1 枚 */
+/** One carousel item */
 export function CarouselItem(props: CarouselItemProps) {
   const rest = omit(props, 'class');
   return <div class={cx('nv-carousel__item', props.class as string)} {...rest} />;

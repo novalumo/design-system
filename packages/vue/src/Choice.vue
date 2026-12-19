@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** 選択カード: 説明を添えて選ばせるラジオ。v-model に選んだ value が入る */
+/** Choice card: a radio with a description. v-model gets the chosen value */
 defineOptions({ inheritAttrs: false });
 defineProps<{ title: string; description?: string; value: string }>();
 const model = defineModel<string>();

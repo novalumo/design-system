@@ -4,13 +4,13 @@
 
   type Props = HTMLAttributes<HTMLSpanElement> & {
     tone?: AvatarTone;
-    /** 直径（px） */
+    /** Diameter (px) */
     size?: number;
     src?: string;
-    /** 画像の代替テキスト、または頭文字だけのときの名前 */
+    /** Alt text for the image, or the name when only initials are shown */
     name?: string;
   };
-  /** 丸いアバター。画像がなければ頭文字を出す */
+  /** Round avatar. Shows initials without an image */
   let { tone = '', size, src, name, class: className, style, children, ...rest }: Props = $props();
   const s = $derived([size ? `--_size: ${size}px` : '', style ?? ''].filter(Boolean).join('; ') || undefined);
   const labelled = $derived(!src && name ? { role: 'img' as const, 'aria-label': name } : {});

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Icon from './Icon.vue';
 
-/** トースト。置き場所に role="status"（急ぎは role="alert"） */
+/** Toast. Put role="status" on its container (role="alert" when urgent) */
 withDefaults(defineProps<{ glass?: boolean; icon?: boolean; role?: 'status' | 'alert' }>(), { glass: true, icon: true, role: 'status' });
 </script>
 

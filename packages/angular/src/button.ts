@@ -11,7 +11,7 @@ import {
 import { buttonClass, type ButtonVariant, type ControlSize } from '@novalumo/ui-core';
 import { NvArrow } from './icon.ts';
 
-/** ボタン。`<button nvButton>`、リンクなら `<a nvButton href>` */
+/** Button. `<button nvButton>`, or `<a nvButton href>` for a link */
 @Component({
   selector: 'button[nvButton], a[nvButton]',
   imports: [NvArrow],
@@ -24,11 +24,11 @@ export class NvButton {
   readonly variant = input<ButtonVariant>();
   readonly size = input<ControlSize>();
   readonly block = input(false, { transform: booleanAttribute });
-  /** 末尾に丸い矢印を付ける（次の画面へ・送信へなど「進む」操作だけ） */
+  /** Adds a trailing round arrow (only for “go forward” actions such as next screen or submit) */
   readonly arrow = input(false, { transform: booleanAttribute });
-  /** アイコンだけの丸いボタン。aria-label を必ず付ける */
+  /** Round icon-only button. Always give it an aria-label */
   readonly iconOnly = input(false, { transform: booleanAttribute });
-  /** <button> の type。既定は button（フォームの中で勝手に送信しない） */
+  /** type of the <button>. Defaults to button (so it doesn't submit a form by itself) */
   readonly type = input<'button' | 'submit' | 'reset'>();
   private readonly isButton = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.tagName.toLowerCase() === 'button';
   protected readonly cls = computed(() =>

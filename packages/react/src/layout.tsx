@@ -7,11 +7,11 @@ export type IconNavProps = HTMLAttributes<HTMLElement> & {
   label?: string;
   variant?: IconNavVariant;
   glass?: boolean;
-  /** rail の上に置くもの（FAB など） */
+  /** Content above the rail (a FAB and so on) */
   lead?: ReactNode;
 };
 
-/** アイコン付きのナビ。variant: bottom（画面下に浮くバー）・rail（画面左の縦の列）。中に IconNavLink を 3〜5 個 */
+/** Icon navigation. variant: bottom (a bar floating at the bottom) or rail (a vertical column on the left). Holds 3–5 IconNavLinks */
 export function IconNav({ label, variant = 'bottom', glass, lead, className, children, ...rest }: IconNavProps) {
   const t = useMessages();
   label ??= t.main;
@@ -26,12 +26,12 @@ export function IconNav({ label, variant = 'bottom', glass, lead, className, chi
 
 export type IconNavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   icon?: IconName;
-  /** アイコンの代わりに置く要素 */
+  /** Element to use instead of the icon */
   iconNode?: ReactNode;
   current?: boolean;
 };
 
-/** IconNav の 1 項目。ことばは短く */
+/** One IconNav item. Keep the words short */
 export function IconNavLink({ icon = 'home', iconNode, current = false, className, children, ...rest }: IconNavLinkProps) {
   return (
     <li>
@@ -45,7 +45,7 @@ export function IconNavLink({ icon = 'home', iconNode, current = false, classNam
 
 export type CarouselProps = HTMLAttributes<HTMLElement> & { label: string; per?: number; prevLabel?: string; nextLabel?: string };
 
-/** カルーセル。中に CarouselItem を並べる。自動では送らない（ボタン・横スクロール・左右キー） */
+/** Carousel. Holds CarouselItems. Never advances on its own (buttons, horizontal scrolling, left/right keys) */
 export function Carousel({ label, per = 3, prevLabel, nextLabel, className, style, children, ...rest }: CarouselProps) {
   const t = useMessages();
   prevLabel ??= t.prev;
@@ -69,7 +69,7 @@ export function Carousel({ label, per = 3, prevLabel, nextLabel, className, styl
           <Icon name="arrow" />
         </button>
       </div>
-      {/* 横にスクロールする帯をキーボードで動かせるようにする（WCAG 2.1.1） */}
+      {/* Makes the horizontally scrolling strip operable from the keyboard (WCAG 2.1.1) */}
       {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
       <div className="nv-carousel__track" tabIndex={0}>
         {children}
@@ -80,7 +80,7 @@ export function Carousel({ label, per = 3, prevLabel, nextLabel, className, styl
 
 export type CarouselItemProps = HTMLAttributes<HTMLDivElement>;
 
-/** カルーセルの 1 枚 */
+/** One carousel item */
 export function CarouselItem({ className, ...rest }: CarouselItemProps) {
   return <div className={cx('nv-carousel__item', className)} {...rest} />;
 }

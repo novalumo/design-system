@@ -6,7 +6,7 @@ import FieldFrame from './FieldFrame.vue';
 import Icon from './Icon.vue';
 import { useField } from './useField.ts';
 
-/** パスワードの入力欄。表示を切り替えるボタン付き（ボタンの名前は showLabel、状態は aria-pressed）。その他の属性は入力欄に付く */
+/** Password input with a visibility toggle (named by showLabel, state in aria-pressed). Other attributes go on the input */
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(
   defineProps<{

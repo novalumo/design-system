@@ -3,12 +3,12 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { bindTree, setTreeValue, treeHTML, type TreeNode } from '@novalumo/ui-core';
 
 /**
- * ツリー: 入れ子の一覧から 1 つを選ぶ。v-model に選んだ項目の value が入る。上下で移り、右で開く・左で閉じる。
- * 中身は core が描く。開け閉めは DOM に任せ、値が変わっても描き直さずに合わせる
+ * Tree: pick one item from a nested list. v-model gets the chosen item's value. Up and Down move, Right opens, Left closes.
+ * core draws the contents. Expansion is left to the DOM, and a changed value is synced without redrawing
  */
 const props = defineProps<{ items: TreeNode[]; label: string }>();
 const model = defineModel<string>();
-// 開け閉めを保つため、描き直すのは items が変わったときだけ（値は watch で合わせる）。reactive でない変数で今の値を持つ
+// To keep expansion state, redraw only when items change (the value is synced in a watch). The current value lives in a non-reactive variable
 let current = model.value;
 const html = computed(() => treeHTML(props.items, current));
 const el = ref<HTMLDivElement>();
@@ -36,7 +36,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <!-- 中身は core が作る HTML（ラベルは core がエスケープする） -->
+  <!-- The contents are HTML built by core (core escapes the labels) -->
   <!-- eslint-disable-next-line vue/no-v-html -->
   <div ref="el" role="tree" :aria-label="label" class="nv-tree" :data-nv-value="model" v-html="html"></div>
 </template>

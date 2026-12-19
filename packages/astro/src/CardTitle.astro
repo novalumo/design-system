@@ -3,9 +3,9 @@ import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 
 type Props = HTMLAttributes<'h3'> & {
-  /** 見出しのレベル。既定は 3 */
+  /** Heading level. Defaults to 3 */
   level?: 2 | 3 | 4;
-  /** 渡すとカード全体がこのリンクになる */
+  /** When given, the whole card becomes this link */
   href?: string;
 };
 const { level = 3, href, class: className, ...rest } = Astro.props;

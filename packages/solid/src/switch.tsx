@@ -10,8 +10,8 @@ export type SwitchProps = Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'onC
 };
 
 /**
- * スイッチ（押すとすぐ反映される設定）。名前は aria-label か aria-labelledby で付ける。
- * checked を渡すと制御、渡さなければ defaultChecked から内部で持つ
+ * Switch (a setting that applies immediately). Name it with aria-label or aria-labelledby.
+ * Controlled when checked is passed; otherwise it keeps its own state from defaultChecked
  */
 export function Switch(props: SwitchProps) {
   const rest = omit(props, 'checked', 'defaultChecked', 'onCheckedChange', 'onClick', 'class');

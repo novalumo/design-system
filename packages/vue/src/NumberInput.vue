@@ -6,7 +6,7 @@ import FieldFrame from './FieldFrame.vue';
 import Icon from './Icon.vue';
 import { useField } from './useField.ts';
 
-/** 数値の入力欄。両端に増減ボタン（Tab では止まらない。キーボードでは上下キーで増減する）。その他の属性は入力欄に付く */
+/** Number input with step buttons at both ends (skipped by Tab; the keyboard uses Up and Down). Other attributes go on the input */
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(
   defineProps<{

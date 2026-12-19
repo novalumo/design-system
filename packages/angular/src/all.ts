@@ -46,7 +46,7 @@ import { NvIconNav, NvIconNavLink, NvCarousel, NvCarouselItem } from './layout.t
 import { NvProse, NvToc, NvPageHeader, NvSectionHeader, NvDescriptionList, NvDescriptionItem } from './prose.ts';
 import { NvHero, NvCta, NvFeature, NvFeatureGrid, NvForm, NvFormRow, NvFormActions } from './landing.ts';
 
-/** すべての部品。コンポーネントの imports に `[NV_COMPONENTS]` と書くとまとめて使える */
+/** Every component. Write `[NV_COMPONENTS]` in a component's imports to use them all */
 export const NV_COMPONENTS = [
   NvProse,
   NvToc,

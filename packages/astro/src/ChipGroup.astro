@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 
-/** チップの並び。label はまとまりの名前 */
+/** A group of chips. label names the group */
 type Props = HTMLAttributes<'div'> & { label: string };
 const { label, class: className, ...rest } = Astro.props;
 ---

@@ -4,8 +4,8 @@ import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 import { bindCommand, commandHTML, type CommandItem } from '@novalumo/ui-core';
 
 /**
- * コマンドパレット: 打って絞り込み、上下で移り Enter・クリックで操作を選ぶダイアログ。v-model:open で開閉し、選ぶと select（value）を出して閉じる。
- * hotkey="k" で Ctrl・⌘＋K でも開け閉めする。中身は core が描く
+ * Command palette: a dialog to filter by typing, move with Up/Down and pick an action with Enter or a click. v-model:open opens and closes it; choosing emits select (value) and closes.
+ * With hotkey="k", Ctrl/⌘+K also toggles it. core draws the contents
  */
 const props = withDefaults(
   defineProps<{
@@ -15,7 +15,7 @@ const props = withDefaults(
     inputLabel?: string;
     placeholder?: string;
     emptyText?: string;
-    /** Ctrl・⌘ と一緒に押すと開け閉めするキー（例: k） */
+    /** Key that toggles it together with Ctrl/⌘ (for example k) */
     hotkey?: string;
     glass?: boolean;
   }>(),
@@ -60,7 +60,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <!-- 中身は core が作る HTML（ラベルなどは core がエスケープする） -->
+  <!-- The contents are HTML built by core (core escapes labels and the like) -->
   <!-- eslint-disable-next-line vue/no-v-html -->
   <dialog
     :id="cid"

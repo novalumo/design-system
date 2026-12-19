@@ -34,7 +34,7 @@ import {
 import { NvIcon } from './icon.ts';
 import { injectMessages } from './locale.ts';
 
-/** ツールバー: 操作ボタンの帯。`<div nvToolbar label="書式"><button nvButton variant="ghost">…</button><div nvToolbarSeparator></div></div>`。中は左右・Home・End で移る */
+/** Toolbar: a strip of action buttons. `<div nvToolbar label="Format"><button nvButton variant="ghost">…</button><div nvToolbarSeparator></div></div>`. Left, right, Home and End move inside */
 @Directive({ selector: 'div[nvToolbar]', host: { role: 'toolbar', class: 'nv-toolbar', '[attr.aria-label]': 'label()' } })
 export class NvToolbar {
   readonly label = input.required<string>();
@@ -46,13 +46,13 @@ export class NvToolbar {
   }
 }
 
-/** ツールバーの区切り */
+/** Toolbar separator */
 @Directive({ selector: 'div[nvToolbarSeparator]', host: { role: 'separator', 'aria-orientation': 'vertical', class: 'nv-toolbar__sep' } })
 export class NvToolbarSeparator {}
 
 /**
- * ツリー: 入れ子の一覧から 1 つを選ぶ。`<div nvTree label="ファイル" [items]="items" [(value)]="path"></div>`。
- * 上下で移り、右で開く・左で閉じる。子を持つ項目は開け閉めだけ。中身は core が描き、value が変わっても描き直さずに合わせる
+ * Tree: pick one item from a nested list. `<div nvTree label="Files" [items]="items" [(value)]="path"></div>`.
+ * Up and Down move, Right opens, Left closes. Items with children only toggle. core draws the contents, and a changed value is synced without redrawing
  */
 @Directive({
   selector: 'div[nvTree]',
@@ -67,13 +67,13 @@ export class NvToolbarSeparator {}
 export class NvTree {
   readonly items = input.required<TreeNode[]>();
   readonly label = input.required<string>();
-  /** 選んでいる項目の value */
+  /** value of the chosen item */
   readonly value = model<string>();
 
   constructor() {
     const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const renderer = inject(Renderer2);
-    // 開け閉めを保つため、描き直すのは items が変わったときだけ。テンプレートの [innerHTML] はサニタイザーが属性を落とすので Renderer で入れる
+    // To keep expansion state, redraw only when items change. The template's [innerHTML] sanitizer drops attributes, so Renderer sets it
     effect(() => {
       const items = this.items();
       renderer.setProperty(el, 'innerHTML', treeHTML(items, untracked(this.value)));
@@ -84,7 +84,7 @@ export class NvTree {
   }
 }
 
-/** 絞り込みのチップ（切り替えボタン）。selected で aria-pressed を付ける */
+/** Filter chip (a toggle button). selected sets aria-pressed */
 @Directive({
   selector: 'button[nvChip]',
   host: { type: 'button', class: 'nv-chip', '[attr.aria-pressed]': 'selected() === undefined ? null : selected() ? "true" : "false"' },
@@ -95,13 +95,13 @@ export class NvChip {
   });
 }
 
-/** チップの並び */
+/** A group of chips */
 @Directive({ selector: 'div[nvChipGroup]', host: { role: 'group', class: 'nv-chips', '[attr.aria-label]': 'label()' } })
 export class NvChipGroup {
   readonly label = input.required<string>();
 }
 
-/** 進み具合の線。value（0〜100）を省くと流れる帯 */
+/** Progress bar. Without value (0–100), a moving band */
 @Directive({
   selector: 'div[nvProgress]',
   host: {
@@ -126,7 +126,7 @@ export class NvProgress {
   });
 }
 
-/** くるくる（読み込み中） */
+/** Spinner (loading) */
 @Component({
   selector: 'span[nvSpinner]',
   encapsulation: ViewEncapsulation.None,
@@ -138,7 +138,7 @@ export class NvSpinner {
   readonly label = input(injectMessages().loading);
 }
 
-/** スライダー。`<input type="range" nvSlider min="0" max="100" value="30" aria-label="音量">`。塗りを値に合わせる */
+/** Slider. `<input type="range" nvSlider min="0" max="100" value="30" aria-label="Volume">`. Keeps the fill in step with the value */
 @Directive({
   selector: 'input[type=range][nvSlider]',
   host: { class: 'nv-slider', '[style.--_pct]': 'pct()', '(input)': 'sync()' },
@@ -155,7 +155,7 @@ export class NvSlider {
   }
 }
 
-/** ツールチップ。`<span nvTooltip tipId="tip" text="コピー"><button aria-describedby="tip">`。Esc で隠せる */
+/** Tooltip. `<span nvTooltip tipId="tip" text="Copy"><button aria-describedby="tip">`. Esc hides it */
 @Component({
   selector: 'span[nvTooltip]',
   encapsulation: ViewEncapsulation.None,
@@ -164,7 +164,7 @@ export class NvSlider {
   template: `<ng-content /><span role="tooltip" [id]="tipId()" class="nv-tooltip__bubble">{{ text() }}</span>`,
 })
 export class NvTooltip {
-  /** 吹き出しの id。中のボタンの aria-describedby に同じ値を渡す */
+  /** id of the bubble. Pass the same value to the inner button's aria-describedby */
   readonly tipId = input.required<string>();
   readonly text = input.required<string>();
 
@@ -175,7 +175,7 @@ export class NvTooltip {
   }
 }
 
-/** 区切り線。`<hr nvDivider>`、真ん中に文字を置くなら `<div nvDivider>または</div>` */
+/** Divider. `<hr nvDivider>`, or `<div nvDivider>or</div>` for text in the middle */
 @Component({
   selector: 'hr[nvDivider], div[nvDivider]',
   encapsulation: ViewEncapsulation.None,
@@ -187,7 +187,7 @@ export class NvDivider {
   protected readonly labelled = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.tagName.toLowerCase() === 'div';
 }
 
-/** FAB（画面でいちばん大事な操作）。extended で文字も見せる */
+/** FAB (the most important action on the screen). extended shows the text too */
 @Component({
   selector: 'button[nvFab], a[nvFab]',
   imports: [NvIcon],
@@ -208,7 +208,7 @@ export class NvFab {
   protected readonly isButton = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.tagName.toLowerCase() === 'button';
 }
 
-/** 検索欄（虫めがね付き）。`<div nvSearch><input type="search" nvInput aria-label="記事を検索"></div>` */
+/** Search field (with a magnifier). `<div nvSearch><input type="search" nvInput aria-label="Search articles"></div>` */
 @Component({
   selector: 'div[nvSearch]',
   imports: [NvIcon],
@@ -222,8 +222,8 @@ export class NvSearch {}
 let calendarId = 0;
 
 /**
- * カレンダー: 月の表から日を選ぶ。`<div nvCalendar [(value)]="date"></div>`。
- * 中身は core が作る HTML で、月を送るときも core が描き直す
+ * Calendar: pick a day from a month grid. `<div nvCalendar [(value)]="date"></div>`.
+ * The contents are HTML built by core, which also redraws them when the month changes
  */
 @Directive({
   selector: 'div[nvCalendar]',
@@ -244,13 +244,13 @@ let calendarId = 0;
   },
 })
 export class NvCalendar {
-  /** 選んでいる日（YYYY-MM-DD） */
+  /** The chosen day (YYYY-MM-DD) */
   readonly value = model<string>();
-  /** 最初に出す月（YYYY-MM） */
+  /** The first month to show (YYYY-MM) */
   readonly month = input<string>();
   readonly min = input<string>();
   readonly max = input<string>();
-  /** 今日（YYYY-MM-DD）。省くと端末の今日 */
+  /** Today (YYYY-MM-DD). Defaults to the device's today */
   readonly today = input<string>();
   readonly label = input(injectMessages().date);
   protected readonly locale = injectMessages().locale;
@@ -261,7 +261,7 @@ export class NvCalendar {
   constructor() {
     const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const renderer = inject(Renderer2);
-    // 中身は日付と渡したラベルだけから作る HTML。テンプレートの [innerHTML] はサニタイザーが data- 属性を落とすので、Renderer で入れる
+    // The contents are HTML built only from dates and the labels passed in. The template's [innerHTML] sanitizer drops data- attributes, so Renderer sets it
     effect(() => {
       const html = calendarHTML({
         id: this.cid,

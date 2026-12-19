@@ -5,8 +5,8 @@ import { buttonClass, drawerClass, isBackdropClick, type DrawerPlacement } from 
 import Icon from './Icon.vue';
 
 /**
- * ドロワー。v-model:open で開閉する。placement: end（右から、既定）・start・bottom・full（全画面メニュー）。
- * 閉じるボタン・Esc・背景で閉じる
+ * Drawer, opened and closed with v-model:open. placement: end (from the right, the default), start, bottom or full (a full-screen menu).
+ * Closed by the close button, Esc or the backdrop
  */
 withDefaults(defineProps<{ title: string; placement?: DrawerPlacement; glass?: boolean; closeLabel?: string }>(), {
   placement: 'end',

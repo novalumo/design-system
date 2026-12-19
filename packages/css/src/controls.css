@@ -1,8 +1,8 @@
 /*
- * 第 2 弾の部品: チップ・進み具合（線・くるくる）・スライダー・ツールチップ・区切り線・バッジ・FAB・検索
+ * Second batch of components: chips, progress (bar and spinner), slider, tooltip, divider, badge, FAB, search
  */
 @layer components {
-  /* チップ: 絞り込みの切り替え。<button class="nv-chip" aria-pressed>。選ぶと塗りと印（✓）が付く */
+  /* Chip: a filter toggle. <button class="nv-chip" aria-pressed>. Selected chips get a fill and a mark (✓) */
   .nv-chips {
     display: flex;
     flex-wrap: wrap;
@@ -53,7 +53,7 @@
     cursor: not-allowed;
   }
 
-  /* 進み具合（線）: role="progressbar"。値がないときは流れる帯 */
+  /* Progress (bar): role="progressbar". Without a value, a moving band */
   .nv-progress {
     position: relative;
     overflow: hidden;
@@ -83,7 +83,7 @@
     }
   }
 
-  /* くるくる: 待ち時間が分からない読み込み。role="status" と読み上げ用の文字を持つ */
+  /* Spinner: loading with no known duration. Has role="status" and text for screen readers */
   .nv-spinner {
     display: inline-block;
     flex: none;
@@ -100,7 +100,7 @@
     }
   }
 
-  /* スライダー: <input type="range" class="nv-slider">。塗りは --_pct（部品が値に合わせて更新する） */
+  /* Slider: <input type="range" class="nv-slider">. The fill is --_pct (the component keeps it in step with the value) */
   .nv-slider {
     --_track: 6px;
     --_thumb: 22px;
@@ -164,7 +164,7 @@
     cursor: not-allowed;
   }
 
-  /* ツールチップ: 押せるものの補足（名前の代わりにはしない）。ポインターかフォーカスで出て、Esc で隠せる */
+  /* Tooltip: extra information for something pressable (never a substitute for its name). Shown on pointer or focus, hidden with Esc */
   .nv-tooltip {
     position: relative;
     display: inline-flex;
@@ -200,7 +200,7 @@
     visibility: visible;
   }
 
-  /* 区切り線。label 付きは真ん中に文字 */
+  /* Divider. With a label, text in the middle */
   .nv-divider {
     height: 0;
     margin: var(--nv-space-6) 0;
@@ -224,7 +224,7 @@
     border-top: 1px solid var(--nv-color-border);
   }
 
-  /* バッジ: アイコンボタンなどの右上に件数（.nv-count）か点（.nv-dot）を重ねる */
+  /* Badge: a count (.nv-count) or dot (.nv-dot) over the top right of an icon button and so on */
   .nv-badged {
     position: relative;
     display: inline-flex;
@@ -243,7 +243,7 @@
     box-shadow: 0 0 0 2px var(--nv-color-canvas);
   }
 
-  /* FAB: 画面でいちばん大事な操作をひとつだけ。ブランドの塗りの丸い四角 */
+  /* FAB: the single most important action on the screen. A rounded square in the brand fill */
   .nv-fab {
     display: inline-flex;
     align-items: center;
@@ -281,9 +281,9 @@
     outline-offset: 3px;
   }
 
-  /* 検索: 虫めがね付きの入力欄。<form role="search"> の中に置く */
-  /* セグメント: 1 つだけ選ぶ短い選択肢の並び（表示の切り替えなど）。中身はネイティブのラジオなので、矢印キーとフォームの送信はブラウザーが行う。
-   * 選んだものは色だけでなく、浮いた白い面と太字で示す */
+  /* Search: an input with a magnifier, placed inside <form role="search"> */
+  /* Segmented: a row of short single-choice options (switching views and so on). They are native radios, so the browser handles arrow keys and form submission.
+   * The selected one is shown not only by colour but by a raised white surface and bold text */
   .nv-segmented {
     display: inline-flex;
     gap: var(--nv-space-0_5);
@@ -335,7 +335,7 @@
     }
   }
 
-  /* ツールバー: 操作ボタンの帯。Tab で入るのは 1 つで、中は左右キーで移る。押したままの切り替えは aria-pressed */
+  /* Toolbar: a strip of action buttons with one Tab stop; left and right move inside. Toggles use aria-pressed */
   .nv-toolbar {
     display: inline-flex;
     flex-wrap: wrap;
@@ -371,7 +371,7 @@
     }
   }
 
-  /* ツリー: 入れ子の一覧。子を持つ項目は山形で開け閉め、選んだ項目は淡い主色の地と太字で示す（色だけに頼らない） */
+  /* Tree: a nested list. Items with children toggle with a chevron; the chosen item has a pale primary background and bold text (not colour alone) */
   .nv-tree,
   .nv-tree__group {
     display: grid;
@@ -383,7 +383,7 @@
   .nv-tree__item[aria-expanded='false'] > .nv-tree__group {
     display: none;
   }
-  /* 項目の要素は子の段まで包むので、フォーカスの輪はその項目の行（ラベル）に出す */
+  /* An item's element wraps its children too, so the focus ring goes on the item's row (its label) */
   .nv-tree__item:focus {
     outline: none;
   }
@@ -443,7 +443,7 @@
     }
   }
 
-  /* カレンダー: 月の表。今日は下の点、選んだ日は主色の丸と白い文字（色だけでなく塗りの形で示す） */
+  /* Calendar: a month grid. Today has a dot underneath; the chosen day a primary circle with white text (shown by shape, not colour alone) */
   .nv-calendar {
     display: inline-grid;
     gap: var(--nv-space-2);

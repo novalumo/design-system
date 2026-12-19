@@ -2,7 +2,7 @@
 import { semantic, type SemanticColor } from '@novalumo/design-tokens';
 import { contrast } from '@novalumo/design-tokens/contrast';
 
-/** 役割ごとの色の表。値はトークンから読み、文字色は想定する背景とのコントラスト比も出す */
+/** Table of colours by role. Values come from the tokens; text colours also show their contrast with the intended background */
 type Props = { keys: SemanticColor[]; on?: SemanticColor };
 const { keys, on } = Astro.props;
 const ja = Astro.locals.starlightRoute?.locale === 'ja';

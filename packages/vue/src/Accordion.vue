@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** 開閉。<details> と <summary> だけで動く */
+/** Disclosure. Works with just <details> and <summary> */
 defineProps<{ summary: string; open?: boolean }>();
 </script>
 

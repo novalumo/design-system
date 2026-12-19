@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** 本文: 中の素の HTML（見出し・段落・リスト・引用・コード・表・画像）を組む。CMS の出力をそのまま入れる。size="lg" は記事向け（18px） */
+/** Prose: typesets the plain HTML inside (headings, paragraphs, lists, quotes, code, tables, images). Put CMS output in as is. size="lg" is for articles (18px) */
 withDefaults(defineProps<{ size?: 'md' | 'lg' }>(), { size: 'md' });
 </script>
 

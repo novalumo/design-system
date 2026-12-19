@@ -25,17 +25,17 @@ import { ariaBool } from './util.ts';
 import { useMessages } from './locale.tsx';
 
 export type NavbarProps = JSX.HTMLAttributes<HTMLElement> & {
-  /** ナビの名前（aria-label）。既定は「メイン」 */
+  /** Name of the nav (aria-label). Defaults to “Main” */
   label?: string;
-  /** floating（浮いた pill、既定）・bar（画面幅の帯）・plain（面なし） */
+  /** floating (a floating pill, the default), bar (a full-width band) or plain (no surface) */
   variant?: NavbarVariant;
-  /** リンクを真ん中に置く */
+  /** Centre the links */
   center?: boolean;
-  /** すりガラスにする（省くと variant に合わせる） */
+  /** Frosted glass (defaults by variant) */
   glass?: boolean;
 };
 
-/** ナビ */
+/** Navbar */
 export function Navbar(props: NavbarProps) {
   const t = useMessages();
   const rest = omit(props, 'label', 'variant', 'center', 'glass', 'class');
@@ -51,13 +51,13 @@ export function Navbar(props: NavbarProps) {
   );
 }
 
-/** ナビの左端のロゴ・サイト名 */
+/** Logo and site name at the left of the navbar */
 export function NavbarBrand(props: JSX.AnchorHTMLAttributes<HTMLAnchorElement>) {
   const rest = omit(props, 'class');
   return <a class={cx('nv-navbar__brand', props.class as string)} {...rest} />;
 }
 
-/** ナビの右端のボタン類 */
+/** Buttons at the right of the navbar */
 export function NavbarActions(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, 'class');
   return <div class={cx('nv-navbar__actions', props.class as string)} {...rest} />;
@@ -65,13 +65,13 @@ export function NavbarActions(props: JSX.HTMLAttributes<HTMLDivElement>) {
 
 export type NavbarDropdownProps = Omit<JSX.DetailsHtmlAttributes<HTMLDetailsElement>, 'children'> & {
   label: JSX.Element;
-  /** ナビの幅いっぱいのメガメニューにする */
+  /** Make it a mega menu across the navbar */
   mega?: boolean;
-  /** 中身（LinkGroup） */
+  /** Contents (LinkGroups) */
   children?: JSX.Element;
 };
 
-/** ナビのドロップダウン（NavbarLinks の中に置く）。<details> で開閉し、外を押す・Esc で閉じる */
+/** Navbar dropdown (placed inside NavbarLinks). Opens with <details>; an outside click or Esc closes it */
 export function NavbarDropdown(props: NavbarDropdownProps) {
   const rest = omit(props, 'label', 'mega', 'class', 'children');
   let el: HTMLDetailsElement | undefined;
@@ -91,7 +91,7 @@ export function NavbarDropdown(props: NavbarDropdownProps) {
 
 export type LinkGroupProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, 'title'> & { title?: JSX.Element };
 
-/** リンクのまとまり（見出し + LinkGroupItem の並び） */
+/** Link group (a heading plus LinkGroupItems) */
 export function LinkGroup(props: LinkGroupProps) {
   const rest = omit(props, 'title', 'class', 'children');
   return (
@@ -104,7 +104,7 @@ export function LinkGroup(props: LinkGroupProps) {
 
 export type LinkGroupItemProps = JSX.AnchorHTMLAttributes<HTMLAnchorElement> & { current?: boolean; description?: JSX.Element };
 
-/** LinkGroup の 1 行。description は下に小さく添える説明 */
+/** One LinkGroup row. description is small text underneath */
 export function LinkGroupItem(props: LinkGroupItemProps) {
   const rest = omit(props, 'current', 'description', 'class', 'children');
   return (
@@ -119,7 +119,7 @@ export function LinkGroupItem(props: LinkGroupItemProps) {
 
 export type SocialLinksProps = JSX.HTMLAttributes<HTMLUListElement> & { label?: string };
 
-/** SNS のアイコンの並び */
+/** A row of social icons */
 export function SocialLinks(props: SocialLinksProps) {
   const t = useMessages();
   const rest = omit(props, 'label', 'class');
@@ -128,10 +128,10 @@ export function SocialLinks(props: SocialLinksProps) {
 
 export type SocialLinkProps = Omit<JSX.AnchorHTMLAttributes<HTMLAnchorElement>, 'children'> & { network: SocialNetwork; label?: string };
 
-// Solid の型に focusable がない。IE と古い Edge で SVG にフォーカスが入らないようにする属性
+// Solid's types lack focusable, the attribute that keeps IE and old Edge from focusing an SVG
 const FOCUSABLE = { focusable: 'false' } as JSX.SvgSVGAttributes<SVGSVGElement>;
 
-/** SNS のアイコンのリンク。label を省くとサービス名を読み上げる */
+/** Social icon link. Without label, the service name is announced */
 export function SocialLink(props: SocialLinkProps) {
   const rest = omit(props, 'network', 'label', 'class');
   return (
@@ -146,15 +146,15 @@ export function SocialLink(props: SocialLinkProps) {
 }
 
 export type FooterProps = JSX.HTMLAttributes<HTMLElement> & {
-  /** columns（ブランド + 列、既定）・simple（1 段）・centered（中央ぞろえ） */
+  /** columns (brand plus columns, the default), simple (one row) or centered */
   variant?: FooterVariant;
-  /** ''（上に細い線）・muted（淡い色面）・ink（濃い面） */
+  /** '' (a thin line on top), muted (a pale surface) or ink (a dark surface) */
   tone?: FooterTone;
-  /** 下の段（著作権など） */
+  /** Bottom row (copyright and so on) */
   bottom?: JSX.Element;
 };
 
-/** フッター。中に FooterBrand・FooterNav を置く */
+/** Footer. Holds FooterBrand and FooterNav */
 export function Footer(props: FooterProps) {
   const rest = omit(props, 'variant', 'tone', 'bottom', 'class', 'children');
   return (
@@ -169,7 +169,7 @@ export function Footer(props: FooterProps) {
   );
 }
 
-/** フッターのロゴ・説明・SNS */
+/** The footer's logo, description and social links */
 export function FooterBrand(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, 'class');
   return <div class={cx('nv-footer__brand', props.class as string)} {...rest} />;
@@ -177,7 +177,7 @@ export function FooterBrand(props: JSX.HTMLAttributes<HTMLDivElement>) {
 
 export type FooterNavProps = JSX.HTMLAttributes<HTMLElement> & { label?: string };
 
-/** フッターのリンクの列（LinkGroup を並べる） */
+/** The footer's link columns (LinkGroups) */
 export function FooterNav(props: FooterNavProps) {
   const t = useMessages();
   const rest = omit(props, 'label', 'class');
@@ -203,14 +203,14 @@ export function NavbarLink(props: NavbarLinkProps) {
 export type TabItem = { value: string; label: JSX.Element; disabled?: boolean; controls?: string };
 export type TabsProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, 'onChange'> & {
   items: TabItem[];
-  /** タブの並びの名前 */
+  /** Name of the tab list */
   label: string;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
 };
 
-/** タブ（セグメント）。クリックと左右・Home・End キーで選ぶ */
+/** Tabs (segment). Chosen by click and the left, right, Home and End keys */
 export function Tabs(props: TabsProps) {
   const rest = omit(props, 'items', 'label', 'value', 'defaultValue', 'onValueChange', 'class');
   const [inner, setInner] = createSignal(props.defaultValue ?? props.items[0]?.value);
@@ -256,7 +256,7 @@ export function Tabs(props: TabsProps) {
 export type BreadcrumbItem = { label: JSX.Element; href?: string };
 export type BreadcrumbProps = JSX.HTMLAttributes<HTMLElement> & { items: BreadcrumbItem[]; label?: string };
 
-/** パンくず。最後の項目がいまのページ */
+/** Breadcrumbs. The last item is the current page */
 export function Breadcrumb(props: BreadcrumbProps) {
   const t = useMessages();
   const rest = omit(props, 'items', 'label', 'class');
@@ -287,12 +287,12 @@ export function Breadcrumb(props: BreadcrumbProps) {
 export type PaginationProps = JSX.HTMLAttributes<HTMLElement> & {
   current: number;
   total: number;
-  /** ページ番号からリンク先を作る */
+  /** Builds the link target from a page number */
   href: (page: number) => string;
   label?: string;
-  /** 読み上げ用の「n ページ」 */
+  /** The “Page n” label for screen readers */
   pageLabel?: (page: number) => string;
-  /** 両端に「前へ」「次へ」の丸い矢印を出す。端のページでは薄くして押せなくする */
+  /** Shows round previous and next arrows at both ends, faded and disabled on the first and last pages */
   prevNext?: boolean;
   prevLabel?: string;
   nextLabel?: string;
@@ -315,7 +315,7 @@ function PaginationStep(props: { kind: 'prev' | 'next'; page: number | null; hre
   );
 }
 
-/** ページ送り。間は「…」にまとめる */
+/** Pagination, with gaps collapsed into “…” */
 export function Pagination(props: PaginationProps) {
   const t = useMessages();
   const rest = omit(props, 'current', 'total', 'href', 'label', 'pageLabel', 'prevNext', 'prevLabel', 'nextLabel', 'class');
@@ -347,9 +347,9 @@ export function Pagination(props: PaginationProps) {
 }
 
 export type StepItem = { title: JSX.Element; description?: JSX.Element };
-export type StepsProps = JSX.HTMLAttributes<HTMLOListElement> & { items: StepItem[]; /** いまの手順（1 から） */ current: number };
+export type StepsProps = JSX.HTMLAttributes<HTMLOListElement> & { items: StepItem[]; /** The current step (from 1) */ current: number };
 
-/** 手順。済んだ手順は墨、いまの手順はグラデーションで塗る */
+/** Steps. Done steps are filled with ink, the current one with the gradient */
 export function Steps(props: StepsProps) {
   const rest = omit(props, 'items', 'current', 'class');
   return (
@@ -373,7 +373,7 @@ export function Steps(props: StepsProps) {
   );
 }
 
-/** 一覧 */
+/** List */
 export function List(props: JSX.HTMLAttributes<HTMLUListElement>) {
   const rest = omit(props, 'class');
   return <ul class={cx('nv-list', props.class as string)} {...rest} />;
@@ -382,11 +382,11 @@ export function List(props: JSX.HTMLAttributes<HTMLUListElement>) {
 export type ListItemProps = Omit<JSX.AnchorHTMLAttributes<HTMLAnchorElement>, 'title'> & {
   href: string;
   title: JSX.Element;
-  /** 上に出す日付やタグ */
+  /** Date or tags shown on top */
   meta?: JSX.Element;
 };
 
-/** 一覧の行（行全体がリンク。右に丸い矢印） */
+/** A list row (the whole row is a link, with a round arrow on the right) */
 export function ListItem(props: ListItemProps) {
   const rest = omit(props, 'title', 'meta', 'class');
   return (
@@ -400,7 +400,7 @@ export function ListItem(props: ListItemProps) {
   );
 }
 
-/** タイムライン。中は TimelineItem */
+/** Timeline. Holds TimelineItems */
 export function Timeline(props: JSX.HTMLAttributes<HTMLOListElement>) {
   const rest = omit(props, 'class');
   return <ol class={cx('nv-timeline', props.class as string)} {...rest} />;
@@ -408,15 +408,15 @@ export function Timeline(props: JSX.HTMLAttributes<HTMLOListElement>) {
 
 export type TimelineItemProps = Omit<JSX.LiHTMLAttributes<HTMLLIElement>, 'title'> & {
   title: JSX.Element;
-  /** 見せる日時（例: 2026.12.19） */
+  /** Displayed date (for example 2026.12.19) */
   time?: JSX.Element;
-  /** time 要素の datetime（例: 2026-12-19） */
+  /** datetime of the time element (for example 2026-12-19) */
   datetime?: string;
-  /** 点の色 */
+  /** Dot colour */
   tone?: DotTone;
 };
 
-/** タイムラインの 1 件。点・日時・見出し・本文（children）を縦の線でつなぐ */
+/** One timeline entry: a dot, date, heading and body (children) joined by a vertical line */
 export function TimelineItem(props: TimelineItemProps) {
   const rest = omit(props, 'title', 'time', 'datetime', 'tone', 'class', 'children');
   return (
@@ -435,7 +435,7 @@ export function TimelineItem(props: TimelineItemProps) {
 
 export type AccordionProps = Omit<JSX.DetailsHtmlAttributes<HTMLDetailsElement>, 'title'> & { summary: JSX.Element };
 
-/** 開閉。<details> と <summary> だけで動く */
+/** Disclosure. Works with just <details> and <summary> */
 export function Accordion(props: AccordionProps) {
   const rest = omit(props, 'summary', 'class', 'children');
   return (

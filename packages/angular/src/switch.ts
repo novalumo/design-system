@@ -1,8 +1,8 @@
 import { Directive, booleanAttribute, input, model } from '@angular/core';
 
 /**
- * スイッチ（押すとすぐ反映される設定）。`<button nvSwitch [(checked)]="on" aria-label="通知"></button>`。
- * 名前は aria-label か aria-labelledby で付ける
+ * Switch (a setting that applies immediately). `<button nvSwitch [(checked)]="on" aria-label="Notifications"></button>`.
+ * Name it with aria-label or aria-labelledby
  */
 @Directive({
   selector: 'button[nvSwitch]',

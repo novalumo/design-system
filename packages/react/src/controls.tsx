@@ -29,21 +29,21 @@ import { useMessages } from './locale.tsx';
 
 export type ChipProps = ButtonHTMLAttributes<HTMLButtonElement> & { selected?: boolean };
 
-/** 絞り込みのチップ（切り替えボタン）。selected で aria-pressed を付ける */
+/** Filter chip (a toggle button). selected sets aria-pressed */
 export function Chip({ selected, className, ...rest }: ChipProps) {
   return <button type="button" className={cx('nv-chip', className)} aria-pressed={selected} {...rest} />;
 }
 
 export type ChipGroupProps = HTMLAttributes<HTMLDivElement> & { label: string };
 
-/** チップの並び */
+/** A group of chips */
 export function ChipGroup({ label, className, ...rest }: ChipGroupProps) {
   return <div role="group" aria-label={label} className={cx('nv-chips', className)} {...rest} />;
 }
 
 export type ProgressProps = HTMLAttributes<HTMLDivElement> & { value?: number; label: string };
 
-/** 進み具合の線。value（0〜100）を省くと流れる帯 */
+/** Progress bar. Without value (0–100), a moving band */
 export function Progress({ value, label, className, style, ...rest }: ProgressProps) {
   if (value === undefined) {
     return (
@@ -73,7 +73,7 @@ export function Progress({ value, label, className, style, ...rest }: ProgressPr
 
 export type SpinnerProps = HTMLAttributes<HTMLSpanElement> & { label?: string };
 
-/** くるくる（読み込み中） */
+/** Spinner (loading) */
 export function Spinner({ label, className, ...rest }: SpinnerProps) {
   const t = useMessages();
   label ??= t.loading;
@@ -91,7 +91,7 @@ export type SliderProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | '
   max?: number;
 };
 
-/** スライダー（<input type="range">）。名前は aria-label か外の <label> で付ける */
+/** Slider (<input type="range">). Name it with aria-label or an outer <label> */
 export function Slider({ value, defaultValue, min = 0, max = 100, className, style, onInput, ...rest }: SliderProps) {
   const pct = sliderPercent(value ?? defaultValue ?? 50, min, max);
   return (
@@ -114,7 +114,7 @@ export function Slider({ value, defaultValue, min = 0, max = 100, className, sty
 
 export type TooltipProps = HTMLAttributes<HTMLSpanElement> & { id: string; text: ReactNode };
 
-/** ツールチップ。中のボタンなどに aria-describedby={id} を付ける。Esc で隠せる */
+/** Tooltip. Put aria-describedby={id} on the button inside. Esc hides it */
 export function Tooltip({ id, text, className, children, ...rest }: TooltipProps) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => (ref.current ? bindTooltip(ref.current) : undefined), []);
@@ -130,7 +130,7 @@ export function Tooltip({ id, text, className, children, ...rest }: TooltipProps
 
 export type DividerProps = HTMLAttributes<HTMLElement> & { label?: ReactNode };
 
-/** 区切り線。label で真ん中に文字 */
+/** Divider. label puts text in the middle */
 export function Divider({ label, className, ...rest }: DividerProps) {
   if (label != null) {
     return (
@@ -145,13 +145,13 @@ export function Divider({ label, className, ...rest }: DividerProps) {
 export type FabProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   label: string;
   icon?: IconName;
-  /** アイコンの代わりに置く要素 */
+  /** Element to use instead of the icon */
   iconNode?: ReactNode;
   extended?: boolean;
   href?: string;
 };
 
-/** FAB（画面でいちばん大事な操作）。extended で文字も見せる */
+/** FAB (the most important action on the screen). extended shows the text too */
 export function Fab({ label, icon = 'plus', iconNode, extended = false, href, className, ...rest }: FabProps) {
   const cls = cx('nv-fab', extended && 'nv-fab--extended', className);
   const inner = (
@@ -176,7 +176,7 @@ export function Fab({ label, icon = 'plus', iconNode, extended = false, href, cl
 
 export type SearchFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & { label?: string };
 
-/** 検索欄（虫めがね付き）。<form role="search"> の中に置く */
+/** Search field (with a magnifier). Place it inside <form role="search"> */
 export function SearchField({ label, className, ...rest }: SearchFieldProps) {
   return (
     <div className={cx('nv-search', className)}>
@@ -188,14 +188,14 @@ export function SearchField({ label, className, ...rest }: SearchFieldProps) {
 
 export type SegmentedProps = HTMLAttributes<HTMLDivElement> & { label: string };
 
-/** セグメント: 1 つだけ選ぶ短い選択肢の並び。中に Segment を置き、同じ name で束ねる（矢印キーで選べる） */
+/** Segmented: a row of short single-choice options. Put Segments inside, grouped by the same name (arrow keys choose) */
 export function Segmented({ label, className, ...rest }: SegmentedProps) {
   return <div role="radiogroup" aria-label={label} className={cx('nv-segmented', className)} {...rest} />;
 }
 
 export type SegmentProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & { label: ReactNode };
 
-/** セグメントの 1 つ（ネイティブのラジオ） */
+/** One segment (a native radio) */
 export function Segment({ label, className, ...rest }: SegmentProps) {
   return (
     <label className={cx('nv-segmented__item', className)}>
@@ -206,33 +206,33 @@ export function Segment({ label, className, ...rest }: SegmentProps) {
 }
 
 export type CalendarProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'onChange'> & {
-  /** 選んでいる日（YYYY-MM-DD） */
+  /** The chosen day (YYYY-MM-DD) */
   value?: string;
-  /** 最初に出す月（YYYY-MM）。省くと value か今日の月 */
+  /** The first month to show (YYYY-MM). Defaults to the month of value or today */
   month?: string;
-  /** 選べる最初の日・最後の日（YYYY-MM-DD） */
+  /** The first and last days that can be chosen (YYYY-MM-DD) */
   min?: string;
   max?: string;
-  /** 今日（YYYY-MM-DD）。省くと端末の今日 */
+  /** Today (YYYY-MM-DD). Defaults to the device's today */
   today?: string;
-  /** まとまりの読み上げ名 */
+  /** Accessible name of the group */
   label?: string;
   prevLabel?: string;
   nextLabel?: string;
-  /** 日を選んだとき */
+  /** When a day is chosen */
   onValueChange?: (value: string) => void;
 };
 
 export type ToolbarProps = HTMLAttributes<HTMLDivElement> & { label: string };
 
-/** ツールバー: 操作ボタンの帯。Tab で入るのは 1 つで、中は左右・Home・End で移る。中は Button と ToolbarSeparator */
+/** Toolbar: a strip of action buttons with one Tab stop; left, right, Home and End move inside. Contains Buttons and ToolbarSeparators */
 export function Toolbar({ label, className, ...rest }: ToolbarProps) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => (ref.current ? bindToolbar(ref.current) : undefined), []);
   return <div ref={ref} role="toolbar" aria-label={label} className={cx('nv-toolbar', className)} {...rest} />;
 }
 
-/** ツールバーの区切り */
+/** Toolbar separator */
 export function ToolbarSeparator({ className }: { className?: string }) {
   return <div role="separator" aria-orientation="vertical" className={cx('nv-toolbar__sep', className)} />;
 }
@@ -240,14 +240,14 @@ export function ToolbarSeparator({ className }: { className?: string }) {
 export type TreeProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
   items: TreeNode[];
   label: string;
-  /** 選んでいる項目の value */
+  /** value of the chosen item */
   value?: string;
   onValueChange?: (value: string) => void;
 };
 
 /**
- * ツリー: 入れ子の一覧から 1 つを選ぶ。上下で移り、右で開く・左で閉じる。子を持つ項目は開け閉めだけ。
- * 中身は core が描く。開け閉めは DOM に任せ、value が変わっても描き直さずに合わせる
+ * Tree: pick one item from a nested list. Up and Down move, Right opens, Left closes. Items with children only toggle.
+ * core draws the contents. Expansion is left to the DOM, and a changed value is synced without redrawing
  */
 export function Tree({ items, label, value, onValueChange, className, ...rest }: TreeProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -255,7 +255,7 @@ export function Tree({ items, label, value, onValueChange, className, ...rest }:
   useEffect(() => {
     handler.current = onValueChange;
   });
-  // 開け閉めを保つため、描き直すのは items が変わったときだけ（value は下の effect で合わせる）
+  // To keep expansion state, redraw only when items change (value is synced by the effect below)
   // oxlint-disable-next-line react/memo-dependencies, react-hooks/exhaustive-deps
   const html = useMemo(() => treeHTML(items, value), [items]);
   useEffect(() => {
@@ -285,7 +285,7 @@ export function Tree({ items, label, value, onValueChange, className, ...rest }:
   );
 }
 
-/** カレンダー: 月の表から日を選ぶ。矢印・Home・End・PageUp・PageDown で日を移る。中身は core が描き、月を送るときも core が描き直す */
+/** Calendar: pick a day from a month grid. Arrows, Home, End, PageUp and PageDown move between days. core draws the contents and redraws them when the month changes */
 export function Calendar({
   id,
   value,
@@ -336,7 +336,7 @@ export function Calendar({
       data-nv-prev-label={prevLabel}
       data-nv-next-label={nextLabel}
       data-nv-locale={t.locale}
-      // 中身は core が作る HTML（日付と、渡したラベルだけから作る）
+      // The contents are HTML built by core (only from dates and the labels passed in)
       dangerouslySetInnerHTML={{ __html: html }}
       {...rest}
     />

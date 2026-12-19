@@ -4,23 +4,23 @@
   import { bindCalendar, calendarHTML, cx } from '@novalumo/ui-core';
 
   type Props = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
-    /** 選んでいる日（YYYY-MM-DD、bind:value） */
+    /** The chosen day (YYYY-MM-DD, bind:value) */
     value?: string;
-    /** 最初に出す月（YYYY-MM） */
+    /** The first month to show (YYYY-MM) */
     month?: string;
     min?: string;
     max?: string;
-    /** 今日（YYYY-MM-DD）。省くと端末の今日 */
+    /** Today (YYYY-MM-DD). Defaults to the device's today */
     today?: string;
     label?: string;
     prevLabel?: string;
     nextLabel?: string;
-    /** 日を選んだとき */
+    /** When a day is chosen */
     onValueChange?: (value: string) => void;
   };
 
   const t = useMessages();
-  /** カレンダー: 月の表から日を選ぶ。中身は core が描き、月を送るときも core が描き直す */
+  /** Calendar: pick a day from a month grid. core draws the contents and redraws them when the month changes */
   let { id, value = $bindable(), month, min, max, today, label = t.date, prevLabel, nextLabel, onValueChange, class: className, ...rest }: Props = $props();
   const auto = $props.id();
   const cid = $derived(id ?? `nv-${auto}`);
@@ -42,5 +42,5 @@
   });
 </script>
 
-<!-- 中身は core が作る HTML（日付と、渡したラベルだけから作る） -->
+<!-- The contents are HTML built by core (only from dates and the labels passed in) -->
 <div bind:this={el} id={cid} class={cx('nv-calendar', className as string)} role="group" aria-label={label} data-nv-value={value} data-nv-month={month} data-nv-min={min} data-nv-max={max} data-nv-today={today} data-nv-prev-label={prevLabel} data-nv-next-label={nextLabel} data-nv-locale={t.locale} {...rest}>{@html html}</div>

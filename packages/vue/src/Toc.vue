@@ -3,8 +3,8 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { bindToc, tocHTML, type TocItem } from '@novalumo/ui-core';
 
 /**
- * 目次: ページ内の見出しへのリンク。いまの見出しはスクロールに合わせて aria-current で示す。中身は core が描く。
- * collapsible は開け閉めできる形（狭い画面で本文の前に置く向け）
+ * Table of contents: links to headings on the page. The current heading follows scrolling with aria-current. core draws the contents.
+ * collapsible makes it collapsible (for placing before the content on narrow screens)
  */
 const props = withDefaults(defineProps<{ items: TocItem[]; label: string; title?: string; collapsible?: boolean; open?: boolean }>(), {
   title: undefined,
@@ -23,7 +23,7 @@ onBeforeUnmount(() => unbind?.());
 </script>
 
 <template>
-  <!-- 中身は core が作る HTML（ことばは core がエスケープする） -->
+  <!-- The contents are HTML built by core (core escapes the text) -->
   <!-- eslint-disable-next-line vue/no-v-html -->
   <nav ref="el" class="nv-toc" :aria-label="label" v-html="html"></nav>
 </template>

@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { clampPercent, cx } from '@novalumo/ui-core';
 
-/** 進み具合の線。value（0〜100）を省くと終わりの見えない読み込み（流れる帯）。label は読み上げ名 */
+/** Progress bar. Without value (0–100), indeterminate loading (a moving band). label is the accessible name */
 type Props = HTMLAttributes<'div'> & { value?: number; label: string };
 const { value, label, class: className, style, ...rest } = Astro.props;
 const v = value === undefined ? undefined : clampPercent(value);

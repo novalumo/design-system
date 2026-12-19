@@ -7,7 +7,7 @@
   import { fieldIds, type FieldOwn } from './field.js';
 
   const t = useMessages();
-  /** 数値の入力欄。両端に増減ボタン（Tab では止まらない。キーボードでは上下キーで増減する）。bind:value で値を受け渡す */
+  /** Number input with step buttons at both ends (skipped by Tab; the keyboard uses Up and Down). bind:value passes the value */
   let {
     label,
     hint,

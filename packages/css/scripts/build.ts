@@ -1,6 +1,6 @@
 /**
- * Tailwind を使わないサイト向けの dist/standalone.css を作る。
- * Tailwind の preflight（リセット）・トークン・部品を Tailwind でまとめる。ユーティリティは出さない
+ * Builds dist/standalone.css for sites without Tailwind.
+ * Bundles Tailwind's preflight (reset), the tokens and the components with Tailwind. No utilities are output
  */
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -18,5 +18,5 @@ const css = optimize(compiler.build([]), { minify: false }).code;
 
 rmSync(join(root, 'dist'), { recursive: true, force: true });
 mkdirSync(join(root, 'dist'), { recursive: true });
-writeFileSync(join(root, 'dist/standalone.css'), `/* 生成ファイル。packages/css/src を編集して \`pnpm build\` すること */\n${css}`);
+writeFileSync(join(root, 'dist/standalone.css'), `/* Generated file. Edit packages/css/src and run \`pnpm build\` */\n${css}`);
 console.log('ui-css: dist/standalone.css（preflight・トークン・部品）');

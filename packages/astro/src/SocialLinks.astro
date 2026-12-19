@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 import { messagesFor } from './locale.ts';
 
-/** SNS のアイコンの並び。中に SocialLink を置く。label は並びの名前 */
+/** A row of social icons holding SocialLinks. label names the row */
 type Props = HTMLAttributes<'ul'> & { label?: string };
 const t = messagesFor(Astro);
 const { label = t.social, class: className, ...rest } = Astro.props;

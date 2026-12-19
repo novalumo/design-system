@@ -1,7 +1,7 @@
 import solid from '@solidjs/vite-plugin';
 import { defineProject } from 'vitest/config';
 
-// 操作のテストはブラウザー用にコンパイルし、jsdom で動かす
+// Interaction tests compile for the browser and run in jsdom
 export default defineProject({
   plugins: [solid()],
   resolve: { conditions: ['solid', 'browser'] },

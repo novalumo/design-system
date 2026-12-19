@@ -1,7 +1,7 @@
 /*
- * ドキュメント（Starlight）の CSS。
- * Starlight と Tailwind v4 をつなぎ（@astrojs/starlight-tailwind）、リセットは Tailwind の preflight に任せる。
- * preflight は base レイヤーなので、Starlight の本文の組み方（starlight レイヤー）が上に来る。部品（components）はさらに上
+ * CSS for the docs (Starlight).
+ * Connects Starlight and Tailwind v4 (@astrojs/starlight-tailwind) and leaves resets to Tailwind's preflight.
+ * preflight is in the base layer, so Starlight's content styles (starlight layer) sit above it, and components above that
  */
 @layer base, starlight, theme, components, utilities;
 
@@ -13,8 +13,8 @@
 @source '../';
 
 /*
- * Starlight の色と文字をトークンに合わせる。トークンは data-theme で切り替わるので、ライト・ダークで同じ書き方になる。
- * Starlight は「white = 文字の一番濃い色、black = 地の色」として扱う
+ * Maps Starlight's colours and type to the tokens. The tokens switch with data-theme, so light and dark are written the same way.
+ * Starlight treats “white” as the strongest text colour and “black” as the background
  */
 :root,
 :root[data-theme='light'] {
@@ -43,7 +43,7 @@
   --sl-text-h1: var(--nv-text-4xl);
 }
 
-/* 見出しは本文と同じ書体を太く組む（トークンと同じ） */
+/* Headings use the body typeface in bold (as in the tokens) */
 .sl-markdown-content :is(h1, h2, h3, h4),
 h1#_top {
   font-family: var(--nv-font-display);
@@ -51,7 +51,7 @@ h1#_top {
   word-break: auto-phrase;
 }
 
-/* 部品の見本の枠（components レイヤーに入れ、Tailwind のユーティリティで上書きできるようにする） */
+/* Frame for component samples (in the components layer so Tailwind utilities can override it) */
 @layer components {
   .nv-example {
     display: flex;
@@ -75,7 +75,7 @@ h1#_top {
 }
 
 /*
- * 本文中のリンクは下線を引く（色だけで見分けさせない。WCAG 1.4.1 / axe link-in-text-block）
+ * Underline links in text (not distinguished by colour alone; WCAG 1.4.1 / axe link-in-text-block)
  */
 .sl-markdown-content a:not(:where(.not-content *)) {
   text-decoration-line: underline;
@@ -84,14 +84,14 @@ h1#_top {
 }
 
 /*
- * 検索ボタンの「Ctrl K」表示は名前（aria-label="検索"）に含まれず、WCAG 2.5.3（ラベルと名前の一致）に触れるため出さない。
- * ショートカット自体は aria-keyshortcuts で伝わり、使える
+ * Hide the search button's “Ctrl K” hint: it isn't part of the accessible name, which breaks WCAG 2.5.3 (label in name).
+ * The shortcut itself still works and is conveyed by aria-keyshortcuts
  */
 site-search button[data-open-modal] > kbd {
   display: none !important;
 }
 
-/* preflight が消したリストの印を本文だけ戻す */
+/* Restore list markers removed by preflight, in content only */
 .sl-markdown-content :is(ul, ol):not(:where(.not-content *)) {
   padding-inline-start: 1.25em;
 }
@@ -102,7 +102,7 @@ site-search button[data-open-modal] > kbd {
   list-style: decimal;
 }
 
-/* 上の段: ロゴ（Novalumo）に続く題は、ロゴより控えめに */
+/* Top bar: the title after the logo (Novalumo) is quieter than the logo */
 .site-title {
   color: var(--nv-color-fg-muted);
   font-size: var(--nv-text-md);

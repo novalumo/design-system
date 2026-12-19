@@ -5,7 +5,7 @@ import FieldFrame from './FieldFrame.astro';
 import { fieldIds, type FieldOwn } from './field.ts';
 import { messagesFor } from './locale.ts';
 
-/** 複数行の入力欄（ラベル付き） */
+/** Multi-line input (with label) */
 type Props = HTMLAttributes<'textarea'> & FieldOwn;
 const t = messagesFor(Astro);
 const { label, hint, error, requiredLabel = t.required, fieldClass, id, class: className, required, ...rest } = Astro.props;

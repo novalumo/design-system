@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** アバターを重ねて並べる */
+  /** Overlapping stack of avatars */
   let { class: className, children, ...rest }: HTMLAttributes<HTMLSpanElement> = $props();
 </script>
 

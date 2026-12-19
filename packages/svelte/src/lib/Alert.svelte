@@ -3,7 +3,7 @@
   import { alertClass, alertIcon, alertRole, cx, type AlertVariant } from '@novalumo/ui-core';
   import Icon from './Icon.svelte';
 
-  /** アラート: 操作の結果や注意。種類は色・アイコン・見出しで伝える */
+  /** Alert: the result of an action, or a caution. The variant is conveyed by colour, icon and heading */
   let { variant = 'info', title, role, class: className, children, ...rest }: Omit<HTMLAttributes<HTMLDivElement>, 'title'> & { variant?: AlertVariant; title: string } = $props();
 </script>
 

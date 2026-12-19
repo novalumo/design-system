@@ -6,7 +6,7 @@ import Icon from './Icon.astro';
 import { fieldIds, type FieldOwn } from './field.ts';
 import { messagesFor } from './locale.ts';
 
-/** 数値の入力欄。両端に増減ボタン（Tab では止まらない。キーボードでは上下キーで増減する）。その他の属性は入力欄に付く */
+/** Number input with step buttons at both ends (skipped by Tab; the keyboard uses Up and Down). Other attributes go on the input */
 type Props = Omit<HTMLAttributes<'input'>, 'type'> & FieldOwn & { decrementLabel?: string; incrementLabel?: string };
 const t = messagesFor(Astro);
 const { label, hint, error, requiredLabel = t.required, fieldClass, id, class: className, required, decrementLabel = t.decrement, incrementLabel = t.increment, ...rest } = Astro.props;

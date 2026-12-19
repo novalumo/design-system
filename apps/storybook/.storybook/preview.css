@@ -1,9 +1,9 @@
-/* Storybook の表示枠だけの調整（ライブラリには含めない） */
+/* Adjustments for the Storybook canvas only (not part of the library) */
 html,
 body {
   background: var(--nv-color-canvas);
 }
-/* 説明ページ（Docs）の見本の枠もテーマの地の色にそろえる */
+/* Match sample frames on Docs pages to the theme background too */
 .docs-story {
   background: var(--nv-color-canvas) !important;
 }

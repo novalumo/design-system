@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** チェックボックス。v-model で真偽値を受け渡す。その他の属性は input に付く */
+/** Checkbox. v-model passes the boolean. Other attributes go on the input */
 defineOptions({ inheritAttrs: false });
 defineProps<{ label: string }>();
 const checked = defineModel<boolean>({ default: false });

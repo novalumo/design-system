@@ -2,7 +2,7 @@
   import type { HTMLFormAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** フォーム: 中に入力欄を縦に積む。FormRow で横に並べ、FormActions に送信ボタンを置く */
+  /** Form: stacks inputs. FormRow puts them side by side; FormActions holds the submit button */
   let { class: className, children, ...rest }: HTMLFormAttributes = $props();
 </script>
 

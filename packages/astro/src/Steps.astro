@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 import { cx, stepAttrs, stepState } from '@novalumo/ui-core';
 
 export type StepItem = { title: string; description?: string };
-/** 手順。済んだ手順は墨、いまの手順はグラデーションで塗る。current は 1 から */
+/** Steps. Done steps are filled with ink, the current one with the gradient. current counts from 1 */
 type Props = HTMLAttributes<'ol'> & { items: StepItem[]; current: number };
 const { items, current, class: className, ...rest } = Astro.props;
 ---

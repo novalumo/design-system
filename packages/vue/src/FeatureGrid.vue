@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** 特長を並べる。置いた場所の幅に合わせて列の数が変わる */
+/** Lists features. The number of columns follows the container width */
 </script>
 
 <template>

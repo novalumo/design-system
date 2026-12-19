@@ -15,20 +15,20 @@ import {
 import { Icon } from './icon.tsx';
 
 export type HeroProps = Omit<JSX.HTMLAttributes<HTMLElement>, 'title'> & {
-  /** 見出し。一部を強めるときは <span class="nv-gradient-mark"> を混ぜて渡す */
+  /** Heading. To emphasise part of it, include a <span class="nv-gradient-mark"> */
   title: JSX.Element;
-  /** 見出しの上のラベル（点＋ことば） */
+  /** Label above the heading (a dot plus words) */
   eyebrow?: JSX.Element;
-  /** ラベルの点の色 */
+  /** Colour of the label's dot */
   tone?: DotTone;
-  /** 見出しの下の補足文 */
+  /** Lead text under the heading */
   lead?: JSX.Element;
   align?: HeroAlign;
-  /** まるとドットの飾りを付ける */
+  /** Adds the circle-and-dot decoration */
   decor?: boolean;
 };
 
-/** ヒーロー: ラベル・h1・補足文。children はそのあとに横に並ぶボタン */
+/** Hero: label, h1 and lead. children are the buttons that follow, side by side */
 export function Hero(props: HeroProps) {
   const rest = omit(props, 'title', 'eyebrow', 'tone', 'lead', 'align', 'decor', 'class', 'children');
   return (
@@ -50,15 +50,15 @@ export function Hero(props: HeroProps) {
 
 export type CtaProps = Omit<JSX.HTMLAttributes<HTMLElement>, 'title'> & {
   title: JSX.Element;
-  /** 見出しの下の補足文 */
+  /** Lead text under the heading */
   lead?: JSX.Element;
-  /** 見出しの段。既定は 2 */
+  /** Heading level. Defaults to 2 */
   level?: 2 | 3;
-  /** 帯の地。省くとブランドのグラデーション */
+  /** Band background. Defaults to the brand gradient */
   tone?: CtaTone;
 };
 
-/** CTA の帯: 見出し・補足文。children は右（狭い幅では下）に置くボタン */
+/** CTA band: heading and lead. children are buttons on the right (below when narrow) */
 export function Cta(props: CtaProps) {
   const rest = omit(props, 'title', 'lead', 'level', 'tone', 'class', 'children');
   return (
@@ -77,15 +77,15 @@ export function Cta(props: CtaProps) {
 export type FeatureProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, 'title'> & {
   title: JSX.Element;
   icon?: IconName;
-  /** アイコンの代わりに置く要素 */
+  /** Element to use instead of the icon */
   iconNode?: JSX.Element;
-  /** アイコンの丸の色。省くとブランドのグラデーション */
+  /** Colour of the icon circle. Defaults to the brand gradient */
   tone?: FeatureTone;
-  /** 見出しの段。既定は 3 */
+  /** Heading level. Defaults to 3 */
   level?: 2 | 3 | 4;
 };
 
-/** 特長: 丸いアイコン・見出し・説明（children） */
+/** Feature: a round icon, heading and description (children) */
 export function Feature(props: FeatureProps) {
   const rest = omit(props, 'title', 'icon', 'iconNode', 'tone', 'level', 'class', 'children');
   return (
@@ -99,25 +99,25 @@ export function Feature(props: FeatureProps) {
   );
 }
 
-/** 特長を並べる。置いた場所の幅に合わせて列の数が変わる */
+/** Lists features. The number of columns follows the container width */
 export function FeatureGrid(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, 'class');
   return <div class={cx('nv-feature-grid', props.class as string)} {...rest} />;
 }
 
-/** フォーム: 中に入力欄を縦に積む。FormRow で横に並べ、FormActions に送信ボタンを置く */
+/** Form: stacks inputs. FormRow puts them side by side; FormActions holds the submit button */
 export function Form(props: JSX.FormHTMLAttributes<HTMLFormElement>) {
   const rest = omit(props, 'class');
   return <form class={cx('nv-form', props.class as string)} {...rest} />;
 }
 
-/** フォームの 1 行に入力欄を横に並べる（置いた場所が 32rem 以上のとき） */
+/** Puts inputs side by side in one form row (when the container is 32rem or wider) */
 export function FormRow(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, 'class');
   return <div class={cx('nv-form__row', props.class as string)} {...rest} />;
 }
 
-/** フォームの送信ボタンなど */
+/** The form's submit button and so on */
 export function FormActions(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, 'class');
   return <div class={cx('nv-form__actions', props.class as string)} {...rest} />;

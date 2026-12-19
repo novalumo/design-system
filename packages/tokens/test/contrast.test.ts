@@ -2,18 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { composite, contrast, parseHex, type RGB } from '../src/contrast.ts';
 import { brand, glass, semantic, type ThemeName } from '../src/tokens.ts';
 
-const TEXT = 4.5; // WCAG 1.4.3（通常の文字）
-const UI = 3; // WCAG 1.4.11（UI 部品・フォーカス表示）
+const TEXT = 4.5; // WCAG 1.4.3 (normal text)
+const UI = 3; // WCAG 1.4.11 (UI components, focus indicators)
 
-/** [前景, 背景, 必要な比] */
+/** [foreground, background, required ratio] */
 type Pair = [fg: string, bg: string, min: number];
 
 const pairsFor = (_theme: ThemeName): Pair[] => [
-  // 本文・補足文字は、ページの地・面・弱い面のどれに載っても読める
+  // Body and secondary text are readable on the page background, surfaces and subtle surfaces
   ...(['fg', 'fg-muted', 'fg-subtle'] as const).flatMap((fg) =>
     (['canvas', 'surface', 'surface-muted'] as const).map((bg): Pair => [fg, bg, TEXT]),
   ),
-  // 色面の上の文字と、色面の上に置く部品の輪郭
+  // Text on colour surfaces, and outlines of components placed on them
   ...(['tint-mint', 'tint-sky', 'tint-peach'] as const).flatMap((bg): Pair[] => [
     ['fg', bg, TEXT],
     ['fg-muted', bg, TEXT],
@@ -36,22 +36,22 @@ const pairsFor = (_theme: ThemeName): Pair[] => [
   ['danger-fg', 'surface', TEXT],
   ['success', 'surface', UI],
   ['warning', 'surface', UI],
-  // 入力欄の枠・チェックボックス・スイッチの外形
+  // Input borders and the outlines of checkboxes and switches
   ['border-strong', 'surface', UI],
   ['border-strong', 'canvas', UI],
   ['border-strong', 'surface-muted', UI],
-  // フォーカスリング
+  // Focus ring
   ['focus', 'surface', UI],
   ['focus', 'canvas', UI],
   ['focus', 'surface-muted', UI],
-  // 塗りのボタンは面に対しても形が分かる
+  // Filled buttons are distinguishable against surfaces too
   ['primary', 'surface', UI],
   ['primary', 'canvas', UI],
-  // 選んだ選択カード（primary-subtle の面）: 枠と中の文字
+  // A selected choice card (primary-subtle surface): its border and text
   ['primary', 'primary-subtle', UI],
   ['fg', 'primary-subtle', TEXT],
   ['fg-muted', 'primary-subtle', TEXT],
-  // スイッチ: オフの地（border-strong）とオンの地（primary）の上の白いつまみ
+  // Switch: the white thumb on the off track (border-strong) and the on track (primary)
   ['surface', 'border-strong', UI],
   ['primary-fg', 'primary', UI],
 ];
@@ -69,7 +69,7 @@ for (const theme of ['light', 'dark'] as const) {
   describe(`glass (${theme})`, () => {
     const g = glass[theme];
     const c = semantic[theme];
-    // 背景が何であっても読めることを、黒・白・ブランドの両端・原色で確かめる
+    // Check it stays readable over anything: black, white, both brand ends and pure colours
     const backdrops: RGB[] = ['#000000', '#ffffff', brand[theme].from, brand[theme].to, '#ff0000', '#0000ff'].map(parseHex);
     for (const backdrop of backdrops) {
       const bg = composite(g.tint as unknown as RGB, g.alpha, backdrop);

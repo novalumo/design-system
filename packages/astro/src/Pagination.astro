@@ -7,18 +7,18 @@ import { messagesFor } from './locale.ts';
 type Props = HTMLAttributes<'nav'> & {
   current: number;
   total: number;
-  /** ページ番号からリンク先を作る */
+  /** Builds the link target from a page number */
   href: (page: number) => string;
   label?: string;
-  /** 読み上げ用の「n ページ」 */
+  /** The “Page n” label for screen readers */
   pageLabel?: (page: number) => string;
-  /** 両端に「前へ」「次へ」の丸い矢印を出す。端のページでは薄くして押せなくする */
+  /** Shows round previous and next arrows at both ends, faded and disabled on the first and last pages */
   prevNext?: boolean;
   prevLabel?: string;
   nextLabel?: string;
 };
 const t = messagesFor(Astro);
-/** ページ送り。間は「…」にまとめる */
+/** Pagination, with gaps collapsed into “…” */
 const {
   current,
   total,

@@ -7,7 +7,7 @@ import { useField } from './useField.ts';
 
 export type ComboboxOption = { value: string; label: string; disabled?: boolean };
 
-/** コンボボックス: 入力して候補から選ぶ。打った文字を含む候補だけが出て、上下キーと Enter で選べる。v-model に選んだ候補の value が入る */
+/** Combobox: type and pick a suggestion. Only suggestions containing the typed text show; Up, Down and Enter choose. v-model gets the chosen suggestion's value */
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(
   defineProps<{

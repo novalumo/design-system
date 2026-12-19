@@ -1,8 +1,8 @@
 /*
- * フッター: <footer class="nv-footer">。ブランド（.nv-footer__brand）・リンクの列（.nv-footer__nav に .nv-linkgroup）・下の段（.nv-footer__bottom）
+ * Footer: <footer class="nv-footer">. Brand (.nv-footer__brand), link columns (.nv-linkgroup in .nv-footer__nav) and a bottom row (.nv-footer__bottom)
  */
 @layer components {
-  /* 置き場所の幅に合わせて折り返す（画面幅ではなく中身の幅で決まるので、狭い枠の中でも崩れない） */
+  /* Wraps to fit its container (decided by the content width, not the viewport, so it holds up in narrow boxes too) */
   .nv-footer {
     display: flex;
     flex-wrap: wrap;
@@ -22,7 +22,7 @@
   .nv-footer--muted {
     background: var(--nv-color-surface-muted);
   }
-  /* 濃い面。footerTheme() が data-theme="dark" を付けるので、中の色は暗い地向けのトークンになる */
+  /* Dark surface. footerTheme() adds data-theme="dark", so the colours inside use the dark-background tokens */
   .nv-footer--ink {
     background: var(--nv-color-surface);
     color: var(--nv-color-fg);
@@ -77,12 +77,12 @@
     margin: 0;
   }
 
-  /* SNS のアイコンは押せる範囲（40px）より絵が小さいので、左の端を文字にそろえる */
+  /* Social icons are smaller than their 40px hit area, so align their left edge with the text */
   .nv-footer:not(.nv-footer--centered) .nv-footer__brand > .nv-social {
     margin-inline-start: calc((var(--nv-control-md) - 20px) / -2);
   }
 
-  /* simple: 1 段。リンクは横に並べ、列の見出しは読み上げだけに残す */
+  /* simple: one row. Links sit side by side; column headings are kept for screen readers only */
   .nv-footer--simple {
     gap: var(--nv-space-6);
     padding-top: var(--nv-space-8);
@@ -120,7 +120,7 @@
     justify-content: flex-end;
   }
 
-  /* centered: 中央にそろえて縦に積む */
+  /* centered: centred and stacked */
   .nv-footer--centered {
     flex-direction: column;
     align-items: center;

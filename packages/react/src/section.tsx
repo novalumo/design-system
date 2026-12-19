@@ -3,15 +3,15 @@ import { cx, dotClass, type DotTone } from '@novalumo/ui-core';
 
 export type PageHeaderProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   title: ReactNode;
-  /** 見出しの上のラベル（点＋ことば） */
+  /** Label above the heading (a dot plus words) */
   eyebrow?: ReactNode;
-  /** ラベルの点の色 */
+  /** Colour of the label's dot */
   tone?: DotTone;
-  /** 見出しの下の補足文 */
+  /** Lead text under the heading */
   lead?: ReactNode;
 };
 
-/** ページの見出し: ラベル・h1・補足文。children は補足のあと（検索欄など） */
+/** Page header: label, h1 and lead. children follow the lead (a search field and so on) */
 export function PageHeader({ title, eyebrow, tone = 'mint', lead, className, children, ...rest }: PageHeaderProps) {
   return (
     <header className={cx('nv-page-header', className)} {...rest}>
@@ -30,13 +30,13 @@ export function PageHeader({ title, eyebrow, tone = 'mint', lead, className, chi
 
 export type SectionHeaderProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   title: ReactNode;
-  /** 見出しの段。既定は 2 */
+  /** Heading level. Defaults to 2 */
   level?: 2 | 3;
-  /** 見出しの下の補足文 */
+  /** Lead text under the heading */
   lead?: ReactNode;
 };
 
-/** セクションの見出し: 見出し・補足文。children は右に寄せる操作（「すべて見る」の Button など） */
+/** Section header: heading and lead. children are actions on the right (a “See all” Button and so on) */
 export function SectionHeader({ title, level = 2, lead, className, children, ...rest }: SectionHeaderProps) {
   const H = level === 3 ? 'h3' : 'h2';
   return (
@@ -50,14 +50,14 @@ export function SectionHeader({ title, level = 2, lead, className, children, ...
   );
 }
 
-/** 項目と内容の一覧（会社概要・募集要項など）。中は DescriptionItem。置いた場所が広ければ横に並ぶ */
+/** Description list (company profiles, job postings and so on). Holds DescriptionItems, side by side in a wide container */
 export function DescriptionList({ className, ...rest }: HTMLAttributes<HTMLDListElement>) {
   return <dl className={cx('nv-dl', className)} {...rest} />;
 }
 
 export type DescriptionItemProps = HTMLAttributes<HTMLDivElement> & { term: ReactNode };
 
-/** 一覧の 1 行。term が項目、children が内容 */
+/** One row: term is the term, children the description */
 export function DescriptionItem({ term, className, children, ...rest }: DescriptionItemProps) {
   return (
     <div className={cx('nv-dl__row', className)} {...rest}>

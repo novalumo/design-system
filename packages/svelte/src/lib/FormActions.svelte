@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** フォームの送信ボタンなど */
+  /** The form's submit button and so on */
   let { class: className, children, ...rest }: HTMLAttributes<HTMLDivElement> = $props();
 </script>
 

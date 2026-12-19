@@ -1,2 +1,2 @@
-// svelte-package と svelte-check が読む設定。<script lang="ts"> は Svelte 5 がそのまま扱う
+// Config read by svelte-package and svelte-check. Svelte 5 handles <script lang="ts"> natively
 export default {};

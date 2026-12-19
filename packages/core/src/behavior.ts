@@ -1,13 +1,13 @@
 /**
- * ブラウザでの動き。各フレームワークの部品が mount 時に呼び、戻り値の関数で外す
+ * Browser behaviour. Each framework's components call these on mount and clean up with the returned function
  */
 import { nextTabIndex } from './logic.ts';
 import { focusTreeItem, setTreeValue, visibleTreeItems } from './tree.ts';
 import { addMonths, calendarHTML, calendarKeyTarget, calendarOptionsFrom, calendarState } from './calendar.ts';
 
 /**
- * ナビのドロップダウン（<details class="nv-dropdown">）。
- * 外を押す・Esc・フォーカスが外に出たら閉じ、ひとつ開いたら同じナビの他は閉じる
+ * Navbar dropdown (<details class="nv-dropdown">).
+ * Closes on an outside click, Esc or focus leaving it; opening one closes the others in the same navbar
  */
 const bindDropdownRaw = (details: HTMLDetailsElement): (() => void) => {
   const doc = details.ownerDocument;
@@ -50,14 +50,14 @@ const bindDropdownRaw = (details: HTMLDetailsElement): (() => void) => {
   };
 };
 
-/** ドロワーの背景（<dialog> そのもの）を押したら閉じる。中の面を押したときは閉じない */
+/** Closes the drawer when its backdrop (the <dialog> itself) is clicked, not when the panel inside is */
 export const isBackdropClick = (dialog: HTMLDialogElement, e: MouseEvent): boolean => {
   if (e.target !== dialog) return false;
   const r = dialog.getBoundingClientRect();
   return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
 };
 
-/** スライダー（<input type="range" class="nv-slider">）の塗りを値に合わせる */
+/** Keeps the fill of a slider (<input type="range" class="nv-slider">) in step with its value */
 export const syncSlider = (input: HTMLInputElement): void => {
   const min = Number(input.min || 0);
   const max = Number(input.max || 100);
@@ -66,7 +66,7 @@ export const syncSlider = (input: HTMLInputElement): void => {
 };
 
 /**
- * ツールチップ（<span class="nv-tooltip">）。表示中に Esc で隠し、ポインターやフォーカスが離れたら元に戻す（WCAG 1.4.13）
+ * Tooltip (<span class="nv-tooltip">). Esc hides it while shown; it comes back once the pointer or focus leaves (WCAG 1.4.13)
  */
 const bindTooltipRaw = (wrap: HTMLElement): (() => void) => {
   const doc = wrap.ownerDocument;
@@ -87,8 +87,8 @@ const bindTooltipRaw = (wrap: HTMLElement): (() => void) => {
 };
 
 /**
- * カルーセル（<section class="nv-carousel">）。前へ・次へのボタンで 1 画面ぶん送り、端ではボタンを押せなくする。
- * 送りは横スクロール（scroll-snap）なので、指やトラックパッド・キーボード（中にフォーカスして左右キー）でも動く
+ * Carousel (<section class="nv-carousel">). The previous and next buttons move by one view and are disabled at the ends.
+ * Moving is horizontal scrolling (scroll-snap), so fingers, trackpads and the keyboard (left/right with focus inside) work too
  */
 const bindCarouselRaw = (root: HTMLElement): (() => void) => {
   const track = root.querySelector<HTMLElement>('.nv-carousel__track');
@@ -120,8 +120,8 @@ const bindCarouselRaw = (root: HTMLElement): (() => void) => {
 const attrValue = (s: string) => s.replace(/["\\]/g, '\\$&');
 
 /**
- * ポップオーバー（[popover] の面）を、開くボタン（popovertarget）の下に置く。下に入らなければ上に、右にはみ出すなら右端をそろえる。
- * 開閉・外を押す・Esc はブラウザの Popover API が行う
+ * Places a popover ([popover] panel) below its opener (popovertarget): above if it doesn't fit below, right-aligned if it would overflow on the right.
+ * Opening, closing, outside clicks and Esc are handled by the browser's Popover API
  */
 const bindPopoverRaw = (pop: HTMLElement): (() => void) => {
   const doc = pop.ownerDocument;
@@ -147,7 +147,7 @@ const bindPopoverRaw = (pop: HTMLElement): (() => void) => {
       return false;
     }
   };
-  // 開く前に大まかに置き（ちらつきを防ぐ）、開いたあとに大きさを測って直す
+  // Place roughly before opening (avoids a flash), then measure and correct once open
   const onBefore = (e: Event) => {
     if ((e as Event & { newState?: string }).newState === 'open') place(false);
   };
@@ -170,8 +170,8 @@ const bindPopoverRaw = (pop: HTMLElement): (() => void) => {
 };
 
 /**
- * メニュー（role="menu"）のキー操作。上下・Home・End で項目を移り、項目を選んだらポップオーバーなら閉じる。
- * ポップオーバーのメニューは、開いたら最初の項目にフォーカスする
+ * Keyboard handling for a menu (role="menu"). Up, Down, Home and End move between items; choosing an item closes a popover menu.
+ * A popover menu focuses its first item when it opens
  */
 const bindMenuRaw = (menu: HTMLElement): (() => void) => {
   const items = () => [...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')].filter((i) => !(i as HTMLButtonElement).disabled);
@@ -213,8 +213,8 @@ const bindMenuRaw = (menu: HTMLElement): (() => void) => {
 };
 
 /**
- * ツールバー: Tab で入るのは 1 つだけにし、中は矢印キー・Home・End で移る（WAI-ARIA の toolbar）。
- * 文字の入力欄では左右キーをカーソル移動に残す
+ * Toolbar: a single Tab stop, with arrow keys, Home and End moving inside (WAI-ARIA toolbar).
+ * In text inputs, left and right are left for moving the caret
  */
 const bindToolbarRaw = (root: HTMLElement): (() => void) => {
   const items = () =>
@@ -254,8 +254,8 @@ const bindToolbarRaw = (root: HTMLElement): (() => void) => {
 };
 
 /**
- * ツリー: 上下で見えている項目を移り、右で開く・子へ、左で閉じる・親へ。Enter・Space・クリックで、子を持つ項目は開け閉め、ほかは選ぶ。
- * 選ぶと要素に nv-change（detail.value）を出す
+ * Tree: Up and Down move through visible items, Right opens or goes to the child, Left closes or goes to the parent. Enter, Space and click toggle items with children and choose the others.
+ * Choosing fires nv-change (detail.value) on the element
  */
 const bindTreeRaw = (root: HTMLElement): (() => void) => {
   const parentOf = (item: Element) => item.parentElement?.closest<HTMLElement>('[role="treeitem"]') ?? null;
@@ -324,15 +324,15 @@ const bindTreeRaw = (root: HTMLElement): (() => void) => {
 };
 
 /**
- * コマンドパレット（<dialog class="nv-command">）。打った文字を含む項目だけを出し、上下で移り Enter・クリックで選ぶ。
- * フォーカスは入力欄に残し、今の項目は aria-activedescendant で伝える。選ぶと nv-change（detail.value）を出して閉じる。
- * data-nv-hotkey="k" があれば Ctrl・⌘ と一緒に押すと開け閉めする。閉じると入力を空に戻す
+ * Command palette (<dialog class="nv-command">). Shows only items containing the typed text; Up and Down move, Enter or click chooses.
+ * Focus stays in the input and the active item is conveyed with aria-activedescendant. Choosing fires nv-change (detail.value) and closes.
+ * With data-nv-hotkey="k", Ctrl/⌘ plus that key toggles it. Closing clears the input
  */
 const bindCommandRaw = (root: HTMLElement): (() => void) => {
   const dialog = root as HTMLDialogElement;
   const doc = root.ownerDocument;
   const fold = (t: string) => t.normalize('NFKC').toLowerCase().trim();
-  // 中身はフレームワークが描き直すことがあるので、そのつど探す
+  // Frameworks may redraw the contents, so look them up each time
   const input = () => root.querySelector<HTMLInputElement>('.nv-command__input');
   const options = () => [...root.querySelectorAll<HTMLElement>('[role="option"]')];
   const visible = () => options().filter((o) => !o.hidden && o.getAttribute('aria-disabled') !== 'true');
@@ -392,7 +392,7 @@ const bindCommandRaw = (root: HTMLElement): (() => void) => {
     const o = optionOf(e);
     if (o && o !== active() && o.getAttribute('aria-disabled') !== 'true') setActive(o);
   };
-  // 項目を押しても入力欄からフォーカスを外さない
+  // Keep focus in the input when an item is pressed
   const onMouseDown = (e: MouseEvent) => {
     if (optionOf(e)) e.preventDefault();
   };
@@ -437,7 +437,7 @@ const bindCommandRaw = (root: HTMLElement): (() => void) => {
 };
 
 /**
- * パスワードの表示切り替え。ボタンの名前は変えず、aria-pressed で今の状態を伝える
+ * Password visibility toggle. The button's name stays the same; aria-pressed conveys the state
  */
 const bindPasswordRaw = (root: HTMLElement): (() => void) => {
   const onClick = (e: MouseEvent) => {
@@ -453,7 +453,7 @@ const bindPasswordRaw = (root: HTMLElement): (() => void) => {
 };
 
 /**
- * 数値の増減ボタン。ネイティブの stepUp/stepDown で min・max・step を守り、手で打ったときと同じ input・change を出す
+ * Number step buttons. Native stepUp/stepDown respect min, max and step, and fire the same input and change events as typing
  */
 const bindNumberRaw = (root: HTMLElement): (() => void) => {
   const onClick = (e: MouseEvent) => {
@@ -476,9 +476,9 @@ const bindNumberRaw = (root: HTMLElement): (() => void) => {
 };
 
 /**
- * コンボボックス（入力して候補から選ぶ）。WAI-ARIA APG の「リストの自動補完」の形。
- * 打った文字を含む候補だけを出し、上下キーで移り Enter で選ぶ。フォーカスは入力欄に残し、今の候補は aria-activedescendant で伝える。
- * 選ぶと入力欄に候補の文字を入れ、手で打ったときと同じ input・change と、外側の要素に nv-change（detail.value）を出す
+ * Combobox (type and pick a suggestion), following the WAI-ARIA APG “list autocomplete” pattern.
+ * Shows only suggestions containing the typed text; Up and Down move, Enter chooses. Focus stays in the input and the active suggestion is conveyed with aria-activedescendant.
+ * Choosing puts the suggestion's text in the input, fires the same input and change events as typing, and nv-change (detail.value) on the outer element
  */
 const bindComboboxRaw = (root: HTMLElement): (() => void) => {
   const input = root.querySelector<HTMLInputElement>('[role="combobox"]');
@@ -552,7 +552,7 @@ const bindComboboxRaw = (root: HTMLElement): (() => void) => {
       close();
     }
   };
-  // 候補を押してもフォーカスを入力欄から外さない
+  // Keep focus in the input when a suggestion is pressed
   const onPointerDown = (e: Event) => e.preventDefault();
   const onClick = (e: MouseEvent) => {
     const o = (e.target as Element | null)?.closest<HTMLElement>('[role="option"]');
@@ -577,8 +577,8 @@ const bindComboboxRaw = (root: HTMLElement): (() => void) => {
 };
 
 /**
- * カレンダー。月を送る・日を選ぶたびに中身を描き直す（状態は外側の要素の data-nv-* と、Tab で入る日の tabindex にだけ持つ）。
- * 矢印・Home・End・PageUp・PageDown で日を移り、月をまたぐと月も送る。選ぶと nv-change（detail.value）を出す
+ * Calendar. Redraws its contents whenever the month changes or a day is chosen (state lives only in the outer element's data-nv-* and the tabindex of the day that takes Tab).
+ * Arrows, Home, End, PageUp and PageDown move between days, turning the month when crossing it. Choosing fires nv-change (detail.value)
  */
 const bindCalendarRaw = (root: HTMLElement): (() => void) => {
   const current = () =>
@@ -587,7 +587,7 @@ const bindCalendarRaw = (root: HTMLElement): (() => void) => {
     root.innerHTML = calendarHTML(calendarOptionsFrom(root), focus);
   };
   const dayButton = (iso: string) => root.querySelector<HTMLButtonElement>(`.nv-calendar__day[data-date="${iso}"]`);
-  // 素の HTML では中身を書かずに置けるよう、空なら描く
+  // Draw it when empty, so plain HTML can place it without writing the contents
   if (!root.querySelector('.nv-calendar__grid')) root.innerHTML = calendarHTML(calendarOptionsFrom(root));
 
   const onClick = (e: MouseEvent) => {
@@ -633,8 +633,8 @@ const bindCalendarRaw = (root: HTMLElement): (() => void) => {
 };
 
 /**
- * 目次: 画面の上端を越えた最後の見出しのリンクに aria-current="location" を付ける。ページの末尾では最後の見出し。
- * 上端の位置は見出しの scroll-margin-top（.nv-prose が持つ）に合わせ、目次から飛んだ直後にその見出しが選ばれるようにする
+ * Table of contents: puts aria-current="location" on the link of the last heading that passed the top of the viewport; at the end of the page, the last heading.
+ * The top line follows the headings' scroll-margin-top (set by .nv-prose), so a heading jumped to from the TOC is selected right away
  */
 const bindTocRaw = (root: HTMLElement): (() => void) => {
   const view = root.ownerDocument.defaultView;
@@ -649,7 +649,7 @@ const bindTocRaw = (root: HTMLElement): (() => void) => {
       return doc.getElementById(raw);
     }
   };
-  // 目次の中だけを動かす（ページ全体は動かさない）。目次がはみ出していないときは何もしない
+  // Scroll only inside the TOC (never the whole page). Does nothing when the TOC doesn't overflow
   const reveal = (link: HTMLElement) => {
     if (root.scrollHeight <= root.clientHeight) return;
     const box = root.getBoundingClientRect();
@@ -693,7 +693,7 @@ const bindTocRaw = (root: HTMLElement): (() => void) => {
 };
 
 /**
- * 同じ要素に 2 回付けない。Astro のページに React などの島があると、ページ全体の enhance と島の部品の両方が付けようとするため
+ * Never bind the same element twice: with React or other islands on an Astro page, both the page-wide enhance and the island component try to
  */
 const once = <T extends Element>(bind: (el: T) => () => void): ((el: T) => () => void) => {
   const bound = new WeakSet<Element>();

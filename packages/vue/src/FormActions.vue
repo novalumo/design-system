@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** フォームの送信ボタンなど */
+/** The form's submit button and so on */
 </script>
 
 <template>

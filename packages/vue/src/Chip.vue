@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** 絞り込みのチップ（切り替えボタン）。selected で aria-pressed を付ける */
+/** Filter chip (a toggle button). selected sets aria-pressed */
 const props = withDefaults(defineProps<{ selected?: boolean }>(), { selected: undefined });
 </script>
 

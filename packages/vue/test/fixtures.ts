@@ -83,7 +83,7 @@ import {
   Toast,
 } from '../src/index.ts';
 
-/** test/parity/cases.ts と同じ組み立て */
+/** Built the same way as test/parity/cases.ts */
 export const fixtures: Record<CaseName, () => VNode> = {
   button: () => h(Button, null, () => '送る'),
   buttonLink: () => h(Button, { href: '/next', variant: 'tint', arrow: true }, () => '次へ'),

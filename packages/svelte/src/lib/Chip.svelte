@@ -2,7 +2,7 @@
   import type { HTMLButtonAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** 絞り込みのチップ（切り替えボタン）。selected で aria-pressed を付ける */
+  /** Filter chip (a toggle button). selected sets aria-pressed */
   let { selected, class: className, children, ...rest }: HTMLButtonAttributes & { selected?: boolean } = $props();
 </script>
 

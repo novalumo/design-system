@@ -6,21 +6,21 @@ import { withVars } from './util.ts';
 import { useMessages } from './locale.tsx';
 
 type FieldOwn = {
-  /** ラベル。入力例（placeholder）をラベルの代わりにしない */
+  /** Label. Never use a placeholder in place of a label */
   label: JSX.Element;
-  /** 補足 */
+  /** Hint */
   hint?: JSX.Element;
-  /** エラーの文言。渡すと aria-invalid になる */
+  /** Error text. Passing it sets aria-invalid */
   error?: JSX.Element;
-  /** 「必須」の印の文言 */
+  /** Text of the “required” mark */
   requiredLabel?: JSX.Element;
-  /** 外側の .nv-field に付けるクラス */
+  /** Class for the outer .nv-field */
   fieldClass?: string;
 };
 
 const OWN = ['label', 'hint', 'error', 'requiredLabel', 'fieldClass', 'id', 'class', 'required'] as const;
 
-/** ラベル・補足・エラーと、入力欄をつなぐ id と aria 属性 */
+/** The ids and aria attributes linking the label, hint and error to the input */
 function useField(props: FieldOwn & { id?: unknown }) {
   const auto = `nv${createUniqueId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const controlId = () => (typeof props.id === 'string' ? props.id : auto);
@@ -56,7 +56,7 @@ function FieldFrame(props: FieldOwn & { f: ReturnType<typeof useField>; required
 
 export type InputProps = JSX.InputHTMLAttributes<HTMLInputElement> & FieldOwn;
 
-/** 1 行の入力欄（ラベル付き） */
+/** Single-line input (with label) */
 export function Input(props: InputProps) {
   const rest = omit(props, ...OWN);
   const f = useField(props);
@@ -76,7 +76,7 @@ export function Input(props: InputProps) {
 
 export type TextareaProps = JSX.TextareaHTMLAttributes<HTMLTextAreaElement> & FieldOwn;
 
-/** 複数行の入力欄（ラベル付き） */
+/** Multi-line input (with label) */
 export function Textarea(props: TextareaProps) {
   const rest = omit(props, ...OWN);
   const f = useField(props);
@@ -97,7 +97,7 @@ export function Textarea(props: TextareaProps) {
 export type SelectOption = { value: string; label: string; disabled?: boolean };
 export type SelectProps = JSX.SelectHTMLAttributes<HTMLSelectElement> & FieldOwn & { options?: SelectOption[] };
 
-/** 選択欄（ラベル付き）。options か <option> の子要素で選択肢を渡す */
+/** Select (with label). Pass options, or <option> children */
 export function Select(props: SelectProps) {
   const rest = omit(props, ...OWN, 'options', 'children');
   const f = useField(props);
@@ -126,7 +126,7 @@ export function Select(props: SelectProps) {
 
 export type CheckProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'type'> & { label: JSX.Element };
 
-/** チェックボックス */
+/** Checkbox */
 export function Checkbox(props: CheckProps) {
   const rest = omit(props, 'label', 'class');
   return (
@@ -137,7 +137,7 @@ export function Checkbox(props: CheckProps) {
   );
 }
 
-/** ラジオ。同じ name で束ね、まとまりは <fieldset> と <legend> で名前を付ける */
+/** Radio. Group by the same name and name the group with <fieldset> and <legend> */
 export function Radio(props: CheckProps) {
   const rest = omit(props, 'label', 'class');
   return (
@@ -151,11 +151,11 @@ export function Radio(props: CheckProps) {
 export type ChoiceProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'type' | 'title'> & {
   title: JSX.Element;
   description?: JSX.Element;
-  /** 既定は radio */
+  /** Defaults to radio */
   type?: 'radio' | 'checkbox';
 };
 
-/** 選択カード: 説明を添えて選ばせるラジオ（またはチェックボックス） */
+/** Choice card: a radio (or checkbox) with a description */
 export function Choice(props: ChoiceProps) {
   const rest = omit(props, 'title', 'description', 'type', 'class');
   return (
@@ -169,7 +169,7 @@ export function Choice(props: ChoiceProps) {
 
 export type PasswordInputProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'type'> & FieldOwn & { showLabel?: string };
 
-/** パスワードの入力欄。表示を切り替えるボタン付き（ボタンの名前は showLabel、状態は aria-pressed） */
+/** Password input with a visibility toggle (named by showLabel, state in aria-pressed) */
 export function PasswordInput(props: PasswordInputProps) {
   const t = useMessages();
   const rest = omit(props, ...OWN, 'showLabel');
@@ -206,7 +206,7 @@ export function PasswordInput(props: PasswordInputProps) {
 export type NumberInputProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'type'> &
   FieldOwn & { decrementLabel?: string; incrementLabel?: string };
 
-/** 数値の入力欄。両端に増減ボタン（Tab では止まらない。キーボードでは上下キーで増減する） */
+/** Number input with step buttons at both ends (skipped by Tab; the keyboard uses Up and Down) */
 export function NumberInput(props: NumberInputProps) {
   const t = useMessages();
   const rest = omit(props, ...OWN, 'decrementLabel', 'incrementLabel');
@@ -250,7 +250,7 @@ export function NumberInput(props: NumberInputProps) {
 
 export type OtpInputProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'type' | 'maxlength'> & FieldOwn & { length?: number };
 
-/** ワンタイムコードの入力欄。1 つの入力欄なので、貼り付けと SMS の自動入力がそのまま効く */
+/** One-time code input. It is a single input, so pasting and SMS autofill just work */
 export function OtpInput(props: OtpInputProps) {
   const rest = omit(props, ...OWN, 'length', 'style');
   const f = useField(props);
@@ -277,15 +277,15 @@ export function OtpInput(props: OtpInputProps) {
 export type ComboboxProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'value'> &
   FieldOwn & {
     options: SelectOption[];
-    /** 選んでいる候補の value。入力欄には候補の文字が入る */
+    /** value of the chosen suggestion. The input shows the suggestion's text */
     value?: string;
-    /** 候補を選んだとき */
+    /** When a suggestion is chosen */
     onValueChange?: (value: string) => void;
-    /** 候補の一覧の読み上げ名 */
+    /** Accessible name of the suggestion list */
     listLabel?: string;
   };
 
-/** コンボボックス: 入力して候補から選ぶ。打った文字を含む候補だけが出て、上下キーと Enter で選べる */
+/** Combobox: type and pick a suggestion. Only suggestions containing the typed text show; Up, Down and Enter choose */
 export function Combobox(props: ComboboxProps) {
   const t = useMessages();
   const rest = omit(props, ...OWN, 'options', 'value', 'onValueChange', 'listLabel');

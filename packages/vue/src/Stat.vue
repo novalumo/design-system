@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** 大きな数字と単位、下にラベル */
+/** A large number and unit, with a label below */
 defineProps<{ value: string | number; unit?: string; label: string }>();
 </script>
 

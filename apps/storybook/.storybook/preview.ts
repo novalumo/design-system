@@ -1,14 +1,14 @@
 import type { Preview } from '@storybook/html-vite';
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
 
-// Tailwind → トークン → 部品の CSS の順に読む（tailwind.css）。部品は src を読むので、CSS を直すとその場で反映される
+// Load Tailwind → tokens → component CSS (tailwind.css). Components read src, so CSS edits show up immediately
 import './tailwind.css';
 import './preview.css';
 import { svgDefs } from '../src/lib/icons.ts';
-// 見本の HTML をそのまま動かす（スイッチ・タブ・ダイアログなど）。フレームワークなしのページと同じ読み込み方
+// Bring the sample HTML to life (switches, tabs, dialogs and so on), loaded the same way as a framework-free page
 import '@novalumo/ui-web/auto';
 
-// 部品が前提にする土台（.nv-root）と、円の飾りが使うグラデーションの定義を 1 回だけ入れる
+// Insert once the base the components assume (.nv-root) and the gradient definition used by the circle decorations
 document.body.classList.add('nv-root');
 if (!document.getElementById('nv-defs')) document.body.insertAdjacentHTML('afterbegin', svgDefs);
 
@@ -25,7 +25,7 @@ const preview: Preview = {
     layout: 'padded',
     backgrounds: { disable: true },
     controls: { expanded: true, sort: 'requiredFirst' },
-    // WCAG 2.2 AA を最低限にしているので、axe の違反はエラーとして出す
+    // WCAG 2.2 AA is the minimum, so axe violations are errors
     a11y: {
       test: 'error',
       options: { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } },

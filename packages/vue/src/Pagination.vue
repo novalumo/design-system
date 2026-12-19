@@ -4,7 +4,7 @@ import { computed } from 'vue';
 import { paginationItems, paginationSteps } from '@novalumo/ui-core';
 import Icon from './Icon.vue';
 
-/** ページ送り。間は「…」にまとめる。prevNext で両端に「前へ」「次へ」の丸い矢印を出す（端のページでは薄くして押せなくする） */
+/** Pagination, with gaps collapsed into “…”. prevNext adds round previous and next arrows at both ends (faded and disabled on the first and last pages) */
 const props = withDefaults(
   defineProps<{
     current: number;

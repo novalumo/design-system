@@ -1,6 +1,6 @@
 /**
- * コマンドパレット（打って絞り込み、Enter で操作を選ぶダイアログ）。中身の HTML は core が作り、
- * どのフレームワークも同じものを外側の <dialog class="nv-command"> に入れる。絞り込みとキー操作は bindCommand が行う
+ * Command palette (a dialog to filter by typing and pick an action with Enter). core builds the inner HTML,
+ * and every framework puts the same markup in the outer <dialog class="nv-command">. Filtering and keys are handled by bindCommand
  */
 import { getMessages } from './messages.ts';
 import { iconPaths } from './icons.ts';
@@ -8,25 +8,25 @@ import { iconPaths } from './icons.ts';
 export type CommandItem = {
   value: string;
   label: string;
-  /** 見出しでまとめる名前。同じ名前の項目は最初に出た位置にまとめる */
+  /** Group heading. Items with the same group gather where the first one appears */
   group?: string;
-  /** 右に出す補足（ショートカットなど） */
+  /** Extra text on the right (a shortcut and so on) */
   hint?: string;
-  /** 絞り込みで label のほかに当てることば */
+  /** Words matched by the filter besides label */
   keywords?: string[];
   disabled?: boolean;
 };
 
 export type CommandOptions = {
-  /** 中の要素の id の頭 */
+  /** Prefix for the ids of inner elements */
   id: string;
   items: CommandItem[];
-  /** 一覧の名前 */
+  /** Name of the list */
   label?: string;
-  /** 入力欄の名前 */
+  /** Name of the input */
   inputLabel?: string;
   placeholder?: string;
-  /** 当てはまる項目がないときの文 */
+  /** Text shown when nothing matches */
   emptyText?: string;
   /** Language of the default names and text (`en` by default) */
   locale?: string | null;
@@ -53,7 +53,7 @@ export const commandHTML = (o: CommandOptions): string => {
     const hint = it.hint ? `<span class="nv-command__hint">${esc(it.hint)}</span>` : '';
     return `<div ${attrs.join(' ')}><span class="nv-command__label">${esc(it.label)}</span>${hint}</div>`;
   };
-  // 見出しのない項目はそのまま、ある項目は見出しごとにまとめる（並びは最初に出た順）
+  // Items without a group stay as they are; grouped items gather under their heading (in order of first appearance)
   const blocks: { group?: string; items: CommandItem[] }[] = [];
   for (const it of o.items) {
     const block = it.group == null ? undefined : blocks.find((b) => b.group === it.group);

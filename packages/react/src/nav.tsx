@@ -33,42 +33,42 @@ import { Arrow, Icon } from './icon.tsx';
 import { useMessages } from './locale.tsx';
 
 export type NavbarProps = HTMLAttributes<HTMLElement> & {
-  /** ナビの名前（aria-label）。既定は「メイン」 */
+  /** Name of the nav (aria-label). Defaults to “Main” */
   label?: string;
-  /** floating（浮いた pill、既定）・bar（画面幅の帯）・plain（面なし） */
+  /** floating (a floating pill, the default), bar (a full-width band) or plain (no surface) */
   variant?: NavbarVariant;
-  /** リンクを真ん中に置く */
+  /** Centre the links */
   center?: boolean;
-  /** すりガラスにする（省くと variant に合わせる） */
+  /** Frosted glass (defaults by variant) */
   glass?: boolean;
 };
 
-/** ナビ */
+/** Navbar */
 export function Navbar({ label, variant = 'floating', center = false, glass, className, ...rest }: NavbarProps) {
   const t = useMessages();
   label ??= t.main;
   return <nav aria-label={label} className={cx(navbarClass({ variant, center, glass }), className)} {...rest} />;
 }
 
-/** ナビの左端のロゴ・サイト名 */
+/** Logo and site name at the left of the navbar */
 export function NavbarBrand({ className, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement>) {
   return <a className={cx('nv-navbar__brand', className)} {...rest} />;
 }
 
-/** ナビの右端のボタン類 */
+/** Buttons at the right of the navbar */
 export function NavbarActions({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cx('nv-navbar__actions', className)} {...rest} />;
 }
 
 export type NavbarDropdownProps = Omit<DetailsHTMLAttributes<HTMLDetailsElement>, 'children'> & {
   label: ReactNode;
-  /** ナビの幅いっぱいのメガメニューにする */
+  /** Make it a mega menu across the navbar */
   mega?: boolean;
-  /** 中身（LinkGroup） */
+  /** Contents (LinkGroups) */
   children?: ReactNode;
 };
 
-/** ナビのドロップダウン（NavbarLinks の中に置く）。<details> で開閉し、外を押す・Esc で閉じる */
+/** Navbar dropdown (placed inside NavbarLinks). Opens with <details>; an outside click or Esc closes it */
 export function NavbarDropdown({ label, mega = false, className, children, ...rest }: NavbarDropdownProps) {
   const ref = useRef<HTMLDetailsElement>(null);
   useEffect(() => (ref.current ? bindDropdown(ref.current) : undefined), []);
@@ -87,7 +87,7 @@ export function NavbarDropdown({ label, mega = false, className, children, ...re
 
 export type LinkGroupProps = HTMLAttributes<HTMLDivElement> & { title?: ReactNode };
 
-/** リンクのまとまり（見出し + LinkGroupItem の並び） */
+/** Link group (a heading plus LinkGroupItems) */
 export function LinkGroup({ title, className, children, ...rest }: LinkGroupProps) {
   return (
     <div className={cx('nv-linkgroup', className)} {...rest}>
@@ -99,7 +99,7 @@ export function LinkGroup({ title, className, children, ...rest }: LinkGroupProp
 
 export type LinkGroupItemProps = AnchorHTMLAttributes<HTMLAnchorElement> & { current?: boolean; description?: ReactNode };
 
-/** LinkGroup の 1 行。description は下に小さく添える説明 */
+/** One LinkGroup row. description is small text underneath */
 export function LinkGroupItem({ current, description, className, children, ...rest }: LinkGroupItemProps) {
   return (
     <li>
@@ -113,7 +113,7 @@ export function LinkGroupItem({ current, description, className, children, ...re
 
 export type SocialLinksProps = HTMLAttributes<HTMLUListElement> & { label?: string };
 
-/** SNS のアイコンの並び */
+/** A row of social icons */
 export function SocialLinks({ label, className, ...rest }: SocialLinksProps) {
   const t = useMessages();
   label ??= t.social;
@@ -122,7 +122,7 @@ export function SocialLinks({ label, className, ...rest }: SocialLinksProps) {
 
 export type SocialLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'children'> & { network: SocialNetwork; label?: string };
 
-/** SNS のアイコンのリンク。label を省くとサービス名を読み上げる */
+/** Social icon link. Without label, the service name is announced */
 export function SocialLink({ network, label, className, ...rest }: SocialLinkProps) {
   return (
     <li>
@@ -136,15 +136,15 @@ export function SocialLink({ network, label, className, ...rest }: SocialLinkPro
 }
 
 export type FooterProps = HTMLAttributes<HTMLElement> & {
-  /** columns（ブランド + 列、既定）・simple（1 段）・centered（中央ぞろえ） */
+  /** columns (brand plus columns, the default), simple (one row) or centered */
   variant?: FooterVariant;
-  /** ''（上に細い線）・muted（淡い色面）・ink（濃い面） */
+  /** '' (a thin line on top), muted (a pale surface) or ink (a dark surface) */
   tone?: FooterTone;
-  /** 下の段（著作権など） */
+  /** Bottom row (copyright and so on) */
   bottom?: ReactNode;
 };
 
-/** フッター。中に FooterBrand・FooterNav を置く */
+/** Footer. Holds FooterBrand and FooterNav */
 export function Footer({ variant = 'columns', tone = '', bottom, className, children, ...rest }: FooterProps) {
   return (
     <footer className={cx(footerClass(variant, tone), className)} data-theme={footerTheme(tone)} {...rest}>
@@ -154,14 +154,14 @@ export function Footer({ variant = 'columns', tone = '', bottom, className, chil
   );
 }
 
-/** フッターのロゴ・説明・SNS */
+/** The footer's logo, description and social links */
 export function FooterBrand({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cx('nv-footer__brand', className)} {...rest} />;
 }
 
 export type FooterNavProps = HTMLAttributes<HTMLElement> & { label?: string };
 
-/** フッターのリンクの列（LinkGroup を並べる） */
+/** The footer's link columns (LinkGroups) */
 export function FooterNav({ label, className, ...rest }: FooterNavProps) {
   const t = useMessages();
   label ??= t.footer;
@@ -185,14 +185,14 @@ export function NavbarLink({ current, className, ...rest }: NavbarLinkProps) {
 export type TabItem = { value: string; label: ReactNode; disabled?: boolean; controls?: string };
 export type TabsProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> & {
   items: TabItem[];
-  /** タブの並びの名前 */
+  /** Name of the tab list */
   label: string;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
 };
 
-/** タブ（セグメント）。クリックと左右・Home・End キーで選ぶ */
+/** Tabs (segment). Chosen by click and the left, right, Home and End keys */
 export function Tabs({ items, label, value, defaultValue, onValueChange, className, ...rest }: TabsProps) {
   const [inner, setInner] = useState(defaultValue ?? items[0]?.value);
   const current = value ?? inner;
@@ -241,7 +241,7 @@ export function Tabs({ items, label, value, defaultValue, onValueChange, classNa
 export type BreadcrumbItem = { label: ReactNode; href?: string };
 export type BreadcrumbProps = HTMLAttributes<HTMLElement> & { items: BreadcrumbItem[]; label?: string };
 
-/** パンくず。最後の項目がいまのページ */
+/** Breadcrumbs. The last item is the current page */
 export function Breadcrumb({ items, label, className, ...rest }: BreadcrumbProps) {
   const t = useMessages();
   label ??= t.breadcrumb;
@@ -270,12 +270,12 @@ export function Breadcrumb({ items, label, className, ...rest }: BreadcrumbProps
 export type PaginationProps = HTMLAttributes<HTMLElement> & {
   current: number;
   total: number;
-  /** ページ番号からリンク先を作る */
+  /** Builds the link target from a page number */
   href: (page: number) => string;
   label?: string;
-  /** 読み上げ用の「n ページ」 */
+  /** The “Page n” label for screen readers */
   pageLabel?: (page: number) => string;
-  /** 両端に「前へ」「次へ」の丸い矢印を出す。端のページでは薄くして押せなくする */
+  /** Shows round previous and next arrows at both ends, faded and disabled on the first and last pages */
   prevNext?: boolean;
   prevLabel?: string;
   nextLabel?: string;
@@ -308,7 +308,7 @@ function PaginationStep({
   );
 }
 
-/** ページ送り。間は「…」にまとめる */
+/** Pagination, with gaps collapsed into “…” */
 export function Pagination({
   current,
   total,
@@ -351,9 +351,9 @@ export function Pagination({
 }
 
 export type StepItem = { title: ReactNode; description?: ReactNode };
-export type StepsProps = HTMLAttributes<HTMLOListElement> & { items: StepItem[]; /** いまの手順（1 から） */ current: number };
+export type StepsProps = HTMLAttributes<HTMLOListElement> & { items: StepItem[]; /** The current step (from 1) */ current: number };
 
-/** 手順。済んだ手順は墨、いまの手順はグラデーションで塗る */
+/** Steps. Done steps are filled with ink, the current one with the gradient */
 export function Steps({ items, current, className, ...rest }: StepsProps) {
   return (
     <ol className={cx('nv-steps', className)} {...rest}>
@@ -374,7 +374,7 @@ export function Steps({ items, current, className, ...rest }: StepsProps) {
   );
 }
 
-/** 一覧 */
+/** List */
 export function List({ className, ...rest }: HTMLAttributes<HTMLUListElement>) {
   return <ul className={cx('nv-list', className)} {...rest} />;
 }
@@ -382,11 +382,11 @@ export function List({ className, ...rest }: HTMLAttributes<HTMLUListElement>) {
 export type ListItemProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'title'> & {
   href: string;
   title: ReactNode;
-  /** 上に出す日付やタグ */
+  /** Date or tags shown on top */
   meta?: ReactNode;
 };
 
-/** 一覧の行（行全体がリンク。右に丸い矢印） */
+/** A list row (the whole row is a link, with a round arrow on the right) */
 export function ListItem({ title, meta, className, ...rest }: ListItemProps) {
   return (
     <li>
@@ -399,22 +399,22 @@ export function ListItem({ title, meta, className, ...rest }: ListItemProps) {
   );
 }
 
-/** タイムライン。中は TimelineItem */
+/** Timeline. Holds TimelineItems */
 export function Timeline({ className, ...rest }: HTMLAttributes<HTMLOListElement>) {
   return <ol className={cx('nv-timeline', className)} {...rest} />;
 }
 
 export type TimelineItemProps = Omit<LiHTMLAttributes<HTMLLIElement>, 'title'> & {
   title: ReactNode;
-  /** 見せる日時（例: 2026.12.19） */
+  /** Displayed date (for example 2026.12.19) */
   time?: ReactNode;
-  /** time 要素の datetime（例: 2026-12-19） */
+  /** datetime of the time element (for example 2026-12-19) */
   dateTime?: string;
-  /** 点の色 */
+  /** Dot colour */
   tone?: DotTone;
 };
 
-/** タイムラインの 1 件。点・日時・見出し・本文（children）を縦の線でつなぐ */
+/** One timeline entry: a dot, date, heading and body (children) joined by a vertical line */
 export function TimelineItem({ title, time, dateTime, tone = '', className, children, ...rest }: TimelineItemProps) {
   return (
     <li className={cx('nv-timeline__item', className)} {...rest}>
@@ -432,7 +432,7 @@ export function TimelineItem({ title, time, dateTime, tone = '', className, chil
 
 export type AccordionProps = Omit<HTMLAttributes<HTMLDetailsElement>, 'title'> & { summary: ReactNode; open?: boolean };
 
-/** 開閉。<details> と <summary> だけで動く */
+/** Disclosure. Works with just <details> and <summary> */
 export function Accordion({ summary, className, children, ...rest }: AccordionProps) {
   return (
     <details className={cx('nv-accordion', className)} {...rest}>

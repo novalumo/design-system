@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** ナビの左端のロゴ・サイト名 */
+/** Logo and site name at the left of the navbar */
 defineProps<{ href: string }>();
 </script>
 

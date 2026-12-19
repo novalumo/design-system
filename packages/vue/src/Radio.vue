@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** ラジオ。v-model に選んだ value が入る。まとまりは <fieldset> と <legend> で名前を付ける */
+/** Radio. v-model gets the chosen value. Name the group with <fieldset> and <legend> */
 defineOptions({ inheritAttrs: false });
 defineProps<{ label: string; value: string }>();
 const model = defineModel<string>();

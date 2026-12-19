@@ -5,7 +5,7 @@ import { useField } from './useField.ts';
 
 export type SelectOption = { value: string; label: string; disabled?: boolean };
 
-/** 選択欄（ラベル付き）。options か <option> の slot で選択肢を渡す */
+/** Select (with label). Pass options, or <option> elements in the slot */
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(
   defineProps<{

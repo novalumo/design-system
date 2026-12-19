@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useMessages } from './locale.ts';
-/** フッターのリンクの列（LinkGroup を並べる） */
+/** The footer's link columns (LinkGroups) */
 withDefaults(defineProps<{ label?: string }>(), { label: () => useMessages().footer });
 </script>
 

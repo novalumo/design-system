@@ -2,7 +2,7 @@
   import type { HTMLDetailsAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** 開閉。<details> と <summary> だけで動く */
+  /** Disclosure. Works with just <details> and <summary> */
   let { summary, class: className, children, ...rest }: HTMLDetailsAttributes & { summary: string } = $props();
 </script>
 

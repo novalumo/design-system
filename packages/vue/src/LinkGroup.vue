@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** リンクのまとまり（見出し + LinkGroupItem の並び） */
+/** Link group (a heading plus LinkGroupItems) */
 defineProps<{ title?: string }>();
 </script>
 

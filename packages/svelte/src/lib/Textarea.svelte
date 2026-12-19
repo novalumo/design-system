@@ -6,7 +6,7 @@
   import { fieldIds, type FieldOwn } from './field.js';
 
   const t = useMessages();
-  /** 複数行の入力欄（ラベル付き）。bind:value で値を受け渡す */
+  /** Multi-line input (with label). bind:value passes the value */
   let { label, hint, error, requiredLabel = t.required, fieldClass, id, class: className, required, value = $bindable(), ...rest }: HTMLTextareaAttributes & FieldOwn = $props();
   const auto = $props.id();
   const f = $derived(fieldIds(id ?? `nv-${auto}`, hint, error));

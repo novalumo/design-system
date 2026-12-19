@@ -1,6 +1,6 @@
 import { uid } from '@novalumo/ui-core';
 
-/** ラベル・補足・エラーと入力欄をつなぐ id と aria 属性 */
+/** The ids and aria attributes linking the label, hint and error to the input */
 export const fieldIds = (id: string | undefined | null, hint?: string, error?: string) => {
   const controlId = id ?? uid('nv-field');
   const hintId = hint ? `${controlId}-hint` : undefined;
@@ -10,14 +10,14 @@ export const fieldIds = (id: string | undefined | null, hint?: string, error?: s
 };
 
 export type FieldOwn = {
-  /** ラベル。入力例（placeholder）をラベルの代わりにしない */
+  /** Label. Never use a placeholder in place of a label */
   label: string;
-  /** 補足 */
+  /** Hint */
   hint?: string;
-  /** エラーの文言。渡すと aria-invalid になる */
+  /** Error text. Passing it sets aria-invalid */
   error?: string;
-  /** 「必須」の印の文言 */
+  /** Text of the “required” mark */
   requiredLabel?: string;
-  /** 外側の .nv-field に付けるクラス */
+  /** Class for the outer .nv-field */
   fieldClass?: string;
 };

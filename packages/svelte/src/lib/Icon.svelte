@@ -2,7 +2,7 @@
   import type { SVGAttributes } from 'svelte/elements';
   import { iconPaths, type IconName } from '@novalumo/ui-core';
 
-  /** 線のアイコン（飾り。意味は隣の文字か aria-label で伝える） */
+  /** Line icon (decorative; meaning comes from adjacent text or aria-label) */
   let { name, ...rest }: SVGAttributes<SVGSVGElement> & { name: IconName } = $props();
 </script>
 

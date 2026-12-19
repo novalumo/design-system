@@ -6,7 +6,7 @@
   import { fieldIds, type FieldOwn } from './field.js';
 
   const t = useMessages();
-  /** 1 行の入力欄（ラベル付き）。bind:value で値を受け渡す。その他の属性は入力欄に付く */
+  /** Single-line input (with label). bind:value passes the value. Other attributes go on the input */
   let { label, hint, error, requiredLabel = t.required, fieldClass, id, class: className, required, value = $bindable(), ...rest }: HTMLInputAttributes & FieldOwn = $props();
   const auto = $props.id();
   const f = $derived(fieldIds(id ?? `nv-${auto}`, hint, error));

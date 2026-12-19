@@ -2,8 +2,8 @@
 import { dotClass, heroClass, type DotTone, type HeroAlign } from '@novalumo/ui-core';
 
 /**
- * ヒーロー: ラベル（点＋ことば）・h1・補足文。slot はそのあとに横に並ぶボタン。
- * 見出しの一部を強めるときは title の slot に <span class="nv-gradient-mark"> を混ぜて渡す。decor でまるとドットの飾りを付ける
+ * Hero: label (dot plus words), h1 and lead. The slot holds the buttons that follow, side by side.
+ * To emphasise part of the heading, pass the title slot with a <span class="nv-gradient-mark">. decor adds the circle-and-dot decoration
  */
 withDefaults(defineProps<{ title?: string; eyebrow?: string; tone?: DotTone; lead?: string; align?: HeroAlign; decor?: boolean }>(), {
   tone: 'mint',

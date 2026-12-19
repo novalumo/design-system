@@ -37,38 +37,38 @@ import { NgTemplateOutlet } from '@angular/common';
 import { NvArrow, NvIcon } from './icon.ts';
 import { injectMessages } from './locale.ts';
 
-/** ナビ。`<nav nvNavbar>`。中に NvNavbarBrand・NvNavbarLinks・NvNavbarActions を置く */
+/** Navbar. `<nav nvNavbar>` holding NvNavbarBrand, NvNavbarLinks and NvNavbarActions */
 @Directive({
   selector: 'nav[nvNavbar]',
   host: { '[attr.aria-label]': 'label()', '[class]': 'cls()' },
 })
 export class NvNavbar {
-  /** ナビの名前（aria-label）。既定は「メイン」 */
+  /** Name of the nav (aria-label). Defaults to “Main” */
   readonly label = input(injectMessages().main);
-  /** floating（浮いた pill、既定）・bar（画面幅の帯）・plain（面なし） */
+  /** floating (a floating pill, the default), bar (a full-width band) or plain (no surface) */
   readonly variant = input<NavbarVariant>('floating');
-  /** リンクを真ん中に置く */
+  /** Centre the links */
   readonly center = input(false, { transform: booleanAttribute });
-  /** すりガラスにする（省くと variant に合わせる） */
+  /** Frosted glass (defaults by variant) */
   readonly glass = input<boolean | undefined, unknown>(undefined, {
     transform: (v: unknown) => (v == null ? undefined : booleanAttribute(v)),
   });
   protected readonly cls = computed(() => navbarClass({ variant: this.variant(), center: this.center(), glass: this.glass() }));
 }
 
-/** ナビの左端のロゴ・サイト名 */
+/** Logo and site name at the left of the navbar */
 @Directive({ selector: 'a[nvNavbarBrand]', host: { class: 'nv-navbar__brand' } })
 export class NvNavbarBrand {}
 
-/** ナビの右端のボタン類 */
+/** Buttons at the right of the navbar */
 @Directive({ selector: 'div[nvNavbarActions]', host: { class: 'nv-navbar__actions' } })
 export class NvNavbarActions {}
 
-/** ナビのリンクの並び。中は `<li><a nvNavbarLink></a></li>` */
+/** The navbar's links. Holds `<li><a nvNavbarLink></a></li>` */
 @Directive({ selector: 'ul[nvNavbarLinks]', host: { class: 'nv-navbar__links' } })
 export class NvNavbarLinks {}
 
-/** ナビのリンク。current でいまのページ（RouterLinkActive の ariaCurrentWhenActive も使える） */
+/** Navbar link. current marks the current page (RouterLinkActive's ariaCurrentWhenActive works too) */
 @Directive({
   selector: 'a[nvNavbarLink]',
   host: { class: 'nv-navbar__link', '[attr.aria-current]': 'current() ? "page" : null' },
@@ -77,7 +77,7 @@ export class NvNavbarLink {
   readonly current = input(false, { transform: booleanAttribute });
 }
 
-/** ナビのドロップダウン（NvNavbarLinks の中に `<li nvNavbarDropdown label="製品">`）。外を押す・Esc で閉じる */
+/** Navbar dropdown (`<li nvNavbarDropdown label="Products">` inside NvNavbarLinks). An outside click or Esc closes it */
 @Component({
   selector: 'li[nvNavbarDropdown]',
   imports: [NvIcon],
@@ -88,7 +88,7 @@ export class NvNavbarLink {
 })
 export class NvNavbarDropdown {
   readonly label = input.required<string>();
-  /** ナビの幅いっぱいのメガメニューにする */
+  /** Make it a mega menu across the navbar */
   readonly mega = input(false, { transform: booleanAttribute });
   private readonly details = viewChild.required<ElementRef<HTMLDetailsElement>>('details');
 
@@ -98,7 +98,7 @@ export class NvNavbarDropdown {
   }
 }
 
-/** リンクのまとまり（見出し + `<li><a nvLinkGroupItem></a></li>` の並び） */
+/** Link group (a heading plus `<li><a nvLinkGroupItem></a></li>` items) */
 @Component({
   selector: 'div[nvLinkGroup]',
   encapsulation: ViewEncapsulation.None,
@@ -110,7 +110,7 @@ export class NvLinkGroup {
   readonly heading = input<string>();
 }
 
-/** NvLinkGroup の 1 行。description は下に小さく添える説明 */
+/** One NvLinkGroup row. description is small text underneath */
 @Component({
   selector: 'a[nvLinkGroupItem]',
   encapsulation: ViewEncapsulation.None,
@@ -123,13 +123,13 @@ export class NvLinkGroupItem {
   readonly description = input<string>();
 }
 
-/** SNS のアイコンの並び。中は `<li><a nvSocialLink network="github"></a></li>` */
+/** A row of social icons. Holds `<li><a nvSocialLink network="github"></a></li>` */
 @Directive({ selector: 'ul[nvSocialLinks]', host: { class: 'nv-social', '[attr.aria-label]': 'label()' } })
 export class NvSocialLinks {
   readonly label = input(injectMessages().social);
 }
 
-/** SNS のアイコンのリンク。label を省くとサービス名を読み上げる */
+/** Social icon link. Without label, the service name is announced */
 @Component({
   selector: 'a[nvSocialLink]',
   encapsulation: ViewEncapsulation.None,
@@ -144,37 +144,37 @@ export class NvSocialLink {
   protected readonly paths = socialPaths;
 }
 
-/** フッター。中に NvFooterBrand・NvFooterNav・NvFooterBottom を置く */
+/** Footer. Holds NvFooterBrand, NvFooterNav and NvFooterBottom */
 @Directive({
   selector: 'footer[nvFooter]',
   host: { '[class]': 'cls()', '[attr.data-theme]': 'theme()' },
 })
 export class NvFooter {
-  /** columns（ブランド + 列、既定）・simple（1 段）・centered（中央ぞろえ） */
+  /** columns (brand plus columns, the default), simple (one row) or centered */
   readonly variant = input<FooterVariant>('columns');
-  /** ''（上に細い線）・muted（淡い色面）・ink（濃い面） */
+  /** '' (a thin line on top), muted (a pale surface) or ink (a dark surface) */
   readonly tone = input<FooterTone>('');
   protected readonly cls = computed(() => footerClass(this.variant(), this.tone()));
   protected readonly theme = computed(() => footerTheme(this.tone()) ?? null);
 }
 
-/** フッターのロゴ・説明・SNS */
+/** The footer's logo, description and social links */
 @Directive({ selector: 'div[nvFooterBrand]', host: { class: 'nv-footer__brand' } })
 export class NvFooterBrand {}
 
-/** フッターのリンクの列（NvLinkGroup を並べる） */
+/** The footer's link columns (NvLinkGroups) */
 @Directive({ selector: 'nav[nvFooterNav]', host: { class: 'nv-footer__nav', '[attr.aria-label]': 'label()' } })
 export class NvFooterNav {
   readonly label = input(injectMessages().footer);
 }
 
-/** フッターの下の段（著作権など） */
+/** The footer's bottom row (copyright and so on) */
 @Directive({ selector: 'div[nvFooterBottom]', host: { class: 'nv-footer__bottom' } })
 export class NvFooterBottom {}
 
 export type TabItem = { value: string; label: string; disabled?: boolean; controls?: string };
 
-/** タブ（セグメント）。`<div nvTabs label="期間" [items]="items" [(value)]="range">`。クリックと左右・Home・End キーで選ぶ */
+/** Tabs (segment). `<div nvTabs label="Period" [items]="items" [(value)]="range">`. Chosen by click and the left, right, Home and End keys */
 @Component({
   selector: 'div[nvTabs]',
   encapsulation: ViewEncapsulation.None,
@@ -184,7 +184,7 @@ export type TabItem = { value: string; label: string; disabled?: boolean; contro
 })
 export class NvTabs {
   readonly items = input.required<TabItem[]>();
-  /** タブの並びの名前 */
+  /** Name of the tab list */
   readonly label = input.required<string>();
   readonly value = model<string>();
   protected readonly current = computed(() => this.value() ?? this.items()[0]?.value);
@@ -207,7 +207,7 @@ export class NvTabs {
 
 export type BreadcrumbItem = { label: string; href?: string };
 
-/** パンくず。`<nav nvBreadcrumb [items]="items">`。最後の項目がいまのページ */
+/** Breadcrumbs. `<nav nvBreadcrumb [items]="items">`. The last item is the current page */
 @Component({
   selector: 'nav[nvBreadcrumb]',
   encapsulation: ViewEncapsulation.None,
@@ -220,7 +220,7 @@ export class NvBreadcrumb {
   readonly label = input(injectMessages().breadcrumb);
 }
 
-/** ページ送り。`<nav nvPagination [current]="6" [total]="12" [href]="toHref">`。間は「…」にまとめる */
+/** Pagination. `<nav nvPagination [current]="6" [total]="12" [href]="toHref">`, with gaps collapsed into “…” */
 @Component({
   selector: 'nav[nvPagination]',
   imports: [NvIcon, NgTemplateOutlet],
@@ -232,12 +232,12 @@ export class NvBreadcrumb {
 export class NvPagination {
   readonly current = input.required({ transform: numberAttribute });
   readonly total = input.required({ transform: numberAttribute });
-  /** ページ番号からリンク先を作る */
+  /** Builds the link target from a page number */
   readonly href = input.required<(page: number) => string>();
   readonly label = input(injectMessages().pagination);
-  /** 読み上げ用の「n ページ」 */
+  /** The “Page n” label for screen readers */
   readonly pageLabel = input<(page: number) => string>(injectMessages().page);
-  /** 両端に「前へ」「次へ」の丸い矢印を出す。端のページでは薄くして押せなくする */
+  /** Shows round previous and next arrows at both ends, faded and disabled on the first and last pages */
   readonly prevNext = input(false, { transform: booleanAttribute });
   readonly prevLabel = input(injectMessages().prevPage);
   readonly nextLabel = input(injectMessages().nextPage);
@@ -247,7 +247,7 @@ export class NvPagination {
 
 export type StepItem = { title: string; description?: string };
 
-/** 手順。`<ol nvSteps [items]="items" [current]="2">`。済んだ手順は墨、いまの手順はグラデーションで塗る */
+/** Steps. `<ol nvSteps [items]="items" [current]="2">`. Done steps are filled with ink, the current one with the gradient */
 @Component({
   selector: 'ol[nvSteps]',
   encapsulation: ViewEncapsulation.None,
@@ -257,18 +257,18 @@ export type StepItem = { title: string; description?: string };
 })
 export class NvSteps {
   readonly items = input.required<StepItem[]>();
-  /** いまの手順（1 から） */
+  /** The current step (from 1) */
   readonly current = input.required({ transform: numberAttribute });
   protected state(i: number) {
     return stepState(i, this.current());
   }
 }
 
-/** 一覧。中は `<li><a nvListItem></a></li>` */
+/** List. Holds `<li><a nvListItem></a></li>` */
 @Directive({ selector: 'ul[nvList]', host: { class: 'nv-list' } })
 export class NvList {}
 
-/** 一覧の行（行全体がリンク。右に丸い矢印） */
+/** A list row (the whole row is a link, with a round arrow on the right) */
 @Component({
   selector: 'a[nvListItem]',
   imports: [NvArrow],
@@ -279,15 +279,15 @@ export class NvList {}
 })
 export class NvListItem {
   readonly heading = input.required<string>();
-  /** 上に出す日付やタグ */
+  /** Date or tags shown on top */
   readonly meta = input<string>();
 }
 
-/** タイムライン。中は `<li nvTimelineItem>` */
+/** Timeline. Holds `<li nvTimelineItem>` */
 @Directive({ selector: 'ol[nvTimeline]', host: { class: 'nv-timeline' } })
 export class NvTimeline {}
 
-/** タイムラインの 1 件。`<li nvTimelineItem heading="公開" time="2026.12.19" datetime="2026-12-19" tone="mint">本文</li>` */
+/** One timeline entry. `<li nvTimelineItem heading="Released" time="2026.12.19" datetime="2026-12-19" tone="mint">Body</li>` */
 @Component({
   selector: 'li[nvTimelineItem]',
   encapsulation: ViewEncapsulation.None,
@@ -297,15 +297,15 @@ export class NvTimeline {}
 })
 export class NvTimelineItem {
   readonly heading = input.required<string>();
-  /** 見せる日時（例: 2026.12.19） */
+  /** Displayed date (for example 2026.12.19) */
   readonly time = input<string>();
-  /** time 要素の datetime（例: 2026-12-19） */
+  /** datetime of the time element (for example 2026-12-19) */
   readonly datetime = input<string>();
   readonly tone = input<DotTone>('');
   protected readonly dot = computed(() => dotClass(this.tone()));
 }
 
-/** 開閉。`<details nvAccordion summary="質問">答え</details>`。<details> と <summary> だけで動く */
+/** Disclosure. `<details nvAccordion summary="Question">Answer</details>`. Works with just <details> and <summary> */
 @Component({
   selector: 'details[nvAccordion]',
   encapsulation: ViewEncapsulation.None,

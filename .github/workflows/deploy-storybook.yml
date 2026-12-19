@@ -1,6 +1,6 @@
 name: Deploy Storybook
 
-# main に入った変更を https://designsystem.storybook.novalumo.dev に出す
+# Deploys changes on main to https://designsystem.storybook.novalumo.dev
 on:
   push:
     branches:
@@ -17,7 +17,7 @@ on:
 permissions:
   contents: read
 
-# 新しいデプロイが来ても実行中のものは止めず、順番に出す
+# A new deploy doesn't cancel the running one; they go out in order
 concurrency:
   group: deploy-storybook
   cancel-in-progress: false
@@ -49,7 +49,7 @@ jobs:
       - name: Build Storybook
         run: pnpm build:storybook
 
-      # 静的ファイルだけの Worker として出す（アカウント ID などの設定は apps/storybook/wrangler.jsonc）
+      # Deploys as a static-assets-only Worker (account ID and other settings in apps/storybook/wrangler.jsonc)
       - name: Deploy to Cloudflare Workers
         working-directory: apps/storybook
         run: pnpm exec wrangler deploy

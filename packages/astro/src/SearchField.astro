@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 import Icon from './Icon.astro';
 
-/** 検索欄（虫めがね付き）。<form role="search"> の中に置く。label は読み上げ名（見える見出しがあるなら外の <label for> でもよい） */
+/** Search field (with a magnifier), placed inside <form role="search">. label is the accessible name (an outer <label for> also works when there is a visible heading) */
 type Props = Omit<HTMLAttributes<'input'>, 'type'> & { label?: string };
 const { label, class: className, ...rest } = Astro.props;
 ---

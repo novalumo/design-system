@@ -18,7 +18,7 @@ import { useMessages } from './locale.tsx';
 
 export type MenuProps = JSX.HTMLAttributes<HTMLDivElement> & { label: string; glass?: boolean };
 
-/** メニュー（浮く面）。上下キーで項目を移る。id と popover="auto" を付けると、popovertarget のボタンで開くメニューになる */
+/** Menu (a floating surface). Up and Down move between items. With an id and popover="auto", a popovertarget button opens it */
 export function Menu(props: MenuProps) {
   const rest = omit(props, 'label', 'glass', 'class');
   let el: HTMLDivElement | undefined;
@@ -36,7 +36,7 @@ export function Menu(props: MenuProps) {
 
 export type PopoverProps = JSX.HTMLAttributes<HTMLDivElement> & { id: string; glass?: boolean };
 
-/** ポップオーバー。開くボタンに popovertarget={id} を付ける。外を押す・Esc で閉じる */
+/** Popover. Put popovertarget={id} on the opener. An outside click or Esc closes it */
 export function Popover(props: PopoverProps) {
   const rest = omit(props, 'id', 'glass', 'class');
   let el: HTMLDivElement | undefined;
@@ -63,7 +63,7 @@ export function MenuSeparator(props: { class?: string }) {
 
 const titleIdOf = () => `nv${createUniqueId().replace(/[^a-zA-Z0-9_-]/g, '')}-title`;
 
-/** open に合わせて <dialog> を showModal() / close() する */
+/** Calls showModal() / close() on the <dialog> to follow open */
 function syncOpen(dialog: () => HTMLDialogElement | undefined, open: () => boolean) {
   createEffect(open, (isOpen) => {
     const d = dialog();
@@ -75,17 +75,17 @@ function syncOpen(dialog: () => HTMLDialogElement | undefined, open: () => boole
 
 export type DialogProps = Omit<JSX.DialogHtmlAttributes<HTMLDialogElement>, 'open' | 'title'> & {
   open: boolean;
-  /** Esc・背景・閉じるボタンで閉じたとき */
+  /** When closed by Esc, the backdrop or the close button */
   onClose: () => void;
   title: JSX.Element;
-  /** 下に並べるボタン */
+  /** Buttons along the bottom */
   actions?: JSX.Element;
   glass?: boolean;
-  /** 取り消せない操作の確認（role="alertdialog"） */
+  /** Confirmation of an action that can't be undone (role="alertdialog") */
   alert?: boolean;
 };
 
-/** ダイアログ。ネイティブの <dialog> を showModal() で開く（フォーカスの閉じ込めと Esc はブラウザが行う） */
+/** Dialog. Opens a native <dialog> with showModal() (the browser handles focus trapping and Esc) */
 export function Dialog(props: DialogProps) {
   const rest = omit(props, 'open', 'onClose', 'title', 'actions', 'glass', 'alert', 'class', 'children');
   let el: HTMLDialogElement | undefined;
@@ -114,7 +114,7 @@ export function Dialog(props: DialogProps) {
 
 export type ToastProps = JSX.HTMLAttributes<HTMLDivElement> & { glass?: boolean; icon?: boolean };
 
-/** トースト。置き場所に role="status"（急ぎは role="alert"） */
+/** Toast. Put role="status" on its container (role="alert" when urgent) */
 export function Toast(props: ToastProps) {
   const rest = omit(props, 'glass', 'icon', 'role', 'class', 'children');
   return (
@@ -127,17 +127,17 @@ export function Toast(props: ToastProps) {
 
 export type DrawerProps = Omit<JSX.DialogHtmlAttributes<HTMLDialogElement>, 'open' | 'title'> & {
   open: boolean;
-  /** 閉じるボタン・Esc・背景で閉じたとき */
+  /** When closed by the close button, Esc or the backdrop */
   onClose: () => void;
   title: JSX.Element;
-  /** end（右から、既定）・start（左から）・bottom（下から）・full（全画面メニュー） */
+  /** end (from the right, the default), start (from the left), bottom (from the bottom) or full (a full-screen menu) */
   placement?: DrawerPlacement;
   glass?: boolean;
-  /** 閉じるボタンの読み上げ名 */
+  /** Accessible name of the close button */
   closeLabel?: string;
 };
 
-/** ドロワー。ネイティブの <dialog> を showModal() で開く */
+/** Drawer. Opens a native <dialog> with showModal() */
 export function Drawer(props: DrawerProps) {
   const t = useMessages();
   const rest = omit(props, 'open', 'onClose', 'title', 'placement', 'glass', 'closeLabel', 'class', 'children', 'onClick');
@@ -148,7 +148,7 @@ export function Drawer(props: DrawerProps) {
     () => props.open,
   );
   return (
-    // 地の部分を押したら閉じる。キーボードでは <dialog> が Esc で閉じるので、key のハンドラーは要らない
+    // Clicking the backdrop closes it. On the keyboard <dialog> closes with Esc, so no key handler is needed
     // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
     <dialog
       ref={(d) => (el = d)}
@@ -182,22 +182,22 @@ export function Drawer(props: DrawerProps) {
 export type CommandPaletteProps = Omit<JSX.DialogHtmlAttributes<HTMLDialogElement>, 'open' | 'children'> & {
   items: CommandItem[];
   open?: boolean;
-  /** Esc・背景・選んだあとに閉じたとき */
+  /** When closed by Esc, the backdrop or after choosing */
   onClose?: () => void;
-  /** 項目を選んだとき（value） */
+  /** When an item is chosen (value) */
   onValueChange?: (value: string) => void;
   label?: string;
   inputLabel?: string;
   placeholder?: string;
   emptyText?: string;
-  /** Ctrl・⌘ と一緒に押すと開け閉めするキー（例: k） */
+  /** Key that toggles it together with Ctrl/⌘ (for example k) */
   hotkey?: string;
   glass?: boolean;
 };
 
 /**
- * コマンドパレット: 打って絞り込み、上下で移り Enter・クリックで操作を選ぶダイアログ。選ぶと閉じる。
- * hotkey="k" で Ctrl・⌘＋K でも開け閉めする。中身は core が描く
+ * Command palette: a dialog to filter by typing, move with Up/Down and pick an action with Enter or a click. Choosing closes it.
+ * With hotkey="k", Ctrl/⌘+K also toggles it. core draws the contents
  */
 export function CommandPalette(props: CommandPaletteProps) {
   const t = useMessages();

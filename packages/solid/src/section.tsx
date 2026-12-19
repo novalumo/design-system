@@ -4,15 +4,15 @@ import { cx, dotClass, type DotTone } from '@novalumo/ui-core';
 
 export type PageHeaderProps = Omit<JSX.HTMLAttributes<HTMLElement>, 'title'> & {
   title: JSX.Element;
-  /** 見出しの上のラベル（点＋ことば） */
+  /** Label above the heading (a dot plus words) */
   eyebrow?: JSX.Element;
-  /** ラベルの点の色 */
+  /** Colour of the label's dot */
   tone?: DotTone;
-  /** 見出しの下の補足文 */
+  /** Lead text under the heading */
   lead?: JSX.Element;
 };
 
-/** ページの見出し: ラベル・h1・補足文。children は補足のあと（検索欄など） */
+/** Page header: label, h1 and lead. children follow the lead (a search field and so on) */
 export function PageHeader(props: PageHeaderProps) {
   const rest = omit(props, 'title', 'eyebrow', 'tone', 'lead', 'class', 'children');
   return (
@@ -32,13 +32,13 @@ export function PageHeader(props: PageHeaderProps) {
 
 export type SectionHeaderProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, 'title'> & {
   title: JSX.Element;
-  /** 見出しの段。既定は 2 */
+  /** Heading level. Defaults to 2 */
   level?: 2 | 3;
-  /** 見出しの下の補足文 */
+  /** Lead text under the heading */
   lead?: JSX.Element;
 };
 
-/** セクションの見出し: 見出し・補足文。children は右に寄せる操作（「すべて見る」の Button など） */
+/** Section header: heading and lead. children are actions on the right (a “See all” Button and so on) */
 export function SectionHeader(props: SectionHeaderProps) {
   const rest = omit(props, 'title', 'level', 'lead', 'class', 'children');
   return (
@@ -54,7 +54,7 @@ export function SectionHeader(props: SectionHeaderProps) {
   );
 }
 
-/** 項目と内容の一覧（会社概要・募集要項など）。中は DescriptionItem。置いた場所が広ければ横に並ぶ */
+/** Description list (company profiles, job postings and so on). Holds DescriptionItems, side by side in a wide container */
 export function DescriptionList(props: JSX.HTMLAttributes<HTMLDListElement>) {
   const rest = omit(props, 'class');
   return <dl class={cx('nv-dl', props.class as string)} {...rest} />;
@@ -62,7 +62,7 @@ export function DescriptionList(props: JSX.HTMLAttributes<HTMLDListElement>) {
 
 export type DescriptionItemProps = JSX.HTMLAttributes<HTMLDivElement> & { term: JSX.Element };
 
-/** 一覧の 1 行。term が項目、children が内容 */
+/** One row: term is the term, children the description */
 export function DescriptionItem(props: DescriptionItemProps) {
   const rest = omit(props, 'term', 'class', 'children');
   return (

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Icon from './Icon.vue';
 
-/** 検索欄（虫めがね付き）。<form role="search"> の中に置く。属性は input に渡る */
+/** Search field (with a magnifier), placed inside <form role="search">. Attributes go to the input */
 defineOptions({ inheritAttrs: false });
 defineProps<{ label?: string }>();
 const model = defineModel<string>();

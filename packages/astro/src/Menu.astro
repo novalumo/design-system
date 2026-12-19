@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 
-/** メニュー（浮く面）。上下キーで項目を移る。id と popover="auto" を付けると、popovertarget のボタンで開くメニューになる */
+/** Menu (a floating surface). Up and Down move between items. With an id and popover="auto", a popovertarget button opens it */
 type Props = HTMLAttributes<'div'> & { label: string; glass?: boolean };
 const { label, glass = true, class: className, ...rest } = Astro.props;
 ---

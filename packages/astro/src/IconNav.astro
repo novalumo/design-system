@@ -4,8 +4,8 @@ import { cx, type IconNavVariant } from '@novalumo/ui-core';
 import { messagesFor } from './locale.ts';
 
 /**
- * アイコン付きのナビ。variant: bottom（画面下に浮くバー、スマホ）・rail（画面左の縦の列）。中に IconNavLink を 3〜5 個。
- * rail の上に置くもの（FAB など）は slot="lead"
+ * Icon navigation. variant: bottom (a bar floating at the bottom, for phones) or rail (a vertical column on the left). Holds 3–5 IconNavLinks.
+ * Content above the rail (a FAB and so on) goes in slot="lead"
  */
 type Props = HTMLAttributes<'nav'> & { label?: string; variant?: IconNavVariant; glass?: boolean };
 const t = messagesFor(Astro);

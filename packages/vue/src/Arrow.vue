@@ -2,7 +2,7 @@
 import { arrowClass, type ArrowVariant } from '@novalumo/ui-core';
 import Icon from './Icon.vue';
 
-/** 丸い矢印。「進む」操作にだけ付ける */
+/** Round arrow, only for “go forward” actions */
 withDefaults(defineProps<{ variant?: ArrowVariant }>(), { variant: '' });
 </script>
 

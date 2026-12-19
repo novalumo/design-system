@@ -4,8 +4,8 @@ import { cx, type IconName } from '@novalumo/ui-core';
 import Icon from './Icon.astro';
 
 /**
- * FAB（画面でいちばん大事な操作）。label は名前（extended なら文字として見せる、なければ aria-label）。
- * href を渡すとリンクになる。アイコンは icon か slot="icon"
+ * FAB (the most important action on the screen). label is its name (visible text with extended, otherwise aria-label).
+ * With href it becomes a link. The icon comes from icon or slot="icon"
  */
 type Props = HTMLAttributes<'button'> & { label: string; icon?: IconName; extended?: boolean; href?: string };
 const { label, icon = 'plus', extended = false, href, class: className, ...rest } = Astro.props;

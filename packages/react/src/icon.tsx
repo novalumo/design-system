@@ -3,7 +3,7 @@ import { arrowClass, iconPaths, type ArrowVariant, type IconName } from '@novalu
 
 export type IconProps = Omit<SVGProps<SVGSVGElement>, 'children'> & { name: IconName };
 
-/** 線のアイコン（飾り。意味は隣の文字か aria-label で伝える） */
+/** Line icon (decorative; meaning comes from adjacent text or aria-label) */
 export function Icon({ name, ...rest }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" {...rest}>
@@ -14,7 +14,7 @@ export function Icon({ name, ...rest }: IconProps) {
 
 export type ArrowProps = { variant?: ArrowVariant; className?: string };
 
-/** 丸い矢印。「進む」操作にだけ付ける */
+/** Round arrow, only for “go forward” actions */
 export function Arrow({ variant = '', className }: ArrowProps) {
   return (
     <span className={[arrowClass(variant), className].filter(Boolean).join(' ')}>

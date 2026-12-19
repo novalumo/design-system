@@ -6,10 +6,10 @@
   type Props = HTMLAttributes<HTMLElement> & {
     variant?: FooterVariant;
     tone?: FooterTone;
-    /** 下の段（著作権など） */
+    /** Bottom row (copyright and so on) */
     bottom?: Snippet;
   };
-  /** フッター。variant: columns・simple・centered、tone: ''・muted・ink。中に FooterBrand・FooterNav を置く */
+  /** Footer. variant: columns, simple or centered; tone: '', muted or ink. Holds FooterBrand and FooterNav */
   let { variant = 'columns', tone = '', bottom, class: className, children, ...rest }: Props = $props();
 </script>
 

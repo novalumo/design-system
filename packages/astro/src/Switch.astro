@@ -3,8 +3,8 @@ import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 
 /**
- * スイッチ（押すとすぐ反映される設定）。名前は aria-label か aria-labelledby で付ける。
- * 押すと aria-checked が切り替わり、"nv-change" イベント（detail.checked）を出す
+ * Switch (a setting that applies immediately). Name it with aria-label or aria-labelledby.
+ * Pressing toggles aria-checked and fires an "nv-change" event (detail.checked)
  */
 type Props = Omit<HTMLAttributes<'button'>, 'children'> & { checked?: boolean };
 const { checked = false, class: className, ...rest } = Astro.props;

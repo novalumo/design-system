@@ -4,7 +4,7 @@
   import Icon from './Icon.svelte';
 
   type Props = HTMLDetailsAttributes & { label: string; mega?: boolean };
-  /** ナビのドロップダウン（NavbarLinks の中に置く）。<details> で開閉し、外を押す・Esc で閉じる。mega でメガメニュー */
+  /** Navbar dropdown (placed inside NavbarLinks). Opens with <details>; an outside click or Esc closes it. mega makes it a mega menu */
   let { label, mega = false, class: className, children, ...rest }: Props = $props();
   let el: HTMLDetailsElement | undefined = $state();
   $effect(() => (el ? bindDropdown(el) : undefined));

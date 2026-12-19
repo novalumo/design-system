@@ -1,6 +1,6 @@
 /**
- * Astro の部品のブラウザ側の動き（部品の <script> から読み込む。Astro が 1 回だけ読み込むようまとめる）。
- * スイッチとタブは Astro の部品が付ける印だけを見る。島（React など）の同じ部品を二重に動かさないため
+ * Browser behaviour for the Astro components (loaded from the components' <script>, bundled so Astro loads it once).
+ * Switches and tabs only look at the markers the Astro components add, so the same components in islands (React and so on) aren't driven twice
  */
 import { enhance } from '@novalumo/ui-core';
 

@@ -1,21 +1,21 @@
 /**
- * カレンダー（月の表から日付を選ぶ）。中身の HTML は core が作り、どのフレームワークも同じものを外側の要素に入れる。
- * 月を送ったときの描き直しも core の bindCalendar が行う（フレームワークは外側の要素だけを持つ）
+ * Calendar (pick a date from a month grid). core builds the inner HTML, and every framework puts the same markup in the outer element.
+ * Redrawing when the month changes is also done by core's bindCalendar (frameworks only own the outer element)
  */
 import { getMessages } from './messages.ts';
 import { iconPaths } from './icons.ts';
 
 export type CalendarOptions = {
-  /** 表の見出しなどの id の頭 */
+  /** Prefix for ids such as the grid heading */
   id: string;
-  /** 選んでいる日（YYYY-MM-DD） */
+  /** The chosen day (YYYY-MM-DD) */
   value?: string | null;
-  /** 出す月（YYYY-MM）。省くと value の月、なければ today の月 */
+  /** The month to show (YYYY-MM). Defaults to the month of value, then of today */
   month?: string | null;
-  /** 選べる最初の日・最後の日（YYYY-MM-DD） */
+  /** The first and last days that can be chosen (YYYY-MM-DD) */
   min?: string | null;
   max?: string | null;
-  /** 今日（YYYY-MM-DD）。省くと端末の今日 */
+  /** Today (YYYY-MM-DD). Defaults to the device's today */
   today?: string | null;
   prevLabel?: string;
   nextLabel?: string;
@@ -25,10 +25,10 @@ export type CalendarOptions = {
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-/** Date をその土地の日付の YYYY-MM-DD にする */
+/** Turns a Date into a local YYYY-MM-DD */
 export const toISODate = (d: Date): string => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
-/** YYYY-MM-DD（または YYYY-MM）を、その土地の 0 時の Date にする。読めなければ null */
+/** Turns YYYY-MM-DD (or YYYY-MM) into a Date at local midnight, or null if it can't be read */
 export const parseISODate = (s: string | null | undefined): Date | null => {
   const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(s ?? '');
   if (!m) return null;
@@ -42,7 +42,7 @@ export const addDays = (iso: string, days: number): string => {
   return toISODate(d);
 };
 
-/** 月を足す。日は月末を越えないよう丸める（1/31 の 1 か月後は 2/28） */
+/** Adds months, clamping the day to the end of the month (one month after 1/31 is 2/28) */
 export const addMonths = (iso: string, months: number): string => {
   const d = parseISODate(iso)!;
   const day = d.getDate();
@@ -53,7 +53,7 @@ export const addMonths = (iso: string, months: number): string => {
   return toISODate(d);
 };
 
-/** 日付のキー操作で移る先。左右で 1 日、上下で 1 週、Home・End で週の端、PageUp・PageDown で 1 か月（Shift で 1 年） */
+/** Where a date key moves to: left/right a day, up/down a week, Home/End the ends of the week, PageUp/PageDown a month (a year with Shift) */
 export const calendarKeyTarget = (iso: string, key: string, shift = false): string | null => {
   const dow = parseISODate(iso)!.getDay();
   switch (key) {
@@ -78,7 +78,7 @@ export const calendarKeyTarget = (iso: string, key: string, shift = false): stri
   }
 };
 
-/** 月（YYYY-MM-01 から始まる）の週ごとの日付。月の外は null */
+/** The dates of a month (starting YYYY-MM-01) by week; null outside the month */
 export const calendarWeeks = (month: string): Array<Array<string | null>> => {
   const first = parseISODate(month)!;
   const days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
@@ -92,7 +92,7 @@ const chevron = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><
 
 const inRange = (iso: string, min?: string | null, max?: string | null) => (!min || iso >= min) && (!max || iso <= max);
 
-/** 出す月と、Tab で入る日（選んだ日 → 今日 → 1 日。選べない日なら月の最初の選べる日） */
+/** The month to show and the day that takes Tab (chosen day → today → the 1st; if that can't be chosen, the first day that can) */
 export const calendarState = (o: CalendarOptions): { month: string; focus: string } => {
   const today = o.today ?? toISODate(new Date());
   const month = (o.month ?? o.value ?? today).slice(0, 7);
@@ -103,7 +103,7 @@ export const calendarState = (o: CalendarOptions): { month: string; focus: strin
   return { month, focus: pick ?? days.find((d) => inRange(d, o.min, o.max)) ?? `${month}-01` };
 };
 
-/** カレンダーの中身の HTML。外側の `.nv-calendar` に入れる */
+/** The inner HTML of a calendar, for the outer `.nv-calendar` */
 export const calendarHTML = (o: CalendarOptions, focus?: string): string => {
   const today = o.today ?? toISODate(new Date());
   const state = calendarState(o);
@@ -137,7 +137,7 @@ export const calendarHTML = (o: CalendarOptions, focus?: string): string => {
   return `${head}<table class="nv-calendar__grid" aria-labelledby="${titleId}"><thead><tr>${th}</tr></thead><tbody>${rows}</tbody></table>`;
 };
 
-/** 外側の要素の data-nv-* から読む */
+/** Read from the outer element's data-nv-* */
 export const calendarOptionsFrom = (root: HTMLElement): CalendarOptions => ({
   id: root.id || 'nv-calendar',
   value: root.dataset.nvValue || null,

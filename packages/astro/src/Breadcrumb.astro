@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 import { messagesFor } from './locale.ts';
 
 export type BreadcrumbItem = { label: string; href?: string };
-/** パンくず。最後の項目がいまのページ */
+/** Breadcrumbs. The last item is the current page */
 type Props = HTMLAttributes<'nav'> & { items: BreadcrumbItem[]; label?: string };
 const t = messagesFor(Astro);
 const { items, label = t.breadcrumb, ...rest } = Astro.props;

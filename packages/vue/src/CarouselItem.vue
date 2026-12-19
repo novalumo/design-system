@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** カルーセルの 1 枚 */
+/** One carousel item */
 </script>
 
 <template>

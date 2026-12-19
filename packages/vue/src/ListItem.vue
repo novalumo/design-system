@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Arrow from './Arrow.vue';
 
-/** 一覧の行（行全体がリンク）。meta の slot に日付やタグを入れる */
+/** A list row (the whole row is a link). The meta slot holds the date or tags */
 defineProps<{ href: string; title: string }>();
 </script>
 

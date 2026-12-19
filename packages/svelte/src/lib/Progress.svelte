@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { clampPercent, cx } from '@novalumo/ui-core';
 
-  /** 進み具合の線。value（0〜100）を省くと流れる帯 */
+  /** Progress bar. Without value (0–100), a moving band */
   let { value, label, class: className, ...rest }: HTMLAttributes<HTMLDivElement> & { value?: number; label: string } = $props();
   const v = $derived(value === undefined ? undefined : clampPercent(value));
 </script>

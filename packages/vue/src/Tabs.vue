@@ -4,7 +4,7 @@ import { nextTabIndex } from '@novalumo/ui-core';
 
 export type TabItem = { value: string; label: string; disabled?: boolean; controls?: string };
 
-/** タブ（セグメント）。v-model に選んだ value が入る。クリックと左右・Home・End キーで選ぶ */
+/** Tabs (segment). v-model gets the chosen value. Chosen by click and the left, right, Home and End keys */
 const props = defineProps<{ items: TabItem[]; label: string }>();
 const model = defineModel<string>();
 const buttons = ref<HTMLButtonElement[]>([]);

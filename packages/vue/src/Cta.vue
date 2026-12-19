@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ctaClass, type CtaTone } from '@novalumo/ui-core';
 
-/** CTA の帯: 見出し・補足文。slot は右（狭い幅では下）に置くボタン。tone を省くとブランドのグラデーション */
+/** CTA band: heading and lead. The slot holds buttons on the right (below when narrow). Without tone, the brand gradient */
 withDefaults(defineProps<{ title: string; lead?: string; level?: 2 | 3; tone?: CtaTone }>(), { level: 2, tone: '' });
 </script>
 

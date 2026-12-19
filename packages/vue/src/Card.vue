@@ -3,13 +3,13 @@ import { computed } from 'vue';
 import { cardClass, type ArrowVariant, type CardTone } from '@novalumo/ui-core';
 import Arrow from './Arrow.vue';
 
-/** 色面のカード。区切りは色で付け、枠と影は付けない */
+/** Colour-surface card, separated by colour with no border or shadow */
 const props = withDefaults(
   defineProps<{
     tone?: CardTone;
-    /** 外側の要素。既定は article */
+    /** Outer element. Defaults to article */
     as?: 'article' | 'section' | 'div' | 'li';
-    /** 右下に丸い矢印を出す（カード全体をリンクにするとき） */
+    /** Shows a round arrow at the bottom right (when the whole card is a link) */
     arrow?: boolean | ArrowVariant;
   }>(),
   { tone: '', as: 'article', arrow: false },

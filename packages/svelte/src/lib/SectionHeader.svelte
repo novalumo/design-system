@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import { cx } from '@novalumo/ui-core';
 
-  /** セクションの見出し: 見出し・補足文。children は右に寄せる操作（「すべて見る」の Button など）。level は見出しの段（既定は 2） */
+  /** Section header: heading and lead. children are actions on the right (a “See all” Button and so on). level is the heading level (2 by default) */
   let {
     title,
     level = 2,

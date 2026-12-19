@@ -1,7 +1,7 @@
 import { addons } from 'storybook/manager-api';
 import { create } from 'storybook/theming';
 
-// Storybook 自体の見た目もブランドに合わせる（明るい地・主色の青・角丸）
+// Brand Storybook itself too (light background, primary blue, rounded corners)
 addons.setConfig({
   theme: create({
     base: 'light',

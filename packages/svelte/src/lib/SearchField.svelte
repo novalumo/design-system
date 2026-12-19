@@ -3,7 +3,7 @@
   import { cx } from '@novalumo/ui-core';
   import Icon from './Icon.svelte';
 
-  /** 検索欄（虫めがね付き）。<form role="search"> の中に置く。bind:value で値を受け渡す */
+  /** Search field (with a magnifier), placed inside <form role="search">. bind:value passes the value */
   let { label, value = $bindable(), class: className, ...rest }: Omit<HTMLInputAttributes, 'type'> & { label?: string } = $props();
 </script>
 

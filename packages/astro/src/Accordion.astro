@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cx } from '@novalumo/ui-core';
 
-/** 開閉。<details> と <summary> だけで動く */
+/** Disclosure. Works with just <details> and <summary> */
 type Props = HTMLAttributes<'details'> & { summary: string };
 const { summary, class: className, ...rest } = Astro.props;
 ---

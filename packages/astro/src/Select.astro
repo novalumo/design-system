@@ -6,7 +6,7 @@ import { fieldIds, type FieldOwn } from './field.ts';
 import { messagesFor } from './locale.ts';
 
 export type SelectOption = { value: string; label: string; disabled?: boolean };
-/** 選択欄（ラベル付き）。options か <option> の子要素で選択肢を渡す。value で選んでおく値 */
+/** Select (with label). Pass options, or <option> children. value is the preselected value */
 type Props = HTMLAttributes<'select'> & FieldOwn & { options?: SelectOption[]; value?: string };
 const t = messagesFor(Astro);
 const { label, hint, error, requiredLabel = t.required, fieldClass, id, class: className, required, options, value, ...rest } = Astro.props;

@@ -2,7 +2,7 @@
 import type { IconName } from '@novalumo/ui-core';
 import Icon from './Icon.vue';
 
-/** FAB（画面でいちばん大事な操作）。extended で文字も見せる。アイコンは icon か icon の slot */
+/** FAB (the most important action on the screen). extended shows the text too. The icon comes from icon or the icon slot */
 withDefaults(defineProps<{ label: string; icon?: IconName; extended?: boolean; href?: string }>(), { icon: 'plus', extended: false });
 </script>
 

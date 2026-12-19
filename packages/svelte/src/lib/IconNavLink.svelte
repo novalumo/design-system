@@ -5,7 +5,7 @@
   import Icon from './Icon.svelte';
 
   type Props = HTMLAnchorAttributes & { icon?: IconName; iconSnippet?: Snippet; current?: boolean };
-  /** IconNav の 1 項目。ことばは短く */
+  /** One IconNav item. Keep the words short */
   let { icon = 'home', iconSnippet, current = false, class: className, children, ...rest }: Props = $props();
 </script>
 

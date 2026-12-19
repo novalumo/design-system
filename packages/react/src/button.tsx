@@ -6,9 +6,9 @@ type Common = {
   variant?: ButtonVariant;
   size?: ControlSize;
   block?: boolean;
-  /** 末尾に丸い矢印を付ける（次の画面へ・送信へなど「進む」操作だけ） */
+  /** Adds a trailing round arrow (only for “go forward” actions such as next screen or submit) */
   arrow?: boolean;
-  /** アイコンだけの丸いボタン。aria-label を必ず付ける */
+  /** Round icon-only button. Always give it an aria-label */
   iconOnly?: boolean;
   children?: ReactNode;
 };
@@ -16,7 +16,7 @@ type Common = {
 export type ButtonProps = Common &
   (({ href?: undefined } & ButtonHTMLAttributes<HTMLButtonElement>) | ({ href: string } & AnchorHTMLAttributes<HTMLAnchorElement>));
 
-/** ボタン。href を渡すと <a> になる */
+/** Button. Becomes an <a> when given href */
 export function Button({ variant, size, block, arrow, iconOnly, className, children, ...rest }: ButtonProps) {
   const cls = cx(buttonClass({ variant, size, block, iconOnly }), className);
   const content = (

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute
 import { avatarClass, clampPercent, countClass, dotClass, type AvatarTone, type DotTone } from '@novalumo/ui-core';
 import { injectMessages } from './locale.ts';
 
-/** 点。色は必ず隣の文字と一緒に使う。`<span nvDot="mint"></span>` */
+/** Dot. Colour always goes with adjacent text. `<span nvDot="mint"></span>` */
 @Component({
   selector: 'span[nvDot]',
   encapsulation: ViewEncapsulation.None,
@@ -15,7 +15,7 @@ export class NvDot {
   protected readonly cls = computed(() => dotClass(this.nvDot() || ''));
 }
 
-/** タグ: 点 + ことば。`<span nvTag tone="mint">`、リンクなら `<a nvTag href>` */
+/** Tag: a dot plus words. `<span nvTag tone="mint">`, or `<a nvTag href>` for a link */
 @Component({
   selector: 'span[nvTag], a[nvTag]',
   imports: [NvDot],
@@ -28,7 +28,7 @@ export class NvTag {
   readonly tone = input<DotTone>('');
 }
 
-/** 件数や NEW の小さな塗り。分類には使わない */
+/** A small fill for a count or NEW. Not for categories */
 @Component({
   selector: 'span[nvCount]',
   encapsulation: ViewEncapsulation.None,
@@ -41,7 +41,7 @@ export class NvCount {
   protected readonly cls = computed(() => countClass(this.brand()));
 }
 
-/** 丸いアバター。画像（src）がなければ中の頭文字を出し、avatarName を読み上げる */
+/** Round avatar. Without an image (src) it shows the initials inside and announces avatarName */
 @Component({
   selector: 'span[nvAvatar]',
   encapsulation: ViewEncapsulation.None,
@@ -56,19 +56,19 @@ export class NvCount {
 })
 export class NvAvatar {
   readonly tone = input<AvatarTone>('');
-  /** 直径（px） */
+  /** Diameter (px) */
   readonly size = input<number | undefined, unknown>(undefined, {
     transform: (v: unknown) => (v == null ? undefined : numberAttribute(v)),
   });
   readonly src = input<string>();
-  /** 画像の代替テキスト、または頭文字だけのときの名前 */
+  /** Alt text for the image, or the name when only initials are shown */
   readonly avatarName = input<string>();
   protected readonly cls = computed(() => avatarClass(this.tone()));
   protected readonly sizePx = computed(() => (this.size() ? `${this.size()}px` : null));
   protected readonly labelled = computed(() => !this.src() && !!this.avatarName());
 }
 
-/** アバターを重ねて並べる */
+/** Overlapping stack of avatars */
 @Component({
   selector: 'span[nvAvatarGroup]',
   encapsulation: ViewEncapsulation.None,
@@ -78,7 +78,7 @@ export class NvAvatar {
 })
 export class NvAvatarGroup {}
 
-/** 進み具合の輪。中の文字を省くと「72%」 */
+/** Progress ring. Without inner text, shows “72%” */
 @Component({
   selector: 'span[nvRing]',
   encapsulation: ViewEncapsulation.None,
@@ -89,14 +89,14 @@ export class NvAvatarGroup {}
 export class NvRing {
   /** 0〜100 */
   readonly value = input.required({ transform: numberAttribute });
-  /** 読み上げ用の説明。省略すると「72 パーセント」 */
+  /** Accessible description. Defaults to “72 percent” */
   readonly label = input<string>();
   protected readonly v = computed(() => clampPercent(this.value()));
   private readonly t = injectMessages();
   protected readonly ariaLabel = computed(() => this.label() ?? this.t.percent(this.v()));
 }
 
-/** 大きな数字と単位、下にラベル */
+/** A large number and unit, with a label below */
 @Component({
   selector: 'div[nvStat]',
   encapsulation: ViewEncapsulation.None,

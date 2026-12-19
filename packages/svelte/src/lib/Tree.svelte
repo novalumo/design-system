@@ -6,14 +6,14 @@
   type Props = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
     items: TreeNode[];
     label: string;
-    /** 選んでいる項目の value（bind:value） */
+    /** value of the chosen item (bind:value) */
     value?: string;
     onValueChange?: (value: string) => void;
   };
 
   /**
-   * ツリー: 入れ子の一覧から 1 つを選ぶ。上下で移り、右で開く・左で閉じる。子を持つ項目は開け閉めだけ。
-   * 中身は core が描く。開け閉めは DOM に任せ、value が変わっても描き直さずに合わせる
+   * Tree: pick one item from a nested list. Up and Down move, Right opens, Left closes. Items with children only toggle.
+   * core draws the contents. Expansion is left to the DOM, and a changed value is synced without redrawing
    */
   let { items, label, value = $bindable(), onValueChange, class: className, ...rest }: Props = $props();
   const html = $derived(treeHTML(items, untrack(() => value)));
@@ -39,5 +39,5 @@
   });
 </script>
 
-<!-- 中身は core が作る HTML（ラベルは core がエスケープする） -->
+<!-- The contents are HTML built by core (core escapes the labels) -->
 <div bind:this={el} role="tree" aria-label={label} class={cx('nv-tree', className as string)} data-nv-value={value} {...rest}>{@html html}</div>
