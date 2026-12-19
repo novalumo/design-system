@@ -1,0 +1,55 @@
+{
+  "name": "@novalumo/ui-angular",
+  "version": "0.4.0",
+  "description": "Novalumo デザインシステムの Angular 部品",
+  "keywords": [
+    "angular",
+    "design-system",
+    "novalumo"
+  ],
+  "homepage": "https://designsystem.novalumo.com",
+  "license": "MIT",
+  "author": "Novalumo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/novalumo/design-system.git",
+    "directory": "packages/angular"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && ngc -p tsconfig.build.json",
+    "test:compile": "rm -rf node_modules/.test && ngc -p tsconfig.test.json",
+    "typecheck": "ngc -p tsconfig.test.json --noEmit"
+  },
+  "dependencies": {
+    "@novalumo/ui-core": "workspace:*",
+    "@novalumo/ui-css": "workspace:*"
+  },
+  "devDependencies": {
+    "@angular/common": "22.3.3",
+    "@angular/compiler": "22.3.3",
+    "@angular/compiler-cli": "22.3.3",
+    "@angular/core": "22.3.3",
+    "@angular/platform-browser": "22.3.3",
+    "@angular/platform-server": "22.3.3",
+    "jsdom": "catalog:",
+    "rxjs": "^7.8.2",
+    "typescript": "~6.0.3"
+  },
+  "peerDependencies": {
+    "@angular/core": "^21.0.0 || ^22.0.0"
+  }
+}

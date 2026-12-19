@@ -32,6 +32,14 @@
 - **`Dynamic` はサーバーの HTML に `_hk`（hydration の目印）を付ける。** parity の比較では無視しています。
 - **テストは 2 通りにコンパイルする。** 見本との比較はサーバー用（`vitest.config.ts`）、操作のテストはブラウザー用（`vitest.dom.config.ts`、`*.dom.test.tsx`）です。Solid 2 は更新をまとめて反映するので、操作のあとに `flush()` を呼んでから確かめます。
 
+## Angular
+
+- **静的に書いた入力は属性としても残る。** `<div nvAlert variant="success">` は `variant="success"` を出します。HTML の属性と同じ名前（`title`・`id`・`name`・`hidden`）の入力は意味が変わるので作りません（`heading`・`tipId`・`avatarName`）。parity の見本では入力を `[x]="…"` で渡し、部品を選ぶ `nvXxx` 属性と Angular の `ng-` 属性は比べません。
+- **束ねた class の並びは入れ替わる。** parity の比較では class を並べ替えています。
+- **テストは ngc でコンパイルしてから動かす。** JIT ではシグナルの入力を読めません。ルートの `pnpm test` が先に `test:compile` を実行します。部分コンパイルの `@angular/common` を動かすため、テストの最初で `@angular/compiler` を読みます。
+- **oxfmt は `template:` の中の Angular のテンプレートも整形し、文字の前後に空白を入れる。** `<button>{{ label }}</button>` が `" 月 "` になり HTML が変わったので、`packages/angular` では埋め込みの整形を切っています（`.oxfmtrc.json` の overrides）。
+- **TypeScript は 6.0 系。** Angular 22 の ngc は TypeScript 6.0 だけを受け付けるので、catalog の版ではなく `~6.0.3` にしています。
+
 ## HTML（ui-web）
 
 - **`sideEffects` に載っていないファイルの `import './x.ts'` は、Vite が消す。** `packages/web/package.json` の `sideEffects` は配る `dist` のファイルだけを挙げているので、1 ファイル版（`src/standalone.ts`）で `import './auto.ts'` と書くと起動が消えました。起動は `start()` を呼ぶ形にしています。1 ファイル版を直したら、ブラウザーで実際に読み込んで確かめます。

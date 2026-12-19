@@ -1,0 +1,186 @@
+import { Component, InjectionToken, inject } from '@angular/core';
+import type { CaseName } from '../../../test/parity/cases.ts';
+import { NV_COMPONENTS } from '../src/index.ts';
+
+export const CASE = new InjectionToken<CaseName>('case');
+
+/**
+ * test/parity/cases.ts と同じ組み立て。部品の入力は [x]="…" で渡す（静的に書くと Angular は属性としても残すため）。
+ * HTML の属性（href・name・aria-* など）はそのまま書く
+ */
+@Component({
+  selector: 'test-root',
+  imports: [NV_COMPONENTS],
+  template: `
+    @switch (name) {
+      @case ('button') {
+        <button nvButton>送る</button>
+      }
+      @case ('buttonLink') {
+        <a nvButton href="/next" [variant]="'tint'" [arrow]="true">次へ</a>
+      }
+      @case ('tag') {
+        <span nvTag [tone]="'mint'">公開中</span>
+      }
+      @case ('tagLink') {
+        <a nvTag href="/tags/astro">Astro</a>
+      }
+      @case ('card') {
+        <article nvCard [tone]="'sky'" [arrow]="true">
+          <h3 nvCardTitle [href]="'/a'">見出し</h3>
+          <p nvCardText>本文</p>
+        </article>
+      }
+      @case ('cardPlain') {
+        <article nvCard [tone]="'plain'">
+          <div nvCardMedia>画像</div>
+          <h3 nvCardTitle [href]="'/a'">見出し</h3>
+        </article>
+      }
+      @case ('alert') {
+        <div nvAlert [variant]="'success'" [heading]="'保存しました'">内容</div>
+      }
+      @case ('input') {
+        <div nvField [label]="'メール'" [hint]="'仕事用'" [error]="'形式が違います'"><input nvInput id="email" required /></div>
+      }
+      @case ('select') {
+        <div nvField [label]="'地域'">
+          <select nvInput id="region">
+            <option value="jp">日本</option>
+          </select>
+        </div>
+      }
+      @case ('checkbox') {
+        <label nvCheck><input type="checkbox" name="agree" />同意する</label>
+      }
+      @case ('choice') {
+        <label nvChoice [heading]="'月額'" [description]="'毎月払う'"><input type="radio" name="plan" value="monthly" /></label>
+      }
+      @case ('switch') {
+        <button nvSwitch aria-label="通知" [checked]="true"></button>
+      }
+      @case ('tabs') {
+        <div
+          nvTabs
+          [label]="'期間'"
+          [items]="[
+            { value: 'm', label: '月' },
+            { value: 'y', label: '年' },
+          ]"
+          [value]="'y'"
+        ></div>
+      }
+      @case ('navbar') {
+        <nav nvNavbar>
+          <ul nvNavbarLinks>
+            <li><a nvNavbarLink href="/" [current]="true">ホーム</a></li>
+          </ul>
+        </nav>
+      }
+      @case ('navbarBar') {
+        <nav nvNavbar [variant]="'bar'" [center]="true" [label]="'サイト'">
+          <a nvNavbarBrand href="/">Novalumo</a>
+          <ul nvNavbarLinks>
+            <li><a nvNavbarLink href="/a">A</a></li>
+          </ul>
+          <div nvNavbarActions><button nvButton>B</button></div>
+        </nav>
+      }
+      @case ('navbarDropdown') {
+        <li nvNavbarDropdown [label]="'製品'" [mega]="true">
+          <div nvLinkGroup [heading]="'アプリ'">
+            <li><a nvLinkGroupItem href="/x" [description]="'説明'">X</a></li>
+          </div>
+        </li>
+      }
+      @case ('social') {
+        <ul nvSocialLinks>
+          <li><a nvSocialLink [network]="'github'" href="https://github.com/novalumo"></a></li>
+        </ul>
+      }
+      @case ('footer') {
+        <footer nvFooter [tone]="'ink'">
+          <div nvFooterBrand>ロゴ</div>
+          <nav nvFooterNav>
+            <div nvLinkGroup [heading]="'会社'">
+              <li><a nvLinkGroupItem href="/about">概要</a></li>
+            </div>
+          </nav>
+          <div nvFooterBottom><p>© Novalumo</p></div>
+        </footer>
+      }
+      @case ('breadcrumb') {
+        <nav nvBreadcrumb [items]="[{ label: 'ホーム', href: '/' }, { label: 'お知らせ' }]"></nav>
+      }
+      @case ('pagination') {
+        <nav nvPagination [current]="6" [total]="12" [href]="toHref"></nav>
+      }
+      @case ('paginationPrevNext') {
+        <nav nvPagination [current]="1" [total]="2" [href]="toHref" [prevNext]="true"></nav>
+      }
+      @case ('steps') {
+        <ol nvSteps [current]="2" [items]="[{ title: '入力', description: '内容を書く' }, { title: '確認' }, { title: '完了' }]"></ol>
+      }
+      @case ('listItem') {
+        <li><a nvListItem href="/n/1" [heading]="'お知らせ'" [meta]="'2026.12.18'"></a></li>
+      }
+      @case ('notice') {
+        <a nvNotice href="/info" [tone]="'warning'">年末年始の休業</a>
+      }
+      @case ('avatar') {
+        <span nvAvatar [tone]="'peach'" [size]="40" [avatarName]="'ノバ'">ノ</span>
+      }
+      @case ('ring') {
+        <span nvRing [value]="72"></span>
+      }
+      @case ('stat') {
+        <div nvStat [value]="98" [unit]="'%'" [label]="'満足度'"></div>
+      }
+      @case ('accordion') {
+        <details nvAccordion [summary]="'質問'">答え</details>
+      }
+      @case ('toast') {
+        <div nvToast>コピーしました</div>
+      }
+      @case ('chips') {
+        <div nvChipGroup [label]="'絞り込み'"><button nvChip [selected]="true">Astro</button><button nvChip>Vue</button></div>
+      }
+      @case ('progress') {
+        <div nvProgress [value]="40" [label]="'アップロード'"></div>
+      }
+      @case ('progressIndeterminate') {
+        <div nvProgress [label]="'読み込み中'"></div>
+      }
+      @case ('spinner') {
+        <span nvSpinner></span>
+      }
+      @case ('slider') {
+        <input type="range" nvSlider min="0" max="100" value="30" aria-label="音量" />
+      }
+      @case ('tooltip') {
+        <span nvTooltip [tipId]="'tip'" [text]="'コピー'"><button type="button" aria-describedby="tip">C</button></span>
+      }
+      @case ('divider') {
+        <div nvDivider>または</div>
+      }
+      @case ('fab') {
+        <button nvFab [label]="'新規作成'" [extended]="true"></button>
+      }
+      @case ('search') {
+        <div nvSearch><input type="search" nvInput aria-label="記事を検索" name="q" /></div>
+      }
+      @case ('iconNav') {
+        <nav nvIconNav [label]="'アプリ'">
+          <li><a nvIconNavLink href="/" [icon]="'home'" [current]="true">ホーム</a></li>
+        </nav>
+      }
+      @case ('carousel') {
+        <section nvCarousel [label]="'特集'" [per]="2"><div nvCarouselItem>A</div></section>
+      }
+    }
+  `,
+})
+export class Fixture {
+  protected readonly name = inject(CASE);
+  protected readonly toHref = (p: number) => `/p/${p}`;
+}

@@ -1,13 +1,13 @@
 # Novalumo Design System
 
-Novalumo のサイトとプロダクトで共通に使うデザインシステムです。見た目は `@novalumo/ui-css` の `nv-` クラスが 1 か所で決めます。Astro・React・Vue・Svelte・Solid の部品は、そのクラスと ARIA 属性を付けた HTML を出すだけの薄い層です。
+Novalumo のサイトとプロダクトで共通に使うデザインシステムです。見た目は `@novalumo/ui-css` の `nv-` クラスが 1 か所で決めます。Astro・React・Vue・Svelte・Solid・Angular の部品は、そのクラスと ARIA 属性を付けた HTML を出すだけの薄い層です。
 
 ## 全体の形
 
 - **トークン**（`packages/tokens/src/tokens.ts`）が色・文字・形・余白の唯一の定義元です。CSS 変数・Tailwind のテーマ・JSON はここから生成します。
 - **CSS**（`packages/css/src/*.css`）が部品の見た目です。Tailwind v4 の上に載り、`@layer components` に入ります。
 - **core**（`packages/core/src`）がクラス名の組み立て（`classes.ts`）・型（`types.ts`）・アイコン（`icons.ts`）・ブラウザでの動き（`behavior.ts`）を持ちます。フレームワークに依存しません。
-- **部品**（`packages/{astro,react,vue,svelte,solid}`）は core を呼んで HTML を出します。動きは core の `bind*` 関数を mount 時に呼びます。
+- **部品**（`packages/{astro,react,vue,svelte,solid,angular}`）は core を呼んで HTML を出します。動きは core の `bind*` 関数を mount 時に呼びます。Angular はネイティブの要素に付けるディレクティブ（`<button nvButton>`）です。
 - **ui-web**（`packages/web`）はフレームワークなしのページ向けです。手で書いた nv- の HTML に core の `enhance`（`enhance.ts`）で動きを付けます。Astro の部品も同じ `enhance` を使います。
 - **同じ HTML。** `test/parity/cases.ts` の見本と同じ HTML が すべてのフレームワークから出ることを、各パッケージの parity テストで確かめます。
 

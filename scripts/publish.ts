@@ -16,7 +16,7 @@ import { join } from 'node:path';
 
 const dryRun = process.argv.includes('--dry-run');
 const root = join(import.meta.dirname, '..');
-const order = ['tokens', 'core', 'css', 'react', 'vue', 'svelte', 'solid', 'web', 'astro'];
+const order = ['tokens', 'core', 'css', 'react', 'vue', 'svelte', 'solid', 'angular', 'web', 'astro'];
 
 type Manifest = { name: string; version: string; private?: boolean };
 

@@ -1,0 +1,151 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  ViewEncapsulation,
+  afterNextRender,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+  numberAttribute,
+} from '@angular/core';
+import { bindTooltip, clampPercent, sliderPercent, syncSlider, type IconName } from '@novalumo/ui-core';
+import { NvIcon } from './icon.ts';
+
+/** 絞り込みのチップ（切り替えボタン）。selected で aria-pressed を付ける */
+@Directive({
+  selector: 'button[nvChip]',
+  host: { type: 'button', class: 'nv-chip', '[attr.aria-pressed]': 'selected() === undefined ? null : selected() ? "true" : "false"' },
+})
+export class NvChip {
+  readonly selected = input<boolean | undefined, unknown>(undefined, {
+    transform: (v: unknown) => (v == null ? undefined : booleanAttribute(v)),
+  });
+}
+
+/** チップの並び */
+@Directive({ selector: 'div[nvChipGroup]', host: { role: 'group', class: 'nv-chips', '[attr.aria-label]': 'label()' } })
+export class NvChipGroup {
+  readonly label = input.required<string>();
+}
+
+/** 進み具合の線。value（0〜100）を省くと流れる帯 */
+@Directive({
+  selector: 'div[nvProgress]',
+  host: {
+    role: 'progressbar',
+    class: 'nv-progress',
+    '[class.nv-progress--indeterminate]': 'v() === null',
+    '[attr.aria-label]': 'label()',
+    '[attr.aria-valuemin]': 'v() === null ? null : 0',
+    '[attr.aria-valuemax]': 'v() === null ? null : 100',
+    '[attr.aria-valuenow]': 'v()',
+    '[style.--value]': 'v()',
+  },
+})
+export class NvProgress {
+  readonly value = input<number | undefined, unknown>(undefined, {
+    transform: (v: unknown) => (v == null ? undefined : numberAttribute(v)),
+  });
+  readonly label = input.required<string>();
+  protected readonly v = computed(() => {
+    const value = this.value();
+    return value === undefined ? null : clampPercent(value);
+  });
+}
+
+/** くるくる（読み込み中） */
+@Component({
+  selector: 'span[nvSpinner]',
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { role: 'status', class: 'nv-spinner' },
+  template: `<span class="nv-visually-hidden">{{ label() }}</span>`,
+})
+export class NvSpinner {
+  readonly label = input('読み込み中');
+}
+
+/** スライダー。`<input type="range" nvSlider min="0" max="100" value="30" aria-label="音量">`。塗りを値に合わせる */
+@Directive({
+  selector: 'input[type=range][nvSlider]',
+  host: { class: 'nv-slider', '[style.--_pct]': 'pct()', '(input)': 'sync()' },
+})
+export class NvSlider {
+  readonly value = input(50, { transform: numberAttribute });
+  readonly min = input(0, { transform: numberAttribute });
+  readonly max = input(100, { transform: numberAttribute });
+  private readonly el = inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement;
+  protected readonly pct = computed(() => `${sliderPercent(this.value(), this.min(), this.max())}%`);
+
+  protected sync(): void {
+    syncSlider(this.el);
+  }
+}
+
+/** ツールチップ。`<span nvTooltip tipId="tip" text="コピー"><button aria-describedby="tip">`。Esc で隠せる */
+@Component({
+  selector: 'span[nvTooltip]',
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'nv-tooltip' },
+  template: `<ng-content /><span role="tooltip" [id]="tipId()" class="nv-tooltip__bubble">{{ text() }}</span>`,
+})
+export class NvTooltip {
+  /** 吹き出しの id。中のボタンの aria-describedby に同じ値を渡す */
+  readonly tipId = input.required<string>();
+  readonly text = input.required<string>();
+
+  constructor() {
+    const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => destroyRef.onDestroy(bindTooltip(el)));
+  }
+}
+
+/** 区切り線。`<hr nvDivider>`、真ん中に文字を置くなら `<div nvDivider>または</div>` */
+@Component({
+  selector: 'hr[nvDivider], div[nvDivider]',
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[attr.role]': 'labelled ? "separator" : null', '[class.nv-divider]': 'true', '[class.nv-divider--label]': 'labelled' },
+  template: `@if (labelled) {<span><ng-content /></span>}`,
+})
+export class NvDivider {
+  protected readonly labelled = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.tagName.toLowerCase() === 'div';
+}
+
+/** FAB（画面でいちばん大事な操作）。extended で文字も見せる */
+@Component({
+  selector: 'button[nvFab], a[nvFab]',
+  imports: [NvIcon],
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[class.nv-fab]': 'true',
+    '[class.nv-fab--extended]': 'extended()',
+    '[attr.type]': 'isButton ? "button" : null',
+    '[attr.aria-label]': 'extended() ? null : label()',
+  },
+  template: `<ng-content select="svg"><svg [nvIcon]="icon()"></svg></ng-content>@if (extended()) {<span>{{ label() }}</span>}`,
+})
+export class NvFab {
+  readonly label = input.required<string>();
+  readonly icon = input<IconName>('plus');
+  readonly extended = input(false, { transform: booleanAttribute });
+  protected readonly isButton = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.tagName.toLowerCase() === 'button';
+}
+
+/** 検索欄（虫めがね付き）。`<div nvSearch><input type="search" nvInput aria-label="記事を検索"></div>` */
+@Component({
+  selector: 'div[nvSearch]',
+  imports: [NvIcon],
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'nv-search' },
+  template: `<svg nvIcon="search"></svg><ng-content />`,
+})
+export class NvSearch {}

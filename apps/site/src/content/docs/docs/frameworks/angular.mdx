@@ -1,0 +1,76 @@
+---
+title: Angular
+description: '@novalumo/ui-angular の使い方。'
+sidebar:
+  order: 6
+---
+
+Angular 21・22 の部品です。ほかのフレームワークと違い、**ネイティブの要素に付ける**形です（`<button nvButton>`・`<input nvInput>`）。独自のタグで包まないので、出る HTML はほかのフレームワークと同じになり、`routerLink`・`ngModel`・リアクティブフォームもそのまま要素に付けられます。
+
+```sh
+pnpm add @novalumo/ui-angular @novalumo/ui-css
+```
+
+```ts
+import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { NvButton, NvField, NvInput, NvSwitch, NvTabs } from '@novalumo/ui-angular';
+
+@Component({
+  selector: 'app-settings',
+  imports: [FormsModule, NvButton, NvField, NvInput, NvSwitch, NvTabs],
+  template: `
+    <form>
+      <div nvField label="メールアドレス" hint="仕事用のアドレス">
+        <input nvInput type="email" name="email" required [(ngModel)]="email" />
+      </div>
+      <button nvSwitch aria-label="通知" [(checked)]="on"></button>
+      <div nvTabs label="期間" [items]="ranges" [(value)]="range"></div>
+      <button nvButton type="submit" arrow>保存する</button>
+    </form>
+  `,
+})
+export class Settings {
+  readonly email = signal('');
+  readonly on = signal(true);
+  readonly range = signal('w');
+  readonly ranges = [
+    { value: 'd', label: '日' },
+    { value: 'w', label: '週' },
+  ];
+}
+```
+
+すべての部品をまとめて使うときは `imports: [NV_COMPONENTS]` と書きます。
+
+## 名前の対応
+
+部品の名前は React の名前の前に `nv` を付けた属性です（`Button` → `nvButton`、クラスは `NvButton`）。リンクや入力欄のように中の要素を使う部品は、その要素を自分で書きます。
+
+| React                               | Angular                                                            |
+| ----------------------------------- | ------------------------------------------------------------------ |
+| `<Button href="/next">`             | `<a nvButton href="/next">`                                        |
+| `<Input label="メール" hint="…" />` | `<div nvField label="メール" hint="…"><input nvInput /></div>`     |
+| `<Checkbox label="同意する" />`     | `<label nvCheck><input type="checkbox" />同意する</label>`         |
+| `<NavbarLink href="/" current>`     | `<li><a nvNavbarLink routerLink="/" ariaCurrentWhenActive="page">` |
+| `<Footer bottom={…}>`               | `<footer nvFooter>` の最後に `<div nvFooterBottom>`                |
+| `<Dialog title="確認" actions={…}>` | `<dialog nvDialog heading="確認">` の中に `<div nvDialogActions>`  |
+| `<Tooltip id="tip" text="コピー">`  | `<span nvTooltip tipId="tip" text="コピー">`                       |
+| `<Icon name="check" />`             | `<svg nvIcon="check"></svg>`                                       |
+
+HTML の属性と重なる名前は変えています（見出しは `title` ではなく `heading`、ツールチップの id は `tipId`、アバターの名前は `avatarName`）。
+
+## 状態を持つ部品
+
+| 部品                   | 書き方                                                        |
+| ---------------------- | ------------------------------------------------------------- |
+| `nvSwitch`             | `[(checked)]`                                                 |
+| `nvTabs`               | `[(value)]`                                                   |
+| `nvDialog`・`nvDrawer` | `[(open)]`。Esc・閉じるボタン・背景で閉じると `false` に戻る  |
+| 入力欄                 | `ngModel` やリアクティブフォームを `<input nvInput>` に付ける |
+
+## 気を付けること
+
+- 部品の入力を `label="…"` のように静的に書くと、Angular はその属性も要素に残します（見た目と読み上げには影響しません）。気になるときは `[label]="'…'"` と書きます。
+- 入力欄に `id` を書かなければ `nvField` が作ります。`required` は `<input nvInput required>` に書くと、ラベルに「必須」の印が付きます。
+- サーバーで描いても同じ HTML が出ます（ダイアログの開閉や、ドロップダウン・カルーセルの動きはブラウザーでだけ付きます）。
