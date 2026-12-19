@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
+import { commandHTML } from '@novalumo/ui-web';
 import { el } from '../lib/dom.ts';
 
 const meta = {
@@ -94,6 +95,32 @@ export const ダイアログ: StoryObj<DialogArgs> = {
       description: {
         story:
           'ネイティブの `<dialog>` を `showModal()` で開きます。Esc で閉じ、フォーカスは中に閉じ込められます。取り消せない操作の確認は `role="alertdialog"`（部品では `alert`）にします。',
+      },
+    },
+  },
+};
+
+export const コマンドパレット: Story = {
+  render: () =>
+    el(`<div>
+      <button class="nv-button nv-button--outline" type="button" data-nv-dialog-open="sb-cmd">コマンドを開く（Ctrl＋K）</button>
+      <dialog id="sb-cmd" class="nv-command nv-glass" aria-label="コマンド" data-nv-hotkey="k">${commandHTML({
+        id: 'sb-cmd',
+        placeholder: '何をしますか',
+        items: [
+          { value: 'new', label: '記事を書く', hint: 'N' },
+          { value: 'home', label: 'ホーム', group: '移動', keywords: ['top'] },
+          { value: 'news', label: 'お知らせ', group: '移動' },
+          { value: 'theme', label: '暗い色にする', group: '表示', keywords: ['dark'] },
+          { value: 'delete', label: 'すべて削除する', group: '表示', disabled: true },
+        ],
+      })}</dialog>
+    </div>`),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '打って絞り込み、上下で移り Enter で選ぶダイアログ。中身は ui-web の `commandHTML` で作れます。`data-nv-hotkey="k"` で Ctrl・⌘＋K でも開きます。選ぶと `nv-change` を出して閉じます。',
       },
     },
   },

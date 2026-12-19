@@ -9,6 +9,7 @@ export { default as Calendar } from './Calendar.svelte';
 export { default as Toolbar } from './Toolbar.svelte';
 export { default as ToolbarSeparator } from './ToolbarSeparator.svelte';
 export { default as Tree } from './Tree.svelte';
+export { default as CommandPalette } from './CommandPalette.svelte';
 export { default as Card } from './Card.svelte';
 export { default as CardMedia } from './CardMedia.svelte';
 export { default as CardText } from './CardText.svelte';
@@ -95,4 +96,5 @@ export type {
   NavbarVariant,
   SocialNetwork,
   TreeNode,
+  CommandItem,
 } from '@novalumo/ui-core';

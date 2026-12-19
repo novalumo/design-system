@@ -1,5 +1,5 @@
 import { Component, InjectionToken, inject } from '@angular/core';
-import { treeItems, type CaseName } from '../../../test/parity/cases.ts';
+import { commandItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
 import { NV_COMPONENTS } from '../src/index.ts';
 
 export const CASE = new InjectionToken<CaseName>('case');
@@ -192,6 +192,9 @@ export const CASE = new InjectionToken<CaseName>('case');
       @case ('calendar') {
         <div nvCalendar id="cal" [value]="'2026-12-19'" [today]="'2026-12-19'" [min]="'2026-12-03'"></div>
       }
+      @case ('commandPalette') {
+        <dialog nvCommandPalette id="cmd" [items]="commandItems" [placeholder]="'何をしますか'" [hotkey]="'k'"></dialog>
+      }
       @case ('tree') {
         <div nvTree [label]="'ファイル'" [items]="treeItems" [value]="'src/tree.ts'"></div>
       }
@@ -219,4 +222,5 @@ export class Fixture {
   ];
   protected readonly toHref = (p: number) => `/p/${p}`;
   protected readonly treeItems = treeItems;
+  protected readonly commandItems = commandItems;
 }

@@ -1,5 +1,25 @@
-import { useEffect, useId, useRef, type ButtonHTMLAttributes, type DialogHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react';
-import { bindMenu, bindPopover, buttonClass, cx, drawerClass, isBackdropClick, type DrawerPlacement } from '@novalumo/ui-core';
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  type ButtonHTMLAttributes,
+  type DialogHTMLAttributes,
+  type HTMLAttributes,
+  type ReactNode,
+} from 'react';
+import {
+  bindCommand,
+  bindMenu,
+  bindPopover,
+  buttonClass,
+  commandHTML,
+  cx,
+  drawerClass,
+  isBackdropClick,
+  type CommandItem,
+  type DrawerPlacement,
+} from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 
 export type MenuProps = HTMLAttributes<HTMLDivElement> & { label: string; glass?: boolean };
@@ -142,5 +162,82 @@ export function Drawer({
       </div>
       <div className="nv-drawer__body">{children}</div>
     </dialog>
+  );
+}
+
+export type CommandPaletteProps = Omit<DialogHTMLAttributes<HTMLDialogElement>, 'open' | 'children'> & {
+  items: CommandItem[];
+  open?: boolean;
+  /** Esc・背景・選んだあとに閉じたとき */
+  onClose?: () => void;
+  /** 項目を選んだとき（value） */
+  onValueChange?: (value: string) => void;
+  label?: string;
+  inputLabel?: string;
+  placeholder?: string;
+  emptyText?: string;
+  /** Ctrl・⌘ と一緒に押すと開け閉めするキー（例: k） */
+  hotkey?: string;
+  glass?: boolean;
+};
+
+/**
+ * コマンドパレット: 打って絞り込み、上下で移り Enter・クリックで操作を選ぶダイアログ。選ぶと閉じる。
+ * hotkey="k" で Ctrl・⌘＋K でも開け閉めする。中身は core が描く
+ */
+export function CommandPalette({
+  id,
+  items,
+  open = false,
+  onClose,
+  onValueChange,
+  label = 'コマンド',
+  inputLabel,
+  placeholder,
+  emptyText,
+  hotkey,
+  glass = true,
+  className,
+  ...rest
+}: CommandPaletteProps) {
+  const auto = useId();
+  const cid = id ?? `nv${auto.replace(/:/g, '')}`;
+  const ref = useRef<HTMLDialogElement>(null);
+  const handler = useRef(onValueChange);
+  useEffect(() => {
+    handler.current = onValueChange;
+  });
+  const html = useMemo(
+    () => commandHTML({ id: cid, items, label, inputLabel, placeholder, emptyText }),
+    [cid, items, label, inputLabel, placeholder, emptyText],
+  );
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const off = bindCommand(el);
+    const onChange = (e: Event) => handler.current?.((e as CustomEvent<{ value: string }>).detail.value);
+    el.addEventListener('nv-change', onChange);
+    return () => {
+      off();
+      el.removeEventListener('nv-change', onChange);
+    };
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      id={cid}
+      className={cx('nv-command', glass && 'nv-glass', className)}
+      aria-label={label}
+      data-nv-hotkey={hotkey}
+      onClose={onClose}
+      {...rest}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
   );
 }
