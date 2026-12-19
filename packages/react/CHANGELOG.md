@@ -1,5 +1,25 @@
 # @novalumo/ui-react
 
+## 0.7.0
+
+### Minor Changes
+
+- 74b43ec: カレンダー（`Calendar`、月の表から日を選ぶ）を足した。core に `calendarHTML`・`bindCalendar` と日付の計算（`calendarWeeks`・`calendarKeyTarget` など）。
+- 0675ca7: コマンドパレット（`CommandPalette`）を足す。core に `commandHTML`・`bindCommand`（絞り込み・上下・Enter・hotkey）。ui-web からも `commandHTML` を使える。
+- 4c8168b: タイムライン（Timeline・TimelineItem）を足す。点を縦の線でつなぎ、日時・見出し・本文を並べる。
+- b72044f: ツールバー（`Toolbar`・`ToolbarSeparator`）を足す。core に `bindToolbar`（Tab で入るのは 1 つ、中は左右・Home・End で移る）。
+- b4a0900: ツリー（`Tree`）を足す。core に `treeHTML`・`bindTree`・`setTreeValue`。ui-web からも `treeHTML` を使える。
+
+### Patch Changes
+
+- Updated dependencies [74b43ec]
+- Updated dependencies [0675ca7]
+- Updated dependencies [4c8168b]
+- Updated dependencies [b72044f]
+- Updated dependencies [b4a0900]
+  - @novalumo/ui-core@0.7.0
+  - @novalumo/ui-css@0.7.0
+
 ## 0.6.0
 
 ### Minor Changes
