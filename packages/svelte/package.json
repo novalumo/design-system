@@ -43,7 +43,7 @@
     "@sveltejs/package": "^3.0.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@testing-library/svelte": "^5.4.2",
-    "jsdom": "^31.2.0",
+    "jsdom": "catalog:",
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.9",
     "typescript": "^6.0.3"
