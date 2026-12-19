@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** 区切り線。label を渡すと真ん中に文字を置く */
+type Props = HTMLAttributes<'hr'> & { label?: string };
+const { label, class: className, ...rest } = Astro.props;
+---
+
+{label
+  ? <div role="separator" class={cx('nv-divider nv-divider--label', className)} {...rest}><span>{label}</span></div>
+  : <hr class={cx('nv-divider', className)} {...rest} />}

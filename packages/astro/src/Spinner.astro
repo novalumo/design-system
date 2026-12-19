@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** くるくる（読み込み中）。label は読み上げる文字（既定「読み込み中」） */
+type Props = HTMLAttributes<'span'> & { label?: string };
+const { label = '読み込み中', class: className, ...rest } = Astro.props;
+---
+
+<span role="status" class={cx('nv-spinner', className)} {...rest}><span class="nv-visually-hidden">{label}</span></span>

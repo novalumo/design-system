@@ -61,3 +61,7 @@ export const clampPercent = (value: number): number => Math.min(100, Math.max(0,
 let counter = 0;
 /** SSR のない場面で使う id。フレームワークに id の仕組みがあればそちらを使う */
 export const uid = (prefix = 'nv'): string => `${prefix}-${(++counter).toString(36)}`;
+
+/** スライダーの塗りの割合（0〜100）。min と max が同じなら 0 */
+export const sliderPercent = (value: number, min = 0, max = 100): number =>
+  max === min ? 0 : clampPercent(((value - min) / (max - min)) * 100);

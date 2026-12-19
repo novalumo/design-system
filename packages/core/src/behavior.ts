@@ -53,3 +53,32 @@ export const isBackdropClick = (dialog: HTMLDialogElement, e: MouseEvent): boole
   const r = dialog.getBoundingClientRect();
   return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
 };
+
+/** スライダー（<input type="range" class="nv-slider">）の塗りを値に合わせる */
+export const syncSlider = (input: HTMLInputElement): void => {
+  const min = Number(input.min || 0);
+  const max = Number(input.max || 100);
+  const pct = max === min ? 0 : Math.min(100, Math.max(0, ((Number(input.value) - min) / (max - min)) * 100));
+  input.style.setProperty('--_pct', `${pct}%`);
+};
+
+/**
+ * ツールチップ（<span class="nv-tooltip">）。表示中に Esc で隠し、ポインターやフォーカスが離れたら元に戻す（WCAG 1.4.13）
+ */
+export const bindTooltip = (wrap: HTMLElement): (() => void) => {
+  const doc = wrap.ownerDocument;
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape' && (wrap.matches(':hover') || wrap.contains(doc.activeElement))) wrap.dataset.nvDismissed = '';
+  };
+  const reset = () => {
+    delete wrap.dataset.nvDismissed;
+  };
+  doc.addEventListener('keydown', onKeyDown);
+  wrap.addEventListener('pointerleave', reset);
+  wrap.addEventListener('focusout', reset);
+  return () => {
+    doc.removeEventListener('keydown', onKeyDown);
+    wrap.removeEventListener('pointerleave', reset);
+    wrap.removeEventListener('focusout', reset);
+  };
+};

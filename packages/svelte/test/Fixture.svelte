@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { CaseName } from '../../../test/parity/cases.ts';
   import {
-    Accordion, Alert, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
+    Accordion, Alert, Chip, ChipGroup, Divider, Fab, Progress, SearchField, Slider, Spinner, Tooltip, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
     LinkGroup, LinkGroupItem, ListItem, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
   } from '../src/lib/index.ts';
 
@@ -38,4 +38,13 @@
 {:else if name === 'stat'}<Stat value={98} unit="%" label="満足度" />
 {:else if name === 'accordion'}<Accordion summary="質問">答え</Accordion>
 {:else if name === 'toast'}<Toast>コピーしました</Toast>
+{:else if name === 'chips'}<ChipGroup label="絞り込み"><Chip selected>Astro</Chip><Chip>Vue</Chip></ChipGroup>
+{:else if name === 'progress'}<Progress value={40} label="アップロード" />
+{:else if name === 'progressIndeterminate'}<Progress label="読み込み中" />
+{:else if name === 'spinner'}<Spinner />
+{:else if name === 'slider'}<Slider aria-label="音量" value={30} />
+{:else if name === 'tooltip'}<Tooltip id="tip" text="コピー"><button type="button" aria-describedby="tip">C</button></Tooltip>
+{:else if name === 'divider'}<Divider label="または" />
+{:else if name === 'fab'}<Fab label="新規作成" extended />
+{:else if name === 'search'}<SearchField label="記事を検索" name="q" />
 {/if}

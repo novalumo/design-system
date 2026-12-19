@@ -1,7 +1,7 @@
 /**
  * Astro の部品のブラウザ側の動き（部品の <script> から読み込む。Astro が 1 回だけ読み込むようまとめる）
  */
-import { bindDropdown, isBackdropClick } from '@novalumo/ui-core';
+import { bindDropdown, bindTooltip, isBackdropClick, syncSlider } from '@novalumo/ui-core';
 
 const w = window as Window & { __nvAstroClient?: boolean };
 if (!w.__nvAstroClient) {
@@ -27,11 +27,20 @@ if (!w.__nvAstroClient) {
     target?.closest('[data-nv-dialog-close]')?.closest('dialog')?.close();
   });
 
-  // ナビのドロップダウン。ページ遷移（View Transitions）のあとにも付け直す
+  // スライダーの塗りを値に合わせる
+  document.addEventListener('input', (e) => {
+    if (e.target instanceof HTMLInputElement && e.target.classList.contains('nv-slider')) syncSlider(e.target);
+  });
+
+  // ナビのドロップダウンとツールチップ。ページ遷移（View Transitions）のあとにも付け直す
   const bindAll = () => {
     for (const d of document.querySelectorAll<HTMLDetailsElement>('details.nv-dropdown:not([data-nv-bound])')) {
       d.dataset.nvBound = '';
       bindDropdown(d);
+    }
+    for (const t of document.querySelectorAll<HTMLElement>('.nv-tooltip:not([data-nv-bound])')) {
+      t.dataset.nvBound = '';
+      bindTooltip(t);
     }
   };
   bindAll();

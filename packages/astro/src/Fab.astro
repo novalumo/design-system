@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, type IconName } from '@novalumo/ui-core';
+import Icon from './Icon.astro';
+
+/**
+ * FAB（画面でいちばん大事な操作）。label は名前（extended なら文字として見せる、なければ aria-label）。
+ * href を渡すとリンクになる。アイコンは icon か slot="icon"
+ */
+type Props = HTMLAttributes<'button'> & { label: string; icon?: IconName; extended?: boolean; href?: string };
+const { label, icon = 'plus', extended = false, href, class: className, ...rest } = Astro.props;
+const cls = cx('nv-fab', extended && 'nv-fab--extended', className);
+---
+
+{href
+  ? <a class={cls} href={href} aria-label={extended ? undefined : label} {...(rest as HTMLAttributes<'a'>)}>{Astro.slots.has('icon') ? <slot name="icon" /> : <Icon name={icon} />}{extended && <span>{label}</span>}</a>
+  : <button type="button" class={cls} aria-label={extended ? undefined : label} {...rest}>{Astro.slots.has('icon') ? <slot name="icon" /> : <Icon name={icon} />}{extended && <span>{label}</span>}</button>}

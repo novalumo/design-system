@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import type { CaseName } from '../../../test/parity/cases.ts';
 import {
-  Accordion, Alert, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
+  Accordion, Alert, Chip, ChipGroup, Divider, Fab, Progress, SearchField, Slider, Spinner, Tooltip, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
   LinkGroup, LinkGroupItem, ListItem, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
 } from '../src/index.ts';
 
@@ -81,4 +81,24 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
   stat: () => <Stat value={98} unit="%" label="満足度" />,
   accordion: () => <Accordion summary="質問">答え</Accordion>,
   toast: () => <Toast>コピーしました</Toast>,
+  chips: () => (
+    <ChipGroup label="絞り込み">
+      <Chip selected>Astro</Chip>
+      <Chip>Vue</Chip>
+    </ChipGroup>
+  ),
+  progress: () => <Progress value={40} label="アップロード" />,
+  progressIndeterminate: () => <Progress label="読み込み中" />,
+  spinner: () => <Spinner />,
+  slider: () => <Slider aria-label="音量" defaultValue={30} />,
+  tooltip: () => (
+    <Tooltip id="tip" text="コピー">
+      <button type="button" aria-describedby="tip">
+        C
+      </button>
+    </Tooltip>
+  ),
+  divider: () => <Divider label="または" />,
+  fab: () => <Fab label="新規作成" extended />,
+  search: () => <SearchField label="記事を検索" name="q" />,
 };
