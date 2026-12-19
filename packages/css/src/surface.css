@@ -206,7 +206,8 @@
     grid-template-columns: auto minmax(0, 1fr);
     gap: 0 var(--nv-space-3);
     align-items: start;
-    padding: var(--nv-space-4) var(--nv-space-5) var(--nv-space-4) var(--nv-space-4);
+    /* 下は行間の半分（約 5px）だけ詰め、最後の行の文字から下端までを上の円までの 16px にそろえる。円の下には同じだけの余白を付ける */
+    padding: var(--nv-space-4) var(--nv-space-5) var(--nv-space-3) var(--nv-space-4);
     border-radius: var(--nv-radius-lg);
     background: var(--_bg);
     color: var(--_fg);
@@ -217,6 +218,7 @@
     grid-row: span 2;
     width: 32px;
     height: 32px;
+    margin-block-end: var(--nv-space-1);
     padding: 7px;
     border-radius: 50%;
     background: var(--_accent);

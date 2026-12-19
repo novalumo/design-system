@@ -34,7 +34,6 @@
     outline-offset: 1px;
   }
   .nv-chip[aria-pressed='true'] {
-    padding-inline-start: var(--nv-space-3);
     border-color: var(--nv-color-primary);
     background: var(--nv-color-primary);
     color: var(--nv-color-primary-fg);
