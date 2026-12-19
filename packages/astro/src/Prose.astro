@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** 本文: 中の素の HTML（見出し・段落・リスト・引用・コード・表・画像）を組む。CMS の出力をそのまま入れる。size="lg" は記事向け（18px） */
+type Props = HTMLAttributes<'div'> & { size?: 'md' | 'lg' };
+const { size = 'md', class: className, ...rest } = Astro.props;
+---
+
+<div class={cx('nv-prose', size === 'lg' && 'nv-prose--lg', className)} {...rest}><slot /></div>

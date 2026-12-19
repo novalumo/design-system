@@ -1,0 +1,286 @@
+/*
+ * 本文（記事・お知らせ・規約）と目次
+ */
+@layer components {
+  /*
+   * 本文: <div class="nv-prose">…</div> の中の素の HTML（CMS の出力など）を組む。
+   * 中の要素は :where() で詳細度を 0 にしてあり、中に置いた部品（nv-card など）や Tailwind のクラスが勝つ。
+   * 本文の組み方から外したい箇所は .nv-not-prose で囲む
+   */
+  .nv-prose {
+    color: var(--nv-color-fg);
+    font-size: var(--nv-text-md);
+    line-height: 1.9;
+    overflow-wrap: break-word;
+    line-break: strict;
+  }
+  .nv-prose--lg {
+    font-size: var(--nv-text-lg);
+  }
+
+  :where(.nv-prose) :where(p, ul, ol, dl, blockquote, pre, figure, table, iframe, video):not(:where(.nv-not-prose, .nv-not-prose *)) {
+    margin-block: 1.25em;
+  }
+
+  :where(.nv-prose) :where(h2, h3, h4):not(:where(.nv-not-prose, .nv-not-prose *)) {
+    font-family: var(--nv-font-display);
+    word-break: auto-phrase;
+    text-wrap: balance;
+    /* 目次や #見出し から飛んだとき、上に固定したナビに隠れないようにする */
+    scroll-margin-top: var(--nv-prose-scroll-margin, 6.5rem);
+  }
+  :where(.nv-prose) :where(h2):not(:where(.nv-not-prose, .nv-not-prose *)) {
+    margin: 2.25em 0 0.75em;
+    font-size: 1.5em;
+    font-weight: var(--nv-font-weight-extrabold);
+    line-height: 1.45;
+    font-feature-settings: 'palt' 1;
+    letter-spacing: 0.01em;
+  }
+  :where(.nv-prose) :where(h3):not(:where(.nv-not-prose, .nv-not-prose *)) {
+    margin: 1.9em 0 0.6em;
+    font-size: 1.25em;
+    font-weight: var(--nv-font-weight-bold);
+    line-height: 1.55;
+  }
+  :where(.nv-prose) :where(h4):not(:where(.nv-not-prose, .nv-not-prose *)) {
+    margin: 1.6em 0 0.5em;
+    font-size: 1.05em;
+    font-weight: var(--nv-font-weight-bold);
+    line-height: 1.6;
+  }
+  :where(.nv-prose) :where(h2, h3, h4) + :where(*) {
+    margin-top: 0;
+  }
+  :where(.nv-prose) > :where(:first-child) {
+    margin-top: 0;
+  }
+  :where(.nv-prose) > :where(:last-child) {
+    margin-bottom: 0;
+  }
+
+  /* 見出しの横の # リンク（<a class="nv-prose__anchor" href="#id" aria-hidden="true" tabindex="-1">#</a>）。見出しに載せたときだけ出す */
+  .nv-prose__anchor {
+    margin-left: 0.35em;
+    color: var(--nv-color-fg-subtle);
+    font-weight: var(--nv-font-weight-regular);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity var(--nv-duration-fast) var(--nv-ease);
+  }
+  :is(h2, h3, h4):hover > .nv-prose__anchor {
+    opacity: 1;
+  }
+
+  :where(.nv-prose) :where(a):not(:where(.nv-not-prose, .nv-not-prose *, .nv-prose__anchor)) {
+    color: var(--nv-color-link);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-thickness var(--nv-duration-fast) var(--nv-ease);
+  }
+  :where(.nv-prose) :where(a):not(:where(.nv-not-prose, .nv-not-prose *, .nv-prose__anchor)):hover {
+    text-decoration-thickness: 2px;
+  }
+  :where(.nv-prose) :where(strong, b):not(:where(.nv-not-prose *)) {
+    font-weight: var(--nv-font-weight-bold);
+  }
+
+  :where(.nv-prose) :where(ul, ol):not(:where(.nv-not-prose, .nv-not-prose *)) {
+    padding-inline-start: 1.5em;
+  }
+  :where(.nv-prose) :where(ul):not(:where(.nv-not-prose, .nv-not-prose *)) {
+    list-style: disc;
+  }
+  :where(.nv-prose) :where(ol):not(:where(.nv-not-prose, .nv-not-prose *)) {
+    list-style: decimal;
+  }
+  :where(.nv-prose) :where(li):not(:where(.nv-not-prose *)) {
+    margin-block: 0.4em;
+  }
+  :where(.nv-prose) :where(li)::marker {
+    color: var(--nv-color-fg-subtle);
+  }
+  :where(.nv-prose) :where(li) > :where(ul, ol, p) {
+    margin-block: 0.4em;
+  }
+  :where(.nv-prose) :where(dt):not(:where(.nv-not-prose *)) {
+    font-weight: var(--nv-font-weight-bold);
+  }
+  :where(.nv-prose) :where(dd):not(:where(.nv-not-prose *)) {
+    margin: 0.25em 0 0.75em;
+  }
+
+  /* 日本語に斜体（合成のオブリーク）をかけると読みにくいので、引用は斜体にせず色の面で分ける */
+  :where(.nv-prose) :where(blockquote):not(:where(.nv-not-prose, .nv-not-prose *)) {
+    padding: 1em 1.25em;
+    border-radius: var(--nv-radius-md);
+    background: var(--nv-color-tint-sky);
+    color: var(--nv-color-fg);
+  }
+  :where(.nv-prose) :where(blockquote) > :where(p) {
+    margin-block: 0.5em;
+  }
+
+  :where(.nv-prose) :where(code):not(:where(pre *, .nv-not-prose *)) {
+    padding: 0.15em 0.4em;
+    border-radius: var(--nv-radius-xs);
+    /* 地の色（canvas・surface・muted）を選ばずに見えるよう、文字色を薄く敷く */
+    background: color-mix(in srgb, var(--nv-color-fg) 8%, transparent);
+    font-family: var(--nv-font-mono);
+    font-size: 0.85em;
+  }
+  /* コードの面はライトでもダークでも濃い slate（シンタックスハイライトの色をどちらでも同じにするため） */
+  :where(.nv-prose) :where(pre):not(:where(.nv-not-prose, .nv-not-prose *)) {
+    overflow-x: auto;
+    padding: 1em 1.25em;
+    border-radius: var(--nv-radius-lg);
+    background: var(--nv-slate-900);
+    color: var(--nv-slate-100);
+    font-family: var(--nv-font-mono);
+    font-size: 0.875em;
+    line-height: 1.7;
+  }
+  :where(.nv-prose) :where(pre) :where(code) {
+    font: inherit;
+  }
+  :where(.nv-prose) :where(kbd):not(:where(.nv-not-prose *)) {
+    padding: 0.1em 0.4em;
+    border: 1px solid var(--nv-color-border-strong);
+    border-radius: var(--nv-radius-xs);
+    font-family: var(--nv-font-mono);
+    font-size: 0.85em;
+  }
+
+  :where(.nv-prose) :where(img, video):not(:where(.nv-not-prose, .nv-not-prose *)) {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--nv-radius-lg);
+  }
+  :where(.nv-prose) :where(iframe):not(:where(.nv-not-prose, .nv-not-prose *)) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: var(--nv-radius-lg);
+  }
+  :where(.nv-prose) :where(figcaption):not(:where(.nv-not-prose *)) {
+    margin-top: 0.75em;
+    color: var(--nv-color-fg-muted);
+    font-size: 0.875em;
+    line-height: 1.7;
+  }
+  :where(.nv-prose) :where(hr):not(:where(.nv-not-prose, .nv-not-prose *)) {
+    margin-block: 2.5em;
+    border: 0;
+    border-top: 1px solid var(--nv-color-border);
+  }
+
+  :where(.nv-prose) :where(table):not(:where(.nv-not-prose, .nv-not-prose *)) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+    line-height: 1.7;
+  }
+  :where(.nv-prose) :where(th, td):not(:where(.nv-not-prose *)) {
+    padding: 0.6em 0.75em;
+    border-bottom: 1px solid var(--nv-color-border);
+    text-align: start;
+    vertical-align: top;
+  }
+  :where(.nv-prose) :where(th):not(:where(.nv-not-prose *)) {
+    border-bottom-color: var(--nv-color-border-strong);
+    font-weight: var(--nv-font-weight-bold);
+  }
+  /* 表だけを入れた div は横にはみ出した分をスクロールする（CMS が出す表の包みをそのまま使う） */
+  :where(.nv-prose) :where(div:has(> table:only-child)):not(:where(.nv-not-prose, .nv-not-prose *)) {
+    overflow-x: auto;
+    margin-block: 1.25em;
+  }
+  :where(.nv-prose) :where(div:has(> table:only-child)) > :where(table) {
+    margin-block: 0;
+  }
+
+  /*
+   * 目次: <nav class="nv-toc" aria-label="目次"><ol class="nv-toc__list"><li><a class="nv-toc__link" href="#id">…</a></li></ol></nav>。
+   * いまの見出しは太字と点で示す（色だけに頼らない。ナビの印と同じ）。高さを決めると中がスクロールする
+   */
+  .nv-toc {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--nv-space-4);
+    border-radius: var(--nv-radius-lg);
+    background: var(--nv-color-surface-muted);
+    font-size: var(--nv-text-sm);
+  }
+  .nv-toc__title {
+    margin: 0 0 var(--nv-space-2);
+    padding: 0 var(--nv-space-3);
+    color: var(--nv-color-fg-muted);
+    font-weight: var(--nv-font-weight-bold);
+  }
+  .nv-toc__list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nv-toc__link {
+    --_py: 6px;
+    position: relative;
+    display: block;
+    padding: var(--_py) var(--nv-space-3);
+    border-radius: var(--nv-radius-md);
+    color: var(--nv-color-fg-muted);
+    line-height: 1.5;
+    text-decoration: none;
+    transition:
+      background-color var(--nv-duration-fast) var(--nv-ease),
+      color var(--nv-duration-fast) var(--nv-ease);
+  }
+  .nv-toc__link--sub {
+    padding-left: var(--nv-space-6);
+    font-size: 13px;
+  }
+  .nv-toc__link:hover {
+    background: color-mix(in srgb, var(--nv-color-fg) 7%, transparent);
+    color: var(--nv-color-fg);
+  }
+  .nv-toc__link:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: -2px;
+  }
+  .nv-toc__link[aria-current]:not([aria-current='false']) {
+    color: var(--nv-color-fg);
+    font-weight: var(--nv-font-weight-bold);
+  }
+  .nv-toc__link[aria-current]:not([aria-current='false'])::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--_py) + 0.5lh - 3px);
+    left: -2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--nv-color-fg);
+  }
+  /* 開け閉めできる形: 面は nv-toc が持ち、nv-accordion は透明にする */
+  .nv-toc:has(> .nv-accordion) {
+    padding: 0;
+  }
+  .nv-toc > .nv-accordion {
+    background: transparent;
+  }
+  .nv-toc > .nv-accordion:not([open]) > summary::after {
+    background:
+      linear-gradient(var(--nv-color-fg), var(--nv-color-fg)) center / 12px 2px no-repeat,
+      linear-gradient(var(--nv-color-fg), var(--nv-color-fg)) center / 2px 12px no-repeat,
+      var(--nv-color-surface);
+  }
+  .nv-toc > .nv-accordion > .nv-toc__list {
+    padding: 0 var(--nv-space-3) var(--nv-space-4);
+    font-size: var(--nv-text-sm);
+  }
+}

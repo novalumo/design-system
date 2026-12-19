@@ -633,6 +633,66 @@ const bindCalendarRaw = (root: HTMLElement): (() => void) => {
 };
 
 /**
+ * 目次: 画面の上端を越えた最後の見出しのリンクに aria-current="location" を付ける。ページの末尾では最後の見出し。
+ * 上端の位置は見出しの scroll-margin-top（.nv-prose が持つ）に合わせ、目次から飛んだ直後にその見出しが選ばれるようにする
+ */
+const bindTocRaw = (root: HTMLElement): (() => void) => {
+  const view = root.ownerDocument.defaultView;
+  if (!view) return () => {};
+  const doc = root.ownerDocument;
+  const targetOf = (link: HTMLAnchorElement): HTMLElement | null => {
+    const raw = (link.getAttribute('href') ?? '').slice(1);
+    if (!raw) return null;
+    try {
+      return doc.getElementById(decodeURIComponent(raw)) ?? doc.getElementById(raw);
+    } catch {
+      return doc.getElementById(raw);
+    }
+  };
+  // 目次の中だけを動かす（ページ全体は動かさない）。目次がはみ出していないときは何もしない
+  const reveal = (link: HTMLElement) => {
+    if (root.scrollHeight <= root.clientHeight) return;
+    const box = root.getBoundingClientRect();
+    const r = link.getBoundingClientRect();
+    if (r.top < box.top || r.bottom > box.bottom) root.scrollTop += r.top - box.top - root.clientHeight / 2 + r.height;
+  };
+  const update = () => {
+    const pairs = [...root.querySelectorAll<HTMLAnchorElement>('a.nv-toc__link')]
+      .map((link) => ({ link, target: targetOf(link) }))
+      .filter((p): p is { link: HTMLAnchorElement; target: HTMLElement } => p.target !== null);
+    if (pairs.length === 0) return;
+    const offset = (parseFloat(view.getComputedStyle(pairs[0]!.target).scrollMarginTop) || 96) + 1;
+    const atBottom = view.innerHeight + view.scrollY >= doc.documentElement.scrollHeight - 2;
+    let active = atBottom ? pairs[pairs.length - 1] : undefined;
+    if (!atBottom) for (const p of pairs) if (p.target.getBoundingClientRect().top <= offset) active = p;
+    for (const { link } of pairs) {
+      const on = link === active?.link;
+      if (on === (link.getAttribute('aria-current') === 'location')) continue;
+      if (on) {
+        link.setAttribute('aria-current', 'location');
+        reveal(link);
+      } else link.removeAttribute('aria-current');
+    }
+  };
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    view.requestAnimationFrame(() => {
+      ticking = false;
+      update();
+    });
+  };
+  view.addEventListener('scroll', onScroll, { passive: true });
+  view.addEventListener('resize', onScroll, { passive: true });
+  update();
+  return () => {
+    view.removeEventListener('scroll', onScroll);
+    view.removeEventListener('resize', onScroll);
+  };
+};
+
+/**
  * 同じ要素に 2 回付けない。Astro のページに React などの島があると、ページ全体の enhance と島の部品の両方が付けようとするため
  */
 const once = <T extends Element>(bind: (el: T) => () => void): ((el: T) => () => void) => {
@@ -660,3 +720,4 @@ export const bindCalendar = once(bindCalendarRaw);
 export const bindToolbar = once(bindToolbarRaw);
 export const bindTree = once(bindTreeRaw);
 export const bindCommand = once(bindCommandRaw);
+export const bindToc = once(bindTocRaw);

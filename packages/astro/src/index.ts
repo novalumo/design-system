@@ -9,6 +9,8 @@ export { default as Calendar } from './Calendar.astro';
 export { default as Toolbar } from './Toolbar.astro';
 export { default as ToolbarSeparator } from './ToolbarSeparator.astro';
 export { default as Tree } from './Tree.astro';
+export { default as Prose } from './Prose.astro';
+export { default as Toc } from './Toc.astro';
 export { default as CommandPalette } from './CommandPalette.astro';
 export { default as Card } from './Card.astro';
 export { default as CardMedia } from './CardMedia.astro';
@@ -96,4 +98,5 @@ export type {
   SocialNetwork,
   TreeNode,
   CommandItem,
+  TocItem,
 } from '@novalumo/ui-core';

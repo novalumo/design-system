@@ -1,5 +1,5 @@
 import type { JSX } from '@solidjs/web';
-import { commandItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
+import { commandItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
 import {
   Calendar,
   Combobox,
@@ -47,6 +47,8 @@ import {
   Toolbar,
   ToolbarSeparator,
   Tree,
+  Prose,
+  Toc,
   CommandPalette,
   TimelineItem,
   Navbar,
@@ -234,6 +236,13 @@ export const fixtures: Record<CaseName, () => JSX.Element> = {
   calendar: () => <Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" />,
   commandPalette: () => <CommandPalette id="cmd" items={commandItems} placeholder="何をしますか" hotkey="k" />,
   tree: () => <Tree label="ファイル" items={treeItems} value="src/tree.ts" />,
+  prose: () => (
+    <Prose size="lg">
+      <p>本文</p>
+    </Prose>
+  ),
+  toc: () => <Toc label="目次" title="Contents" items={tocItems} />,
+  tocCollapsible: () => <Toc label="目次" items={tocItems} collapsible />,
   toolbar: () => (
     <Toolbar label="書式">
       <Button variant="ghost" aria-pressed="true">

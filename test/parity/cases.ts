@@ -6,6 +6,14 @@ import { socialPaths } from '../../packages/core/src/social.ts';
 import { calendarHTML } from '../../packages/core/src/calendar.ts';
 import { treeHTML, type TreeNode } from '../../packages/core/src/tree.ts';
 import { commandHTML, type CommandItem } from '../../packages/core/src/command.ts';
+import { tocHTML, type TocItem } from '../../packages/core/src/toc.ts';
+
+/** 目次の見本の項目（各フレームワークの fixture も使う） */
+export const tocItems: TocItem[] = [
+  { id: 'intro', label: 'はじめに', depth: 2 },
+  { id: 'setup', label: '入れ方', depth: 2 },
+  { id: 'setup-astro', label: 'Astro の場合', depth: 3 },
+];
 
 /** コマンドパレットの見本の項目（各フレームワークの fixture も使う） */
 export const commandItems: CommandItem[] = [
@@ -148,6 +156,12 @@ export const cases = {
   timeline: `<ol class="nv-timeline"><li class="nv-timeline__item"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span><time class="nv-meta" datetime="2026-12-19">2026.12.19</time><p class="nv-timeline__title">0.6.0 を公開</p><div class="nv-timeline__body">部品を足した</div></li><li class="nv-timeline__item"><span class="nv-dot nv-dot--muted" aria-hidden="true"></span><p class="nv-timeline__title">次の版</p><div class="nv-timeline__body"></div></li></ol>`,
   /** <Toolbar label="書式"><Button variant="ghost" aria-pressed="true">太字</Button><ToolbarSeparator /><Button variant="ghost">リンク</Button></Toolbar> */
   toolbar: `<div role="toolbar" aria-label="書式" class="nv-toolbar"><button type="button" class="nv-button nv-button--ghost" aria-pressed="true">太字</button><div role="separator" aria-orientation="vertical" class="nv-toolbar__sep"></div><button type="button" class="nv-button nv-button--ghost">リンク</button></div>`,
+  /** <Prose size="lg"><p>本文</p></Prose> */
+  prose: `<div class="nv-prose nv-prose--lg"><p>本文</p></div>`,
+  /** <Toc label="目次" title="Contents" items={tocItems} /> */
+  toc: `<nav class="nv-toc" aria-label="目次">${tocHTML(tocItems, { label: '目次', title: 'Contents' })}</nav>`,
+  /** <Toc label="目次" items={tocItems} collapsible /> */
+  tocCollapsible: `<nav class="nv-toc" aria-label="目次">${tocHTML(tocItems, { label: '目次', collapsible: true })}</nav>`,
   /** <Tree label="ファイル" items={treeItems} value="src/tree.ts" /> */
   tree: `<div role="tree" aria-label="ファイル" class="nv-tree" data-nv-value="src/tree.ts">${treeHTML(treeItems, 'src/tree.ts')}</div>`,
   /** <CommandPalette id="cmd" items={commandItems} placeholder="何をしますか" hotkey="k" /> */

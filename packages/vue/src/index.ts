@@ -10,6 +10,8 @@ export { default as Calendar } from './Calendar.vue';
 export { default as Toolbar } from './Toolbar.vue';
 export { default as ToolbarSeparator } from './ToolbarSeparator.vue';
 export { default as Tree } from './Tree.vue';
+export { default as Prose } from './Prose.vue';
+export { default as Toc } from './Toc.vue';
 export { default as CommandPalette } from './CommandPalette.vue';
 export { default as Card } from './Card.vue';
 export { default as CardMedia } from './CardMedia.vue';
@@ -97,4 +99,5 @@ export type {
   SocialNetwork,
   TreeNode,
   CommandItem,
+  TocItem,
 } from '@novalumo/ui-core';

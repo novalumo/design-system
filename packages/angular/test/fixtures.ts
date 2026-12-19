@@ -1,5 +1,5 @@
 import { Component, InjectionToken, inject } from '@angular/core';
-import { commandItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
+import { commandItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
 import { NV_COMPONENTS } from '../src/index.ts';
 
 export const CASE = new InjectionToken<CaseName>('case');
@@ -198,6 +198,9 @@ export const CASE = new InjectionToken<CaseName>('case');
       @case ('tree') {
         <div nvTree [label]="'ファイル'" [items]="treeItems" [value]="'src/tree.ts'"></div>
       }
+      @case ('prose') { <div nvProse [size]="'lg'"><p>本文</p></div> }
+      @case ('toc') { <nav nvToc [label]="'目次'" [heading]="'Contents'" [items]="tocItems"></nav> }
+      @case ('tocCollapsible') { <nav nvToc [label]="'目次'" [items]="tocItems" [collapsible]="true"></nav> }
       @case ('toolbar') {
         <div nvToolbar [label]="'書式'"><button nvButton [variant]="'ghost'" aria-pressed="true">太字</button><div nvToolbarSeparator></div><button nvButton [variant]="'ghost'">リンク</button></div>
       }
@@ -222,5 +225,6 @@ export class Fixture {
   ];
   protected readonly toHref = (p: number) => `/p/${p}`;
   protected readonly treeItems = treeItems;
+  protected readonly tocItems = tocItems;
   protected readonly commandItems = commandItems;
 }

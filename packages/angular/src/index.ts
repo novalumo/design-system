@@ -8,6 +8,7 @@ export * from './nav.ts';
 export * from './overlay.ts';
 export * from './controls.ts';
 export * from './layout.ts';
+export * from './prose.ts';
 export * from './all.ts';
 export type {
   AlertVariant,
@@ -26,4 +27,5 @@ export type {
   SocialNetwork,
   TreeNode,
   CommandItem,
+  TocItem,
 } from '@novalumo/ui-core';
