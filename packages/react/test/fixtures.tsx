@@ -165,6 +165,20 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
       <SocialLink network="github" href="https://github.com/novalumo" />
     </SocialLinks>
   ),
+  navbarCorporate: () => (
+    <Navbar variant="corporate">
+      <NavbarLinks>
+        <NavbarLink href="/" current>
+          ホーム
+        </NavbarLink>
+      </NavbarLinks>
+    </Navbar>
+  ),
+  footerCorporate: () => (
+    <Footer variant="corporate">
+      <FooterBrand>ロゴ</FooterBrand>
+    </Footer>
+  ),
   footer: () => (
     <Footer tone="ink" bottom={<p>© Novalumo</p>}>
       <FooterBrand>ロゴ</FooterBrand>

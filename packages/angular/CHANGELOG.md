@@ -1,10 +1,22 @@
 # @novalumo/ui-angular
 
-## 0.13.0
+## 0.14.0
 
 ### Minor Changes
 
 - Add slide components for Slidev and other decks: `Slide` (content, cover, section and statement layouts, colour tones and the circle-and-dot decoration), `SlideColumns` and `SlideFooter` (deck name and slide number). Type scales with the slide's width. The default spoken slide number (`slide` in core's messages) is in English and Japanese.
+
+### Patch Changes
+
+- Updated dependencies
+  - @novalumo/ui-css@0.14.0
+  - @novalumo/ui-core@0.14.0
+
+## 0.13.0
+
+### Minor Changes
+
+- Add a `corporate` variant to `Navbar` (a taller full-width band whose current link is marked by bold text and a rule on the bottom edge) and to `Footer` (a full-bleed band aligned to the page width with small spaced column titles).
 
 ### Patch Changes
 

@@ -82,6 +82,34 @@
     margin-inline-start: calc((var(--nv-control-md) - 20px) / -2);
   }
 
+  /*
+   * Corporate: a full-bleed band with the content aligned to the page width (--nv-footer-max, 76rem by default).
+   * Place it outside the page container. Column titles are small and spaced; works with every tone
+   */
+  .nv-footer--corporate {
+    gap: var(--nv-space-12) var(--nv-space-10);
+    padding-block: clamp(48px, 6vw, 72px) var(--nv-space-8);
+    padding-inline: max(var(--nv-space-5), (100% - var(--nv-footer-max, 76rem)) / 2 + var(--nv-space-5));
+    border-radius: 0;
+  }
+  .nv-footer--corporate.nv-footer--muted,
+  .nv-footer--corporate.nv-footer--ink {
+    padding-block: clamp(48px, 6vw, 72px) var(--nv-space-8);
+    padding-inline: max(var(--nv-space-5), (100% - var(--nv-footer-max, 76rem)) / 2 + var(--nv-space-5));
+  }
+  .nv-footer--corporate .nv-linkgroup__title {
+    color: var(--nv-color-fg-muted);
+    font-size: var(--nv-text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nv-footer--corporate .nv-linkgroup__link {
+    color: var(--nv-color-fg);
+  }
+  .nv-footer--corporate > .nv-footer__bottom {
+    margin-top: var(--nv-space-4);
+  }
+
   /* simple: one row. Links sit side by side; column headings are kept for screen readers only */
   .nv-footer--simple {
     gap: var(--nv-space-6);

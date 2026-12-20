@@ -119,6 +119,9 @@ export const fixtures: Record<CaseName, () => VNode> = {
       h(NavbarLinks, null, () => h(NavbarLink, { href: '/a' }, () => 'A')),
       h(NavbarActions, null, () => h(Button, null, () => 'B')),
     ]),
+  navbarCorporate: () =>
+    h(Navbar, { variant: 'corporate' }, () => h(NavbarLinks, null, () => h(NavbarLink, { href: '/', current: true }, () => 'ホーム'))),
+  footerCorporate: () => h(Footer, { variant: 'corporate' }, () => h(FooterBrand, null, () => 'ロゴ')),
   navbarDropdown: () =>
     h(NavbarDropdown, { label: '製品', mega: true }, () =>
       h(LinkGroup, { title: 'アプリ' }, () => h(LinkGroupItem, { href: '/x', description: '説明' }, () => 'X')),

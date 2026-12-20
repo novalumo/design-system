@@ -45,7 +45,7 @@ import { injectMessages } from './locale.ts';
 export class NvNavbar {
   /** Name of the nav (aria-label). Defaults to “Main” */
   readonly label = input(injectMessages().main);
-  /** floating (a floating pill, the default), bar (a full-width band) or plain (no surface) */
+  /** floating (a floating pill, the default), bar (a full-width band), plain (no surface) or corporate (a taller full-width band with underlined links) */
   readonly variant = input<NavbarVariant>('floating');
   /** Centre the links */
   readonly center = input(false, { transform: booleanAttribute });
@@ -150,7 +150,7 @@ export class NvSocialLink {
   host: { '[class]': 'cls()', '[attr.data-theme]': 'theme()' },
 })
 export class NvFooter {
-  /** columns (brand plus columns, the default), simple (one row) or centered */
+  /** columns (brand plus columns, the default), simple (one row), centered or corporate (a full-bleed band aligned to the page width) */
   readonly variant = input<FooterVariant>('columns');
   /** '' (a thin line on top), muted (a pale surface) or ink (a dark surface) */
   readonly tone = input<FooterTone>('');
