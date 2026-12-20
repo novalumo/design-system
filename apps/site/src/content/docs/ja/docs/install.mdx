@@ -40,6 +40,27 @@ npm install @novalumo/ui-astro @novalumo/ui-css tailwindcss
 ```
 
   </TabItem>
+  <TabItem label="Solid">
+
+```sh
+npm install @novalumo/ui-solid @novalumo/ui-css tailwindcss
+```
+
+  </TabItem>
+  <TabItem label="Angular">
+
+```sh
+npm install @novalumo/ui-angular @novalumo/ui-css tailwindcss
+```
+
+  </TabItem>
+  <TabItem label="HTML">
+
+```sh
+npm install @novalumo/ui-web @novalumo/ui-css
+```
+
+  </TabItem>
   <TabItem label="CSS だけ">
 
 ```sh
@@ -176,6 +197,32 @@ import { Button } from '@novalumo/ui-vue';
 </script>
 
 <Button href="/contact" arrow>相談する</Button>
+```
+
+  </TabItem>
+  <TabItem label="Solid">
+
+```tsx
+import { Button } from '@novalumo/ui-solid';
+
+<Button href="/contact" arrow>
+  相談する
+</Button>;
+```
+
+  </TabItem>
+  <TabItem label="Angular">
+
+```ts
+import { Component } from '@angular/core';
+import { NvButton } from '@novalumo/ui-angular';
+
+@Component({
+  selector: 'app-contact-link',
+  imports: [NvButton],
+  template: `<a nvButton href="/contact" arrow>相談する</a>`,
+})
+export class ContactLink {}
 ```
 
   </TabItem>
