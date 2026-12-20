@@ -1,5 +1,13 @@
 # @novalumo/ui-astro
 
+## 0.17.2
+
+### Patch Changes
+
+- Updated dependencies
+  - @novalumo/ui-css@0.17.2
+  - @novalumo/ui-core@0.17.2
+
 ## 0.17.1
 
 ### Patch Changes

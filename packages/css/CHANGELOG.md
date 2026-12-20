@@ -1,5 +1,12 @@
 # @novalumo/ui-css
 
+## 0.17.2
+
+### Patch Changes
+
+- Selected chips now use the same ink fill as the primary button instead of the blue primary colour, so a filter row sits with the buttons around it.
+- @novalumo/design-tokens@0.17.2
+
 ## 0.17.1
 
 ### Patch Changes
