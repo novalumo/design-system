@@ -36,6 +36,8 @@ export type Messages = {
   /** Full weekday names for `abbr`, Sunday first */
   weekdaysLong: readonly string[];
   monthTitle: (year: number, month: number) => string;
+  /** The slide number read out by screen readers */
+  slide: (page: number, total?: number) => string;
   /** Name of a tag's remove button. {tag} is replaced with the tag */
   removeTag: string;
   /** Name of a suggested tag's add button. {tag} is replaced with the tag */
@@ -73,6 +75,7 @@ const en: Messages = {
   weekdaysLong: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
   monthTitle: (y, m) =>
     `${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]} ${y}`,
+  slide: (p, t) => (t == null ? `Slide ${p}` : `Slide ${p} of ${t}`),
   removeTag: 'Remove {tag}',
   addTag: 'Add {tag}',
 };
@@ -107,6 +110,7 @@ const ja: Messages = {
   weekdays: ['日', '月', '火', '水', '木', '金', '土'],
   weekdaysLong: ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'],
   monthTitle: (y, m) => `${y}年${m}月`,
+  slide: (p, t) => (t == null ? `${p} 枚目` : `${t} 枚中 ${p} 枚目`),
   removeTag: '{tag} を削除',
   addTag: '{tag} を追加',
 };

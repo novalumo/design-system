@@ -1,0 +1,152 @@
+---
+title: Slidev
+description: 'Building Slidev decks with @novalumo/ui-vue and the slide components.'
+sidebar:
+  order: 8
+---
+
+[Slidev](https://sli.dev) writes slides in Markdown and renders them with Vue, so it uses `@novalumo/ui-vue` as is. The [slide components](/docs/components/slides/) become Slidev's layouts: Markdown goes into the body, and the title, label and background come from each slide's frontmatter.
+
+Checked with Slidev 53.
+
+```sh
+pnpm add @novalumo/ui-vue @novalumo/ui-css
+pnpm add -D @slidev/types vite
+```
+
+## Load the CSS
+
+Slidev loads its own reset (`@unocss/reset`) outside any layer. Rules outside a layer beat the design system's layered rules, so it would flatten the slide titles and remove list markers. Point that import at `@novalumo/ui-css/standalone.css` instead: it has a reset of its own (Tailwind's preflight, in the `base` layer) plus the tokens and components.
+
+```ts
+// vite.config.ts
+import { fileURLToPath } from 'node:url';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  resolve: {
+    alias: {
+      '@unocss/reset/tailwind.css': fileURLToPath(import.meta.resolve('@novalumo/ui-css/standalone.css')),
+    },
+  },
+});
+```
+
+Slidev's own controls are styled by UnoCSS utilities, which still apply on top.
+
+## Layouts
+
+Put one component in `components/` that turns the frontmatter into a `Slide`, and replace Slidev's `default`, `cover`, `section` and `statement` layouts with it. A file in `layouts/` with the same name as a built-in layout takes its place.
+
+```vue
+<!-- components/NvSlide.vue -->
+<script setup lang="ts">
+import { useSlideContext } from '@slidev/client';
+import { Slide, SlideFooter, type SlideLayout } from '@novalumo/ui-vue';
+
+defineProps<{ layout?: SlideLayout }>();
+const { $frontmatter, $nav, $slidev } = useSlideContext();
+</script>
+
+<template>
+  <Slide
+    :layout="layout"
+    :title="$frontmatter.title"
+    :eyebrow="$frontmatter.eyebrow"
+    :lead="$frontmatter.lead"
+    :tone="$frontmatter.tone"
+    :decor="$frontmatter.decor"
+    :data-theme="$frontmatter.dark ? 'dark' : 'light'"
+    class="h-full"
+  >
+    <slot />
+    <SlideFooter v-if="$nav.currentPage > 1" :label="$slidev.configs.title" :page="$nav.currentPage" :total="$nav.total" />
+  </Slide>
+</template>
+```
+
+```vue
+<!-- layouts/default.vue -->
+<template>
+  <NvSlide layout="content"><slot /></NvSlide>
+</template>
+```
+
+Write `layouts/cover.vue`, `layouts/section.vue` and `layouts/statement.vue` the same way, with `layout="cover"`, `"section"` and `"statement"`.
+
+- `data-theme` is set on every slide, so the deck stays light even when the viewer's system is dark. `dark: true` in a slide's frontmatter makes that slide dark.
+- The footer shows the deck's `title` (from the first slide's frontmatter) and the slide number, and is left off the cover.
+
+## Language and components in Markdown
+
+The default text (the slide number read by screen readers) is English. For a Japanese deck, set the locale in `setup/main.ts`. Register the components you use in Markdown there too.
+
+```ts
+// setup/main.ts
+import { defineAppSetup } from '@slidev/types';
+import { NV_LOCALE, Card, CardText, SlideColumns } from '@novalumo/ui-vue';
+
+export default defineAppSetup(({ app }) => {
+  app.provide(NV_LOCALE, 'ja');
+  app.component('SlideColumns', SlideColumns);
+  app.component('Card', Card);
+  app.component('CardText', CardText);
+});
+```
+
+## Writing slides
+
+```md
+---
+title: Novalumo company overview
+layout: cover
+eyebrow: December 2026 briefing
+lead: Products that make people smile with a new light
+colorSchema: light
+fonts:
+  sans: Figtree, Noto Sans JP
+  weights: '400,700,800'
+---
+
+Novalumo Inc.
+
+---
+
+layout: section
+eyebrow: '02'
+title: What we do
+tone: sky
+---
+
+---
+
+title: Three businesses
+lead: A small team at your side, from planning to operation.
+---
+
+<SlideColumns ratio="2:1">
+<div>
+
+- Our own web services
+- Contract development
+- Technical support
+
+</div>
+<Card tone="mint"><CardText>Over 30 projects since 2024</CardText></Card>
+</SlideColumns>
+
+---
+
+layout: statement
+title: Start small, keep going.
+tone: mint
+---
+```
+
+- The first slide's frontmatter is also the deck's settings: its `title` is the deck's name (and the cover's title), and `fonts` loads Figtree and Noto Sans JP from Google Fonts with the weights the components use.
+- Leave a blank line around Markdown inside a component (`<div>` above) so Slidev still turns it into a list.
+- Slidev's canvas is 980px wide, and the slide text is sized for it (22px body text). With a different `canvasWidth` the text scales with it.
+
+## Other tools
+
+The slides are plain HTML and CSS, so they work wherever you can load `standalone.css` and write HTML: reveal.js (a `<section class="nv-slide" style="height: 100%">` inside each slide), Marp with HTML enabled, or a page that lists a deck. See the [HTML](/docs/components/slides/#html) on the slides page.

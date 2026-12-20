@@ -27,6 +27,9 @@ export { default as DescriptionList } from './DescriptionList.vue';
 export { default as DescriptionItem } from './DescriptionItem.vue';
 export { default as Hero } from './Hero.vue';
 export { default as Cta } from './Cta.vue';
+export { default as Slide } from './Slide.vue';
+export { default as SlideColumns } from './SlideColumns.vue';
+export { default as SlideFooter } from './SlideFooter.vue';
 export { default as Feature } from './Feature.vue';
 export { default as FeatureGrid } from './FeatureGrid.vue';
 export { default as Band } from './Band.vue';
@@ -118,6 +121,9 @@ export type {
   MediaRatio,
   NoteColor,
   HeroAlign,
+  SlideColumnsRatio,
+  SlideLayout,
+  SlideTone,
   ControlSize,
   DotTone,
   DrawerPlacement,

@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, slidePageText } from '@novalumo/ui-core';
+import { messagesFor } from './locale.ts';
+
+/**
+ * Slide footer: the slot (a logo and so on), the deck's name (label) and the slide number along the bottom edge.
+ * The number is shown as “3 / 12” and read out as pageLabel (“Slide 3 of 12” by default)
+ */
+type Props = HTMLAttributes<'footer'> & {
+  label?: string;
+  page?: number;
+  total?: number;
+  pageLabel?: (page: number, total?: number) => string;
+};
+const t = messagesFor(Astro);
+const { label, page, total, pageLabel = t.slide, class: className, ...rest } = Astro.props;
+---
+
+<footer class={cx('nv-slide__footer', className)} {...rest}><slot />{label != null && <span>{label}</span>}{page != null && <span class="nv-slide__page"><span aria-hidden="true">{slidePageText(page, total)}</span><span class="nv-visually-hidden">{pageLabel(page, total)}</span></span>}</footer>

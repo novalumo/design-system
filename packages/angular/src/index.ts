@@ -10,6 +10,7 @@ export * from './controls.ts';
 export * from './layout.ts';
 export * from './prose.ts';
 export * from './landing.ts';
+export * from './slide.ts';
 export * from './app.ts';
 export * from './all.ts';
 export { NV_LOCALE, provideNvLocale, injectMessages } from './locale.ts';
@@ -25,6 +26,9 @@ export type {
   MediaRatio,
   NoteColor,
   HeroAlign,
+  SlideColumnsRatio,
+  SlideLayout,
+  SlideTone,
   ControlSize,
   DotTone,
   DrawerPlacement,

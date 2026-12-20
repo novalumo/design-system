@@ -185,6 +185,20 @@ export const cases = {
   cta: `<section class="nv-cta"><div class="nv-cta__text"><h2 class="nv-heading nv-cta__title">ご相談ください</h2><p class="nv-cta__lead">説明</p></div><a class="nv-button" href="/contact">お問い合わせ</a></section>`,
   /** <Cta level={3} tone="sky" title="小さな帯" /> */
   ctaTone: `<section class="nv-cta nv-cta--sky"><div class="nv-cta__text"><h3 class="nv-heading nv-cta__title">小さな帯</h3></div></section>`,
+  /** <Slide eyebrow="第 2 章" title="設計" lead="説明"><p>本文</p></Slide> */
+  slide: `<section class="nv-slide"><header class="nv-slide__head"><span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>第 2 章</span><h2 class="nv-heading nv-slide__title">設計</h2><p class="nv-slide__lead">説明</p></header><div class="nv-slide__body"><p>本文</p></div></section>`,
+  /** <Slide layout="cover" tone="brand" decor title="技術で、よろこびを" /> */
+  slideCover: `<section class="nv-slide nv-slide--cover nv-slide--brand nv-slide--decor"><header class="nv-slide__head"><h1 class="nv-heading nv-slide__title">技術で、よろこびを</h1></header><div class="nv-slide__body"></div></section>`,
+  /** <Slide layout="section" tone="sky" level={3} title="はじめに" /> */
+  slideSection: `<section class="nv-slide nv-slide--section nv-slide--sky"><header class="nv-slide__head"><h3 class="nv-heading nv-slide__title">はじめに</h3></header><div class="nv-slide__body"></div></section>`,
+  /** <Slide tone="muted"><p>本文</p></Slide> */
+  slideBare: `<section class="nv-slide nv-slide--muted"><div class="nv-slide__body"><p>本文</p></div></section>`,
+  /** <SlideColumns ratio="2:1"><div>左</div><div>右</div></SlideColumns> */
+  slideColumns: `<div class="nv-slide__columns nv-slide__columns--2-1"><div>左</div><div>右</div></div>`,
+  /** <SlideFooter label="Novalumo" page={3} total={12} /> */
+  slideFooter: `<footer class="nv-slide__footer"><span>Novalumo</span><span class="nv-slide__page"><span aria-hidden="true">3 / 12</span><span class="nv-visually-hidden">Slide 3 of 12</span></span></footer>`,
+  /** <SlideFooter page={4} /> */
+  slideFooterPage: `<footer class="nv-slide__footer"><span class="nv-slide__page"><span aria-hidden="true">4</span><span class="nv-visually-hidden">Slide 4</span></span></footer>`,
   /** <FeatureGrid><Feature title="設計" icon="home" tone="mint">説明</Feature></FeatureGrid> */
   feature: `<div class="nv-feature-grid"><div class="nv-feature"><span class="nv-feature__icon nv-feature__icon--mint">${HOME}</span><h3 class="nv-heading nv-feature__title">設計</h3><div class="nv-feature__text">説明</div></div></div>`,
   /** <Feature level={4} title="既定" /> */

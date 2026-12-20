@@ -32,3 +32,9 @@ export type BandTone = 'muted' | 'brand' | 'ink';
 
 /** Shape of a media frame */
 export type MediaRatio = 'wide' | 'photo' | 'square' | 'circle';
+/** Slide layout: content is a title over the body, cover the first slide, section a chapter divider, statement one message in the centre */
+export type SlideLayout = 'content' | 'cover' | 'section' | 'statement';
+/** Slide background. '' is canvas, brand the brand gradient (with ink text) */
+export type SlideTone = '' | 'mint' | 'sky' | 'peach' | 'muted' | 'brand';
+/** Widths of the two slide columns */
+export type SlideColumnsRatio = '1:1' | '2:1' | '1:2';

@@ -11,6 +11,11 @@ import {
   nextTabIndex,
   paginationItems,
   paginationSteps,
+  messages,
+  slideClass,
+  slideColumnsClass,
+  slideLevel,
+  slidePageText,
   stepState,
   treeHTML,
 } from '../src/index.ts';
@@ -30,6 +35,30 @@ describe('クラス名', () => {
     expect(alertClass('danger')).toBe('nv-alert nv-alert--danger');
     expect(alertRole('danger')).toBe('alert');
     expect(alertRole('success')).toBe('status');
+  });
+});
+
+describe('Slides', () => {
+  it('adds no class for the content layout and the canvas background', () => {
+    expect(slideClass()).toBe('nv-slide');
+    expect(slideClass({ layout: 'content', tone: '' })).toBe('nv-slide');
+    expect(slideClass({ layout: 'cover', tone: 'brand', decor: true })).toBe('nv-slide nv-slide--cover nv-slide--brand nv-slide--decor');
+  });
+  it('makes the cover the only h1', () => {
+    expect(slideLevel('cover')).toBe(1);
+    expect(slideLevel('section')).toBe(2);
+    expect(slideLevel()).toBe(2);
+  });
+  it('names the column ratios', () => {
+    expect(slideColumnsClass()).toBe('nv-slide__columns');
+    expect(slideColumnsClass('2:1')).toBe('nv-slide__columns nv-slide__columns--2-1');
+  });
+  it('writes the slide number with and without a total', () => {
+    expect(slidePageText(3, 12)).toBe('3 / 12');
+    expect(slidePageText(3)).toBe('3');
+    expect(messages.en.slide(3, 12)).toBe('Slide 3 of 12');
+    expect(messages.ja.slide(3, 12)).toBe('12 枚中 3 枚目');
+    expect(messages.ja.slide(3)).toBe('3 枚目');
   });
 });
 

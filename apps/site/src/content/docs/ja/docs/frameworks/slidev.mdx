@@ -1,0 +1,152 @@
+---
+title: Slidev
+description: '@novalumo/ui-vue とスライドの部品で Slidev の資料をつくる方法。'
+sidebar:
+  order: 8
+---
+
+[Slidev](https://sli.dev) は Markdown でスライドを書き、Vue で表示するので、`@novalumo/ui-vue` をそのまま使えます。[スライドの部品](/ja/docs/components/slides/)を Slidev のレイアウトにし、Markdown を本文に、見出し・ラベル・地の色を各スライドの frontmatter から渡します。
+
+Slidev 53 で確かめています。
+
+```sh
+pnpm add @novalumo/ui-vue @novalumo/ui-css
+pnpm add -D @slidev/types vite
+```
+
+## CSS を読み込む
+
+Slidev は独自のリセット（`@unocss/reset`）をレイヤーの外で読み込みます。レイヤーの外の指定はデザインシステムのレイヤー内の指定に勝つので、そのままではスライドの見出しの大きさが消え、箇条書きの印もなくなります。この読み込みを `@novalumo/ui-css/standalone.css` に差し替えます。standalone.css は自前のリセット（Tailwind の preflight を `base` レイヤーに入れたもの）とトークン・部品をまとめたファイルです。
+
+```ts
+// vite.config.ts
+import { fileURLToPath } from 'node:url';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  resolve: {
+    alias: {
+      '@unocss/reset/tailwind.css': fileURLToPath(import.meta.resolve('@novalumo/ui-css/standalone.css')),
+    },
+  },
+});
+```
+
+Slidev 自身の操作ボタンなどは UnoCSS のユーティリティで描かれるので、差し替えたあとも同じように表示されます。
+
+## レイアウト
+
+frontmatter を `Slide` に渡す部品を `components/` に 1 つ置き、Slidev の `default`・`cover`・`section`・`statement` のレイアウトをそれで置き換えます。`layouts/` に組み込みと同じ名前のファイルを置くと、そちらが使われます。
+
+```vue
+<!-- components/NvSlide.vue -->
+<script setup lang="ts">
+import { useSlideContext } from '@slidev/client';
+import { Slide, SlideFooter, type SlideLayout } from '@novalumo/ui-vue';
+
+defineProps<{ layout?: SlideLayout }>();
+const { $frontmatter, $nav, $slidev } = useSlideContext();
+</script>
+
+<template>
+  <Slide
+    :layout="layout"
+    :title="$frontmatter.title"
+    :eyebrow="$frontmatter.eyebrow"
+    :lead="$frontmatter.lead"
+    :tone="$frontmatter.tone"
+    :decor="$frontmatter.decor"
+    :data-theme="$frontmatter.dark ? 'dark' : 'light'"
+    class="h-full"
+  >
+    <slot />
+    <SlideFooter v-if="$nav.currentPage > 1" :label="$slidev.configs.title" :page="$nav.currentPage" :total="$nav.total" />
+  </Slide>
+</template>
+```
+
+```vue
+<!-- layouts/default.vue -->
+<template>
+  <NvSlide layout="content"><slot /></NvSlide>
+</template>
+```
+
+`layouts/cover.vue`・`layouts/section.vue`・`layouts/statement.vue` も同じように書き、`layout` をそれぞれ `"cover"`・`"section"`・`"statement"` にします。
+
+- どのスライドにも `data-theme` を付けるので、見る人の OS がダークでも資料は明るいままです。スライドの frontmatter に `dark: true` を書くと、そのスライドだけ暗くなります。
+- フッターには資料の `title`（最初のスライドの frontmatter）とページ番号を出し、表紙には出しません。
+
+## 言語と、Markdown の中で使う部品
+
+部品が自分で出す文言（スクリーンリーダーが読むページ番号）は英語が既定です。日本語の資料では `setup/main.ts` で言語を指定します。Markdown の中で使う部品もここで登録します。
+
+```ts
+// setup/main.ts
+import { defineAppSetup } from '@slidev/types';
+import { NV_LOCALE, Card, CardText, SlideColumns } from '@novalumo/ui-vue';
+
+export default defineAppSetup(({ app }) => {
+  app.provide(NV_LOCALE, 'ja');
+  app.component('SlideColumns', SlideColumns);
+  app.component('Card', Card);
+  app.component('CardText', CardText);
+});
+```
+
+## スライドを書く
+
+```md
+---
+title: Novalumo 会社説明
+layout: cover
+eyebrow: 2026.12 会社説明会
+lead: 新しい光で、人を笑顔にするプロダクトをつくる
+colorSchema: light
+fonts:
+  sans: Figtree, Noto Sans JP
+  weights: '400,700,800'
+---
+
+株式会社ノバルモ
+
+---
+
+layout: section
+eyebrow: '02'
+title: 事業の紹介
+tone: sky
+---
+
+---
+
+title: 3 つの事業
+lead: 企画から運用まで、小さなチームで伴走します。
+---
+
+<SlideColumns ratio="2:1">
+<div>
+
+- 自社の Web サービス
+- 受託開発
+- 技術支援
+
+</div>
+<Card tone="mint"><CardText>2024 年の創業から 30 件以上</CardText></Card>
+</SlideColumns>
+
+---
+
+layout: statement
+title: 小さく始めて、長く続ける。
+tone: mint
+---
+```
+
+- 最初のスライドの frontmatter は資料全体の設定も兼ねます。`title` は資料の名前（と表紙の見出し）になり、`fonts` で Figtree と Noto Sans JP を、部品が使う太さで Google Fonts から読み込みます。
+- 部品の中に Markdown を書くときは前後に空行を入れます（上の `<div>`）。空行がないと箇条書きになりません。
+- Slidev の画面は幅 980px で、スライドの文字はこれに合わせてあります（本文 22px）。`canvasWidth` を変えても文字は一緒に拡大・縮小します。
+
+## ほかの道具
+
+スライドはただの HTML と CSS なので、`standalone.css` を読み込んで HTML を書ける場所ならどこでも使えます。reveal.js（各スライドの中に `<section class="nv-slide" style="height: 100%">`）、HTML を有効にした Marp、資料を並べて見せるページなどです。書き方はスライドのページの [HTML](/ja/docs/components/slides/#html) を見てください。

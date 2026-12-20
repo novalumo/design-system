@@ -1,0 +1,134 @@
+---
+title: Slides
+description: A 16:9 slide frame for Slidev and other decks. Cover, section, content and statement layouts, two columns and a footer with the slide number.
+sidebar:
+  order: 16
+---
+
+import Example from '../../../../components/Example.astro';
+import SlideDemo from '../../../../components/SlideDemo.astro';
+
+Components for building presentations with the design system, in [Slidev](/docs/frameworks/slidev/) or any tool that shows HTML. A slide is a 16:9 frame; a deck is just several of them.
+
+- **Type scales with the slide.** Sizes are relative to the slide's width (22px body text on a 980px slide, Slidev's canvas), so the same slide reads the same on a laptop, a projector or a thumbnail. Other components placed on a slide (cards, buttons, tags) keep their usual sizes, which suit a canvas around 980px wide; on a much narrower slide they look large, so keep to text there.
+- **Markdown just works.** Paragraphs and lists inside the body get spacing and markers, so Markdown from Slidev or Marp needs no classes.
+- **The cover is the only h1.** The title is an h1 with `layout="cover"` and an h2 elsewhere; `level` changes it.
+
+## Slide
+
+`Slide` has a dot-and-word label (`eyebrow`), a title (`title`) and a lead (`lead`) at the top, and the body (the content you write inside) below. `layout` chooses the arrangement:
+
+| `layout`            | Use                                                                         |
+| ------------------- | --------------------------------------------------------------------------- |
+| `content` (default) | Title at the top, body below. Most slides                                   |
+| `cover`             | The first slide. A large title in the middle; the speaker and date go below |
+| `section`           | The divider before a chapter. Label (a chapter number) and title            |
+| `statement`         | One message in the centre                                                   |
+
+`tone` sets the background: `mint`, `sky`, `peach`, `muted` or `brand` (the brand gradient, with ink text and focus ring as on the [CTA band](/docs/components/landing/#cta-band)). Without it the background is `canvas`, so `data-theme="dark"` makes a dark slide. `decor` adds the circle-and-dot decoration of the [hero](/docs/components/landing/#hero). Both `brand` and `decor` use the brand gradient, so keep them for the rare slide that needs them; use the plain tones by default.
+
+To mark up the title yourself (for example, with a line break or emphasis), leave out `title` and write the heading as the body's first element: `<h1 class="nv-heading nv-slide__title">…</h1>`.
+
+<Example
+  stack
+  code={`<Slide layout="cover" eyebrow="December 2026 briefing" title="Bringing joy through technology." lead="Products that make people smile with a new light">
+  <p>Novalumo Inc.</p>
+</Slide>`}
+>
+  <SlideDemo which="cover" />
+</Example>
+
+<Example
+  stack
+  code={`<Slide layout="section" tone="sky" eyebrow="02" title="What we do">
+  <SlideFooter label="Novalumo company overview" page={4} total={12} />
+</Slide>`}
+>
+  <SlideDemo which="section" />
+</Example>
+
+<Example
+  stack
+  code={`<Slide layout="statement" tone="mint" title="Start small, keep going.">
+  <SlideFooter label="Novalumo company overview" page={8} total={12} />
+</Slide>`}
+>
+  <SlideDemo which="statement" />
+</Example>
+
+<Example
+  stack
+  code={`<Slide title="The year ahead" lead="Dark slides switch with data-theme." data-theme="dark">
+  <ol>
+    <li>Launch two services of our own</li>
+    <li>Bring the design system to every site</li>
+  </ol>
+  <SlideFooter label="Novalumo company overview" page={11} total={12} />
+</Slide>`}
+>
+  <SlideDemo which="dark" />
+</Example>
+
+## Two columns
+
+`SlideColumns` puts its children side by side: text and a figure, before and after. `ratio` sets the widths (`1:1` by default, `2:1` or `1:2`). A slide scales as a whole, so the columns never stack.
+
+<Example
+  stack
+  code={`<Slide title="Three businesses" lead="A small team at your side, from planning to operation.">
+  <SlideColumns ratio="2:1">
+    <ul>
+      <li>Our own web services</li>
+      <li>Contract development<ul><li>Business systems</li><li>Websites</li></ul></li>
+      <li>Technical support</li>
+    </ul>
+    <p><strong>Over 30 projects</strong><br />since 2024</p>
+  </SlideColumns>
+  <SlideFooter label="Novalumo company overview" page={5} total={12} />
+</Slide>`}
+>
+  <SlideDemo which="content" />
+</Example>
+
+## Footer
+
+`SlideFooter` puts the deck's name (`label`) and the slide number (`page`, `total`) along the bottom edge. It is placed against the slide wherever it sits inside it, so it can go at the end of the body. Content written inside it (a logo and so on) comes before the name.
+
+The number is shown as “5 / 12” and read out as “Slide 5 of 12” (“12 枚中 5 枚目” in Japanese); `pageLabel` replaces the spoken text. Leave the footer off the cover.
+
+## HTML
+
+Without a framework, write the classes directly. There is no behaviour to load.
+
+```html
+<section class="nv-slide nv-slide--cover">
+  <header class="nv-slide__head">
+    <span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>December 2026 briefing</span>
+    <h1 class="nv-heading nv-slide__title">Bringing joy through technology.</h1>
+    <p class="nv-slide__lead">Products that make people smile with a new light</p>
+  </header>
+  <div class="nv-slide__body"><p>Novalumo Inc.</p></div>
+</section>
+
+<section class="nv-slide">
+  <header class="nv-slide__head"><h2 class="nv-heading nv-slide__title">Three businesses</h2></header>
+  <div class="nv-slide__body">
+    <div class="nv-slide__columns nv-slide__columns--2-1">
+      <div>…</div>
+      <div>…</div>
+    </div>
+  </div>
+  <footer class="nv-slide__footer">
+    <span>Novalumo company overview</span>
+    <span class="nv-slide__page"><span aria-hidden="true">5 / 12</span><span class="nv-visually-hidden">Slide 5 of 12</span></span>
+  </footer>
+</section>
+```
+
+The slide fills its container's width and keeps 16:9 with `aspect-ratio`. Inside a tool that already sizes each slide (Slidev, reveal.js, Marp), add `height: 100%` so it fills the frame even when the tool's ratio is not 16:9. The margins are `--nv-slide-pad-x` and `--nv-slide-pad-y` (7% and 6% of the width).
+
+## Accessibility
+
+- Each slide is a `<section>` with its own heading, so a screen reader can move between slides by heading. Keep one `cover` (the h1) per deck.
+- The slide number is hidden from screen readers in its “5 / 12” form and read as a sentence instead.
+- Text on every `tone` meets 4.5:1 in both themes; the `brand` gradient uses ink text, as on the CTA band. The decoration sits behind the text and is pale, so it does not lower contrast.

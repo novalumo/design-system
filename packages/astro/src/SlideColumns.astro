@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, slideColumnsClass, type SlideColumnsRatio } from '@novalumo/ui-core';
+
+/** Two columns on a slide. Each child is a column; ratio sets their widths (1:1 by default) */
+type Props = HTMLAttributes<'div'> & { ratio?: SlideColumnsRatio };
+const { ratio = '1:1', class: className, ...rest } = Astro.props;
+---
+
+<div class={cx(slideColumnsClass(ratio), className)} {...rest}><slot /></div>

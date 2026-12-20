@@ -20,6 +20,9 @@ import type {
   HeroAlign,
   MediaRatio,
   NavbarVariant,
+  SlideColumnsRatio,
+  SlideLayout,
+  SlideTone,
 } from './types.ts';
 
 export const buttonClass = (o: { variant?: ButtonVariant; size?: ControlSize; block?: boolean; iconOnly?: boolean } = {}): string =>
@@ -84,3 +87,20 @@ export const splitClass = (reverse = false): string => cx('nv-split', reverse &&
 
 export const mediaClass = (o: { ratio?: MediaRatio; decor?: boolean } = {}): string =>
   cx('nv-media', o.ratio && o.ratio !== 'wide' && `nv-media--${o.ratio}`, o.decor && 'nv-media--decor');
+
+export const slideClass = (o: { layout?: SlideLayout; tone?: SlideTone; decor?: boolean } = {}): string =>
+  cx(
+    'nv-slide',
+    o.layout && o.layout !== 'content' && `nv-slide--${o.layout}`,
+    o.tone && `nv-slide--${o.tone}`,
+    o.decor && 'nv-slide--decor',
+  );
+
+/** The cover is the deck's single h1; other slides use h2 */
+export const slideLevel = (layout: SlideLayout = 'content'): 1 | 2 => (layout === 'cover' ? 1 : 2);
+
+export const slideColumnsClass = (ratio: SlideColumnsRatio = '1:1'): string =>
+  cx('nv-slide__columns', ratio !== '1:1' && `nv-slide__columns--${ratio.replace(':', '-')}`);
+
+/** The visible slide number: “3 / 12”, or “3” without a total */
+export const slidePageText = (page: number, total?: number): string => (total == null ? String(page) : `${page} / ${total}`);

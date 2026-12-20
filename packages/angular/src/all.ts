@@ -69,6 +69,7 @@ import {
   NvSidebarFooter,
 } from './app.ts';
 import { NvHero, NvCta, NvFeature, NvFeatureGrid, NvBand, NvSplit, NvMedia, NvForm, NvFormRow, NvFormActions } from './landing.ts';
+import { NvSlide, NvSlideColumns, NvSlideFooter } from './slide.ts';
 
 /** Every component. Write `[NV_COMPONENTS]` in a component's imports to use them all */
 export const NV_COMPONENTS = [
@@ -91,6 +92,9 @@ export const NV_COMPONENTS = [
   NvDescriptionItem,
   NvHero,
   NvCta,
+  NvSlide,
+  NvSlideColumns,
+  NvSlideFooter,
   NvFeature,
   NvFeatureGrid,
   NvBand,

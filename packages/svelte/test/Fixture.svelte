@@ -10,7 +10,7 @@
     OtpInput,
     PasswordInput,
     Accordion, Alert, Menu, MenuItem, MenuSeparator, Popover, Carousel, CarouselItem, IconNav, IconNavLink, Chip, ChipGroup, Divider, Fab, Progress, SearchField, Slider, Spinner, Tooltip, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
-    LinkGroup, LinkGroupItem, ListItem, Timeline, TimelineItem, Toolbar, ToolbarSeparator, Tree, Prose, Toc, PageHeader, SectionHeader, DescriptionList, DescriptionItem, Hero, Cta, Feature, FeatureGrid, Band, Split, Media, Form, FormRow, FormActions, CommandPalette, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, LocaleProvider, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
+    LinkGroup, LinkGroupItem, ListItem, Timeline, TimelineItem, Toolbar, ToolbarSeparator, Tree, Prose, Toc, PageHeader, SectionHeader, DescriptionList, DescriptionItem, Hero, Cta, Slide, SlideColumns, SlideFooter, Feature, FeatureGrid, Band, Split, Media, Form, FormRow, FormActions, CommandPalette, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, LocaleProvider, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
   } from '../src/lib/index.ts';
 
   /** Built the same way as test/parity/cases.ts */
@@ -85,6 +85,13 @@
 {:else if name === 'heroCenter'}<Hero align="center" title="見出し" />
 {:else if name === 'cta'}<Cta title="ご相談ください" lead="説明"><Button href="/contact">お問い合わせ</Button></Cta>
 {:else if name === 'ctaTone'}<Cta level={3} tone="sky" title="小さな帯" />
+{:else if name === 'slide'}<Slide eyebrow="第 2 章" title="設計" lead="説明"><p>本文</p></Slide>
+{:else if name === 'slideCover'}<Slide layout="cover" tone="brand" decor title="技術で、よろこびを" />
+{:else if name === 'slideSection'}<Slide layout="section" tone="sky" level={3} title="はじめに" />
+{:else if name === 'slideBare'}<Slide tone="muted"><p>本文</p></Slide>
+{:else if name === 'slideColumns'}<SlideColumns ratio="2:1"><div>左</div><div>右</div></SlideColumns>
+{:else if name === 'slideFooter'}<SlideFooter label="Novalumo" page={3} total={12} />
+{:else if name === 'slideFooterPage'}<SlideFooter page={4} />
 {:else if name === 'feature'}<FeatureGrid><Feature title="設計" icon="home" tone="mint">説明</Feature></FeatureGrid>
 {:else if name === 'featurePlain'}<Feature level={4} title="既定" />
 {:else if name === 'featureGridDivided'}<FeatureGrid divided><Feature level={4} title="既定" /></FeatureGrid>

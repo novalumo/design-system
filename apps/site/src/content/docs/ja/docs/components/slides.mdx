@@ -1,0 +1,134 @@
+---
+title: スライド
+description: Slidev などで使う 16:9 のスライドの枠。表紙・章扉・本文・一言の 4 つの並べ方、2 段組み、ページ番号つきのフッター。
+sidebar:
+  order: 16
+---
+
+import Example from '../../../../../components/Example.astro';
+import SlideDemo from '../../../../../components/SlideDemo.astro';
+
+デザインシステムでプレゼンテーションをつくるための部品です。[Slidev](/ja/docs/frameworks/slidev/) でも、HTML を表示できるほかの道具でも使えます。スライドは 16:9 の枠で、それを並べたものが 1 つの資料になります。
+
+- **文字はスライドの幅に合わせて大きさが変わります。** 大きさはスライドの幅に対する割合で決まり（Slidev の画面にあたる幅 980px で本文 22px）、ノート PC でもプロジェクターでもサムネイルでも同じ見え方になります。スライドに置いたほかの部品（カード・ボタン・タグ）はいつもの大きさのままで、幅 980px 前後の画面に合います。ずっと狭いスライドでは大きく見えるので、文字だけにします。
+- **Markdown をそのまま書けます。** 本文の段落と箇条書きには間隔と印が付くので、Slidev や Marp の Markdown にクラスは要りません。
+- **h1 は表紙だけです。** `layout="cover"` の見出しは h1、それ以外は h2 です。`level` で変えられます。
+
+## スライド
+
+`Slide` は上に点＋ことばのラベル（`eyebrow`）・見出し（`title`）・補足文（`lead`）、その下に本文（中に書いた内容）を置きます。並べ方は `layout` で選びます。
+
+| `layout`          | 使いどころ                                                   |
+| ----------------- | ------------------------------------------------------------ |
+| `content`（既定） | 上に見出し、下に本文。ほとんどのスライド                     |
+| `cover`           | 最初のスライド。大きな見出しを真ん中に置き、下に話す人と日付 |
+| `section`         | 章の前の扉。ラベル（章の番号）と見出し                       |
+| `statement`       | 伝えたい一言を真ん中に                                       |
+
+地の色は `tone` で `mint`・`sky`・`peach`・`muted`・`brand`（ブランドのグラデーション。[CTA の帯](/ja/docs/components/landing/#cta-の帯)と同じく文字とフォーカスの輪は墨色）にできます。指定しなければ地は `canvas` なので、`data-theme="dark"` を付ければ暗いスライドになります。`decor` で[ヒーロー](/ja/docs/components/landing/#ヒーロー)と同じまるとドットの飾りを付けます。`brand` と `decor` はどちらもブランドのグラデーションを使うので、必要なスライドだけに絞り、ふだんは無地の色を使います。
+
+見出しを自分で組みたいとき（改行や強調を入れるなど）は `title` を渡さず、本文のいちばん初めに見出しを書きます（`<h1 class="nv-heading nv-slide__title">…</h1>`）。
+
+<Example
+  stack
+  code={`<Slide layout="cover" eyebrow="2026.12 会社説明会" title="技術で、よろこびを。" lead="新しい光で、人を笑顔にするプロダクトをつくる">
+  <p>株式会社ノバルモ</p>
+</Slide>`}
+>
+  <SlideDemo which="cover" />
+</Example>
+
+<Example
+  stack
+  code={`<Slide layout="section" tone="sky" eyebrow="02" title="事業の紹介">
+  <SlideFooter label="Novalumo 会社説明" page={4} total={12} />
+</Slide>`}
+>
+  <SlideDemo which="section" />
+</Example>
+
+<Example
+  stack
+  code={`<Slide layout="statement" tone="mint" title="小さく始めて、長く続ける。">
+  <SlideFooter label="Novalumo 会社説明" page={8} total={12} />
+</Slide>`}
+>
+  <SlideDemo which="statement" />
+</Example>
+
+<Example
+  stack
+  code={`<Slide title="次の一年" lead="暗い地のスライドは data-theme で切り替えます。" data-theme="dark">
+  <ol>
+    <li>自社サービスを 2 つ出す</li>
+    <li>デザインシステムを全サイトに広げる</li>
+  </ol>
+  <SlideFooter label="Novalumo 会社説明" page={11} total={12} />
+</Slide>`}
+>
+  <SlideDemo which="dark" />
+</Example>
+
+## 2 段組み
+
+`SlideColumns` は中の要素を横に並べます。文章と図、変更前と変更後などに使います。幅の比は `ratio` で選びます（既定は `1:1`、ほかに `2:1`・`1:2`）。スライドは全体で大きさが変わるので、狭くなっても縦には積みません。
+
+<Example
+  stack
+  code={`<Slide title="3 つの事業" lead="企画から運用まで、小さなチームで伴走します。">
+  <SlideColumns ratio="2:1">
+    <ul>
+      <li>自社の Web サービス</li>
+      <li>受託開発<ul><li>業務システム</li><li>Web サイト</li></ul></li>
+      <li>技術支援</li>
+    </ul>
+    <p>2024 年の創業から<br /><strong>30 件以上</strong></p>
+  </SlideColumns>
+  <SlideFooter label="Novalumo 会社説明" page={5} total={12} />
+</Slide>`}
+>
+  <SlideDemo which="content" />
+</Example>
+
+## フッター
+
+`SlideFooter` は資料の名前（`label`）とページ番号（`page`・`total`）を下の端に置きます。スライドの中ならどこに書いてもスライドの下に付くので、本文の最後に置けます。中に書いた内容（ロゴなど）は名前の前に並びます。
+
+番号は「5 / 12」と表示し、読み上げでは「12 枚中 5 枚目」（英語では “Slide 5 of 12”）と読みます。読み上げの文は `pageLabel` で差し替えられます。表紙にはフッターを置きません。
+
+## HTML
+
+フレームワークを使わないときはクラスをそのまま書きます。読み込む動きはありません。
+
+```html
+<section class="nv-slide nv-slide--cover">
+  <header class="nv-slide__head">
+    <span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>2026.12 会社説明会</span>
+    <h1 class="nv-heading nv-slide__title">技術で、よろこびを。</h1>
+    <p class="nv-slide__lead">新しい光で、人を笑顔にするプロダクトをつくる</p>
+  </header>
+  <div class="nv-slide__body"><p>株式会社ノバルモ</p></div>
+</section>
+
+<section class="nv-slide">
+  <header class="nv-slide__head"><h2 class="nv-heading nv-slide__title">3 つの事業</h2></header>
+  <div class="nv-slide__body">
+    <div class="nv-slide__columns nv-slide__columns--2-1">
+      <div>…</div>
+      <div>…</div>
+    </div>
+  </div>
+  <footer class="nv-slide__footer">
+    <span>Novalumo 会社説明</span>
+    <span class="nv-slide__page"><span aria-hidden="true">5 / 12</span><span class="nv-visually-hidden">12 枚中 5 枚目</span></span>
+  </footer>
+</section>
+```
+
+スライドは置いた場所の幅いっぱいに広がり、`aspect-ratio` で 16:9 を保ちます。スライドの大きさを決める道具（Slidev・reveal.js・Marp）の中では `height: 100%` を付けると、道具の比が 16:9 でなくても枠いっぱいに広がります。余白は `--nv-slide-pad-x` と `--nv-slide-pad-y`（幅の 7% と 6%）です。
+
+## アクセシビリティ
+
+- スライドはそれぞれ見出しを持つ `<section>` なので、スクリーンリーダーでは見出しでスライドを移れます。`cover`（h1）は 1 つの資料に 1 枚にします。
+- ページ番号の「5 / 12」はスクリーンリーダーから隠し、代わりに文で読みます。
+- どの `tone` でも文字は両方のテーマで 4.5:1 以上です。`brand` のグラデーションは CTA の帯と同じく墨色の文字を使います。飾りは淡くして文字の後ろに回すので、コントラストは下がりません。
