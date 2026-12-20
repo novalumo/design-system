@@ -1,9 +1,11 @@
 ---
+import * as ui from '@novalumo/ui-astro';
 import {
-  Alert, Avatar, AvatarGroup, Button, Card, CardText, CardTitle, Choice, Count, Input, List, ListItem,
-  Navbar, NavbarLink, NavbarLinks, Notice, Ring, Stat, Steps, Switch, Tabs, Tag, Toast,
+  Alert, Avatar, AvatarGroup, Button, Card, CardText, CardTitle, Chip, ChipGroup, Choice, Count, Input, List, ListItem,
+  Navbar, NavbarLink, NavbarLinks, Notice, Progress, Ring, Slider, Stat, Steps, Switch, Tabs, Tag, Timeline, TimelineItem, Toast,
 } from '@novalumo/ui-astro';
 import { semantic, brand, fontSize } from '@novalumo/design-tokens';
+import { version } from '../../../../packages/css/package.json';
 import Brand from '../layouts/Brand.astro';
 import Logo from './Logo.astro';
 import ThemeToggle from './ThemeToggle.astro';
@@ -11,13 +13,23 @@ import ThemeToggle from './ThemeToggle.astro';
 type Props = { lang: 'en' | 'ja' };
 const { lang } = Astro.props;
 const ja = lang === 'ja';
+// Default component labels (Calendar, Pagination and so on) follow the page language.
+(Astro.locals as { nvLocale?: string }).nvLocale = lang;
+
+// Counted from the package so the number can't go stale. Parts (CardTitle, ListItem, SocialLinks…) and
+// helpers (Arrow, Icon) are not counted as components of their own.
+const exportNames = Object.keys(ui).filter((name) => /^[A-Z]/.test(name));
+const isPart = (name: string) =>
+  name.endsWith('Item') ||
+  exportNames.some((other) => other !== name && name.startsWith(other) && /^([A-Z]|s$)/.test(name.slice(other.length)));
+const componentCount = exportNames.filter((name) => !isPart(name) && name !== 'Arrow' && name !== 'Icon').length;
 /** Prefix for links into this site (the docs mirror the same slugs under /ja/) */
 const base = ja ? '/ja' : '';
 
 const t = ja
   ? {
       title: 'Novalumo デザインシステム',
-      description: 'ロゴの「o」の正円をしるしにした、色面と丸でつくる Novalumo の部品のひとそろい。Astro・React・Vue・Svelte と Tailwind v4 で使えます。',
+      description: 'ロゴの「o」の正円をしるしにした、色面と丸でつくる Novalumo の部品のひとそろい。Astro・React・Vue・Svelte・Solid・Angular、フレームワークなしの HTML でも使えます。',
       navLabel: 'メイン',
       nav: ['原則', '色と文字', '部品', 'ドキュメント'],
       switchLang: { href: '/', label: 'English', lang: 'en' },
@@ -26,7 +38,7 @@ const t = ja
       heroTitle: ['まると点で、', 'やさしく、', 'きちんと', '。'],
       heroLead: 'ロゴの「o」の正円をしるしにした、色面と丸でつくる部品のひとそろいです。コーポレートサイト・ブログ・Novalumo アカウント・各プロダクトで、同じ見た目と同じ使いやすさを届けます。',
       storybook: 'Storybook を見る',
-      toast: '部品を 39 個そろえました',
+      toast: `部品を ${componentCount} 個そろえました`,
       principlesTitle: '4 つの原則',
       principlesLead: '見た目を決めるときに立ち返る約束です。迷ったら、より静かで、より伝わるほうを選びます。',
       principles: [
@@ -45,7 +57,7 @@ const t = ja
       typeSample: 'まると点 Aa',
       swatches: ['地', '面', '色面 ミント', '色面 スカイ', '色面 ピーチ', '墨', '主色', '成功', '注意', '危険'],
       componentsTitle: '部品',
-      componentsLead: ['このページの部品はすべて ', ' で組んでいます。React・Vue・Svelte からも、同じ HTML が出ます。'],
+      componentsLead: ['このページの部品はすべて ', ' で組んでいます。React・Vue・Svelte・Solid・Angular からも、同じ HTML が出ます。'],
       componentsLink: '部品の一覧',
       demo: {
         buttons: 'ボタン',
@@ -83,13 +95,25 @@ const t = ja
         saved: '保存しました',
         savedText: '変更はすぐに反映されます。',
         steps: ['入力', '確認', '完了'],
+        filters: '絞り込みと進み具合',
+        filterLabel: '絞り込み',
+        chips: ['すべて', 'Astro', 'Cloudflare', 'セキュリティ'],
+        upload: 'アップロード',
+        volume: '音量',
+        releases: '最近のリリース',
+        releaseItems: [
+          { version: '0.11.0', date: '2026-12-19', text: '部品の既定の文言を英語と日本語で切り替えられるようにしました。' },
+          { version: '0.10.0', date: '2026-12-19', text: 'ヒーロー・CTA の帯・特長の一覧・フォームの組み方を足しました。' },
+          { version: '0.7.0', date: '2026-12-19', text: 'カレンダー・タイムライン・ツールバー・ツリー・コマンドパレットを足しました。' },
+        ],
+        released: 'をリリース',
       },
       frameworksTitle: 'どのフレームワークでも、同じ部品',
       frameworksLead: '部品は見た目を持たず、クラスと ARIA 属性を付けるだけ。見た目は CSS ひとつが決めます。Tailwind v4 の上に載り、ユーティリティで上書きもできます。',
-      frameworkNotes: ['.astro のまま。JS はスイッチ・タブ・ダイアログだけ', 'React 19。checked / onCheckedChange', 'Vue 3.5。v-model に対応', 'Svelte 5（runes）。bind: に対応'],
+      frameworkNotes: ['.astro のまま。動きは共通の小さなスクリプト 1 つ', 'React 19。checked / onCheckedChange', 'Vue 3.5。v-model に対応', 'Svelte 5（runes）。bind: に対応', 'Solid 2。React と同じ名前と props', 'Angular 21・22。ネイティブ要素に付けるディレクティブ', 'フレームワークなし。nv- の HTML を書いて読み込むだけ', 'standalone.css で、Tailwind なしでも見た目だけ使える'],
       stats: [
         { unit: '個', label: '部品' },
-        { unit: '種類', label: 'フレームワーク' },
+        { unit: '種類', label: 'フレームワーク（＋HTML）' },
         { unit: '件', label: 'axe の違反（WCAG 2.2 AA）' },
       ],
       ctaTitle: 'まずは、いつものサイトに 2 行から。',
@@ -97,7 +121,7 @@ const t = ja
     }
   : {
       title: 'Novalumo Design System',
-      description: 'Novalumo’s set of components built from color fields and circles, with the perfect circle of the logo’s “o” as its mark. Works with Astro, React, Vue, Svelte and Tailwind v4.',
+      description: 'Novalumo’s set of components built from color fields and circles, with the perfect circle of the logo’s “o” as its mark. Works with Astro, React, Vue, Svelte, Solid, Angular and plain HTML.',
       navLabel: 'Main',
       nav: ['Principles', 'Color and type', 'Components', 'Docs'],
       switchLang: { href: '/ja/', label: '日本語', lang: 'ja' },
@@ -106,7 +130,7 @@ const t = ja
       heroTitle: ['Circles and dots,', 'gentle and', 'precise', '.'],
       heroLead: 'A set of components built from color fields and circles, with the perfect circle of the logo’s “o” as its mark. It gives the corporate site, the blog, Novalumo Account and every product the same look and the same ease of use.',
       storybook: 'Open Storybook',
-      toast: '39 components ready',
+      toast: `${componentCount} components ready`,
       principlesTitle: 'Four principles',
       principlesLead: 'The promises we come back to when deciding how things look. When in doubt, choose the quieter option that communicates better.',
       principles: [
@@ -125,7 +149,7 @@ const t = ja
       typeSample: 'Circles and dots Aa',
       swatches: ['Canvas', 'Surface', 'Tint mint', 'Tint sky', 'Tint peach', 'Ink', 'Primary', 'Success', 'Warning', 'Danger'],
       componentsTitle: 'Components',
-      componentsLead: ['Every component on this page is built with ', '. React, Vue and Svelte render the same HTML.'],
+      componentsLead: ['Every component on this page is built with ', '. React, Vue, Svelte, Solid and Angular render the same HTML.'],
       componentsLink: 'All components',
       demo: {
         buttons: 'Buttons',
@@ -163,13 +187,25 @@ const t = ja
         saved: 'Saved',
         savedText: 'Your changes take effect right away.',
         steps: ['Details', 'Review', 'Done'],
+        filters: 'Filters and progress',
+        filterLabel: 'Filters',
+        chips: ['All', 'Astro', 'Cloudflare', 'Security'],
+        upload: 'Upload',
+        volume: 'Volume',
+        releases: 'Recent releases',
+        releaseItems: [
+          { version: '0.11.0', date: '2026-12-19', text: 'Default component labels now switch between English and Japanese.' },
+          { version: '0.10.0', date: '2026-12-19', text: 'Added heroes, CTA bands, feature lists and form layout.' },
+          { version: '0.7.0', date: '2026-12-19', text: 'Added the calendar, timeline, toolbar, tree and command palette.' },
+        ],
+        released: undefined,
       },
       frameworksTitle: 'The same components in every framework',
       frameworksLead: 'Components carry no styles; they only add classes and ARIA attributes. A single stylesheet decides the look. It sits on top of Tailwind v4, so utilities can override it.',
-      frameworkNotes: ['Plain .astro. JS only for switches, tabs and dialogs', 'React 19. checked / onCheckedChange', 'Vue 3.5. Supports v-model', 'Svelte 5 (runes). Supports bind:'],
+      frameworkNotes: ['Plain .astro. Behavior comes from one small shared script', 'React 19. checked / onCheckedChange', 'Vue 3.5. Supports v-model', 'Svelte 5 (runes). Supports bind:', 'Solid 2. Same names and props as React', 'Angular 21 and 22. Directives on native elements', 'No framework. Write the nv- HTML and load one script', 'standalone.css gives the look alone, even without Tailwind'],
       stats: [
         { unit: undefined, label: 'Components' },
-        { unit: undefined, label: 'Frameworks' },
+        { unit: undefined, label: 'Frameworks (plus plain HTML)' },
         { unit: undefined, label: 'axe violations (WCAG 2.2 AA)' },
       ],
       ctaTitle: 'Start with two lines on the site you already have.',
@@ -185,11 +221,17 @@ const swatchKeys = [
 const scale = (['5xl', '3xl', 'xl', 'md', 'sm'] as const).map((k) => ({ key: k, size: fontSize[k][0], lh: fontSize[k][1] }));
 
 const frameworks = [
-  { name: 'Astro', pkg: '@novalumo/ui-astro', tone: 'peach' },
-  { name: 'React', pkg: '@novalumo/ui-react', tone: 'sky' },
-  { name: 'Vue', pkg: '@novalumo/ui-vue', tone: 'mint' },
-  { name: 'Svelte', pkg: '@novalumo/ui-svelte', tone: 'muted' },
+  { name: 'Astro', pkg: '@novalumo/ui-astro', tone: 'peach', href: `${base}/docs/frameworks/astro/` },
+  { name: 'React', pkg: '@novalumo/ui-react', tone: 'sky', href: `${base}/docs/frameworks/react/` },
+  { name: 'Vue', pkg: '@novalumo/ui-vue', tone: 'mint', href: `${base}/docs/frameworks/vue/` },
+  { name: 'Svelte', pkg: '@novalumo/ui-svelte', tone: 'muted', href: `${base}/docs/frameworks/svelte/` },
+  { name: 'Solid', pkg: '@novalumo/ui-solid', tone: 'sky', href: `${base}/docs/frameworks/solid/` },
+  { name: 'Angular', pkg: '@novalumo/ui-angular', tone: 'peach', href: `${base}/docs/frameworks/angular/` },
+  { name: 'HTML', pkg: '@novalumo/ui-web', tone: 'muted', href: `${base}/docs/frameworks/web/` },
+  { name: 'CSS', pkg: '@novalumo/ui-css', tone: 'mint', href: ja ? '/ja/docs/install/#css-を読み込む' : '/docs/install/#load-the-css' },
 ] as const;
+/** Frameworks with their own components; plain HTML and CSS are not counted */
+const frameworkCount = frameworks.length - 2;
 
 const d = t.demo;
 ---
@@ -214,7 +256,7 @@ const d = t.demo;
     {/* Hero */}
     <section class="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-16 pb-12 md:grid-cols-[1.1fr_0.9fr] md:pt-24">
       <div>
-        <Tag tone="mint">Novalumo Design System</Tag>
+        <Tag tone="mint">Novalumo Design System v{version}</Tag>
         <h1 class="nv-heading mt-5 text-[clamp(36px,5.4vw,64px)] leading-[1.15]">
           {t.heroTitle[0]}<br />{t.heroTitle[1]}{ja ? '' : ' '}<span class="nv-gradient-mark">{t.heroTitle[2]}</span>{t.heroTitle[3]}
         </h1>
@@ -363,6 +405,24 @@ const d = t.demo;
           <Alert variant="success" title={d.saved}>{d.savedText}</Alert>
           <Steps current={2} items={d.steps.map((title) => ({ title }))} />
         </Card>
+        <Card>
+          <span class="text-sm font-bold text-fg-muted">{d.filters}</span>
+          <ChipGroup label={d.filterLabel}>
+            {d.chips.map((chip, i) => <Chip selected={i === 0 || i === 2}>{chip}</Chip>)}
+          </ChipGroup>
+          <Progress value={64} label={d.upload} class="w-full" />
+          <Slider aria-label={d.volume} value={30} />
+        </Card>
+        <Card class="md:col-span-2">
+          <span class="text-sm font-bold text-fg-muted">{d.releases}</span>
+          <Timeline>
+            {d.releaseItems.map((r, i) => (
+              <TimelineItem tone={i === 0 ? 'mint' : undefined} time={r.date.replaceAll('-', '.')} datetime={r.date} title={d.released ? `${r.version} ${d.released}` : `Released ${r.version}`}>
+                {r.text}
+              </TimelineItem>
+            ))}
+          </Timeline>
+        </Card>
       </div>
     </section>
 
@@ -373,13 +433,13 @@ const d = t.demo;
       <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {frameworks.map((f, i) => (
           <Card tone={f.tone} arrow>
-            <CardTitle href={`${base}/docs/frameworks/${f.name.toLowerCase()}/`}>{f.name}</CardTitle>
+            <CardTitle href={f.href}>{f.name}</CardTitle>
             <CardText><code class="font-mono text-xs">{f.pkg}</code><br />{t.frameworkNotes[i]}</CardText>
           </Card>
         ))}
       </div>
       <div class="mt-4 grid gap-4 rounded-xl bg-surface p-8 sm:grid-cols-3">
-        {[39, 4, 0].map((value, i) => <Stat value={value} unit={t.stats[i].unit} label={t.stats[i].label} />)}
+        {[componentCount, frameworkCount, 0].map((value, i) => <Stat value={value} unit={t.stats[i].unit} label={t.stats[i].label} />)}
       </div>
     </section>
 
