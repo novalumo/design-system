@@ -92,7 +92,7 @@
     padding-block: clamp(48px, 6vw, 72px) var(--nv-space-8);
     padding-inline: max(
       var(--nv-page-gutter, var(--nv-space-5)),
-      (100% - var(--nv-footer-max, 76rem)) / 2 + var(--nv-page-gutter, var(--nv-space-5))
+      (100% - var(--nv-footer-max, var(--nv-page-max, 76rem))) / 2 + var(--nv-page-gutter, var(--nv-space-5))
     );
     border-radius: 0;
   }
@@ -101,7 +101,7 @@
     padding-block: clamp(48px, 6vw, 72px) var(--nv-space-8);
     padding-inline: max(
       var(--nv-page-gutter, var(--nv-space-5)),
-      (100% - var(--nv-footer-max, 76rem)) / 2 + var(--nv-page-gutter, var(--nv-space-5))
+      (100% - var(--nv-footer-max, var(--nv-page-max, 76rem))) / 2 + var(--nv-page-gutter, var(--nv-space-5))
     );
   }
   .nv-footer--corporate .nv-linkgroup__title {

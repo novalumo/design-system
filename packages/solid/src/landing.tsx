@@ -32,13 +32,15 @@ export type HeroProps = Omit<JSX.HTMLAttributes<HTMLElement>, 'title'> & {
   align?: HeroAlign;
   /** Adds the circle-and-dot decoration */
   decor?: boolean;
+  /** The image (in a .nv-hero__media child) fills the hero edge to edge; add data-theme="dark" */
+  cover?: boolean;
 };
 
 /** Hero: label, h1 and lead. children are the buttons that follow, side by side */
 export function Hero(props: HeroProps) {
-  const rest = omit(props, 'title', 'eyebrow', 'tone', 'lead', 'align', 'decor', 'class', 'children');
+  const rest = omit(props, 'title', 'eyebrow', 'tone', 'lead', 'align', 'decor', 'cover', 'class', 'children');
   return (
-    <section class={cx(heroClass({ align: props.align, decor: props.decor }), props.class as string)} {...rest}>
+    <section class={cx(heroClass({ align: props.align, decor: props.decor, cover: props.cover }), props.class as string)} {...rest}>
       <div class="nv-hero__text">
         {props.eyebrow != null && (
           <span class="nv-tag">
@@ -119,13 +121,19 @@ export function FeatureGrid(props: FeatureGridProps) {
 export type BandProps = JSX.HTMLAttributes<HTMLElement> & {
   /** muted (default), brand tint or ink (dark; the components inside switch to their dark look) */
   tone?: BandTone;
+  /** Run edge to edge with the content aligned to the page width (place it outside the page container) */
+  bleed?: boolean;
 };
 
 /** Band: a rounded block of colour that sets a section apart */
 export function Band(props: BandProps) {
-  const rest = omit(props, 'tone', 'class');
+  const rest = omit(props, 'tone', 'bleed', 'class');
   return (
-    <section class={cx(bandClass(props.tone), props.class as string)} data-theme={props.tone === 'ink' ? 'dark' : undefined} {...rest} />
+    <section
+      class={cx(bandClass(props.tone, props.bleed), props.class as string)}
+      data-theme={props.tone === 'ink' ? 'dark' : undefined}
+      {...rest}
+    />
   );
 }
 

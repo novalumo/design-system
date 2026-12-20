@@ -68,8 +68,8 @@ export const footerClass = (variant: FooterVariant = 'columns', tone: FooterTone
 /** A dark footer switches the components inside to their dark-background versions */
 export const footerTheme = (tone: FooterTone = ''): 'dark' | undefined => (tone === 'ink' ? 'dark' : undefined);
 
-export const heroClass = (o: { align?: HeroAlign; decor?: boolean } = {}): string =>
-  cx('nv-hero', o.align === 'center' && 'nv-hero--center', o.decor && 'nv-hero--decor');
+export const heroClass = (o: { align?: HeroAlign; decor?: boolean; cover?: boolean } = {}): string =>
+  cx('nv-hero', o.align === 'center' && 'nv-hero--center', o.decor && 'nv-hero--decor', o.cover && 'nv-hero--cover');
 
 export const ctaClass = (tone: CtaTone = ''): string => cx('nv-cta', tone && `nv-cta--${tone}`);
 
@@ -77,7 +77,8 @@ export const featureIconClass = (tone: FeatureTone = ''): string => cx('nv-featu
 
 export const featureGridClass = (divided = false): string => cx('nv-feature-grid', divided && 'nv-feature-grid--divided');
 
-export const bandClass = (tone: BandTone = 'muted'): string => cx('nv-band', tone !== 'muted' && `nv-band--${tone}`);
+export const bandClass = (tone: BandTone = 'muted', bleed = false): string =>
+  cx('nv-band', tone !== 'muted' && `nv-band--${tone}`, bleed && 'nv-band--bleed');
 
 export const splitClass = (reverse = false): string => cx('nv-split', reverse && 'nv-split--reverse');
 

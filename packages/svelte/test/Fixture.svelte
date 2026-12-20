@@ -90,6 +90,8 @@
 {:else if name === 'featureGridDivided'}<FeatureGrid divided><Feature level={4} title="既定" /></FeatureGrid>
 {:else if name === 'sectionHeaderEyebrow'}<SectionHeader eyebrow="Service" title="事業紹介" />
 {:else if name === 'band'}<Band><p>本文</p></Band>
+{:else if name === 'bandBleed'}<Band bleed><p>本文</p></Band>
+{:else if name === 'heroCover'}<Hero cover title="見出し" />
 {:else if name === 'bandInk'}<Band tone="ink"><p>本文</p></Band>
 {:else if name === 'split'}<Split><p>文</p><Media><span>図</span></Media></Split>
 {:else if name === 'splitReverse'}<Split reverse><p>文</p><Media ratio="circle" decor><span>図</span></Media></Split>

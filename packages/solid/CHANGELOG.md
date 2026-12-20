@@ -1,11 +1,19 @@
 # @novalumo/ui-solid
 
-## 0.14.2
+## 0.15.1
 
 ### Patch Changes
 
-- @novalumo/ui-core@0.14.2
-  - @novalumo/ui-css@0.14.2
+- @novalumo/ui-core@0.15.1
+  - @novalumo/ui-css@0.15.1
+
+## 0.15.0
+
+### Patch Changes
+
+- Updated dependencies
+  - @novalumo/ui-css@0.15.0
+  - @novalumo/ui-core@0.15.0
 
 ## 0.14.1
 
