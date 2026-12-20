@@ -1,3 +1,5 @@
+'use client';
+
 import { createContext, useContext, type ReactNode } from 'react';
 import { DEFAULT_LOCALE, getMessages, resolveLocale, type Locale, type Messages } from '@novalumo/ui-core';
 

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, type ButtonHTMLAttributes } from 'react';
 import { cx } from '@novalumo/ui-core';
 

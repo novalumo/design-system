@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useMemo, useRef, type HTMLAttributes } from 'react';
 import { bindToc, cx, tocHTML, type TocItem } from '@novalumo/ui-core';
 

@@ -1,3 +1,5 @@
+'use client';
+
 import type { FormHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 import {
   bandClass,

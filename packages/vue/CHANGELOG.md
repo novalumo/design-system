@@ -1,5 +1,12 @@
 # @novalumo/ui-vue
 
+## 0.15.1
+
+### Patch Changes
+
+- @novalumo/ui-core@0.15.1
+  - @novalumo/ui-css@0.15.1
+
 ## 0.15.0
 
 ### Patch Changes

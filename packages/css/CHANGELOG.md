@@ -1,5 +1,11 @@
 # @novalumo/ui-css
 
+## 0.15.1
+
+### Patch Changes
+
+- @novalumo/design-tokens@0.15.1
+
 ## 0.15.0
 
 ### Minor Changes
