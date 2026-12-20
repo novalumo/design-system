@@ -1,10 +1,16 @@
 # @novalumo/design-tokens
 
-## 0.13.0
+## 0.14.0
 
 ### Minor Changes
 
 - Add components for app screens: ItemList and Item (rows with a thumbnail, meta and actions), Empty (empty state), TagInput (free-form tags with suggestions) and Sidebar (app navigation column). Menu items take an icon and can be choices (`checked`, role="menuitemradio"). Pressed icon-only buttons fill their icon. Cards get eight note colours (red, orange, yellow, green, teal, blue, purple, pink) for colours people pick themselves, and core gets 18 more icons.
+
+## 0.13.0
+
+### Minor Changes
+
+- Add a `corporate` variant to `Navbar` (a taller full-width band whose current link is marked by bold text and a rule on the bottom edge) and to `Footer` (a full-bleed band aligned to the page width with small spaced column titles).
 
 ## 0.12.0
 

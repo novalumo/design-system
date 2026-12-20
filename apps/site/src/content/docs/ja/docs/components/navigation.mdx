@@ -63,6 +63,7 @@ import Example from '../../../../../components/Example.astro';
 - `floating`（既定）: 浮いた pill。すりガラス
 - `bar`: 画面幅の帯。上に貼り付き、下に細い線。中身はページの横幅（`--nv-navbar-max`、既定 76rem）にそろえます。ページの一番外に置きます
 - `plain`: 面なし。ヒーローの上などに置き、貼り付きません
+- `corporate`: コーポレートサイト向けの、背の高い全幅の帯。リンクにピルを付けず、今のページは太字と帯の下端の線で示します。`bar` と同じくページのいちばん外側に置きます
 
 `center` を付けると、ロゴ・リンク・ボタンの 3 つに分け、リンクを真ん中に置きます。ロゴは `NavbarBrand`、右端のボタン類は `NavbarActions` に入れます。
 
@@ -107,14 +108,39 @@ import Example from '../../../../../components/Example.astro';
   </Navbar>
 </Example>
 
+<Example
+  stack
+  code={`<Navbar variant="corporate">
+  <NavbarBrand href="/">Novalumo</NavbarBrand>
+  <NavbarLinks>…</NavbarLinks>
+  <NavbarActions><Button size="sm" href="/contact">お問い合わせ</Button></NavbarActions>
+</Navbar>`}
+>
+  <Navbar variant="corporate" class="static w-full">
+    <NavbarBrand href="#">Novalumo</NavbarBrand>
+    <NavbarLinks>
+      <NavbarLink href="#" current>
+        ホーム
+      </NavbarLink>
+      <NavbarLink href="#">事業紹介</NavbarLink>
+      <NavbarLink href="#">会社情報</NavbarLink>
+    </NavbarLinks>
+    <NavbarActions>
+      <Button size="sm" href="#">
+        お問い合わせ
+      </Button>
+    </NavbarActions>
+  </Navbar>
+</Example>
+
 ドロップダウン・メガメニュー・ドロワー・全画面メニューは「[ナビのメニュー](/ja/docs/components/menus/)」を参照してください。
 
-| 部品                           | 属性                                                                                                                   |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| `Navbar`                       | `variant`（`floating` `bar` `plain`）・`center`・`label`（既定「メイン」）・`glass`（省くと `plain` 以外ですりガラス） |
-| `NavbarBrand`                  | `href`                                                                                                                 |
-| `NavbarLinks`・`NavbarActions` | なし                                                                                                                   |
-| `NavbarLink`                   | `href`・`current`                                                                                                      |
+| 部品                           | 属性                                                                                                                               |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `Navbar`                       | `variant`（`floating` `bar` `plain` `corporate`）・`center`・`label`（既定「メイン」）・`glass`（省くと `plain` 以外ですりガラス） |
+| `NavbarBrand`                  | `href`                                                                                                                             |
+| `NavbarLinks`・`NavbarActions` | なし                                                                                                                               |
+| `NavbarLink`                   | `href`・`current`                                                                                                                  |
 
 ## タブ
 

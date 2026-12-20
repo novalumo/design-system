@@ -1,6 +1,6 @@
 {
   "name": "@novalumo/ui-svelte",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "Novalumo デザインシステムの Svelte 5 部品",
   "keywords": [
     "design-system",

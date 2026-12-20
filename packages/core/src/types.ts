@@ -11,11 +11,11 @@ export type ArrowVariant = '' | 'ink' | 'plain';
 export type AvatarTone = '' | 'ink' | 'peach';
 export type StepState = 'done' | 'current' | 'upcoming';
 /** Navbar shape: floating is a floating pill, bar a full-width band, plain no surface (over a hero and so on) */
-export type NavbarVariant = 'floating' | 'bar' | 'plain';
+export type NavbarVariant = 'floating' | 'bar' | 'plain' | 'corporate';
 /** Where a drawer comes from. full is a full-screen menu */
 export type DrawerPlacement = 'end' | 'start' | 'bottom' | 'full';
 /** Footer layout: columns is brand plus columns, simple a single row, centered centred */
-export type FooterVariant = 'columns' | 'simple' | 'centered';
+export type FooterVariant = 'columns' | 'simple' | 'centered' | 'corporate';
 /** Footer surface: '' none (a thin line on top), muted a pale surface, ink a dark surface (with dark-background colours inside) */
 export type FooterTone = '' | 'muted' | 'ink';
 /** Icon navigation: bottom is a bar at the bottom (phones), rail a vertical column on the left (tablets and desktops) */
