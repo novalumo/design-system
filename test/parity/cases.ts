@@ -82,6 +82,10 @@ export const cases = {
   navbar: `<nav aria-label="Main" class="nv-navbar nv-glass"><ul class="nv-navbar__links"><li><a class="nv-navbar__link" aria-current="page" href="/">ホーム</a></li></ul></nav>`,
   /** <Navbar variant="bar" center label="サイト"><NavbarBrand href="/">Novalumo</NavbarBrand><NavbarLinks><NavbarLink href="/a">A</NavbarLink></NavbarLinks><NavbarActions><Button>B</Button></NavbarActions></Navbar> */
   navbarBar: `<nav aria-label="サイト" class="nv-navbar nv-navbar--bar nv-navbar--center nv-glass"><a class="nv-navbar__brand" href="/">Novalumo</a><ul class="nv-navbar__links"><li><a class="nv-navbar__link" href="/a">A</a></li></ul><div class="nv-navbar__actions"><button type="button" class="nv-button">B</button></div></nav>`,
+  /** <Navbar variant="corporate"><NavbarLinks><NavbarLink href="/" current>ホーム</NavbarLink></NavbarLinks></Navbar> */
+  navbarCorporate: `<nav aria-label="Main" class="nv-navbar nv-navbar--corporate nv-glass"><ul class="nv-navbar__links"><li><a class="nv-navbar__link" aria-current="page" href="/">ホーム</a></li></ul></nav>`,
+  /** <Footer variant="corporate"><FooterBrand>ロゴ</FooterBrand></Footer> */
+  footerCorporate: `<footer class="nv-footer nv-footer--corporate"><div class="nv-footer__brand">ロゴ</div></footer>`,
   /** <NavbarDropdown label="製品" mega><LinkGroup title="アプリ"><LinkGroupItem href="/x" description="説明">X</LinkGroupItem></LinkGroup></NavbarDropdown> */
   navbarDropdown: `<li class="nv-navbar__item"><details class="nv-dropdown nv-dropdown--mega"><summary class="nv-navbar__link">製品${CHEVRON}</summary><div class="nv-dropdown__panel nv-glass">${LINK_X}</div></details></li>`,
   /** <SocialLinks><SocialLink network="github" href="https://github.com/novalumo" /></SocialLinks> */

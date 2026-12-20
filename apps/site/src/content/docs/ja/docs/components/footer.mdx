@@ -17,6 +17,7 @@ import Example from '../../../../../components/Example.astro';
 - `columns`（既定）: 広い画面ではブランドが左、リンクの列が右
 - `simple`: 1 段。リンクは横に並べ、列の見出しは読み上げだけに残します
 - `centered`: すべて中央にそろえて縦に積みます
+- `corporate`: コーポレートサイト向け。端まで広がる帯で、中身はページの幅（`--nv-footer-max`、既定 76rem）にそろえ、列の見出しは小さく字間を空けます。ページのコンテナの外に置き、どの `tone` とも組めます
 
 <Example
   stack
@@ -92,6 +93,33 @@ import Example from '../../../../../components/Example.astro';
   </Footer>
 </Example>
 
+<Example
+  stack
+  code={`<Footer variant="corporate" tone="ink">
+  <FooterBrand>…</FooterBrand>
+  <FooterNav label="Footer">…</FooterNav>
+  <p slot="bottom">© 2026 Novalumo</p>
+</Footer>`}
+>
+  <Footer variant="corporate" tone="ink" class="w-full">
+    <FooterBrand>
+      <strong class="text-lg text-fg">Novalumo</strong>
+      <p>岩手県大船渡市の「新世界創造企業」です。</p>
+    </FooterBrand>
+    <FooterNav label="Footer">
+      <LinkGroup title="会社について">
+        <LinkGroupItem href="#">事業紹介</LinkGroupItem>
+        <LinkGroupItem href="#">会社情報</LinkGroupItem>
+      </LinkGroup>
+      <LinkGroup title="リソース">
+        <LinkGroupItem href="#">ニュース</LinkGroupItem>
+        <LinkGroupItem href="#">ブログ</LinkGroupItem>
+      </LinkGroup>
+    </FooterNav>
+    <p slot="bottom">© 2026 Novalumo</p>
+  </Footer>
+</Example>
+
 ## 面
 
 `tone` で面を変えます。なし（上に細い線）・`muted`（淡い色面）・`ink`（濃い面）。`muted` と `ink` は角丸の面になるので、ページの横幅の中に置きます。`ink` は `data-theme="dark"` を付けるので、中の部品は暗い地向けの色になります。
@@ -128,8 +156,8 @@ import Example from '../../../../../components/Example.astro';
 
 ## 属性
 
-| 部品          | 属性                                                                                   |
-| ------------- | -------------------------------------------------------------------------------------- |
-| `Footer`      | `variant`（`columns` `simple` `centered`）・`tone`（`muted` `ink`）・`bottom`（React） |
-| `FooterBrand` | なし                                                                                   |
-| `FooterNav`   | `label`（既定「フッター」）                                                            |
+| 部品          | 属性                                                                                               |
+| ------------- | -------------------------------------------------------------------------------------------------- |
+| `Footer`      | `variant`（`columns` `simple` `centered` `corporate`）・`tone`（`muted` `ink`）・`bottom`（React） |
+| `FooterBrand` | なし                                                                                               |
+| `FooterNav`   | `label`（既定「フッター」）                                                                        |

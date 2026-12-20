@@ -35,6 +35,37 @@ export const ナビ: Story = {
   },
 };
 
+export const コーポレート向けのナビとフッター: Story = {
+  render: () => `<div>
+    <nav class="nv-navbar nv-navbar--corporate nv-glass" aria-label="メイン" style="position:static">
+      <a class="nv-navbar__brand" href="#" aria-label="Novalumo">${logo()}</a>
+      <ul class="nv-navbar__links">
+        <li><a class="nv-navbar__link" href="#" aria-current="page">事業紹介</a></li>
+        <li><a class="nv-navbar__link" href="#">制作実績</a></li>
+        <li><a class="nv-navbar__link" href="#">会社情報</a></li>
+      </ul>
+      <div class="nv-navbar__actions"><a class="nv-button nv-button--sm" href="#">お問い合わせ</a></div>
+    </nav>
+    <div style="height:240px"></div>
+    <footer class="nv-footer nv-footer--corporate nv-footer--ink" data-theme="dark">
+      <div class="nv-footer__brand"><strong>Novalumo</strong><p>岩手県大船渡市の「新世界創造企業」です。</p></div>
+      <nav class="nv-footer__nav" aria-label="フッター">
+        <div class="nv-linkgroup"><p class="nv-linkgroup__title">会社について</p><ul class="nv-linkgroup__list"><li><a class="nv-linkgroup__link" href="#"><span>事業紹介</span></a></li><li><a class="nv-linkgroup__link" href="#"><span>会社情報</span></a></li></ul></div>
+        <div class="nv-linkgroup"><p class="nv-linkgroup__title">リソース</p><ul class="nv-linkgroup__list"><li><a class="nv-linkgroup__link" href="#"><span>ニュース</span></a></li><li><a class="nv-linkgroup__link" href="#"><span>ブログ</span></a></li></ul></div>
+      </nav>
+      <div class="nv-footer__bottom"><p>© 2026 Novalumo</p></div>
+    </footer>
+  </div>`,
+  parameters: {
+    layout: 'fullscreen',
+    docs: {
+      description: {
+        story: 'コーポレートサイト向け（`nv-navbar--corporate`・`nv-footer--corporate`）。どちらも全幅で、中身はページの幅にそろえます。',
+      },
+    },
+  },
+};
+
 type TabArgs = { labels: string };
 
 export const タブ: StoryObj<TabArgs> = {

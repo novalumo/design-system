@@ -63,6 +63,7 @@ Change the shape with `variant`.
 - `floating` (default): a floating pill with frosted glass
 - `bar`: a full-width band that sticks to the top with a thin line below. Its contents align to the page width (`--nv-navbar-max`, 76rem by default). Place it at the outermost level of the page
 - `plain`: no surface. For use over a hero and the like; it does not stick
+- `corporate`: a taller full-width band for corporate sites. Links have no pill; the current page is bold with a rule on the band's bottom edge. Place it at the outermost level of the page, like `bar`
 
 `center` splits it into three parts (logo, links, buttons) and centers the links. Put the logo in `NavbarBrand` and the buttons at the right end in `NavbarActions`.
 
@@ -107,14 +108,39 @@ Change the shape with `variant`.
   </Navbar>
 </Example>
 
+<Example
+  stack
+  code={`<Navbar variant="corporate">
+  <NavbarBrand href="/">Novalumo</NavbarBrand>
+  <NavbarLinks>…</NavbarLinks>
+  <NavbarActions><Button size="sm" href="/contact">Contact</Button></NavbarActions>
+</Navbar>`}
+>
+  <Navbar variant="corporate" class="static w-full">
+    <NavbarBrand href="#">Novalumo</NavbarBrand>
+    <NavbarLinks>
+      <NavbarLink href="#" current>
+        Home
+      </NavbarLink>
+      <NavbarLink href="#">Services</NavbarLink>
+      <NavbarLink href="#">Company</NavbarLink>
+    </NavbarLinks>
+    <NavbarActions>
+      <Button size="sm" href="#">
+        Contact
+      </Button>
+    </NavbarActions>
+  </Navbar>
+</Example>
+
 For dropdowns, mega menus, drawers and full-screen menus, see [Navbar menus](/docs/components/menus/).
 
-| Component                      | Props                                                                                                                    |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| `Navbar`                       | `variant` (`floating` `bar` `plain`), `center`, `label` (default “Main”), `glass` (when omitted, frosted except `plain`) |
-| `NavbarBrand`                  | `href`                                                                                                                   |
-| `NavbarLinks`, `NavbarActions` | None                                                                                                                     |
-| `NavbarLink`                   | `href`, `current`                                                                                                        |
+| Component                      | Props                                                                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `Navbar`                       | `variant` (`floating` `bar` `plain` `corporate`), `center`, `label` (default “Main”), `glass` (when omitted, frosted except `plain`) |
+| `NavbarBrand`                  | `href`                                                                                                                               |
+| `NavbarLinks`, `NavbarActions` | None                                                                                                                                 |
+| `NavbarLink`                   | `href`, `current`                                                                                                                    |
 
 ## Tabs
 

@@ -98,6 +98,12 @@ export const CASE = new InjectionToken<CaseName>('case');
           <li><a nvSocialLink [network]="'github'" href="https://github.com/novalumo"></a></li>
         </ul>
       }
+      @case ('navbarCorporate') {
+        <nav nvNavbar [variant]="'corporate'"><ul nvNavbarLinks><li><a nvNavbarLink href="/" [current]="true">ホーム</a></li></ul></nav>
+      }
+      @case ('footerCorporate') {
+        <footer nvFooter [variant]="'corporate'"><div nvFooterBrand>ロゴ</div></footer>
+      }
       @case ('footer') {
         <footer nvFooter [tone]="'ink'">
           <div nvFooterBrand>ロゴ</div>
