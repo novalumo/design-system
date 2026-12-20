@@ -1,5 +1,13 @@
 # @novalumo/ui-svelte
 
+## 0.16.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @novalumo/ui-css@0.16.1
+  - @novalumo/ui-core@0.16.1
+
 ## 0.16.0
 
 ### Minor Changes

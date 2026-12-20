@@ -1,5 +1,12 @@
 # @novalumo/ui-css
 
+## 0.16.1
+
+### Patch Changes
+
+- Single-line inputs are now 44px tall, the same as an md button, so an input and its submit button line up in a row. The button docs now give the real heights (32, 44 and 52px).
+- @novalumo/design-tokens@0.16.1
+
 ## 0.16.0
 
 ### Minor Changes

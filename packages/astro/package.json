@@ -1,6 +1,6 @@
 {
   "name": "@novalumo/ui-astro",
-  "version": "0.16.0",
+  "version": "0.16.1",
   "description": "Novalumo デザインシステムの Astro 部品",
   "keywords": [
     "astro",
