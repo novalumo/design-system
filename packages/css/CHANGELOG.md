@@ -1,5 +1,16 @@
 # @novalumo/ui-css
 
+## 0.16.0
+
+### Minor Changes
+
+- Add slide components for Slidev and other decks: `Slide` (content, cover, section and statement layouts, colour tones and the circle-and-dot decoration), `SlideColumns` and `SlideFooter` (deck name and slide number). Type scales with the slide's width. The default spoken slide number (`slide` in core's messages) is in English and Japanese.
+
+### Patch Changes
+
+- Updated dependencies
+  - @novalumo/design-tokens@0.16.0
+
 ## 0.15.1
 
 ### Patch Changes
