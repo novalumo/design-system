@@ -1,3 +1,5 @@
+'use client';
+
 import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 import {
   alertClass,

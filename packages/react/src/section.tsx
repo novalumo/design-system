@@ -1,3 +1,5 @@
+'use client';
+
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx, dotClass, type DotTone } from '@novalumo/ui-core';
 

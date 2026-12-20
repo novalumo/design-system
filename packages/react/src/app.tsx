@@ -1,3 +1,5 @@
+'use client';
+
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx, type IconName } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';

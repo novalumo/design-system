@@ -1,5 +1,13 @@
 # @novalumo/ui-react
 
+## 0.14.2
+
+### Patch Changes
+
+- Mark every React component module with `'use client'`, so the components can be imported from React Server Components (for example Next.js App Router pages and layouts). Before, importing `@novalumo/ui-react` from a server component failed with `createContext is not a function`.
+- @novalumo/ui-core@0.14.2
+  - @novalumo/ui-css@0.14.2
+
 ## 0.14.1
 
 ### Patch Changes

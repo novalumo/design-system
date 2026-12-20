@@ -49,3 +49,7 @@ export function Settings() {
 | Inputs    | The usual `value` / `onChange`                            |
 
 Input ids are created with `useId`, so they match when rendered on the server.
+
+## React Server Components
+
+Every module carries `'use client'`, so the components can be imported from server components (Next.js App Router pages and layouts). They render on the server as usual and hydrate on the client. `LocaleProvider` can sit in a server component too (pass `locale` as a string).

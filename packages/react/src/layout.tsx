@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef, type AnchorHTMLAttributes, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
 import { bindCarousel, cx, type IconName, type IconNavVariant } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';

@@ -1,6 +1,6 @@
 {
   "name": "@novalumo/ui-css",
-  "version": "0.14.1",
+  "version": "0.14.2",
   "description": "Novalumo デザインシステムの CSS（nv- クラス）。Tailwind CSS v4 の上に載せて使う。Tailwind なしの standalone.css もある",
   "keywords": [
     "css",

@@ -1,3 +1,5 @@
+'use client';
+
 import type { SVGProps } from 'react';
 import { arrowClass, iconPaths, type ArrowVariant, type IconName } from '@novalumo/ui-core';
 
