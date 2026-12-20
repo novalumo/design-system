@@ -11,9 +11,10 @@ import {
   isBackdropClick,
   type CommandItem,
   type DrawerPlacement,
+  type IconName,
 } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
-import { callHandler } from './util.ts';
+import { ariaBool, callHandler } from './util.ts';
 import { useMessages } from './locale.tsx';
 
 export type MenuProps = JSX.HTMLAttributes<HTMLDivElement> & { label: string; glass?: boolean };
@@ -52,9 +53,27 @@ export function Popover(props: PopoverProps) {
   );
 }
 
-export function MenuItem(props: JSX.ButtonHTMLAttributes<HTMLButtonElement>) {
-  const rest = omit(props, 'class');
-  return <button type="button" role="menuitem" class={cx('nv-menu__item', props.class as string)} {...rest} />;
+export type MenuItemProps = JSX.ButtonHTMLAttributes<HTMLButtonElement> & {
+  /** Leading icon */
+  icon?: IconName;
+  /** Makes it one of a set of choices (role="menuitemradio"); true marks the chosen one */
+  checked?: boolean;
+};
+
+export function MenuItem(props: MenuItemProps) {
+  const rest = omit(props, 'class', 'icon', 'checked', 'children');
+  return (
+    <button
+      type="button"
+      role={props.checked === undefined ? 'menuitem' : 'menuitemradio'}
+      aria-checked={ariaBool(props.checked)}
+      class={cx('nv-menu__item', props.class as string)}
+      {...rest}
+    >
+      {props.icon && <Icon name={props.icon} />}
+      {props.children}
+    </button>
+  );
 }
 
 export function MenuSeparator(props: { class?: string }) {

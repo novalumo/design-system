@@ -464,4 +464,49 @@ describe('目次', () => {
     mount(page(''));
     expect(current()).toEqual(['Astro の場合']);
   });
+  it('Tag input adds on Enter, ignores Enter while composing, removes with Backspace and ×, and adds suggestions', () => {
+    mount(cases.tagInput);
+    const root = document.querySelector<HTMLElement>('.nv-taginput')!;
+    const input = root.querySelector<HTMLInputElement>('#tags')!;
+    const tags = () => [...root.querySelectorAll('.nv-taginput__tag')].map((li) => li.firstChild!.textContent);
+    const changes: string[][] = [];
+    root.addEventListener('nv-change', (e) => changes.push((e as CustomEvent<{ value: string[] }>).detail.value));
+    const key = (k: string, init: KeyboardEventInit = {}) =>
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true, ...init }));
+
+    input.value = 'あとで';
+    key('Enter', { isComposing: true });
+    expect(tags()).toEqual(['design']);
+    key('Enter');
+    expect(tags()).toEqual(['design', 'あとで']);
+    expect(input.value).toBe('');
+    expect([...root.querySelectorAll<HTMLInputElement>('input[type="hidden"]')].map((i) => i.value)).toEqual(['design', 'あとで']);
+
+    input.value = 'design';
+    key(',');
+    expect(tags()).toEqual(['design', 'あとで']);
+
+    key('Backspace');
+    expect(tags()).toEqual(['design']);
+
+    root.querySelector<HTMLButtonElement>('.nv-taginput__add[data-value="react"]')!.click();
+    expect(tags()).toEqual(['design', 'react']);
+    expect(root.querySelector('.nv-taginput__add[data-value="react"]')).toBeNull();
+    expect(document.activeElement).toBe(input);
+
+    root.querySelector<HTMLButtonElement>('.nv-taginput__remove[data-value="react"]')!.click();
+    expect(tags()).toEqual(['design']);
+    expect(root.querySelector('.nv-taginput__add[data-value="react"]')).not.toBeNull();
+    expect(changes).toEqual([['design', 'あとで'], ['design'], ['design', 'react'], ['design']]);
+  });
+
+  it('A choice menu moves between menuitemradio items with the arrow keys', () => {
+    mount(cases.menuChoice);
+    const items = [...document.querySelectorAll<HTMLButtonElement>('.nv-menu__item')];
+    items[0]!.focus();
+    items[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    expect(document.activeElement).toBe(items[1]);
+    items[1]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+    expect(document.activeElement).toBe(items[2]);
+  });
 });

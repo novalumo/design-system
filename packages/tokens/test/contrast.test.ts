@@ -14,7 +14,21 @@ const pairsFor = (_theme: ThemeName): Pair[] => [
     (['canvas', 'surface', 'surface-muted'] as const).map((bg): Pair => [fg, bg, TEXT]),
   ),
   // Text on colour surfaces, and outlines of components placed on them
-  ...(['tint-mint', 'tint-sky', 'tint-peach'] as const).flatMap((bg): Pair[] => [
+  ...(
+    [
+      'tint-mint',
+      'tint-sky',
+      'tint-peach',
+      'note-red',
+      'note-orange',
+      'note-yellow',
+      'note-green',
+      'note-teal',
+      'note-blue',
+      'note-purple',
+      'note-pink',
+    ] as const
+  ).flatMap((bg): Pair[] => [
     ['fg', bg, TEXT],
     ['fg-muted', bg, TEXT],
     ['link', bg, TEXT],

@@ -36,6 +36,26 @@ import Example from '../../../../components/Example.astro';
 
 Up/Down, Home and End move between items.
 
+### Icons and choices
+
+`icon` adds a leading icon. `checked` turns an item into one of a set of choices (`role="menuitemradio"`); the chosen one is bold with a check at the end. Use it for a sort order or a view; update `checked` yourself when one is chosen.
+
+<Example
+  code={`<Menu label="Sort">
+  <MenuItem checked>Newest first</MenuItem>
+  <MenuItem checked={false}>Title</MenuItem>
+  <MenuSeparator />
+  <MenuItem icon="logout">Sign out</MenuItem>
+</Menu>`}
+>
+  <Menu label="Sort" class="w-56">
+    <MenuItem checked>Newest first</MenuItem>
+    <MenuItem checked={false}>Title</MenuItem>
+    <MenuSeparator />
+    <MenuItem icon="logout">Sign out</MenuItem>
+  </Menu>
+</Example>
+
 ### Menu opened by a button
 
 Give the menu an `id` and `popover="auto"`, and give the opening button `popovertarget="that id"`. The browser's Popover API opens and closes it; an outside press, Esc or choosing an item closes it. When it opens, the first item gets focus, and it is placed below the button.

@@ -2,7 +2,19 @@ import { NvIcon, NvArrow } from './icon.ts';
 import { NvButton } from './button.ts';
 import { NvDot, NvTag, NvCount, NvAvatar, NvAvatarGroup, NvRing, NvStat } from './marks.ts';
 import { NvCard, NvCardTitle, NvCardText, NvCardMedia, NvMeta, NvNotice, NvAlert } from './surface.ts';
-import { NvField, NvInput, NvCheck, NvChoice, NvPassword, NvNumber, NvOtp, NvSegmented, NvSegment, NvCombobox } from './field.ts';
+import {
+  NvField,
+  NvInput,
+  NvCheck,
+  NvChoice,
+  NvPassword,
+  NvNumber,
+  NvOtp,
+  NvSegmented,
+  NvSegment,
+  NvCombobox,
+  NvTagInput,
+} from './field.ts';
 import { NvSwitch } from './switch.ts';
 import {
   NvNavbar,
@@ -44,10 +56,33 @@ import {
 import { NvChip, NvChipGroup, NvProgress, NvSpinner, NvSlider, NvTooltip, NvDivider, NvFab, NvSearch } from './controls.ts';
 import { NvIconNav, NvIconNavLink, NvCarousel, NvCarouselItem } from './layout.ts';
 import { NvProse, NvToc, NvPageHeader, NvSectionHeader, NvDescriptionList, NvDescriptionItem } from './prose.ts';
+import {
+  NvItemList,
+  NvItem,
+  NvItemMedia,
+  NvItemActions,
+  NvEmpty,
+  NvSidebar,
+  NvSidebarBrand,
+  NvSidebarSection,
+  NvSidebarLink,
+  NvSidebarFooter,
+} from './app.ts';
 import { NvHero, NvCta, NvFeature, NvFeatureGrid, NvBand, NvSplit, NvMedia, NvForm, NvFormRow, NvFormActions } from './landing.ts';
 
 /** Every component. Write `[NV_COMPONENTS]` in a component's imports to use them all */
 export const NV_COMPONENTS = [
+  NvItemList,
+  NvItem,
+  NvItemMedia,
+  NvItemActions,
+  NvEmpty,
+  NvSidebar,
+  NvSidebarBrand,
+  NvSidebarSection,
+  NvSidebarLink,
+  NvSidebarFooter,
+  NvTagInput,
   NvProse,
   NvToc,
   NvPageHeader,

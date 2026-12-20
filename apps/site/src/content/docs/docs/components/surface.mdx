@@ -45,6 +45,21 @@ import Example from '../../../../components/Example.astro';
 
 `tone` is `mint`, `sky`, `peach`, `muted`, `outline`, `ink`, `plain`, or none (a white surface). In dark mode, peach becomes indigo so that only cool colors remain.
 
+### Note colors
+
+`red` `orange` `yellow` `green` `teal` `blue` `purple` `pink` are colors a person picks for their own notes or labels, like sticky notes. Text on every one of them passes 4.5:1 in light and dark. Never use them to mean a state (success, warning): that is what `Alert` is for. In CSS they are `--nv-color-note-<name>`.
+
+<Example code={`<Card tone="yellow">…</Card>`}>
+  <div class="grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
+    {['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'pink'].map((tone) => (
+      <Card tone={tone}>
+        <CardTitle>{tone}</CardTitle>
+        <CardText>Milk, eggs</CardText>
+      </Card>
+    ))}
+  </div>
+</Example>
+
 ## Images
 
 `CardMedia` sits 12px in from the edge of the surface, and its radius is the outer radius minus 12px so the inner and outer curves match. The `img` inside is cropped to fill the frame (16:9).

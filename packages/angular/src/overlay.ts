@@ -69,8 +69,21 @@ export class NvPopover {
   }
 }
 
-@Directive({ selector: 'button[nvMenuItem]', host: { type: 'button', role: 'menuitem', class: 'nv-menu__item' } })
-export class NvMenuItem {}
+/** A menu item. Put an <svg nvIcon> first for an icon. checked makes it one of a set of choices (role="menuitemradio") and true marks the chosen one */
+@Directive({
+  selector: 'button[nvMenuItem]',
+  host: {
+    type: 'button',
+    class: 'nv-menu__item',
+    '[attr.role]': 'checked() === undefined ? "menuitem" : "menuitemradio"',
+    '[attr.aria-checked]': 'checked() === undefined ? null : checked() ? "true" : "false"',
+  },
+})
+export class NvMenuItem {
+  readonly checked = input<boolean | undefined, unknown>(undefined, {
+    transform: (v: unknown) => (v == null ? undefined : booleanAttribute(v)),
+  });
+}
 
 @Directive({ selector: 'div[nvMenuSeparator]', host: { role: 'separator', class: 'nv-menu__sep' } })
 export class NvMenuSeparator {}

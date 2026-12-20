@@ -10,6 +10,7 @@ export * from './controls.ts';
 export * from './layout.ts';
 export * from './prose.ts';
 export * from './landing.ts';
+export * from './app.ts';
 export * from './all.ts';
 export { NV_LOCALE, provideNvLocale, injectMessages } from './locale.ts';
 export type {
@@ -22,6 +23,7 @@ export type {
   FeatureTone,
   BandTone,
   MediaRatio,
+  NoteColor,
   HeroAlign,
   ControlSize,
   DotTone,

@@ -11,6 +11,15 @@ export { default as Calendar } from './Calendar.svelte';
 export { default as Toolbar } from './Toolbar.svelte';
 export { default as ToolbarSeparator } from './ToolbarSeparator.svelte';
 export { default as Tree } from './Tree.svelte';
+export { default as ItemList } from './ItemList.svelte';
+export { default as Item } from './Item.svelte';
+export { default as Empty } from './Empty.svelte';
+export { default as TagInput } from './TagInput.svelte';
+export { default as Sidebar } from './Sidebar.svelte';
+export { default as SidebarBrand } from './SidebarBrand.svelte';
+export { default as SidebarSection } from './SidebarSection.svelte';
+export { default as SidebarLink } from './SidebarLink.svelte';
+export { default as SidebarFooter } from './SidebarFooter.svelte';
 export { default as Prose } from './Prose.svelte';
 export { default as Toc } from './Toc.svelte';
 export { default as PageHeader } from './PageHeader.svelte';
@@ -108,6 +117,7 @@ export type {
   FeatureTone,
   BandTone,
   MediaRatio,
+  NoteColor,
   HeroAlign,
   ControlSize,
   DotTone,

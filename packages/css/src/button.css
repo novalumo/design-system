@@ -58,6 +58,13 @@
   .nv-button:not(.nv-button--icon) > svg {
     margin-inline: -0.15em;
   }
+  /* A pressed icon toggle (favourite, pin and so on) fills its icon, so the state does not rest on colour alone */
+  .nv-button--icon[aria-pressed='true'] {
+    color: var(--nv-color-primary);
+  }
+  .nv-button--icon[aria-pressed='true'] > svg > path {
+    fill: currentColor;
+  }
   /* Cancel the top offset added for text on icons and arrows */
   .nv-button > :where(svg, .nv-arrow) {
     margin-block-start: calc(var(--nv-text-shift, 0.08em) * -2);

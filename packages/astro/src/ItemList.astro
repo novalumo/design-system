@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** Item list: rows of things a person keeps (bookmarks, files). For links to pages, use List */
+type Props = HTMLAttributes<'ul'>;
+const { class: className, ...rest } = Astro.props;
+---
+
+<ul class={cx('nv-items', className)} {...rest}><slot /></ul>

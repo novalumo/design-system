@@ -24,6 +24,31 @@
   .nv-card--peach {
     background: var(--nv-color-tint-peach);
   }
+  /* Note colours: picked by a person for their own notes or labels, never for states */
+  .nv-card--red {
+    background: var(--nv-color-note-red);
+  }
+  .nv-card--orange {
+    background: var(--nv-color-note-orange);
+  }
+  .nv-card--yellow {
+    background: var(--nv-color-note-yellow);
+  }
+  .nv-card--green {
+    background: var(--nv-color-note-green);
+  }
+  .nv-card--teal {
+    background: var(--nv-color-note-teal);
+  }
+  .nv-card--blue {
+    background: var(--nv-color-note-blue);
+  }
+  .nv-card--purple {
+    background: var(--nv-color-note-purple);
+  }
+  .nv-card--pink {
+    background: var(--nv-color-note-pink);
+  }
   .nv-card--muted {
     background: var(--nv-color-surface-muted);
   }
