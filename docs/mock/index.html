@@ -3921,8 +3921,11 @@
   }
 
   :where(.nv-prose) :where(th):not(:where(.nv-not-prose *)) {
-    border-bottom-color: var(--nv-color-border-strong);
     font-weight: var(--nv-font-weight-bold);
+  }
+
+  :where(.nv-prose) :where(thead th):not(:where(.nv-not-prose *)) {
+    border-bottom-color: var(--nv-color-border-strong);
   }
 
   :where(.nv-prose) :where(div:has( > table:only-child)):not(:where(.nv-not-prose, .nv-not-prose *)) {
