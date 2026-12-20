@@ -291,9 +291,10 @@
   .nv-table {
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    border-radius: var(--nv-radius-xs);
   }
+  /* The radius is only for the focus ring: on the wrapper at rest it would clip the ends of the last row's border */
   .nv-table:focus-visible {
+    border-radius: var(--nv-radius-xs);
     outline: 2px solid var(--nv-color-focus);
     outline-offset: 2px;
   }

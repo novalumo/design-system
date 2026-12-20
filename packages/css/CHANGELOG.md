@@ -1,5 +1,12 @@
 # @novalumo/ui-css
 
+## 0.17.1
+
+### Patch Changes
+
+- Stop the data table's wrapper from clipping the ends of the last row's border. The rounded corner is now only on the focus ring.
+- @novalumo/design-tokens@0.17.1
+
 ## 0.17.0
 
 ### Minor Changes
