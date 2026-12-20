@@ -44,7 +44,7 @@ import {
 import { NvChip, NvChipGroup, NvProgress, NvSpinner, NvSlider, NvTooltip, NvDivider, NvFab, NvSearch } from './controls.ts';
 import { NvIconNav, NvIconNavLink, NvCarousel, NvCarouselItem } from './layout.ts';
 import { NvProse, NvToc, NvPageHeader, NvSectionHeader, NvDescriptionList, NvDescriptionItem } from './prose.ts';
-import { NvHero, NvCta, NvFeature, NvFeatureGrid, NvForm, NvFormRow, NvFormActions } from './landing.ts';
+import { NvHero, NvCta, NvFeature, NvFeatureGrid, NvBand, NvSplit, NvMedia, NvForm, NvFormRow, NvFormActions } from './landing.ts';
 
 /** Every component. Write `[NV_COMPONENTS]` in a component's imports to use them all */
 export const NV_COMPONENTS = [
@@ -58,6 +58,9 @@ export const NV_COMPONENTS = [
   NvCta,
   NvFeature,
   NvFeatureGrid,
+  NvBand,
+  NvSplit,
+  NvMedia,
   NvForm,
   NvFormRow,
   NvFormActions,

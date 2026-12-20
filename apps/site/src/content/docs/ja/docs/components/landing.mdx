@@ -79,6 +79,54 @@ import LandingDemo from '../../../../../components/LandingDemo.astro';
   <LandingDemo which="feature" />
 </Example>
 
+`divided` を付けると間をなくして細い線で区切り、1 列を 1 つのかたまりとして見せます。会社の事業や強みの一覧など、軽やかさより整った印象を出したいところで使います。
+
+<Example
+  stack
+  code={`<FeatureGrid divided>
+  <Feature title="Web サービス" icon="home">自社の Web サービスを企画・開発・運営しています。</Feature>
+  <Feature title="受託開発" icon="user" tone="mint">業務システムやサイトを、要件定義から運用までお手伝いします。</Feature>
+  <Feature title="技術支援" icon="search" tone="sky">設計のレビューや開発体制づくりを、チームの一員として支えます。</Feature>
+</FeatureGrid>`}
+>
+  <LandingDemo which="featureDivided" />
+</Example>
+
+## 帯
+
+`Band` はひとつの区切りをページから浮かせる角丸の色面です。地のままの区切りと帯を交互に置くと、長いページにも抑揚が付き、平たい 1 本の列に見えなくなります。`Cta` やフッターと同じく、ページのコンテナの中に置きます。
+
+- `tone` は `muted`（既定）・`brand`（淡いミント）・`ink` です。`ink` は暗い帯で、`data-theme="dark"` を付けるので、中の見出し・ボタン・タグも暗い地向けになります。
+- `ink` は 1 ページに 1 つまでにして、いちばん覚えてほしい区切り（ミッション・数字など）に使います。
+
+<Example
+  stack
+  code={`<Band tone="ink">
+  <SectionHeader eyebrow="Mission" title="技術で、毎日に光を" lead="仕事と暮らしを少し明るくする、小さな道具をつくります。" />
+</Band>`}
+>
+  <LandingDemo which="band" />
+</Example>
+
+## 2 列と画像の枠
+
+`Split` は 2 つの子（ふつうは文と `Media`）を横に並べます。コンテナが 48rem 以上なら 2 列、狭ければ 1 つ目を上にして縦に積みます。`reverse` は 2 列のとき 2 つ目を左に回すので、交互に使うとジグザグに読み進められます。
+
+`Media` は画像や動画（中に `img`・`video`・`picture`・`iframe`）を大きな角丸で囲む枠です。`ratio` で形を選びます: `wide`（16:9、既定）・`photo`（4:3）・`square`・`circle`。`decor` を付けると縁に墨色の小さな点が付き、ヒーローと同じ「まるとドット」の飾りになります。画像には意味のある `alt` を、飾りなら `alt=""` を必ず付けます。
+
+<Example
+  stack
+  code={`<Split>
+  <div>
+    <SectionHeader eyebrow="About" title="小さなチームで、近くに" />
+    <p>企画から運用まで、つくる人がそのまま窓口になります。</p>
+  </div>
+  <Media ratio="photo" decor><img src="/images/office.webp" alt="オフィスの様子" /></Media>
+</Split>`}
+>
+  <LandingDemo which="split" />
+</Example>
+
 ## フォームの組み方
 
 `Form` は入力欄（[入力](/ja/docs/components/fields/) の `Input`・`Textarea`・`Select` など）を縦に積みます。`FormRow` に入れた欄は、フォームの幅が 32rem 以上なら横に並びます（画面の幅ではなく、フォームの幅で決めます）。送信ボタンは `FormActions` に入れます。
@@ -104,4 +152,4 @@ import LandingDemo from '../../../../../components/LandingDemo.astro';
   <LandingDemo which="form" />
 </Example>
 
-React・Solid・Vue・Svelte も同じ名前と props です（見出しの差し替えは React・Solid は `title` に要素を、Vue は `title` の slot、Svelte は `titleSnippet`）。Angular は `<section nvHero heading="…">`・`<section nvCta heading="…">`・`<div nvFeatureGrid><div nvFeature heading="…">`・`<form nvForm><div nvFormRow>…<div nvFormActions>` です。
+React・Solid・Vue・Svelte も同じ名前と props です（見出しの差し替えは React・Solid は `title` に要素を、Vue は `title` の slot、Svelte は `titleSnippet`）。Angular は `<section nvHero heading="…">`・`<section nvCta heading="…">`・`<div nvFeatureGrid><div nvFeature heading="…">`・`<section nvBand tone="ink">`・`<div nvSplit>`・`<div nvMedia ratio="photo">`・`<form nvForm><div nvFormRow>…<div nvFormActions>` です。

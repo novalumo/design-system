@@ -20,6 +20,9 @@ export { default as Hero } from './Hero.vue';
 export { default as Cta } from './Cta.vue';
 export { default as Feature } from './Feature.vue';
 export { default as FeatureGrid } from './FeatureGrid.vue';
+export { default as Band } from './Band.vue';
+export { default as Split } from './Split.vue';
+export { default as Media } from './Media.vue';
 export { default as Form } from './Form.vue';
 export { default as FormRow } from './FormRow.vue';
 export { default as FormActions } from './FormActions.vue';
@@ -102,6 +105,8 @@ export type {
   CardTone,
   CtaTone,
   FeatureTone,
+  BandTone,
+  MediaRatio,
   HeroAlign,
   ControlSize,
   DotTone,

@@ -1,7 +1,10 @@
 <script setup lang="ts">
-/** Lists features. The number of columns follows the container width */
+import { featureGridClass } from '@novalumo/ui-core';
+
+/** Lists features. The number of columns follows the container width. divided separates them with hairlines */
+withDefaults(defineProps<{ divided?: boolean }>(), { divided: false });
 </script>
 
 <template>
-  <div class="nv-feature-grid"><slot /></div>
+  <div :class="featureGridClass(divided)"><slot /></div>
 </template>

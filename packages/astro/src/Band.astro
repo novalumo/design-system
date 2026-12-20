@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { bandClass, cx, type BandTone } from '@novalumo/ui-core';
+
+/** Band: a rounded block of colour that sets a section apart. tone="ink" is dark and switches the components inside to their dark look */
+type Props = HTMLAttributes<'section'> & { tone?: BandTone };
+const { tone = 'muted', class: className, ...rest } = Astro.props;
+---
+
+<section class={cx(bandClass(tone), className)} data-theme={tone === 'ink' ? 'dark' : undefined} {...rest}><slot /></section>

@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, splitClass } from '@novalumo/ui-core';
+
+/** Split: two children side by side (text and Media), stacked when narrow. reverse puts the second child on the left */
+type Props = HTMLAttributes<'div'> & { reverse?: boolean };
+const { reverse = false, class: className, ...rest } = Astro.props;
+---
+
+<div class={cx(splitClass(reverse), className)} {...rest}><div class="nv-split__inner"><slot /></div></div>

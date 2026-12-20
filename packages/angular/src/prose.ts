@@ -69,19 +69,23 @@ export class NvPageHeader {
   protected readonly dot = computed(() => dotClass(this.tone()));
 }
 
-/** Section header: heading and lead. `<div nvSectionHeader heading="Latest" lead="…"><a nvButton …>All</a></div>`. Content is actions on the right */
+/** Section header: label (dot plus words), heading and lead. `<div nvSectionHeader eyebrow="News" heading="Latest" lead="…"><a nvButton …>All</a></div>`. Content is actions on the right */
 @Component({
   selector: 'div[nvSectionHeader]',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'nv-section-header' },
-  template: `<div class="nv-section-header__text">@if (level() === 3) {<h3 class="nv-heading nv-section-header__title">{{ heading() }}</h3>} @else {<h2 class="nv-heading nv-section-header__title">{{ heading() }}</h2>}@if (lead() != null) {<p class="nv-section-header__lead">{{ lead() }}</p>}</div><ng-content />`,
+  template: `<div class="nv-section-header__text">@if (eyebrow() != null) {<span class="nv-tag"><span [class]="dot()" aria-hidden="true"></span>{{ eyebrow() }}</span>}@if (level() === 3) {<h3 class="nv-heading nv-section-header__title">{{ heading() }}</h3>} @else {<h2 class="nv-heading nv-section-header__title">{{ heading() }}</h2>}@if (lead() != null) {<p class="nv-section-header__lead">{{ lead() }}</p>}</div><ng-content />`,
 })
 export class NvSectionHeader {
   readonly heading = input.required<string>();
   /** Heading level. Defaults to 2 */
   readonly level = input<2 | 3>(2);
   readonly lead = input<string>();
+  readonly eyebrow = input<string>();
+  /** Colour of the label's dot */
+  readonly tone = input<DotTone>('mint');
+  protected readonly dot = computed(() => dotClass(this.tone()));
 }
 
 /** Description list (company profiles, job postings and so on). Holds `<div nvDescriptionItem term="Capital">¥1,000,000</div>` */

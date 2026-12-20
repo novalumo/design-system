@@ -1,11 +1,11 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { cx } from '@novalumo/ui-core';
+import { cx, dotClass, type DotTone } from '@novalumo/ui-core';
 
-/** Section header: heading and lead. The slot holds actions on the right (a “See all” Button and so on). level is the heading level (2 by default) */
-type Props = Omit<HTMLAttributes<'div'>, 'title'> & { title: string; level?: 2 | 3; lead?: string };
-const { title, level = 2, lead, class: className, ...rest } = Astro.props;
+/** Section header: label (dot plus words), heading and lead. The slot holds actions on the right (a “See all” Button and so on). level is the heading level (2 by default) */
+type Props = Omit<HTMLAttributes<'div'>, 'title'> & { title: string; level?: 2 | 3; lead?: string; eyebrow?: string; tone?: DotTone };
+const { title, level = 2, lead, eyebrow, tone = 'mint', class: className, ...rest } = Astro.props;
 const H = level === 3 ? 'h3' : 'h2';
 ---
 
-<div class={cx('nv-section-header', className)} {...rest}><div class="nv-section-header__text"><H class="nv-heading nv-section-header__title">{title}</H>{lead != null && <p class="nv-section-header__lead">{lead}</p>}</div><slot /></div>
+<div class={cx('nv-section-header', className)} {...rest}><div class="nv-section-header__text">{eyebrow != null && <span class="nv-tag"><span class={dotClass(tone)} aria-hidden="true"></span>{eyebrow}</span>}<H class="nv-heading nv-section-header__title">{title}</H>{lead != null && <p class="nv-section-header__lead">{lead}</p>}</div><slot /></div>

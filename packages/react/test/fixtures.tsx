@@ -57,6 +57,9 @@ import {
   Cta,
   Feature,
   FeatureGrid,
+  Band,
+  Split,
+  Media,
   Form,
   FormRow,
   FormActions,
@@ -288,6 +291,38 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
     </FeatureGrid>
   ),
   featurePlain: () => <Feature level={4} title="既定" />,
+  featureGridDivided: () => (
+    <FeatureGrid divided>
+      <Feature level={4} title="既定" />
+    </FeatureGrid>
+  ),
+  sectionHeaderEyebrow: () => <SectionHeader eyebrow="Service" title="事業紹介" />,
+  band: () => (
+    <Band>
+      <p>本文</p>
+    </Band>
+  ),
+  bandInk: () => (
+    <Band tone="ink">
+      <p>本文</p>
+    </Band>
+  ),
+  split: () => (
+    <Split>
+      <p>文</p>
+      <Media>
+        <span>図</span>
+      </Media>
+    </Split>
+  ),
+  splitReverse: () => (
+    <Split reverse>
+      <p>文</p>
+      <Media ratio="circle" decor>
+        <span>図</span>
+      </Media>
+    </Split>
+  ),
   form: () => (
     <Form action="/send" method="post">
       <FormRow>
