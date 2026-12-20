@@ -241,6 +241,9 @@ export const CASE = new InjectionToken<CaseName>('case');
       @case ('descriptionList') {
         <dl nvDescriptionList><div nvDescriptionItem [term]="'資本金'">100 万円</div><div nvDescriptionItem [term]="'設立'">2024年</div></dl>
       }
+      @case ('table') {
+        <div nvTable [label]="'請求書'"><table><thead><tr><th>請求日</th><th class="nv-table__num">金額</th></tr></thead><tbody><tr><td>2026-12-01</td><td class="nv-table__num">11,000 円</td></tr></tbody></table></div>
+      }
       @case ('hero') {
         <section nvHero [eyebrow]="'Novalumo'" [heading]="'技術で、よろこびを'" [lead]="'説明'" [decor]="true"><a nvButton href="/contact">相談する</a></section>
       }

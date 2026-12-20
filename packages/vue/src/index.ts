@@ -24,6 +24,7 @@ export { default as Toc } from './Toc.vue';
 export { default as PageHeader } from './PageHeader.vue';
 export { default as SectionHeader } from './SectionHeader.vue';
 export { default as DescriptionList } from './DescriptionList.vue';
+export { default as Table } from './Table.vue';
 export { default as DescriptionItem } from './DescriptionItem.vue';
 export { default as Hero } from './Hero.vue';
 export { default as Cta } from './Cta.vue';

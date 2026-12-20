@@ -178,6 +178,7 @@ export const cases = {
   /** <DescriptionList><DescriptionItem term="資本金">100 万円</DescriptionItem></DescriptionList> */
   descriptionList: `<dl class="nv-dl"><div class="nv-dl__row"><dt class="nv-dl__term">資本金</dt><dd class="nv-dl__desc">100 万円</dd></div><div class="nv-dl__row"><dt class="nv-dl__term">設立</dt><dd class="nv-dl__desc">2024年</dd></div></dl>`,
   /** <Hero eyebrow="Novalumo" title="技術で、よろこびを" lead="説明" decor><Button href="/contact">相談する</Button></Hero> */
+  table: `<div class="nv-table" role="region" aria-label="請求書" tabindex="0"><table><thead><tr><th>請求日</th><th class="nv-table__num">金額</th></tr></thead><tbody><tr><td>2026-12-01</td><td class="nv-table__num">11,000 円</td></tr></tbody></table></div>`,
   hero: `<section class="nv-hero nv-hero--decor"><div class="nv-hero__text"><span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>Novalumo</span><h1 class="nv-heading nv-hero__title">技術で、よろこびを</h1><p class="nv-hero__lead">説明</p></div><a class="nv-button" href="/contact">相談する</a></section>`,
   /** <Hero align="center" title="見出し" /> */
   heroCenter: `<section class="nv-hero nv-hero--center"><div class="nv-hero__text"><h1 class="nv-heading nv-hero__title">見出し</h1></div></section>`,

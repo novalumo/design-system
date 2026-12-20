@@ -10,6 +10,19 @@ export function ItemList({ className, ...rest }: HTMLAttributes<HTMLUListElement
   return <ul className={cx('nv-items', className)} {...rest} />;
 }
 
+export type TableProps = HTMLAttributes<HTMLDivElement> & { label: string };
+
+/** Data table. label names the scrolling region; children are the table's rows (thead, tbody). Put nv-table__num on number cells */
+export function Table({ label, className, children, ...rest }: TableProps) {
+  // A focusable region lets the keyboard scroll a table wider than the screen (WCAG 2.1.1)
+  return (
+    // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+    <div className={cx('nv-table', className)} role="region" aria-label={label} tabIndex={0} {...rest}>
+      <table>{children}</table>
+    </div>
+  );
+}
+
 export type ItemProps = Omit<HTMLAttributes<HTMLLIElement>, 'title'> & {
   title: string;
   /** Makes the whole row open this link (the actions stay pressable) */

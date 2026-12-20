@@ -24,6 +24,7 @@ export { default as Toc } from './Toc.astro';
 export { default as PageHeader } from './PageHeader.astro';
 export { default as SectionHeader } from './SectionHeader.astro';
 export { default as DescriptionList } from './DescriptionList.astro';
+export { default as Table } from './Table.astro';
 export { default as DescriptionItem } from './DescriptionItem.astro';
 export { default as Hero } from './Hero.astro';
 export { default as Cta } from './Cta.astro';

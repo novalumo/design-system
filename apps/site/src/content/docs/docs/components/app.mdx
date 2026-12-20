@@ -1,6 +1,6 @@
 ---
 title: App screens
-description: Item rows, empty states, the tag input and the app sidebar, for screens people work in rather than read.
+description: Item rows, data tables, empty states, the tag input and the app sidebar, for screens people work in rather than read.
 sidebar:
   order: 16
 ---
@@ -22,6 +22,7 @@ import {
   SidebarFooter,
   SidebarLink,
   SidebarSection,
+  Table,
   TagInput,
 } from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
@@ -82,6 +83,48 @@ Rows of things a person keeps: bookmarks, files, saved places. `List` is for lin
 </Example>
 
 The media slot is `media` in Vue and Svelte (a snippet), a `media` prop in React and Solid, and `<span nvItemMedia>` in Angular; the same goes for `actions`. Give images an empty `alt` when the title says the same thing.
+
+## Data table
+
+Rows that are compared column by column (invoices, a ticket queue, an audit log). For rows of things a person keeps, use `ItemList`; for a term and its value, use `DescriptionList`. `label` names the table's region, which scrolls sideways when the table is wider than the screen and can be focused so the keyboard can scroll it too. Write the `thead` and `tbody` yourself, and put `nv-table__num` on cells that hold amounts so they line up on the right.
+
+<Example
+  code={`<Table label="Invoices">
+  <thead>
+    <tr><th>Billed on</th><th class="nv-table__num">Amount</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>2026-12-01</td><td class="nv-table__num">¥110,000</td><td>Awaiting payment</td></tr>
+    <tr><td>2026-11-01</td><td class="nv-table__num">¥55,000</td><td>Paid</td></tr>
+  </tbody>
+</Table>`}
+>
+  <div class="w-full max-w-lg">
+    <Table label="Invoices">
+      <thead>
+        <tr>
+          <th>Billed on</th>
+          <th class="nv-table__num">Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2026-12-01</td>
+          <td class="nv-table__num">¥110,000</td>
+          <td>Awaiting payment</td>
+        </tr>
+        <tr>
+          <td>2026-11-01</td>
+          <td class="nv-table__num">¥55,000</td>
+          <td>Paid</td>
+        </tr>
+      </tbody>
+    </Table>
+  </div>
+</Example>
+
+In Angular, write the `<table>` inside `<div nvTable label="Invoices">`.
 
 ## Empty state
 
@@ -196,9 +239,10 @@ An account menu is a `Popover` holding who is signed in and a `Menu` without its
 | ---------------- | ---------------------------------------------- | ------------------------------------------------ |
 | `Item`           | `title` `href` `meta`, slots `media` `actions` | children go under the title                      |
 | `Empty`          | `title` `icon`                                 | children: a sentence and a button                |
+| `Table`          | `label`                                        | children: `thead` and `tbody`                    |
 | `TagInput`       | `label` `value` `suggestions` `name`           | also `suggestionsLabel` `removeLabel` `addLabel` |
 | `Sidebar`        | `label` (defaults to “Main”)                   |                                                  |
 | `SidebarSection` | `label`                                        | holds `SidebarLink`                              |
 | `SidebarLink`    | `href` `icon` `current`                        | `current` sets `aria-current="page"`             |
 
-Classes for CSS-only use: `nv-items` `nv-item` `nv-item__media` `nv-item__body` `nv-item__title` `nv-item__link` `nv-item__actions` `nv-empty` `nv-taginput` `nv-sidebar` `nv-sidebar__brand` `nv-sidebar__section` `nv-sidebar__label` `nv-sidebar__links` `nv-sidebar__link` `nv-sidebar__footer`
+Classes for CSS-only use: `nv-items` `nv-item` `nv-item__media` `nv-item__body` `nv-item__title` `nv-item__link` `nv-item__actions` `nv-table` `nv-table__num` `nv-empty` `nv-taginput` `nv-sidebar` `nv-sidebar__brand` `nv-sidebar__section` `nv-sidebar__label` `nv-sidebar__links` `nv-sidebar__link` `nv-sidebar__footer`

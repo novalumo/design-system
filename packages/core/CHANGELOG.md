@@ -1,5 +1,11 @@
 # @novalumo/ui-core
 
+## 0.17.0
+
+### Minor Changes
+
+- Add `Table` (`nv-table`), a data table for rows compared column by column, such as invoices, a ticket queue or an audit log. The wrapper is a named, focusable region that scrolls a wide table sideways, and `nv-table__num` right-aligns amounts with tabular figures. Angular uses `<div nvTable label="…"><table>…</table></div>`.
+
 ## 0.16.1
 
 No changes in this release.

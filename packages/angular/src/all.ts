@@ -58,6 +58,7 @@ import { NvIconNav, NvIconNavLink, NvCarousel, NvCarouselItem } from './layout.t
 import { NvProse, NvToc, NvPageHeader, NvSectionHeader, NvDescriptionList, NvDescriptionItem } from './prose.ts';
 import {
   NvItemList,
+  NvTable,
   NvItem,
   NvItemMedia,
   NvItemActions,
@@ -74,6 +75,7 @@ import { NvSlide, NvSlideColumns, NvSlideFooter } from './slide.ts';
 /** Every component. Write `[NV_COMPONENTS]` in a component's imports to use them all */
 export const NV_COMPONENTS = [
   NvItemList,
+  NvTable,
   NvItem,
   NvItemMedia,
   NvItemActions,

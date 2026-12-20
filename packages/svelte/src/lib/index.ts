@@ -25,6 +25,7 @@ export { default as Toc } from './Toc.svelte';
 export { default as PageHeader } from './PageHeader.svelte';
 export { default as SectionHeader } from './SectionHeader.svelte';
 export { default as DescriptionList } from './DescriptionList.svelte';
+export { default as Table } from './Table.svelte';
 export { default as DescriptionItem } from './DescriptionItem.svelte';
 export { default as Hero } from './Hero.svelte';
 export { default as Cta } from './Cta.svelte';

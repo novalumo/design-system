@@ -62,6 +62,7 @@ import {
   PageHeader,
   SectionHeader,
   DescriptionList,
+  Table,
   DescriptionItem,
   Hero,
   Cta,
@@ -244,6 +245,11 @@ export const fixtures: Record<CaseName, () => VNode> = {
     h(DescriptionList, null, () => [
       h(DescriptionItem, { term: '資本金' }, () => '100 万円'),
       h(DescriptionItem, { term: '設立' }, () => '2024年'),
+    ]),
+  table: () =>
+    h(Table, { label: '請求書' }, () => [
+      h('thead', [h('tr', [h('th', '請求日'), h('th', { class: 'nv-table__num' }, '金額')])]),
+      h('tbody', [h('tr', [h('td', '2026-12-01'), h('td', { class: 'nv-table__num' }, '11,000 円')])]),
     ]),
   hero: () =>
     h(Hero, { eyebrow: 'Novalumo', title: '技術で、よろこびを', lead: '説明', decor: true }, () => [
