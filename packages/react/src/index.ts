@@ -11,6 +11,7 @@ export * from './layout.tsx';
 export * from './prose.tsx';
 export * from './section.tsx';
 export * from './landing.tsx';
+export * from './slide.tsx';
 export { LocaleProvider, useMessages, type LocaleProviderProps } from './locale.tsx';
 export type {
   Locale,
@@ -23,6 +24,9 @@ export type {
   CtaTone,
   FeatureTone,
   HeroAlign,
+  SlideColumnsRatio,
+  SlideLayout,
+  SlideTone,
   ControlSize,
   DotTone,
   DrawerPlacement,

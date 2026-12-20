@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, slideClass, slideLevel, type SlideLayout, type SlideTone } from '@novalumo/ui-core';
+
+/**
+ * Slide: a 16:9 frame with a label (dot plus words), title and lead, then the body (slot).
+ * layout chooses the arrangement, tone the background and decor adds the circle-and-dot decoration.
+ * The cover's title is an h1 and the others' an h2; level overrides it
+ */
+type Props = Omit<HTMLAttributes<'section'>, 'title'> & {
+  title?: string;
+  eyebrow?: string;
+  lead?: string;
+  layout?: SlideLayout;
+  tone?: SlideTone;
+  decor?: boolean;
+  level?: 1 | 2 | 3;
+};
+const { title, eyebrow, lead, layout = 'content', tone = '', decor = false, level, class: className, ...rest } = Astro.props;
+const H = `h${level ?? slideLevel(layout)}` as 'h1' | 'h2' | 'h3';
+const head = title != null || eyebrow != null || lead != null;
+---
+
+<section class={cx(slideClass({ layout, tone, decor }), className)} {...rest}>{head && <header class="nv-slide__head">{eyebrow != null && <span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>{eyebrow}</span>}{title != null && <H class="nv-heading nv-slide__title">{title}</H>}{lead != null && <p class="nv-slide__lead">{lead}</p>}</header>}<div class="nv-slide__body"><slot /></div></section>

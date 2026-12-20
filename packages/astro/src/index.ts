@@ -18,6 +18,9 @@ export { default as DescriptionList } from './DescriptionList.astro';
 export { default as DescriptionItem } from './DescriptionItem.astro';
 export { default as Hero } from './Hero.astro';
 export { default as Cta } from './Cta.astro';
+export { default as Slide } from './Slide.astro';
+export { default as SlideColumns } from './SlideColumns.astro';
+export { default as SlideFooter } from './SlideFooter.astro';
 export { default as Feature } from './Feature.astro';
 export { default as FeatureGrid } from './FeatureGrid.astro';
 export { default as Form } from './Form.astro';
@@ -102,6 +105,9 @@ export type {
   CtaTone,
   FeatureTone,
   HeroAlign,
+  SlideColumnsRatio,
+  SlideLayout,
+  SlideTone,
   ControlSize,
   DotTone,
   DrawerPlacement,

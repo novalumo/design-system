@@ -19,6 +19,9 @@ export { default as DescriptionList } from './DescriptionList.svelte';
 export { default as DescriptionItem } from './DescriptionItem.svelte';
 export { default as Hero } from './Hero.svelte';
 export { default as Cta } from './Cta.svelte';
+export { default as Slide } from './Slide.svelte';
+export { default as SlideColumns } from './SlideColumns.svelte';
+export { default as SlideFooter } from './SlideFooter.svelte';
 export { default as Feature } from './Feature.svelte';
 export { default as FeatureGrid } from './FeatureGrid.svelte';
 export { default as Form } from './Form.svelte';
@@ -104,6 +107,9 @@ export type {
   CtaTone,
   FeatureTone,
   HeroAlign,
+  SlideColumnsRatio,
+  SlideLayout,
+  SlideTone,
   ControlSize,
   DotTone,
   DrawerPlacement,

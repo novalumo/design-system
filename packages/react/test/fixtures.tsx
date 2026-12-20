@@ -55,6 +55,9 @@ import {
   DescriptionItem,
   Hero,
   Cta,
+  Slide,
+  SlideColumns,
+  SlideFooter,
   Feature,
   FeatureGrid,
   Form,
@@ -280,6 +283,26 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
     </Cta>
   ),
   ctaTone: () => <Cta level={3} tone="sky" title="小さな帯" />,
+  slide: () => (
+    <Slide eyebrow="第 2 章" title="設計" lead="説明">
+      <p>本文</p>
+    </Slide>
+  ),
+  slideCover: () => <Slide layout="cover" tone="brand" decor title="技術で、よろこびを" />,
+  slideSection: () => <Slide layout="section" tone="sky" level={3} title="はじめに" />,
+  slideBare: () => (
+    <Slide tone="muted">
+      <p>本文</p>
+    </Slide>
+  ),
+  slideColumns: () => (
+    <SlideColumns ratio="2:1">
+      <div>左</div>
+      <div>右</div>
+    </SlideColumns>
+  ),
+  slideFooter: () => <SlideFooter label="Novalumo" page={3} total={12} />,
+  slideFooterPage: () => <SlideFooter page={4} />,
   feature: () => (
     <FeatureGrid>
       <Feature title="設計" icon="home" tone="mint">

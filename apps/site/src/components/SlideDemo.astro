@@ -1,0 +1,91 @@
+---
+/** Slide samples (kept in Astro because formatting MDX splits lines and adds paragraphs) */
+import { Slide, SlideColumns, SlideFooter } from '@novalumo/ui-astro';
+
+type Props = { which: 'cover' | 'section' | 'content' | 'statement' | 'dark' };
+const { which } = Astro.props;
+const ja = Astro.locals.starlightRoute?.locale === 'ja';
+const deck = ja ? 'Novalumo 会社説明' : 'Novalumo company overview';
+---
+
+{ja ? (<>
+
+{which === 'cover' && (
+  <Slide layout="cover" eyebrow="2026.12 会社説明会" title="技術で、よろこびを。" lead="新しい光で、人を笑顔にするプロダクトをつくる" decor>
+    <p>株式会社ノバルモ</p>
+  </Slide>
+)}
+{which === 'section' && (
+  <Slide layout="section" tone="sky" eyebrow="02" title="事業の紹介">
+    <SlideFooter label={deck} page={4} total={12} />
+  </Slide>
+)}
+{which === 'content' && (
+  <Slide title="3 つの事業" lead="企画から運用まで、小さなチームで伴走します。">
+    <SlideColumns ratio="2:1">
+      <ul>
+        <li>自社の Web サービス</li>
+        <li>受託開発<ul><li>業務システム</li><li>Web サイト</li></ul></li>
+        <li>技術支援</li>
+      </ul>
+      <p>2024 年の創業から<br /><strong class="nv-gradient-mark">30 件以上</strong></p>
+    </SlideColumns>
+    <SlideFooter label={deck} page={5} total={12} />
+  </Slide>
+)}
+{which === 'statement' && (
+  <Slide layout="statement" tone="brand" title="小さく始めて、長く続ける。">
+    <SlideFooter label={deck} page={8} total={12} />
+  </Slide>
+)}
+{which === 'dark' && (
+  <Slide title="次の一年" lead="暗い地のスライドは data-theme で切り替えます。" data-theme="dark">
+    <ol>
+      <li>自社サービスを 2 つ出す</li>
+      <li>デザインシステムを全サイトに広げる</li>
+    </ol>
+    <SlideFooter label={deck} page={11} total={12} />
+  </Slide>
+)}
+
+</>) : (<>
+
+{which === 'cover' && (
+  <Slide layout="cover" eyebrow="December 2026 briefing" title="Bringing joy through technology." lead="Products that make people smile with a new light" decor>
+    <p>Novalumo Inc.</p>
+  </Slide>
+)}
+{which === 'section' && (
+  <Slide layout="section" tone="sky" eyebrow="02" title="What we do">
+    <SlideFooter label={deck} page={4} total={12} />
+  </Slide>
+)}
+{which === 'content' && (
+  <Slide title="Three businesses" lead="A small team at your side, from planning to operation.">
+    <SlideColumns ratio="2:1">
+      <ul>
+        <li>Our own web services</li>
+        <li>Contract development<ul><li>Business systems</li><li>Websites</li></ul></li>
+        <li>Technical support</li>
+      </ul>
+      <p><strong class="nv-gradient-mark">Over 30 projects</strong><br />since 2024</p>
+    </SlideColumns>
+    <SlideFooter label={deck} page={5} total={12} />
+  </Slide>
+)}
+{which === 'statement' && (
+  <Slide layout="statement" tone="brand" title="Start small, keep going.">
+    <SlideFooter label={deck} page={8} total={12} />
+  </Slide>
+)}
+{which === 'dark' && (
+  <Slide title="The year ahead" lead="Dark slides switch with data-theme." data-theme="dark">
+    <ol>
+      <li>Launch two services of our own</li>
+      <li>Bring the design system to every site</li>
+    </ol>
+    <SlideFooter label={deck} page={11} total={12} />
+  </Slide>
+)}
+
+</>)}

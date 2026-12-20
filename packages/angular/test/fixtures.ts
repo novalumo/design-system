@@ -217,6 +217,15 @@ export const CASE = new InjectionToken<CaseName>('case');
         <section nvCta [heading]="'ご相談ください'" [lead]="'説明'"><a nvButton href="/contact">お問い合わせ</a></section>
       }
       @case ('ctaTone') { <section nvCta [level]="3" [tone]="'sky'" [heading]="'小さな帯'"></section> }
+      @case ('slide') {
+        <section nvSlide [eyebrow]="'第 2 章'" [heading]="'設計'" [lead]="'説明'"><p>本文</p></section>
+      }
+      @case ('slideCover') { <section nvSlide [layout]="'cover'" [tone]="'brand'" [decor]="true" [heading]="'技術で、よろこびを'"></section> }
+      @case ('slideSection') { <section nvSlide [layout]="'section'" [tone]="'sky'" [level]="3" [heading]="'はじめに'"></section> }
+      @case ('slideBare') { <section nvSlide [tone]="'muted'"><p>本文</p></section> }
+      @case ('slideColumns') { <div nvSlideColumns [ratio]="'2:1'"><div>左</div><div>右</div></div> }
+      @case ('slideFooter') { <footer nvSlideFooter [label]="'Novalumo'" [page]="3" [total]="12"></footer> }
+      @case ('slideFooterPage') { <footer nvSlideFooter [page]="4"></footer> }
       @case ('feature') {
         <div nvFeatureGrid><div nvFeature [heading]="'設計'" [icon]="'home'" [tone]="'mint'">説明</div></div>
       }

@@ -1,0 +1,241 @@
+/*
+ * Slides: one 16:9 frame per slide, for Slidev, reveal.js, Marp or a page that shows a deck.
+ * <section class="nv-slide"><header class="nv-slide__head">label, title, lead</header><div class="nv-slide__body">…</div></section>.
+ * The type scales with the slide's width, so the same slide reads the same on a 980px Slidev canvas, a projector or a docs preview
+ */
+@layer components {
+  .nv-slide {
+    --nv-slide-pad-x: 7%;
+    --nv-slide-pad-y: 6%;
+    /*
+     * cqi is the content box (86% of the slide), so this is 22px on a 980px slide.
+     * It resolves where it is used, inside the slide, because a container can't size itself with its own units
+     */
+    --nv-slide-text: calc(100cqi / 38.3);
+
+    container: nv-slide / inline-size;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    /* Percentages are of the slide's width on every side, so the margins keep their proportions */
+    padding: var(--nv-slide-pad-y) var(--nv-slide-pad-x);
+    overflow: hidden;
+    background: var(--nv-color-canvas);
+    color: var(--nv-color-fg);
+    font-family: var(--nv-font-sans);
+    line-height: 1.6;
+  }
+  .nv-slide > * {
+    font-size: var(--nv-slide-text);
+  }
+
+  .nv-slide__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5em;
+    margin-bottom: 1.2em;
+  }
+  .nv-slide__head > .nv-tag {
+    gap: 0.5em;
+    font-size: 0.72em;
+  }
+  .nv-slide__head > .nv-tag > .nv-dot {
+    width: 0.5em;
+    height: 0.5em;
+  }
+  .nv-slide__title {
+    max-width: 24em;
+    margin: 0;
+    color: var(--nv-color-fg);
+    font-size: 2em;
+    line-height: 1.25;
+  }
+  .nv-slide__lead {
+    max-width: 36em;
+    margin: 0;
+    color: var(--nv-color-fg-muted);
+    font-size: 1.1em;
+    line-height: 1.6;
+  }
+
+  /* Body: the slide's content. Markdown from Slidev or Marp lands here as plain p, ul and ol */
+  .nv-slide__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.8em;
+    min-height: 0;
+  }
+  .nv-slide__body:empty {
+    display: none;
+  }
+  .nv-slide__body :where(p, ul, ol) {
+    margin: 0;
+  }
+  .nv-slide__body :where(ul, ol) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+    padding-inline-start: 1.3em;
+  }
+  .nv-slide__body :where(ul) {
+    list-style: disc;
+  }
+  .nv-slide__body :where(ol) {
+    list-style: decimal;
+  }
+  .nv-slide__body :where(li)::marker {
+    color: var(--nv-color-fg-muted);
+  }
+  .nv-slide__body :where(ul ul, ol ol, ul ol, ol ul) {
+    margin-top: 0.4em;
+    font-size: 0.9em;
+  }
+
+  /* Layouts other than content put the text in the middle of the slide */
+  .nv-slide:is(.nv-slide--cover, .nv-slide--section, .nv-slide--statement) {
+    justify-content: center;
+  }
+  .nv-slide:is(.nv-slide--cover, .nv-slide--section, .nv-slide--statement) > .nv-slide__body {
+    flex: none;
+  }
+  .nv-slide:is(.nv-slide--cover, .nv-slide--section, .nv-slide--statement) > .nv-slide__head {
+    margin-bottom: 0;
+  }
+  .nv-slide:is(.nv-slide--cover, .nv-slide--section, .nv-slide--statement) > .nv-slide__head + .nv-slide__body {
+    margin-top: 1.6em;
+  }
+
+  /* Cover: the first slide. Title of the talk, then the speaker and date in the body */
+  .nv-slide--cover > .nv-slide__head {
+    gap: 0.6em;
+  }
+  .nv-slide--cover .nv-slide__title {
+    max-width: 16em;
+    font-size: 3em;
+    line-height: 1.15;
+  }
+  .nv-slide--cover .nv-slide__lead {
+    font-size: 1.25em;
+  }
+
+  /* Section: the divider before a chapter */
+  .nv-slide--section .nv-slide__title {
+    font-size: 2.6em;
+    line-height: 1.2;
+  }
+
+  /* Statement: one message in the centre */
+  .nv-slide--statement {
+    align-items: center;
+    text-align: center;
+  }
+  .nv-slide--statement > :is(.nv-slide__head, .nv-slide__body) {
+    align-items: center;
+  }
+  .nv-slide--statement .nv-slide__title {
+    max-width: 18em;
+    font-size: 2.6em;
+    line-height: 1.25;
+  }
+
+  .nv-slide--mint {
+    background: var(--nv-color-tint-mint);
+  }
+  .nv-slide--sky {
+    background: var(--nv-color-tint-sky);
+  }
+  .nv-slide--peach {
+    background: var(--nv-color-tint-peach);
+  }
+  .nv-slide--muted {
+    background: var(--nv-color-surface-muted);
+  }
+  /* Brand gradient: text, the primary button and the focus ring are ink, as on the CTA band (4.5:1 or more at both ends) */
+  .nv-slide--brand {
+    --nv-color-fg: var(--nv-brand-ink);
+    --nv-color-fg-muted: var(--nv-brand-ink);
+    --nv-color-surface-inverse: var(--nv-brand-ink);
+    --nv-color-fg-inverse: #fff;
+    --nv-color-focus: var(--nv-brand-ink);
+
+    background: var(--nv-brand-gradient);
+  }
+
+  /* Circle and dot, as on the hero: a pale brand circle on the right and a small ink dot on its upper edge */
+  .nv-slide--decor::before,
+  .nv-slide--decor::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    right: -10%;
+    width: 56%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+  .nv-slide--decor::before {
+    background: var(--nv-brand-gradient);
+    opacity: 0.28;
+  }
+  /* The box is square, so a stop in percent keeps the dot's size in proportion to the slide */
+  .nv-slide--decor::after {
+    background: radial-gradient(circle at 32% 7%, var(--nv-color-fg) 0 1.3%, transparent 1.4%);
+  }
+
+  /*
+   * Columns: the children sit side by side (text and a figure, before and after).
+   * A slide scales as a whole, so the columns don't stack when narrow
+   */
+  .nv-slide__columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2em 2.4em;
+    align-items: start;
+  }
+  .nv-slide__columns--2-1 {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .nv-slide__columns--1-2 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .nv-slide__columns > * {
+    min-width: 0;
+  }
+  /* A column is not a flex box, so a paragraph placed directly as a column keeps its text inline; blocks inside a div column are spaced */
+  .nv-slide__columns > :where(div) > :where(* + *) {
+    margin-top: 0.8em;
+  }
+
+  /*
+   * Footer: the deck's name and the slide number along the bottom edge.
+   * It is placed against the slide wherever it sits inside it, in the bottom margin
+   */
+  .nv-slide__footer {
+    position: absolute;
+    inset-inline: var(--nv-slide-pad-x);
+    bottom: calc(var(--nv-slide-text) * 1.2);
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    color: var(--nv-color-fg-muted);
+    font-size: calc(var(--nv-slide-text) * 0.6);
+    line-height: 1.6;
+  }
+  .nv-slide__footer > :is(svg, img) {
+    flex: none;
+    height: 1.6em;
+    width: auto;
+  }
+  .nv-slide__page {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--nv-font-weight-bold);
+  }
+}

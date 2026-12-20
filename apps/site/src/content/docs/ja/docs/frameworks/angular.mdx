@@ -69,6 +69,8 @@ export class Settings {
 | `<Cta title="ご相談ください">…</Cta>`                                                    | `<section nvCta heading="ご相談ください">…</section>`                                                                  |
 | `<Feature title="設計" icon="home">…</Feature>`                                          | `<div nvFeature heading="設計" icon="home">…</div>`（外側は `<div nvFeatureGrid>`）                                    |
 | `<Form><FormRow>…</FormRow><FormActions>…</FormActions></Form>`                          | `<form nvForm><div nvFormRow>…</div><div nvFormActions>…</div></form>`                                                 |
+| `<Slide layout="cover" title="…" eyebrow="2026">…</Slide>`                               | `<section nvSlide layout="cover" heading="…" eyebrow="2026">…</section>`                                               |
+| `<SlideFooter label="Novalumo" page={3} total={12} />`                                   | `<footer nvSlideFooter label="Novalumo" [page]="3" [total]="12"></footer>`                                             |
 | `<Checkbox label="同意する" />`                                                          | `<label nvCheck><input type="checkbox" />同意する</label>`                                                             |
 | `<NavbarLink href="/" current>`                                                          | `<li><a nvNavbarLink routerLink="/" ariaCurrentWhenActive="page">`                                                     |
 | `<Footer bottom={…}>`                                                                    | `<footer nvFooter>` の最後に `<div nvFooterBottom>`                                                                    |

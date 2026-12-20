@@ -18,6 +18,9 @@ export { default as DescriptionList } from './DescriptionList.vue';
 export { default as DescriptionItem } from './DescriptionItem.vue';
 export { default as Hero } from './Hero.vue';
 export { default as Cta } from './Cta.vue';
+export { default as Slide } from './Slide.vue';
+export { default as SlideColumns } from './SlideColumns.vue';
+export { default as SlideFooter } from './SlideFooter.vue';
 export { default as Feature } from './Feature.vue';
 export { default as FeatureGrid } from './FeatureGrid.vue';
 export { default as Form } from './Form.vue';
@@ -103,6 +106,9 @@ export type {
   CtaTone,
   FeatureTone,
   HeroAlign,
+  SlideColumnsRatio,
+  SlideLayout,
+  SlideTone,
   ControlSize,
   DotTone,
   DrawerPlacement,

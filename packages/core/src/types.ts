@@ -24,3 +24,9 @@ export type HeroAlign = 'start' | 'center';
 export type CtaTone = '' | 'mint' | 'sky' | 'peach' | 'muted';
 /** Colour of a feature's icon circle. '' is the brand gradient */
 export type FeatureTone = '' | 'mint' | 'sky' | 'peach';
+/** Slide layout: content is a title over the body, cover the first slide, section a chapter divider, statement one message in the centre */
+export type SlideLayout = 'content' | 'cover' | 'section' | 'statement';
+/** Slide background. '' is canvas, brand the brand gradient (with ink text) */
+export type SlideTone = '' | 'mint' | 'sky' | 'peach' | 'muted' | 'brand';
+/** Widths of the two slide columns */
+export type SlideColumnsRatio = '1:1' | '2:1' | '1:2';
