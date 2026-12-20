@@ -1,5 +1,13 @@
 # @novalumo/ui-angular
 
+## 0.17.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @novalumo/ui-css@0.17.1
+  - @novalumo/ui-core@0.17.1
+
 ## 0.17.0
 
 ### Minor Changes
