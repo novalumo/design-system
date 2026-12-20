@@ -4,7 +4,7 @@ import { cx, navbarClass, type NavbarVariant } from '@novalumo/ui-core';
 import { messagesFor } from './locale.ts';
 
 /**
- * Navbar. variant: floating (a floating pill, the default), bar (a full-width band) or plain (no surface).
+ * Navbar. variant: floating (a floating pill, the default), bar (a full-width band), plain (no surface) or corporate (a taller full-width band with underlined links).
  * center centres the links. label is the aria-label (“Main” by default); glass is frosted glass (defaults by variant)
  */
 type Props = HTMLAttributes<'nav'> & { label?: string; variant?: NavbarVariant; center?: boolean; glass?: boolean };

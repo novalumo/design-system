@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 import { cx, footerClass, footerTheme, type FooterTone, type FooterVariant } from '@novalumo/ui-core';
 
 /**
- * Footer. variant: columns (brand plus columns, the default), simple (one row) or centered.
+ * Footer. variant: columns (brand plus columns, the default), simple (one row), centered or corporate (a full-bleed band aligned to the page width).
  * tone: '' (a thin line on top), muted (a pale surface) or ink (a dark surface). Holds FooterBrand and FooterNav (LinkGroups); the bottom row is slot="bottom"
  */
 type Props = HTMLAttributes<'footer'> & { variant?: FooterVariant; tone?: FooterTone };

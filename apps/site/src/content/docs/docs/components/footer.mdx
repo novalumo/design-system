@@ -17,6 +17,7 @@ Change the layout with `variant`.
 - `columns` (default): on wide screens, the brand on the left and the link columns on the right
 - `simple`: a single row. Links sit side by side, and column headings remain only for screen readers
 - `centered`: everything centered and stacked
+- `corporate`: for corporate sites. A full-bleed band whose contents align to the page width (`--nv-footer-max`, 76rem by default), with small spaced column titles. Place it outside the page container; it works with every `tone`
 
 <Example
   stack
@@ -92,6 +93,33 @@ Change the layout with `variant`.
   </Footer>
 </Example>
 
+<Example
+  stack
+  code={`<Footer variant="corporate" tone="ink">
+  <FooterBrand>…</FooterBrand>
+  <FooterNav label="Footer">…</FooterNav>
+  <p slot="bottom">© 2026 Novalumo</p>
+</Footer>`}
+>
+  <Footer variant="corporate" tone="ink" class="w-full">
+    <FooterBrand>
+      <strong class="text-lg text-fg">Novalumo</strong>
+      <p>A “new world creation company” from Ofunato, Iwate.</p>
+    </FooterBrand>
+    <FooterNav label="Footer">
+      <LinkGroup title="About">
+        <LinkGroupItem href="#">Services</LinkGroupItem>
+        <LinkGroupItem href="#">Company</LinkGroupItem>
+      </LinkGroup>
+      <LinkGroup title="Resources">
+        <LinkGroupItem href="#">News</LinkGroupItem>
+        <LinkGroupItem href="#">Blog</LinkGroupItem>
+      </LinkGroup>
+    </FooterNav>
+    <p slot="bottom">© 2026 Novalumo</p>
+  </Footer>
+</Example>
+
 ## Surfaces
 
 Change the surface with `tone`: none (a thin line on top), `muted` (a pale color field) or `ink` (a dark surface). `muted` and `ink` become rounded surfaces, so place them within the page's width. `ink` sets `data-theme="dark"`, so the components inside take colors for a dark background.
@@ -128,8 +156,8 @@ Change the surface with `tone`: none (a thin line on top), `muted` (a pale color
 
 ## Props
 
-| Component     | Props                                                                               |
-| ------------- | ----------------------------------------------------------------------------------- |
-| `Footer`      | `variant` (`columns` `simple` `centered`), `tone` (`muted` `ink`), `bottom` (React) |
-| `FooterBrand` | None                                                                                |
-| `FooterNav`   | `label` (default “Footer”)                                                          |
+| Component     | Props                                                                                           |
+| ------------- | ----------------------------------------------------------------------------------------------- |
+| `Footer`      | `variant` (`columns` `simple` `centered` `corporate`), `tone` (`muted` `ink`), `bottom` (React) |
+| `FooterBrand` | None                                                                                            |
+| `FooterNav`   | `label` (default “Footer”)                                                                      |

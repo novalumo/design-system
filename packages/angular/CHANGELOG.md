@@ -1,5 +1,17 @@
 # @novalumo/ui-angular
 
+## 0.13.0
+
+### Minor Changes
+
+- Add a `corporate` variant to `Navbar` (a taller full-width band whose current link is marked by bold text and a rule on the bottom edge) and to `Footer` (a full-bleed band aligned to the page width with small spaced column titles).
+
+### Patch Changes
+
+- Updated dependencies
+  - @novalumo/ui-css@0.13.0
+  - @novalumo/ui-core@0.13.0
+
 ## 0.12.0
 
 ### Minor Changes

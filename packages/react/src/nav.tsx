@@ -35,7 +35,7 @@ import { useMessages } from './locale.tsx';
 export type NavbarProps = HTMLAttributes<HTMLElement> & {
   /** Name of the nav (aria-label). Defaults to “Main” */
   label?: string;
-  /** floating (a floating pill, the default), bar (a full-width band) or plain (no surface) */
+  /** floating (a floating pill, the default), bar (a full-width band), plain (no surface) or corporate (a taller full-width band with underlined links) */
   variant?: NavbarVariant;
   /** Centre the links */
   center?: boolean;
@@ -136,7 +136,7 @@ export function SocialLink({ network, label, className, ...rest }: SocialLinkPro
 }
 
 export type FooterProps = HTMLAttributes<HTMLElement> & {
-  /** columns (brand plus columns, the default), simple (one row) or centered */
+  /** columns (brand plus columns, the default), simple (one row), centered or corporate (a full-bleed band aligned to the page width) */
   variant?: FooterVariant;
   /** '' (a thin line on top), muted (a pale surface) or ink (a dark surface) */
   tone?: FooterTone;
