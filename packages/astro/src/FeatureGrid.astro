@@ -1,10 +1,10 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { cx } from '@novalumo/ui-core';
+import { cx, featureGridClass } from '@novalumo/ui-core';
 
-/** Lists features. The number of columns follows the container width */
-type Props = HTMLAttributes<'div'>;
-const { class: className, ...rest } = Astro.props;
+/** Lists features. The number of columns follows the container width. divided separates them with hairlines */
+type Props = HTMLAttributes<'div'> & { divided?: boolean };
+const { divided = false, class: className, ...rest } = Astro.props;
 ---
 
-<div class={cx('nv-feature-grid', className)} {...rest}><slot /></div>
+<div class={cx(featureGridClass(divided), className)} {...rest}><slot /></div>

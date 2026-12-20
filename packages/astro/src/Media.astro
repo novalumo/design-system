@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, mediaClass, type MediaRatio } from '@novalumo/ui-core';
+
+/** Media: a frame for an image or video (put the img inside). ratio is the shape; decor adds the small dot on the edge */
+type Props = HTMLAttributes<'div'> & { ratio?: MediaRatio; decor?: boolean };
+const { ratio = 'wide', decor = false, class: className, ...rest } = Astro.props;
+---
+
+<div class={cx(mediaClass({ ratio, decor }), className)} {...rest}><slot /></div>

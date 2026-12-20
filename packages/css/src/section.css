@@ -38,6 +38,9 @@
     font-size: clamp(26px, 3.2vw, 38px);
     line-height: 1.3;
   }
+  .nv-section-header__text > .nv-tag {
+    margin-bottom: var(--nv-space-3);
+  }
   .nv-section-header__lead {
     max-width: 40em;
     margin: var(--nv-space-3) 0 0;

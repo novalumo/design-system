@@ -23,11 +23,11 @@ import SectionDemo from '../../../../../components/SectionDemo.astro';
 
 ## セクションの見出し
 
-`SectionHeader` はページの中の区切りの見出しです（既定は h2、`level={3}` で h3）。中に書いたもの（「すべて見る」の `Button` など）は右に寄り、狭い幅では下に回ります。
+`SectionHeader` はページの中の区切りの見出しです（既定は h2、`level={3}` で h3）。中に書いたもの（「すべて見る」の `Button` など）は右に寄り、狭い幅では下に回ります。`eyebrow` で見出しの上に点＋ことばのラベルを付けます（点の色は `tone`）。日本語の見出しに短い英語のラベルを添えたり、区切りの役割を示したりするときに使います。
 
 <Example
   stack
-  code={`<SectionHeader title="お知らせ" lead="新しい順に 3 件を出しています。">
+  code={`<SectionHeader eyebrow="News" title="お知らせ" lead="新しい順に 3 件を出しています。">
   <Button href="/news" variant="tint" arrow>すべて見る</Button>
 </SectionHeader>`}
 >

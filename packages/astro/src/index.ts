@@ -20,6 +20,9 @@ export { default as Hero } from './Hero.astro';
 export { default as Cta } from './Cta.astro';
 export { default as Feature } from './Feature.astro';
 export { default as FeatureGrid } from './FeatureGrid.astro';
+export { default as Band } from './Band.astro';
+export { default as Split } from './Split.astro';
+export { default as Media } from './Media.astro';
 export { default as Form } from './Form.astro';
 export { default as FormRow } from './FormRow.astro';
 export { default as FormActions } from './FormActions.astro';
@@ -101,6 +104,8 @@ export type {
   CardTone,
   CtaTone,
   FeatureTone,
+  BandTone,
+  MediaRatio,
   HeroAlign,
   ControlSize,
   DotTone,

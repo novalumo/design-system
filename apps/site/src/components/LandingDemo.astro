@@ -1,8 +1,8 @@
 ---
 /** Hero, CTA, feature and form samples (kept in Astro because formatting MDX splits lines and adds paragraphs) */
-import { Button, Cta, Feature, FeatureGrid, Form, FormActions, FormRow, Hero, Input, Textarea } from '@novalumo/ui-astro';
+import { Band, Button, Cta, Feature, FeatureGrid, Form, FormActions, FormRow, Hero, Input, Media, SectionHeader, Split, Textarea } from '@novalumo/ui-astro';
 
-type Props = { which: 'hero' | 'heroCenter' | 'cta' | 'ctaTone' | 'feature' | 'form' };
+type Props = { which: 'hero' | 'heroCenter' | 'cta' | 'ctaTone' | 'feature' | 'featureDivided' | 'band' | 'split' | 'form' };
 const { which } = Astro.props;
 const ja = Astro.locals.starlightRoute?.locale === 'ja';
 ---
@@ -37,6 +37,27 @@ const ja = Astro.locals.starlightRoute?.locale === 'ja';
     <Feature title="受託開発" icon="user" tone="mint">業務システムやサイトを、要件定義から運用までお手伝いします。</Feature>
     <Feature title="技術支援" icon="search" tone="sky">設計のレビューや開発体制づくりを、チームの一員として支えます。</Feature>
   </FeatureGrid>
+)}
+{which === 'featureDivided' && (
+  <FeatureGrid divided class="w-full">
+    <Feature title="Web サービス" icon="home">自社の Web サービスを企画・開発・運営しています。</Feature>
+    <Feature title="受託開発" icon="user" tone="mint">業務システムやサイトを、要件定義から運用までお手伝いします。</Feature>
+    <Feature title="技術支援" icon="search" tone="sky">設計のレビューや開発体制づくりを、チームの一員として支えます。</Feature>
+  </FeatureGrid>
+)}
+{which === 'band' && (
+  <Band tone="ink" class="w-full">
+    <SectionHeader eyebrow="Mission" title="技術で、毎日に光を" lead="仕事と暮らしを少し明るくする、小さな道具をつくります。" />
+  </Band>
+)}
+{which === 'split' && (
+  <Split class="w-full">
+    <div>
+      <SectionHeader eyebrow="About" title="小さなチームで、近くに" />
+      <p class="mt-4">企画から運用まで、つくる人がそのまま窓口になります。</p>
+    </div>
+    <Media ratio="photo" decor><img src="/images/sample.svg" alt="" /></Media>
+  </Split>
 )}
 {which === 'form' && (
   <Form class="w-full" action="#" method="post">
@@ -80,6 +101,27 @@ const ja = Astro.locals.starlightRoute?.locale === 'ja';
     <Feature title="Contract development" icon="user" tone="mint">Business systems and sites, from requirements to operation.</Feature>
     <Feature title="Technical support" icon="search" tone="sky">Design reviews and team building, as part of your team.</Feature>
   </FeatureGrid>
+)}
+{which === 'featureDivided' && (
+  <FeatureGrid divided class="w-full">
+    <Feature title="Web services" icon="home">We plan, build and run our own web services.</Feature>
+    <Feature title="Contract development" icon="user" tone="mint">Business systems and sites, from requirements to operation.</Feature>
+    <Feature title="Technical support" icon="search" tone="sky">Design reviews and team building, as part of your team.</Feature>
+  </FeatureGrid>
+)}
+{which === 'band' && (
+  <Band tone="ink" class="w-full">
+    <SectionHeader eyebrow="Mission" title="Light up everyday life with technology" lead="Small tools that make work and life a little brighter." />
+  </Band>
+)}
+{which === 'split' && (
+  <Split class="w-full">
+    <div>
+      <SectionHeader eyebrow="About" title="A small team, close to you" />
+      <p class="mt-4">From planning to operation, the people who build it are the people you talk to.</p>
+    </div>
+    <Media ratio="photo" decor><img src="/images/sample.svg" alt="" /></Media>
+  </Split>
 )}
 {which === 'form' && (
   <Form class="w-full" action="#" method="post">

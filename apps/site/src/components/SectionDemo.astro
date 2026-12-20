@@ -10,7 +10,7 @@ const ja = Astro.locals.starlightRoute?.locale === 'ja';
 {which === 'page' && (ja
   ? <PageHeader eyebrow="会社情報" title="Company" lead="Novalumo は、新しい光で人を笑顔にするプロダクトをつくっています。" />
   : <PageHeader eyebrow="About us" title="Company" lead="Novalumo builds products that make people smile with a new light." />)}
-{which === 'section' && <SectionHeader title={ja ? 'お知らせ' : 'News'} lead={ja ? '新しい順に 3 件を出しています。' : 'The three latest posts.'} class="w-full"><Button href="#" variant="tint" arrow>{ja ? 'すべて見る' : 'See all'}</Button></SectionHeader>}
+{which === 'section' && <SectionHeader eyebrow="News" title={ja ? 'お知らせ' : 'Latest'} lead={ja ? '新しい順に 3 件を出しています。' : 'The three latest posts.'} class="w-full"><Button href="#" variant="tint" arrow>{ja ? 'すべて見る' : 'See all'}</Button></SectionHeader>}
 {which === 'dl' && (ja ? (
   <DescriptionList class="w-full">
     <DescriptionItem term="会社名">ノバルーモ合同会社（Novalumo LLC）</DescriptionItem>

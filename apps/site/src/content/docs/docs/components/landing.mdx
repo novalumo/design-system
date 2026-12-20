@@ -79,6 +79,54 @@ Unlike cards, features have no surface, so do not mix them into the same row as 
   <LandingDemo which="feature" />
 </Example>
 
+`divided` drops the gaps and separates the features with hairlines, so a row reads as one block. Use it for a company's lines of business or a list of strengths, where the grid should feel ordered rather than airy.
+
+<Example
+  stack
+  code={`<FeatureGrid divided>
+  <Feature title="Web services" icon="home">We plan, build and run our own web services.</Feature>
+  <Feature title="Contract development" icon="user" tone="mint">Business systems and sites, from requirements to operation.</Feature>
+  <Feature title="Technical support" icon="search" tone="sky">Design reviews and team building, as part of your team.</Feature>
+</FeatureGrid>`}
+>
+  <LandingDemo which="featureDivided" />
+</Example>
+
+## Band
+
+`Band` is a rounded block of colour that sets one section apart from the page. Alternating plain sections and bands gives a long page a rhythm, so it does not read as one flat column. Put it inside the page's container, like `Cta` and the footer.
+
+- `tone` is `muted` (the default), `brand` (pale mint) or `ink`. `ink` is a dark band: it adds `data-theme="dark"`, so headings, buttons and tags inside switch to their dark look.
+- Use one `ink` band per page at most, for the section you most want remembered (a mission statement, numbers).
+
+<Example
+  stack
+  code={`<Band tone="ink">
+  <SectionHeader eyebrow="Mission" title="Light up everyday life with technology" lead="Small tools that make work and life a little brighter." />
+</Band>`}
+>
+  <LandingDemo which="band" />
+</Example>
+
+## Split and media
+
+`Split` puts two children side by side, usually text and a `Media`. From a 48rem container it is two columns; narrower, it stacks with the first child on top. `reverse` moves the second child to the left in two columns, so alternating splits zigzag down the page.
+
+`Media` frames an image or video (`img`, `video`, `picture` or `iframe` inside) with the system's large radius. `ratio` sets the shape: `wide` (16:9, the default), `photo` (4:3), `square` or `circle`. `decor` adds the small ink dot on the edge, the same circle-and-dot motif as the hero. Always give the image a meaningful `alt`, or `alt=""` when it is decoration.
+
+<Example
+  stack
+  code={`<Split>
+  <div>
+    <SectionHeader eyebrow="About" title="A small team, close to you" />
+    <p>From planning to operation, the people who build it are the people you talk to.</p>
+  </div>
+  <Media ratio="photo" decor><img src="/images/office.webp" alt="Our office" /></Media>
+</Split>`}
+>
+  <LandingDemo which="split" />
+</Example>
+
 ## Form layout
 
 `Form` stacks inputs (`Input`, `Textarea`, `Select` and others from [Inputs](/docs/components/fields/)). Fields inside a `FormRow` sit side by side when the form is 32rem or wider (decided by the form's width, not the screen's). Put the submit button in `FormActions`.
@@ -104,4 +152,4 @@ Unlike cards, features have no surface, so do not mix them into the same row as 
   <LandingDemo which="form" />
 </Example>
 
-React, Solid, Vue and Svelte use the same names and props (to replace the heading, pass an element to `title` in React and Solid, use the `title` slot in Vue, and `titleSnippet` in Svelte). In Angular they are `<section nvHero heading="…">`, `<section nvCta heading="…">`, `<div nvFeatureGrid><div nvFeature heading="…">` and `<form nvForm><div nvFormRow>…<div nvFormActions>`.
+React, Solid, Vue and Svelte use the same names and props (to replace the heading, pass an element to `title` in React and Solid, use the `title` slot in Vue, and `titleSnippet` in Svelte). In Angular they are `<section nvHero heading="…">`, `<section nvCta heading="…">`, `<div nvFeatureGrid><div nvFeature heading="…">`, `<section nvBand tone="ink">`, `<div nvSplit>`, `<div nvMedia ratio="photo">` and `<form nvForm><div nvFormRow>…<div nvFormActions>`.

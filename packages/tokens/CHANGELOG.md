@@ -1,5 +1,11 @@
 # @novalumo/design-tokens
 
+## 0.12.0
+
+### Minor Changes
+
+- Add section building blocks for corporate pages: `Band` (a rounded block of colour, with a dark `ink` tone), `Split` (text and media side by side), `Media` (a framed image with a ratio and the dot decoration), `eyebrow` and `tone` on `SectionHeader`, and `divided` on `FeatureGrid`.
+
 ## 0.11.0
 
 No changes in this release.

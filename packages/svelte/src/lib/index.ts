@@ -21,6 +21,9 @@ export { default as Hero } from './Hero.svelte';
 export { default as Cta } from './Cta.svelte';
 export { default as Feature } from './Feature.svelte';
 export { default as FeatureGrid } from './FeatureGrid.svelte';
+export { default as Band } from './Band.svelte';
+export { default as Split } from './Split.svelte';
+export { default as Media } from './Media.svelte';
 export { default as Form } from './Form.svelte';
 export { default as FormRow } from './FormRow.svelte';
 export { default as FormActions } from './FormActions.svelte';
@@ -103,6 +106,8 @@ export type {
   CardTone,
   CtaTone,
   FeatureTone,
+  BandTone,
+  MediaRatio,
   HeroAlign,
   ControlSize,
   DotTone,

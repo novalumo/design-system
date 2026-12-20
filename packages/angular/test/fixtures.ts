@@ -221,6 +221,12 @@ export const CASE = new InjectionToken<CaseName>('case');
         <div nvFeatureGrid><div nvFeature [heading]="'設計'" [icon]="'home'" [tone]="'mint'">説明</div></div>
       }
       @case ('featurePlain') { <div nvFeature [level]="4" [heading]="'既定'"></div> }
+      @case ('featureGridDivided') { <div nvFeatureGrid [divided]="true"><div nvFeature [level]="4" [heading]="'既定'"></div></div> }
+      @case ('sectionHeaderEyebrow') { <div nvSectionHeader [eyebrow]="'Service'" [heading]="'事業紹介'"></div> }
+      @case ('band') { <section nvBand><p>本文</p></section> }
+      @case ('bandInk') { <section nvBand [tone]="'ink'"><p>本文</p></section> }
+      @case ('split') { <div nvSplit><p>文</p><div nvMedia><span>図</span></div></div> }
+      @case ('splitReverse') { <div nvSplit [reverse]="true"><p>文</p><div nvMedia [ratio]="'circle'" [decor]="true"><span>図</span></div></div> }
       @case ('form') {
         <form nvForm action="/send" method="post"><div nvFormRow><p>姓</p><p>名</p></div><div nvFormActions><button nvButton type="submit">送信</button></div></form>
       }

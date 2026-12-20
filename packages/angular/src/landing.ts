@@ -1,14 +1,20 @@
 import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, booleanAttribute, computed, input } from '@angular/core';
 import {
+  bandClass,
   ctaClass,
   dotClass,
+  featureGridClass,
   featureIconClass,
   heroClass,
+  mediaClass,
+  splitClass,
+  type BandTone,
   type CtaTone,
   type DotTone,
   type FeatureTone,
   type HeroAlign,
   type IconName,
+  type MediaRatio,
 } from '@novalumo/ui-core';
 import { NvIcon } from './icon.ts';
 
@@ -75,9 +81,40 @@ export class NvFeature {
   protected readonly iconCls = computed(() => featureIconClass(this.tone()));
 }
 
-/** Lists features; the number of columns follows the container width. `<div nvFeatureGrid>` */
-@Directive({ selector: 'div[nvFeatureGrid]', host: { class: 'nv-feature-grid' } })
-export class NvFeatureGrid {}
+/** Lists features; the number of columns follows the container width. `<div nvFeatureGrid divided>` separates them with hairlines */
+@Directive({ selector: 'div[nvFeatureGrid]', host: { '[class]': 'cls()' } })
+export class NvFeatureGrid {
+  readonly divided = input(false, { transform: booleanAttribute });
+  protected readonly cls = computed(() => featureGridClass(this.divided()));
+}
+
+/** Band: a rounded block of colour that sets a section apart. `<section nvBand tone="ink">`; ink is dark and switches the components inside to their dark look */
+@Directive({ selector: 'section[nvBand]', host: { '[class]': 'cls()', '[attr.data-theme]': "tone() === 'ink' ? 'dark' : null" } })
+export class NvBand {
+  readonly tone = input<BandTone>('muted');
+  protected readonly cls = computed(() => bandClass(this.tone()));
+}
+
+/** Split: two children side by side (text and media), stacked when narrow. `<div nvSplit reverse>` puts the second child on the left */
+@Component({
+  selector: 'div[nvSplit]',
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class]': 'cls()' },
+  template: `<div class="nv-split__inner"><ng-content /></div>`,
+})
+export class NvSplit {
+  readonly reverse = input(false, { transform: booleanAttribute });
+  protected readonly cls = computed(() => splitClass(this.reverse()));
+}
+
+/** Media: a frame for an image or video. `<div nvMedia ratio="circle" decor><img …></div>` */
+@Directive({ selector: 'div[nvMedia]', host: { '[class]': 'cls()' } })
+export class NvMedia {
+  readonly ratio = input<MediaRatio>('wide');
+  readonly decor = input(false, { transform: booleanAttribute });
+  protected readonly cls = computed(() => mediaClass({ ratio: this.ratio(), decor: this.decor() }));
+}
 
 /** Form: stacks inputs. `<form nvForm>` */
 @Directive({ selector: 'form[nvForm]', host: { class: 'nv-form' } })

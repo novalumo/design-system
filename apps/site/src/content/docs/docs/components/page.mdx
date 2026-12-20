@@ -23,11 +23,11 @@ Components that align heading sizes and spacing across blog index pages and the 
 
 ## Section header
 
-`SectionHeader` is the heading of a section within a page (h2 by default, h3 with `level={3}`). Anything you put inside (such as a “See all” `Button`) goes to the right, and wraps below on narrow widths.
+`SectionHeader` is the heading of a section within a page (h2 by default, h3 with `level={3}`). Anything you put inside (such as a “See all” `Button`) goes to the right, and wraps below on narrow widths. `eyebrow` adds a dot-and-word label above the heading (the dot colour is `tone`), which pairs a short English label with a heading in another language, or names the section's role.
 
 <Example
   stack
-  code={`<SectionHeader title="News" lead="The three latest posts.">
+  code={`<SectionHeader eyebrow="News" title="Latest" lead="The three latest posts.">
   <Button href="/news" variant="tint" arrow>See all</Button>
 </SectionHeader>`}
 >

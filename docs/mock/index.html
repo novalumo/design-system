@@ -3908,6 +3908,10 @@
     line-height: 1.3;
   }
 
+  .nv-section-header__text > .nv-tag {
+    margin-bottom: var(--nv-space-3);
+  }
+
   .nv-section-header__lead {
     max-width: 40em;
     margin: var(--nv-space-3) 0 0;
@@ -4177,6 +4181,100 @@
     margin-top: var(--nv-space-2);
     flex-wrap: wrap;
     display: flex;
+  }
+
+  .nv-feature-grid--divided {
+    border-top: 1px solid var(--nv-color-border);
+    gap: 0;
+    overflow-x: clip;
+  }
+
+  .nv-feature-grid--divided > * {
+    padding: var(--nv-space-8) var(--nv-space-6);
+    border-bottom: 1px solid var(--nv-color-border);
+    box-shadow: -1px 0 0 var(--nv-color-border);
+  }
+
+  .nv-band {
+    --nv-media-ring: var(--nv-color-surface-muted);
+    border-radius: var(--nv-radius-xl);
+    background: var(--nv-color-surface-muted);
+    color: var(--nv-color-fg);
+    padding: clamp(40px, 6vw, 80px) clamp(24px, 5vw, 64px);
+  }
+
+  .nv-band--brand {
+    --nv-media-ring: var(--nv-color-tint-mint);
+    background: var(--nv-color-tint-mint);
+  }
+
+  .nv-band--ink {
+    --nv-media-ring: var(--nv-color-canvas);
+    background: var(--nv-color-canvas);
+  }
+
+  .nv-split {
+    container-type: inline-size;
+  }
+
+  .nv-split__inner {
+    align-items: center;
+    gap: var(--nv-space-10);
+    display: grid;
+  }
+
+  @container (min-width: 48rem) {
+    .nv-split__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(40px, 6cqi, 80px);
+    }
+
+    .nv-split--reverse .nv-split__inner > :first-child {
+      order: 1;
+    }
+  }
+
+  .nv-media {
+    aspect-ratio: 16 / 9;
+    margin: 0;
+    position: relative;
+  }
+
+  .nv-media > :is(img, video, picture, iframe) {
+    object-fit: cover;
+    border-radius: var(--nv-radius-xl);
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .nv-media--photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .nv-media--square, .nv-media--circle {
+    aspect-ratio: 1;
+  }
+
+  .nv-media--circle > :is(img, video, picture, iframe) {
+    border-radius: var(--nv-radius-full);
+  }
+
+  .nv-media--decor:after {
+    content: "";
+    border-radius: var(--nv-radius-full);
+    background: var(--nv-color-fg);
+    width: 18px;
+    height: 18px;
+    box-shadow: 0 0 0 5px var(--nv-media-ring, var(--nv-color-canvas));
+    position: absolute;
+    top: -9px;
+    right: 12%;
+  }
+
+  .nv-media--circle.nv-media--decor:after {
+    top: 6%;
+    right: 8%;
   }
 }
 
