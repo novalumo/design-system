@@ -277,6 +277,11 @@
     padding-block-start: var(--nv-space-3);
     border-top: 1px solid var(--nv-color-border);
   }
+  /* The account button lines up with the links above instead of centring */
+  .nv-sidebar__footer > .nv-button--block {
+    --_px: var(--nv-space-3);
+    justify-content: flex-start;
+  }
 
   @media (forced-colors: active) {
     .nv-sidebar__link[aria-current='page'] {
