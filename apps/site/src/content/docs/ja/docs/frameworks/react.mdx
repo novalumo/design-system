@@ -49,3 +49,7 @@ export function Settings() {
 | 入力欄   | ふつうの `value` / `onChange`                          |
 
 入力欄の id は `useId` で作るので、サーバーで描いてもずれません。
+
+## React Server Components
+
+すべてのモジュールに `'use client'` が付いているので、サーバーコンポーネント（Next.js App Router のページやレイアウト）からも import できます。サーバーでふつうに描画され、クライアントでハイドレートされます。`LocaleProvider` もサーバーコンポーネントの中に置けます（`locale` は文字列で渡します）。

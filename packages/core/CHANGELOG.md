@@ -1,10 +1,18 @@
 # @novalumo/ui-core
 
+## 0.15.1
+
+No changes in this release.
+
 ## 0.15.0
 
-### Minor Changes
+No changes in this release.
 
-- Add slide components for Slidev and other decks: `Slide` (content, cover, section and statement layouts, colour tones and the circle-and-dot decoration), `SlideColumns` and `SlideFooter` (deck name and slide number). Type scales with the slide's width. The default spoken slide number (`slide` in core's messages) is in English and Japanese.
+## 0.14.1
+
+### Patch Changes
+
+- Full-width navbars and the corporate footer take their side padding from `--nv-page-gutter`, so they can line up with the page container. Corporate footer column titles are no longer uppercased.
 
 ## 0.14.0
 

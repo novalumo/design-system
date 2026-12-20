@@ -1,3 +1,5 @@
+'use client';
+
 import type { AnchorHTMLAttributes, CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { avatarClass, clampPercent, countClass, cx, dotClass, type AvatarTone, type DotTone } from '@novalumo/ui-core';
 import { useMessages } from './locale.tsx';

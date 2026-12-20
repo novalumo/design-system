@@ -264,6 +264,8 @@ export const fixtures: Record<CaseName, () => VNode> = {
   featureGridDivided: () => h(FeatureGrid, { divided: true }, () => [h(Feature, { level: 4, title: '既定' })]),
   sectionHeaderEyebrow: () => h(SectionHeader, { eyebrow: 'Service', title: '事業紹介' }),
   band: () => h(Band, null, () => [h('p', '本文')]),
+  bandBleed: () => h(Band, { bleed: true }, () => [h('p', '本文')]),
+  heroCover: () => h(Hero, { cover: true, title: '見出し' }),
   bandInk: () => h(Band, { tone: 'ink' }, () => [h('p', '本文')]),
   split: () => h(Split, null, () => [h('p', '文'), h(Media, null, () => [h('span', '図')])]),
   splitReverse: () =>

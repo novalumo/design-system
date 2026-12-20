@@ -1,3 +1,5 @@
+'use client';
+
 import type { FormHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 import {
   bandClass,
@@ -31,12 +33,25 @@ export type HeroProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   align?: HeroAlign;
   /** Adds the circle-and-dot decoration */
   decor?: boolean;
+  /** The image (in a .nv-hero__media child) fills the hero edge to edge; add data-theme="dark" */
+  cover?: boolean;
 };
 
 /** Hero: label, h1 and lead. children are the buttons that follow, side by side */
-export function Hero({ title, eyebrow, tone = 'mint', lead, align = 'start', decor = false, className, children, ...rest }: HeroProps) {
+export function Hero({
+  title,
+  eyebrow,
+  tone = 'mint',
+  lead,
+  align = 'start',
+  decor = false,
+  cover = false,
+  className,
+  children,
+  ...rest
+}: HeroProps) {
   return (
-    <section className={cx(heroClass({ align, decor }), className)} {...rest}>
+    <section className={cx(heroClass({ align, decor, cover }), className)} {...rest}>
       <div className="nv-hero__text">
         {eyebrow != null && (
           <span className="nv-tag">
@@ -112,11 +127,13 @@ export function FeatureGrid({ divided = false, className, ...rest }: FeatureGrid
 export type BandProps = HTMLAttributes<HTMLElement> & {
   /** muted (default), brand tint or ink (dark; the components inside switch to their dark look) */
   tone?: BandTone;
+  /** Run edge to edge with the content aligned to the page width (place it outside the page container) */
+  bleed?: boolean;
 };
 
 /** Band: a rounded block of colour that sets a section apart */
-export function Band({ tone = 'muted', className, ...rest }: BandProps) {
-  return <section className={cx(bandClass(tone), className)} data-theme={tone === 'ink' ? 'dark' : undefined} {...rest} />;
+export function Band({ tone = 'muted', bleed = false, className, ...rest }: BandProps) {
+  return <section className={cx(bandClass(tone, bleed), className)} data-theme={tone === 'ink' ? 'dark' : undefined} {...rest} />;
 }
 
 export type SplitProps = HTMLAttributes<HTMLDivElement> & {

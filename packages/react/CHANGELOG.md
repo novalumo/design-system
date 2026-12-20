@@ -1,16 +1,29 @@
 # @novalumo/ui-react
 
+## 0.15.1
+
+### Patch Changes
+
+- Mark every React component module with `'use client'`, so the components can be imported from React Server Components (for example Next.js App Router pages and layouts). Before, importing `@novalumo/ui-react` from a server component failed with `createContext is not a function`.
+- @novalumo/ui-core@0.15.1
+  - @novalumo/ui-css@0.15.1
+
 ## 0.15.0
-
-### Minor Changes
-
-- Add slide components for Slidev and other decks: `Slide` (content, cover, section and statement layouts, colour tones and the circle-and-dot decoration), `SlideColumns` and `SlideFooter` (deck name and slide number). Type scales with the slide's width. The default spoken slide number (`slide` in core's messages) is in English and Japanese.
 
 ### Patch Changes
 
 - Updated dependencies
-  - @novalumo/ui-core@0.15.0
   - @novalumo/ui-css@0.15.0
+  - @novalumo/ui-core@0.15.0
+
+## 0.14.1
+
+### Patch Changes
+
+- Full-width navbars and the corporate footer take their side padding from `--nv-page-gutter`, so they can line up with the page container. Corporate footer column titles are no longer uppercased.
+- Updated dependencies
+  - @novalumo/ui-css@0.14.1
+  - @novalumo/ui-core@0.14.1
 
 ## 0.14.0
 

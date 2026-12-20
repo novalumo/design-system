@@ -83,12 +83,15 @@
     outline-offset: 1px;
   }
 
-  /* Full-width band: sticks to the top with a thin line below. Contents align to the page width (--nv-navbar-max, 76rem by default) */
+  /* Full-width band: sticks to the top with a thin line below. Contents align to the page width (--nv-navbar-max, 76rem by default, including --nv-page-gutter on each side) */
   .nv-navbar--bar {
     top: 0;
     min-height: 64px;
     padding-block: var(--nv-space-2);
-    padding-inline: max(var(--nv-space-5), (100% - var(--nv-navbar-max, 76rem)) / 2 + var(--nv-space-5));
+    padding-inline: max(
+      var(--nv-page-gutter, var(--nv-space-5)),
+      (100% - var(--nv-navbar-max, var(--nv-page-max, 76rem))) / 2 + var(--nv-page-gutter, var(--nv-space-5))
+    );
     border-width: 0 0 1px;
     border-radius: 0;
     box-shadow: none;
@@ -109,7 +112,10 @@
     gap: var(--nv-space-6);
     min-height: 72px;
     padding-block: 0;
-    padding-inline: max(var(--nv-space-5), (100% - var(--nv-navbar-max, 76rem)) / 2 + var(--nv-space-5));
+    padding-inline: max(
+      var(--nv-page-gutter, var(--nv-space-5)),
+      (100% - var(--nv-navbar-max, var(--nv-page-max, 76rem))) / 2 + var(--nv-page-gutter, var(--nv-space-5))
+    );
     border-width: 0 0 1px;
     border-radius: 0;
     box-shadow: none;

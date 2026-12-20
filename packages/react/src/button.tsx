@@ -1,3 +1,5 @@
+'use client';
+
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 import { buttonClass, cx, type ButtonVariant, type ControlSize } from '@novalumo/ui-core';
 import { Arrow } from './icon.tsx';

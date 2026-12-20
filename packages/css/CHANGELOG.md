@@ -1,15 +1,28 @@
 # @novalumo/ui-css
 
+## 0.15.1
+
+### Patch Changes
+
+- @novalumo/design-tokens@0.15.1
+
 ## 0.15.0
 
 ### Minor Changes
 
-- Add slide components for Slidev and other decks: `Slide` (content, cover, section and statement layouts, colour tones and the circle-and-dot decoration), `SlideColumns` and `SlideFooter` (deck name and slide number). Type scales with the slide's width. The default spoken slide number (`slide` in core's messages) is in English and Japanese.
+- Add `Hero cover` (one image fills the hero edge to edge under a flat scrim, text aligned to the page width) and `Band bleed` (an edge-to-edge band whose content lines up with the page width, so sections on and off bands are equally wide). Both read the new `--nv-page-max` with `--nv-page-gutter`; the full-width navbar and corporate footer fall back to `--nv-page-max` too.
 
 ### Patch Changes
 
+- @novalumo/design-tokens@0.15.0
+
+## 0.14.1
+
+### Patch Changes
+
+- Full-width navbars and the corporate footer take their side padding from `--nv-page-gutter`, so they can line up with the page container. Corporate footer column titles are no longer uppercased.
 - Updated dependencies
-  - @novalumo/design-tokens@0.15.0
+  - @novalumo/design-tokens@0.14.1
 
 ## 0.14.0
 

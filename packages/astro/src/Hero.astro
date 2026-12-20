@@ -13,8 +13,10 @@ type Props = Omit<HTMLAttributes<'section'>, 'title'> & {
   lead?: string;
   align?: HeroAlign;
   decor?: boolean;
+  /** The image (in a .nv-hero__media child) fills the hero edge to edge; add data-theme="dark" */
+  cover?: boolean;
 };
-const { title, eyebrow, tone = 'mint', lead, align = 'start', decor = false, class: className, ...rest } = Astro.props;
+const { title, eyebrow, tone = 'mint', lead, align = 'start', decor = false, cover = false, class: className, ...rest } = Astro.props;
 ---
 
-<section class={cx(heroClass({ align, decor }), className)} {...rest}><div class="nv-hero__text">{eyebrow != null && <span class="nv-tag"><span class={dotClass(tone)} aria-hidden="true"></span>{eyebrow}</span>}<h1 class="nv-heading nv-hero__title">{Astro.slots.has('title') ? <slot name="title" /> : title}</h1>{lead != null && <p class="nv-hero__lead">{lead}</p>}</div><slot /></section>
+<section class={cx(heroClass({ align, decor, cover }), className)} {...rest}><div class="nv-hero__text">{eyebrow != null && <span class="nv-tag"><span class={dotClass(tone)} aria-hidden="true"></span>{eyebrow}</span>}<h1 class="nv-heading nv-hero__title">{Astro.slots.has('title') ? <slot name="title" /> : title}</h1>{lead != null && <p class="nv-hero__lead">{lead}</p>}</div><slot /></section>
