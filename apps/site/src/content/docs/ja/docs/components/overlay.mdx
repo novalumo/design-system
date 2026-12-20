@@ -36,6 +36,26 @@ import Example from '../../../../../components/Example.astro';
 
 上下・Home・End キーで項目を移ります。
 
+### アイコンと選択
+
+`icon` で先頭にアイコンを付けます。`checked` を渡すと、いくつかの中から 1 つを選ぶ項目（`role="menuitemradio"`）になり、選ばれたものは太字で末尾に印が付きます。並べ替えや表示の切り替えに使い、選ばれたら `checked` は利用側で更新します。
+
+<Example
+  code={`<Menu label="並べ替え">
+  <MenuItem checked>新しい順</MenuItem>
+  <MenuItem checked={false}>タイトル順</MenuItem>
+  <MenuSeparator />
+  <MenuItem icon="logout">サインアウト</MenuItem>
+</Menu>`}
+>
+  <Menu label="並べ替え" class="w-56">
+    <MenuItem checked>新しい順</MenuItem>
+    <MenuItem checked={false}>タイトル順</MenuItem>
+    <MenuSeparator />
+    <MenuItem icon="logout">サインアウト</MenuItem>
+  </Menu>
+</Example>
+
 ### ボタンで開くメニュー
 
 メニューに `id` と `popover="auto"` を付け、開くボタンに `popovertarget="その id"` を付けます。ブラウザの Popover API で開閉し、外を押す・Esc・項目を選ぶと閉じます。開くと最初の項目にフォーカスし、ボタンの下に置きます。

@@ -2,6 +2,7 @@
   import { commandItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
   import {
     Calendar,
+    Empty, Icon, Item, ItemList, Sidebar, SidebarBrand, SidebarFooter, SidebarLink, SidebarSection, TagInput,
     Combobox,
     Segment,
     Segmented,
@@ -66,6 +67,13 @@
 {:else if name === 'otp'}<OtpInput label="確認コード" id="code" length={6} />
 {:else if name === 'segmented'}<Segmented label="表示"><Segment label="一覧" name="view" value="list" /></Segmented>
 {:else if name === 'combobox'}<Combobox label="都市" id="city" options={[{ value: 'tokyo', label: '東京' }, { value: 'osaka', label: '大阪', disabled: true }]} />
+{:else if name === 'items'}<ItemList><Item title="デザイントークン" href="/b/1" meta="example.com">{#snippet media()}<Icon name="file" />{/snippet}{#snippet actions()}<Button variant="ghost" iconOnly aria-label="お気に入り" aria-pressed="true"><Icon name="heart" /></Button>{/snippet}<span>design</span></Item><Item title="短い題名" /></ItemList>
+{:else if name === 'empty'}<Empty icon="bookmark" title="ブックマークはまだありません">右下の＋から追加できます</Empty>
+{:else if name === 'emptyPlain'}<Empty title="一致するものはありません" />
+{:else if name === 'tagInput'}<TagInput label="タグ" id="tags" name="tags" value={['design']} suggestions={['design', 'react']} placeholder="タグを入力して改行" />
+{:else if name === 'sidebar'}<Sidebar><SidebarBrand href="/">Keeploft</SidebarBrand><SidebarSection label="ライブラリ"><SidebarLink href="/" icon="bookmark" current>すべて</SidebarLink><SidebarLink href="/notes">ノート</SidebarLink></SidebarSection><SidebarSection><SidebarLink href="/import">インポート</SidebarLink></SidebarSection><SidebarFooter>山田</SidebarFooter></Sidebar>
+{:else if name === 'menuChoice'}<Menu label="並べ替え"><MenuItem checked>新しい順</MenuItem><MenuItem checked={false}>タイトル順</MenuItem><MenuItem icon="logout">サインアウト</MenuItem></Menu>
+{:else if name === 'cardNote'}<Card tone="yellow">メモ</Card>
 {:else if name === 'calendar'}<Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" />
 {:else if name === 'commandPalette'}<CommandPalette id="cmd" items={commandItems} placeholder="何をしますか" hotkey="k" />
 {:else if name === 'tree'}<Tree label="ファイル" items={treeItems} value="src/tree.ts" />

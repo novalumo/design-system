@@ -182,6 +182,28 @@
     text-align: start;
     cursor: pointer;
   }
+  .nv-menu__item > svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    margin-block-start: calc(var(--nv-text-shift, 0.08em) * -2);
+    color: var(--nv-color-fg-muted);
+  }
+  /* A choice in the menu (sort order and so on): role="menuitemradio" aria-checked. The chosen one gets a check at the end */
+  .nv-menu__item[aria-checked='true'] {
+    font-weight: var(--nv-font-weight-bold);
+  }
+  .nv-menu__item[aria-checked='true']::after {
+    content: '';
+    width: 10px;
+    height: 6px;
+    margin-inline-start: auto;
+    margin-block-start: calc(var(--nv-text-shift, 0.08em) * -2 - 2px);
+    border: solid var(--nv-color-primary);
+    border-width: 0 0 2.5px 2.5px;
+    border-radius: 1px;
+    rotate: -45deg;
+  }
   .nv-menu__item:hover,
   .nv-menu__item:focus-visible {
     background: color-mix(in srgb, var(--nv-color-fg) 9%, transparent);

@@ -10,6 +10,15 @@ export { default as Calendar } from './Calendar.astro';
 export { default as Toolbar } from './Toolbar.astro';
 export { default as ToolbarSeparator } from './ToolbarSeparator.astro';
 export { default as Tree } from './Tree.astro';
+export { default as ItemList } from './ItemList.astro';
+export { default as Item } from './Item.astro';
+export { default as Empty } from './Empty.astro';
+export { default as TagInput } from './TagInput.astro';
+export { default as Sidebar } from './Sidebar.astro';
+export { default as SidebarBrand } from './SidebarBrand.astro';
+export { default as SidebarSection } from './SidebarSection.astro';
+export { default as SidebarLink } from './SidebarLink.astro';
+export { default as SidebarFooter } from './SidebarFooter.astro';
 export { default as Prose } from './Prose.astro';
 export { default as Toc } from './Toc.astro';
 export { default as PageHeader } from './PageHeader.astro';
@@ -109,6 +118,7 @@ export type {
   FeatureTone,
   BandTone,
   MediaRatio,
+  NoteColor,
   HeroAlign,
   SlideColumnsRatio,
   SlideLayout,

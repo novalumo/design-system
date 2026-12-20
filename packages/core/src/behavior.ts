@@ -3,6 +3,7 @@
  */
 import { nextTabIndex } from './logic.ts';
 import { focusTreeItem, setTreeValue, visibleTreeItems } from './tree.ts';
+import { joinTags, normalizeTags, setTagInputValue, splitTags } from './taginput.ts';
 import { addMonths, calendarHTML, calendarKeyTarget, calendarOptionsFrom, calendarState } from './calendar.ts';
 
 /**
@@ -174,7 +175,7 @@ const bindPopoverRaw = (pop: HTMLElement): (() => void) => {
  * A popover menu focuses its first item when it opens
  */
 const bindMenuRaw = (menu: HTMLElement): (() => void) => {
-  const items = () => [...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')].filter((i) => !(i as HTMLButtonElement).disabled);
+  const items = () => [...menu.querySelectorAll<HTMLElement>('[role^="menuitem"]')].filter((i) => !(i as HTMLButtonElement).disabled);
   const unbindPopover = menu.hasAttribute('popover') ? bindPopover(menu) : () => {};
   const onKeyDown = (e: KeyboardEvent) => {
     const list = items();
@@ -195,7 +196,7 @@ const bindMenuRaw = (menu: HTMLElement): (() => void) => {
     list[next]!.focus();
   };
   const onClick = (e: MouseEvent) => {
-    const item = (e.target as Element | null)?.closest('[role="menuitem"]');
+    const item = (e.target as Element | null)?.closest('[role^="menuitem"]');
     if (item && menu.hasAttribute('popover') && 'hidePopover' in menu) menu.hidePopover();
   };
   const onToggle = (e: Event) => {
@@ -693,6 +694,52 @@ const bindTocRaw = (root: HTMLElement): (() => void) => {
 };
 
 /**
+ * Tag input: Enter or a comma adds what was typed, Backspace in an empty input removes the last tag, the × buttons remove and the suggestions add.
+ * Every change fires nv-change (detail.value: string[]) on the element
+ */
+const bindTagInputRaw = (root: HTMLElement): (() => void) => {
+  const input = () => root.querySelector<HTMLInputElement>('input:not([type="hidden"])');
+  const commit = (next: string[]) => {
+    const tags = normalizeTags(next);
+    if (joinTags(tags) === root.getAttribute('data-nv-value')) return;
+    setTagInputValue(root, tags);
+    root.dispatchEvent(new CustomEvent('nv-change', { detail: { value: tags }, bubbles: true }));
+  };
+  const current = () => splitTags(root.getAttribute('data-nv-value'));
+  const onKeyDown = (e: KeyboardEvent) => {
+    const el = input();
+    // Enter while an IME is composing (Japanese and so on) confirms the conversion; it must not add a tag
+    if (e.target !== el || !el || e.isComposing || e.keyCode === 229) return;
+    if (e.key === 'Enter' || e.key === ',') {
+      if (!el.value.trim()) {
+        if (e.key === ',') e.preventDefault();
+        return;
+      }
+      e.preventDefault();
+      commit([...current(), el.value]);
+      el.value = '';
+    } else if (e.key === 'Backspace' && el.value === '' && current().length > 0) {
+      commit(current().slice(0, -1));
+    }
+  };
+  const onClick = (e: MouseEvent) => {
+    const btn = (e.target as Element | null)?.closest<HTMLButtonElement>('.nv-taginput__remove, .nv-taginput__add');
+    if (!btn || !root.contains(btn)) return;
+    const value = btn.getAttribute('data-value') ?? '';
+    const now = current();
+    commit(btn.matches('.nv-taginput__remove') ? now.filter((t) => t !== value) : [...now, value]);
+    // The pressed button is gone after the redraw, so focus moves to the input
+    input()?.focus();
+  };
+  root.addEventListener('keydown', onKeyDown);
+  root.addEventListener('click', onClick);
+  return () => {
+    root.removeEventListener('keydown', onKeyDown);
+    root.removeEventListener('click', onClick);
+  };
+};
+
+/**
  * Never bind the same element twice: with React or other islands on an Astro page, both the page-wide enhance and the island component try to
  */
 const once = <T extends Element>(bind: (el: T) => () => void): ((el: T) => () => void) => {
@@ -721,3 +768,4 @@ export const bindToolbar = once(bindToolbarRaw);
 export const bindTree = once(bindTreeRaw);
 export const bindCommand = once(bindCommandRaw);
 export const bindToc = once(bindTocRaw);
+export const bindTagInput = once(bindTagInputRaw);

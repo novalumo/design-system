@@ -2,6 +2,7 @@
 import { commandItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
 import {
   Calendar,
+  Empty, Icon, Item, ItemList, Sidebar, SidebarBrand, SidebarFooter, SidebarLink, SidebarSection, TagInput,
   Combobox,
   Segment,
   Segmented,
@@ -66,6 +67,13 @@ const { name } = Astro.props;
 {name === 'otp' && <OtpInput label="確認コード" id="code" length={6} />}
 {name === 'segmented' && <Segmented label="表示"><Segment label="一覧" name="view" value="list" /></Segmented>}
 {name === 'combobox' && <Combobox label="都市" id="city" options={[{ value: 'tokyo', label: '東京' }, { value: 'osaka', label: '大阪', disabled: true }]} />}
+{name === 'items' && <ItemList><Item title="デザイントークン" href="/b/1" meta="example.com"><Fragment slot="media"><Icon name="file" /></Fragment><Fragment slot="actions"><Button variant="ghost" iconOnly aria-label="お気に入り" aria-pressed="true"><Icon name="heart" /></Button></Fragment><span>design</span></Item><Item title="短い題名" /></ItemList>}
+{name === 'empty' && <Empty icon="bookmark" title="ブックマークはまだありません">右下の＋から追加できます</Empty>}
+{name === 'emptyPlain' && <Empty title="一致するものはありません" />}
+{name === 'tagInput' && <TagInput label="タグ" id="tags" name="tags" value={['design']} suggestions={['design', 'react']} placeholder="タグを入力して改行" />}
+{name === 'sidebar' && <Sidebar><SidebarBrand href="/">Keeploft</SidebarBrand><SidebarSection label="ライブラリ"><SidebarLink href="/" icon="bookmark" current>すべて</SidebarLink><SidebarLink href="/notes">ノート</SidebarLink></SidebarSection><SidebarSection><SidebarLink href="/import">インポート</SidebarLink></SidebarSection><SidebarFooter>山田</SidebarFooter></Sidebar>}
+{name === 'menuChoice' && <Menu label="並べ替え"><MenuItem checked>新しい順</MenuItem><MenuItem checked={false}>タイトル順</MenuItem><MenuItem icon="logout">サインアウト</MenuItem></Menu>}
+{name === 'cardNote' && <Card tone="yellow">メモ</Card>}
 {name === 'calendar' && <Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" />}
 {name === 'commandPalette' && <CommandPalette id="cmd" items={commandItems} placeholder="何をしますか" hotkey="k" />}
 {name === 'tree' && <Tree label="ファイル" items={treeItems} value="src/tree.ts" />}

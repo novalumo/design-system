@@ -1,0 +1,295 @@
+/*
+ * Components for app screens: item rows, empty states, the tag input and the app sidebar
+ */
+@layer components {
+  /* Item list: rows of things a person keeps (bookmarks, files). Not links to pages (that is List).
+     <ul class="nv-items"><li class="nv-item"><span class="nv-item__media"></span><div class="nv-item__body">…</div><div class="nv-item__actions"></div></li></ul> */
+  .nv-items {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nv-items > .nv-item + .nv-item {
+    border-top: 1px solid var(--nv-color-border);
+  }
+  .nv-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--nv-space-3);
+    padding-block: var(--nv-space-3);
+  }
+  .nv-item__media {
+    display: grid;
+    place-items: center;
+    flex: none;
+    overflow: hidden;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--nv-radius-sm);
+    background: var(--nv-color-surface-muted);
+    color: var(--nv-color-fg-subtle);
+  }
+  .nv-item__media > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .nv-item__media > svg {
+    width: 24px;
+    height: 24px;
+  }
+  .nv-item__body {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    gap: var(--nv-space-1);
+    justify-items: start;
+  }
+  .nv-item__title {
+    margin: 0;
+    font-weight: var(--nv-font-weight-bold);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .nv-item__link {
+    border-radius: var(--nv-radius-xs);
+    color: inherit;
+    text-decoration: none;
+  }
+  /* The whole row opens the link; the action buttons sit above it */
+  .nv-item__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .nv-item__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .nv-item__link:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+  .nv-item__body > .nv-meta {
+    margin: 0;
+  }
+  .nv-item__actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--nv-space-1);
+  }
+
+  /* Empty state: an icon, one line on why it is empty, and what to do next. <div class="nv-empty"> */
+  .nv-empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--nv-space-2);
+    padding: var(--nv-space-10) var(--nv-space-6);
+    text-align: center;
+    color: var(--nv-color-fg-muted);
+  }
+  .nv-empty__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-block-end: var(--nv-space-1);
+    border-radius: 50%;
+    background: var(--nv-color-surface-muted);
+    color: var(--nv-color-fg-subtle);
+  }
+  .nv-empty__icon > svg {
+    width: 24px;
+    height: 24px;
+  }
+  .nv-empty__title {
+    margin: 0;
+    color: var(--nv-color-fg);
+    font-weight: var(--nv-font-weight-bold);
+    line-height: 1.5;
+  }
+  .nv-empty__body {
+    display: grid;
+    justify-items: center;
+    gap: var(--nv-space-4);
+    max-width: 40ch;
+    font-size: var(--nv-text-sm);
+    line-height: var(--nv-text-sm-lh);
+  }
+  .nv-empty__body:empty {
+    display: none;
+  }
+
+  /* Tag input: chosen tags (each with ×), the text input, and suggestions to add. <div class="nv-taginput"> */
+  .nv-taginput {
+    display: grid;
+    gap: var(--nv-space-2);
+  }
+  .nv-taginput__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nv-space-1_5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nv-taginput__list:empty,
+  .nv-taginput__suggestions:empty {
+    display: none;
+  }
+  .nv-taginput__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nv-space-0_5);
+    min-height: var(--nv-control-sm);
+    padding: calc(var(--nv-text-shift, 0.08em) * 2) var(--nv-space-1) 0 var(--nv-space-3);
+    border-radius: var(--nv-radius-full);
+    background: var(--nv-color-primary-subtle);
+    color: var(--nv-color-primary-subtle-fg);
+    font-size: var(--nv-text-sm);
+    font-weight: var(--nv-font-weight-semibold);
+    line-height: 1.2;
+  }
+  /* 24px target (WCAG 2.5.8) */
+  .nv-taginput__remove {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-block-start: calc(var(--nv-text-shift, 0.08em) * -2);
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .nv-taginput__remove:hover {
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
+  .nv-taginput__remove:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 0;
+  }
+  .nv-taginput__remove > svg {
+    width: 14px;
+    height: 14px;
+  }
+  .nv-taginput__suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nv-space-1_5);
+  }
+  .nv-taginput__add > svg {
+    width: 14px;
+    height: 14px;
+    margin-inline-start: calc(var(--nv-space-1) * -1);
+    margin-block-start: calc(var(--nv-text-shift, 0.08em) * -2);
+  }
+
+  /* App sidebar: the main navigation column of an app on wide screens (on phones use IconNav variant="bottom").
+     <nav class="nv-sidebar"><a class="nv-sidebar__brand"></a><div class="nv-sidebar__section">…</div><div class="nv-sidebar__footer"></div></nav> */
+  .nv-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nv-space-5);
+    width: 240px;
+    min-height: 100%;
+    padding: var(--nv-space-4) var(--nv-space-3);
+    border-inline-end: 1px solid var(--nv-color-border);
+    background: var(--nv-color-surface);
+    color: var(--nv-color-fg);
+  }
+  .nv-sidebar__brand {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: var(--nv-space-2);
+    padding: var(--nv-space-1) var(--nv-space-2);
+    border-radius: var(--nv-radius-sm);
+    color: var(--nv-color-fg);
+    font-size: var(--nv-text-lg);
+    font-weight: var(--nv-font-weight-extrabold);
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .nv-sidebar__brand:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 0;
+  }
+  .nv-sidebar__section {
+    display: grid;
+    gap: var(--nv-space-1);
+  }
+  .nv-sidebar__label {
+    margin: 0;
+    padding-inline: var(--nv-space-3);
+    color: var(--nv-color-fg-muted);
+    font-size: var(--nv-text-xs);
+    font-weight: var(--nv-font-weight-bold);
+    line-height: 1.6;
+  }
+  .nv-sidebar__links {
+    display: grid;
+    gap: var(--nv-space-0_5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nv-sidebar__link {
+    display: flex;
+    align-items: center;
+    gap: var(--nv-space-3);
+    min-height: var(--nv-control-md);
+    padding: calc(var(--nv-text-shift, 0.08em) * 2) var(--nv-space-3) 0;
+    border-radius: var(--nv-radius-full);
+    color: var(--nv-color-fg-muted);
+    font-size: var(--nv-text-sm);
+    font-weight: var(--nv-font-weight-semibold);
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .nv-sidebar__link > svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    margin-block-start: calc(var(--nv-text-shift, 0.08em) * -2);
+  }
+  .nv-sidebar__link:hover {
+    background: color-mix(in srgb, var(--nv-color-fg) 6%, transparent);
+    color: var(--nv-color-fg);
+  }
+  .nv-sidebar__link:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--nv-color-focus);
+  }
+  /* The current page: a fill, ink colour and bold text, so it does not rest on colour alone */
+  .nv-sidebar__link[aria-current='page'] {
+    background: color-mix(in srgb, var(--nv-color-fg) 9%, transparent);
+    color: var(--nv-color-fg);
+    font-weight: var(--nv-font-weight-bold);
+  }
+  .nv-sidebar__footer {
+    margin-block-start: auto;
+    padding-block-start: var(--nv-space-3);
+    border-top: 1px solid var(--nv-color-border);
+  }
+  /* The account button lines up with the links above instead of centring */
+  .nv-sidebar__footer > .nv-button--block {
+    --_px: var(--nv-space-3);
+    justify-content: flex-start;
+  }
+
+  @media (forced-colors: active) {
+    .nv-sidebar__link[aria-current='page'] {
+      outline: 2px solid CanvasText;
+      outline-offset: -2px;
+    }
+    .nv-taginput__tag {
+      border: 1px solid CanvasText;
+    }
+  }
+}

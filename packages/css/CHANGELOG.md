@@ -4,7 +4,7 @@
 
 ### Minor Changes
 
-- Add slide components for Slidev and other decks: `Slide` (content, cover, section and statement layouts, colour tones and the circle-and-dot decoration), `SlideColumns` and `SlideFooter` (deck name and slide number). Type scales with the slide's width. The default spoken slide number (`slide` in core's messages) is in English and Japanese.
+- Add components for app screens: ItemList and Item (rows with a thumbnail, meta and actions), Empty (empty state), TagInput (free-form tags with suggestions) and Sidebar (app navigation column). Menu items take an icon and can be choices (`checked`, role="menuitemradio"). Pressed icon-only buttons fill their icon. Cards get eight note colours (red, orange, yellow, green, teal, blue, purple, pink) for colours people pick themselves, and core gets 18 more icons.
 
 ### Patch Changes
 

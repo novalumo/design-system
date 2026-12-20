@@ -12,6 +12,7 @@ export * from './prose.tsx';
 export * from './section.tsx';
 export * from './landing.tsx';
 export * from './slide.tsx';
+export * from './app.tsx';
 export { LocaleProvider, useMessages, type LocaleProviderProps } from './locale.tsx';
 export type {
   AlertVariant,
@@ -23,6 +24,7 @@ export type {
   FeatureTone,
   BandTone,
   MediaRatio,
+  NoteColor,
   HeroAlign,
   SlideColumnsRatio,
   SlideLayout,

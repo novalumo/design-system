@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/**
+ * One row of an ItemList. slot="media" is a thumbnail or icon on the left, slot="actions" buttons on the right,
+ * and the default slot goes under the title and meta (tags and so on). href makes the whole row open the link
+ */
+type Props = Omit<HTMLAttributes<'li'>, 'title'> & { title: string; href?: string; meta?: string };
+const { title, href, meta, class: className, ...rest } = Astro.props;
+const hasMeta = meta != null || Astro.slots.has('meta');
+---
+
+<li class={cx('nv-item', className)} {...rest}>{Astro.slots.has('media') && <span class="nv-item__media"><slot name="media" /></span>}<div class="nv-item__body"><p class="nv-item__title">{href != null ? <a class="nv-item__link" href={href}>{title}</a> : title}</p>{hasMeta && <p class="nv-meta">{meta ?? <slot name="meta" />}</p>}<slot /></div>{Astro.slots.has('actions') && <div class="nv-item__actions"><slot name="actions" /></div>}</li>

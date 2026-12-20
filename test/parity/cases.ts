@@ -7,6 +7,8 @@ import { calendarHTML } from '../../packages/core/src/calendar.ts';
 import { treeHTML, type TreeNode } from '../../packages/core/src/tree.ts';
 import { commandHTML, type CommandItem } from '../../packages/core/src/command.ts';
 import { tocHTML, type TocItem } from '../../packages/core/src/toc.ts';
+import { iconPaths } from '../../packages/core/src/icons.ts';
+import { tagListHTML, tagSuggestionsHTML } from '../../packages/core/src/taginput.ts';
 
 /** Items for the TOC sample (also used by every framework's fixture) */
 export const tocItems: TocItem[] = [
@@ -49,6 +51,11 @@ const MINUS = svg('M5 12h14');
 const EYE_D = 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z';
 const EYE = svg(EYE_D);
 const EYE_OFF = svg(`${EYE_D}M4 4l16 16`);
+const HEART = svg(iconPaths.heart);
+const BOOKMARK = svg(iconPaths.bookmark);
+const LOGOUT = svg(iconPaths.logout);
+const FILE = svg(iconPaths.file);
+const TAG_LABELS = { remove: 'Remove {tag}', add: 'Add {tag}' };
 const LINK_X = `<div class="nv-linkgroup"><p class="nv-linkgroup__title">アプリ</p><ul class="nv-linkgroup__list"><li><a class="nv-linkgroup__link" href="/x"><span>X</span><span class="nv-linkgroup__desc">説明</span></a></li></div></div>`;
 
 export const cases = {
@@ -221,6 +228,20 @@ export const cases = {
   /** <CommandPalette id="cmd" items={commandItems} placeholder="何をしますか" hotkey="k" /> */
   commandPalette: `<dialog id="cmd" class="nv-command nv-glass" aria-label="Commands" data-nv-hotkey="k">${commandHTML({ id: 'cmd', items: commandItems, placeholder: '何をしますか' })}</dialog>`,
   /** <Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" /> */
+  /** <ItemList><Item title="デザイントークン" href="/b/1" meta="example.com" media={<Icon name="file" />} actions={<Button variant="ghost" iconOnly aria-label="お気に入り" aria-pressed="true"><Icon name="heart" /></Button>}><span>design</span></Item><Item title="短い題名" /></ItemList> */
+  items: `<ul class="nv-items"><li class="nv-item"><span class="nv-item__media">${FILE}</span><div class="nv-item__body"><p class="nv-item__title"><a class="nv-item__link" href="/b/1">デザイントークン</a></p><p class="nv-meta">example.com</p><span>design</span></div><div class="nv-item__actions"><button type="button" class="nv-button nv-button--ghost nv-button--icon" aria-label="お気に入り" aria-pressed="true">${HEART}</button></div></li><li class="nv-item"><div class="nv-item__body"><p class="nv-item__title">短い題名</p></div></li></ul>`,
+  /** <Empty icon="bookmark" title="ブックマークはまだありません">右下の＋から追加できます</Empty> */
+  empty: `<div class="nv-empty"><span class="nv-empty__icon">${BOOKMARK}</span><p class="nv-empty__title">ブックマークはまだありません</p><div class="nv-empty__body">右下の＋から追加できます</div></div>`,
+  /** <Empty title="一致するものはありません" /> */
+  emptyPlain: `<div class="nv-empty"><p class="nv-empty__title">一致するものはありません</p><div class="nv-empty__body"></div></div>`,
+  /** <TagInput label="タグ" id="tags" name="tags" value={['design']} suggestions={['design', 'react']} placeholder="タグを入力して改行" /> */
+  tagInput: `<div class="nv-field"><label class="nv-field__label" for="tags">タグ</label><div class="nv-taginput" data-nv-value="design" data-nv-suggestions="design,react" data-nv-name="tags" data-nv-remove="Remove {tag}" data-nv-add="Add {tag}"><ul class="nv-taginput__list">${tagListHTML(['design'], TAG_LABELS, 'tags')}</ul><input id="tags" class="nv-input" placeholder="タグを入力して改行" autocomplete="off"><div class="nv-taginput__suggestions" role="group" aria-label="Suggestions">${tagSuggestionsHTML(['design'], ['design', 'react'], TAG_LABELS)}</div></div></div>`,
+  /** <Sidebar><SidebarBrand href="/">Keeploft</SidebarBrand><SidebarSection label="ライブラリ"><SidebarLink href="/" icon="bookmark" current>すべて</SidebarLink><SidebarLink href="/notes">ノート</SidebarLink></SidebarSection><SidebarSection><SidebarLink href="/import">インポート</SidebarLink></SidebarSection><SidebarFooter>山田</SidebarFooter></Sidebar> */
+  sidebar: `<nav class="nv-sidebar" aria-label="Main"><a class="nv-sidebar__brand" href="/">Keeploft</a><div class="nv-sidebar__section"><p class="nv-sidebar__label">ライブラリ</p><ul class="nv-sidebar__links"><li><a class="nv-sidebar__link" href="/" aria-current="page">${BOOKMARK}すべて</a></li><li><a class="nv-sidebar__link" href="/notes">ノート</a></li></ul></div><div class="nv-sidebar__section"><ul class="nv-sidebar__links"><li><a class="nv-sidebar__link" href="/import">インポート</a></li></ul></div><div class="nv-sidebar__footer">山田</div></nav>`,
+  /** <Menu label="並べ替え"><MenuItem checked>新しい順</MenuItem><MenuItem checked={false}>タイトル順</MenuItem><MenuItem icon="logout">サインアウト</MenuItem></Menu> */
+  menuChoice: `<div role="menu" aria-label="並べ替え" class="nv-menu nv-glass"><button type="button" role="menuitemradio" aria-checked="true" class="nv-menu__item">新しい順</button><button type="button" role="menuitemradio" aria-checked="false" class="nv-menu__item">タイトル順</button><button type="button" role="menuitem" class="nv-menu__item">${LOGOUT}サインアウト</button></div>`,
+  /** <Card tone="yellow">メモ</Card> */
+  cardNote: `<article class="nv-card nv-card--yellow">メモ</article>`,
   calendar: `<div id="cal" class="nv-calendar" role="group" aria-label="Date" data-nv-value="2026-12-19" data-nv-today="2026-12-19" data-nv-min="2026-12-03">${calendarHTML({ id: 'cal', value: '2026-12-19', today: '2026-12-19', min: '2026-12-03' })}</div>`,
 } as const;
 

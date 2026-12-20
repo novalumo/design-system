@@ -198,6 +198,32 @@ export const CASE = new InjectionToken<CaseName>('case');
       @case ('combobox') {
         <div nvField [label]="'都市'"><div nvCombobox [options]="cities"><input nvInput [id]="'city'" /></div></div>
       }
+      @case ('items') {
+        <ul nvItemList>
+          <li nvItem [heading]="'デザイントークン'" [link]="'/b/1'" [meta]="'example.com'">
+            <span nvItemMedia><svg nvIcon="file"></svg></span><span>design</span>
+            <div nvItemActions><button nvButton [variant]="'ghost'" [iconOnly]="true" aria-label="お気に入り" aria-pressed="true"><svg nvIcon="heart"></svg></button></div>
+          </li>
+          <li nvItem [heading]="'短い題名'"></li>
+        </ul>
+      }
+      @case ('empty') { <div nvEmpty [icon]="'bookmark'" [heading]="'ブックマークはまだありません'">右下の＋から追加できます</div> }
+      @case ('emptyPlain') { <div nvEmpty [heading]="'一致するものはありません'"></div> }
+      @case ('tagInput') {
+        <div nvField [label]="'タグ'"><div nvTagInput [inputName]="'tags'" [value]="['design']" [suggestions]="['design', 'react']"><input nvInput [id]="'tags'" placeholder="タグを入力して改行" /></div></div>
+      }
+      @case ('sidebar') {
+        <nav nvSidebar>
+          <a nvSidebarBrand href="/">Keeploft</a>
+          <div nvSidebarSection [label]="'ライブラリ'"><li><a nvSidebarLink href="/" [icon]="'bookmark'" [current]="true">すべて</a></li><li><a nvSidebarLink href="/notes">ノート</a></li></div>
+          <div nvSidebarSection><li><a nvSidebarLink href="/import">インポート</a></li></div>
+          <div nvSidebarFooter>山田</div>
+        </nav>
+      }
+      @case ('menuChoice') {
+        <div nvMenu [label]="'並べ替え'"><button nvMenuItem [checked]="true">新しい順</button><button nvMenuItem [checked]="false">タイトル順</button><button nvMenuItem><svg nvIcon="logout"></svg>サインアウト</button></div>
+      }
+      @case ('cardNote') { <article nvCard [tone]="'yellow'">メモ</article> }
       @case ('calendar') {
         <div nvCalendar id="cal" [value]="'2026-12-19'" [today]="'2026-12-19'" [min]="'2026-12-03'"></div>
       }

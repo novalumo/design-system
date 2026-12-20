@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** A group of SidebarLinks. label is a small heading above them */
+type Props = HTMLAttributes<'div'> & { label?: string };
+const { label, class: className, ...rest } = Astro.props;
+---
+
+<div class={cx('nv-sidebar__section', className)} {...rest}>{label != null && <p class="nv-sidebar__label">{label}</p>}<ul class="nv-sidebar__links"><slot /></ul></div>

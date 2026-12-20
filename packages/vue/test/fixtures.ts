@@ -2,6 +2,16 @@ import { h, type VNode } from 'vue';
 import { commandItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
 import {
   Calendar,
+  Empty,
+  Icon,
+  Item,
+  ItemList,
+  Sidebar,
+  SidebarBrand,
+  SidebarFooter,
+  SidebarLink,
+  SidebarSection,
+  TagInput,
   Combobox,
   Segment,
   Segmented,
@@ -179,6 +189,50 @@ export const fixtures: Record<CaseName, () => VNode> = {
         { value: 'osaka', label: '大阪', disabled: true },
       ],
     }),
+  items: () =>
+    h(ItemList, null, () => [
+      h(
+        Item,
+        { title: 'デザイントークン', href: '/b/1', meta: 'example.com' },
+        {
+          media: () => h(Icon, { name: 'file' }),
+          actions: () =>
+            h(Button, { variant: 'ghost', iconOnly: true, 'aria-label': 'お気に入り', 'aria-pressed': 'true' }, () =>
+              h(Icon, { name: 'heart' }),
+            ),
+          default: () => h('span', 'design'),
+        },
+      ),
+      h(Item, { title: '短い題名' }),
+    ]),
+  empty: () => h(Empty, { icon: 'bookmark', title: 'ブックマークはまだありません' }, () => '右下の＋から追加できます'),
+  emptyPlain: () => h(Empty, { title: '一致するものはありません' }),
+  tagInput: () =>
+    h(TagInput, {
+      label: 'タグ',
+      id: 'tags',
+      name: 'tags',
+      modelValue: ['design'],
+      suggestions: ['design', 'react'],
+      placeholder: 'タグを入力して改行',
+    }),
+  sidebar: () =>
+    h(Sidebar, null, () => [
+      h(SidebarBrand, { href: '/' }, () => 'Keeploft'),
+      h(SidebarSection, { label: 'ライブラリ' }, () => [
+        h(SidebarLink, { href: '/', icon: 'bookmark', current: true }, () => 'すべて'),
+        h(SidebarLink, { href: '/notes' }, () => 'ノート'),
+      ]),
+      h(SidebarSection, null, () => [h(SidebarLink, { href: '/import' }, () => 'インポート')]),
+      h(SidebarFooter, null, () => '山田'),
+    ]),
+  menuChoice: () =>
+    h(Menu, { label: '並べ替え' }, () => [
+      h(MenuItem, { checked: true }, () => '新しい順'),
+      h(MenuItem, { checked: false }, () => 'タイトル順'),
+      h(MenuItem, { icon: 'logout' }, () => 'サインアウト'),
+    ]),
+  cardNote: () => h(Card, { tone: 'yellow' }, () => 'メモ'),
   calendar: () => h(Calendar, { id: 'cal', modelValue: '2026-12-19', today: '2026-12-19', min: '2026-12-03' }),
   commandPalette: () => h(CommandPalette, { id: 'cmd', items: commandItems, placeholder: '何をしますか', hotkey: 'k' }),
   tree: () => h(Tree, { label: 'ファイル', items: treeItems, modelValue: 'src/tree.ts' }),
