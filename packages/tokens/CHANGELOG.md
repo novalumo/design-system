@@ -1,5 +1,11 @@
 # @novalumo/design-tokens
 
+## 0.14.1
+
+### Patch Changes
+
+- Full-width navbars and the corporate footer take their side padding from `--nv-page-gutter`, so they can line up with the page container. Corporate footer column titles are no longer uppercased.
+
 ## 0.14.0
 
 ### Minor Changes
