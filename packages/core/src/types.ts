@@ -24,6 +24,12 @@ export type HeroAlign = 'start' | 'center';
 export type CtaTone = '' | 'mint' | 'sky' | 'peach' | 'muted';
 /** Colour of a feature's icon circle. '' is the brand gradient */
 export type FeatureTone = '' | 'mint' | 'sky' | 'peach';
+
+/** Colour of a band: muted (default), brand tint or ink (dark) */
+export type BandTone = 'muted' | 'brand' | 'ink';
+
+/** Shape of a media frame */
+export type MediaRatio = 'wide' | 'photo' | 'square' | 'circle';
 /** Slide layout: content is a title over the body, cover the first slide, section a chapter divider, statement one message in the centre */
 export type SlideLayout = 'content' | 'cover' | 'section' | 'statement';
 /** Slide background. '' is canvas, brand the brand gradient (with ink text) */

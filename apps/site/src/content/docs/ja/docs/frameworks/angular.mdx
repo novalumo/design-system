@@ -68,6 +68,8 @@ export class Settings {
 | `<Hero title="…" eyebrow="Novalumo">…</Hero>`                                            | `<section nvHero heading="…" eyebrow="Novalumo">…</section>`（見出しを差し替えるときは `ngProjectAs="[nvHeroTitle]"`） |
 | `<Cta title="ご相談ください">…</Cta>`                                                    | `<section nvCta heading="ご相談ください">…</section>`                                                                  |
 | `<Feature title="設計" icon="home">…</Feature>`                                          | `<div nvFeature heading="設計" icon="home">…</div>`（外側は `<div nvFeatureGrid>`）                                    |
+| `<Band tone="ink">…</Band>`                                                              | `<section nvBand tone="ink">…</section>`                                                                               |
+| `<Split reverse><div>…</div><Media ratio="photo"><img … /></Media></Split>`              | `<div nvSplit reverse><div>…</div><div nvMedia ratio="photo"><img … /></div></div>`                                    |
 | `<Form><FormRow>…</FormRow><FormActions>…</FormActions></Form>`                          | `<form nvForm><div nvFormRow>…</div><div nvFormActions>…</div></form>`                                                 |
 | `<Slide layout="cover" title="…" eyebrow="2026">…</Slide>`                               | `<section nvSlide layout="cover" heading="…" eyebrow="2026">…</section>`                                               |
 | `<SlideFooter label="Novalumo" page={3} total={12} />`                                   | `<footer nvSlideFooter label="Novalumo" [page]="3" [total]="12"></footer>`                                             |

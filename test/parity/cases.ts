@@ -192,6 +192,18 @@ export const cases = {
   feature: `<div class="nv-feature-grid"><div class="nv-feature"><span class="nv-feature__icon nv-feature__icon--mint">${HOME}</span><h3 class="nv-heading nv-feature__title">設計</h3><div class="nv-feature__text">説明</div></div></div>`,
   /** <Feature level={4} title="既定" /> */
   featurePlain: `<div class="nv-feature"><span class="nv-feature__icon">${CHECK}</span><h4 class="nv-heading nv-feature__title">既定</h4><div class="nv-feature__text"></div></div>`,
+  /** <FeatureGrid divided><Feature level={4} title="既定" /></FeatureGrid> */
+  featureGridDivided: `<div class="nv-feature-grid nv-feature-grid--divided"><div class="nv-feature"><span class="nv-feature__icon">${CHECK}</span><h4 class="nv-heading nv-feature__title">既定</h4><div class="nv-feature__text"></div></div></div>`,
+  /** <SectionHeader eyebrow="Service" title="事業紹介" /> */
+  sectionHeaderEyebrow: `<div class="nv-section-header"><div class="nv-section-header__text"><span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>Service</span><h2 class="nv-heading nv-section-header__title">事業紹介</h2></div></div>`,
+  /** <Band><p>本文</p></Band> */
+  band: `<section class="nv-band"><p>本文</p></section>`,
+  /** <Band tone="ink"><p>本文</p></Band> */
+  bandInk: `<section class="nv-band nv-band--ink" data-theme="dark"><p>本文</p></section>`,
+  /** <Split><p>文</p><Media><span>図</span></Media></Split> */
+  split: `<div class="nv-split"><div class="nv-split__inner"><p>文</p><div class="nv-media"><span>図</span></div></div></div>`,
+  /** <Split reverse><p>文</p><Media ratio="circle" decor><span>図</span></Media></Split> */
+  splitReverse: `<div class="nv-split nv-split--reverse"><div class="nv-split__inner"><p>文</p><div class="nv-media nv-media--circle nv-media--decor"><span>図</span></div></div></div>`,
   /** <Form action="/send" method="post"><FormRow><p>姓</p><p>名</p></FormRow><FormActions><Button type="submit">送信</Button></FormActions></Form> */
   form: `<form class="nv-form" action="/send" method="post"><div class="nv-form__row"><p>姓</p><p>名</p></div><div class="nv-form__actions"><button type="submit" class="nv-button">送信</button></div></form>`,
   /** <Prose size="lg"><p>本文</p></Prose> */

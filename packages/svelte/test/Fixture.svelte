@@ -9,7 +9,7 @@
     OtpInput,
     PasswordInput,
     Accordion, Alert, Menu, MenuItem, MenuSeparator, Popover, Carousel, CarouselItem, IconNav, IconNavLink, Chip, ChipGroup, Divider, Fab, Progress, SearchField, Slider, Spinner, Tooltip, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
-    LinkGroup, LinkGroupItem, ListItem, Timeline, TimelineItem, Toolbar, ToolbarSeparator, Tree, Prose, Toc, PageHeader, SectionHeader, DescriptionList, DescriptionItem, Hero, Cta, Slide, SlideColumns, SlideFooter, Feature, FeatureGrid, Form, FormRow, FormActions, CommandPalette, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, LocaleProvider, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
+    LinkGroup, LinkGroupItem, ListItem, Timeline, TimelineItem, Toolbar, ToolbarSeparator, Tree, Prose, Toc, PageHeader, SectionHeader, DescriptionList, DescriptionItem, Hero, Cta, Slide, SlideColumns, SlideFooter, Feature, FeatureGrid, Band, Split, Media, Form, FormRow, FormActions, CommandPalette, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, LocaleProvider, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
   } from '../src/lib/index.ts';
 
   /** Built the same way as test/parity/cases.ts */
@@ -84,6 +84,12 @@
 {:else if name === 'slideFooterPage'}<SlideFooter page={4} />
 {:else if name === 'feature'}<FeatureGrid><Feature title="設計" icon="home" tone="mint">説明</Feature></FeatureGrid>
 {:else if name === 'featurePlain'}<Feature level={4} title="既定" />
+{:else if name === 'featureGridDivided'}<FeatureGrid divided><Feature level={4} title="既定" /></FeatureGrid>
+{:else if name === 'sectionHeaderEyebrow'}<SectionHeader eyebrow="Service" title="事業紹介" />
+{:else if name === 'band'}<Band><p>本文</p></Band>
+{:else if name === 'bandInk'}<Band tone="ink"><p>本文</p></Band>
+{:else if name === 'split'}<Split><p>文</p><Media><span>図</span></Media></Split>
+{:else if name === 'splitReverse'}<Split reverse><p>文</p><Media ratio="circle" decor><span>図</span></Media></Split>
 {:else if name === 'form'}<Form action="/send" method="post"><FormRow><p>姓</p><p>名</p></FormRow><FormActions><Button type="submit">送信</Button></FormActions></Form>
 {:else if name === 'prose'}<Prose size="lg"><p>本文</p></Prose>
 {:else if name === 'toc'}<Toc label="目次" title="Contents" items={tocItems} />

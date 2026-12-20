@@ -36,14 +36,24 @@ export type SectionHeaderProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, 'title
   level?: 2 | 3;
   /** Lead text under the heading */
   lead?: JSX.Element;
+  /** Label above the heading (a dot plus words) */
+  eyebrow?: JSX.Element;
+  /** Colour of the label's dot */
+  tone?: DotTone;
 };
 
-/** Section header: heading and lead. children are actions on the right (a “See all” Button and so on) */
+/** Section header: label, heading and lead. children are actions on the right (a “See all” Button and so on) */
 export function SectionHeader(props: SectionHeaderProps) {
-  const rest = omit(props, 'title', 'level', 'lead', 'class', 'children');
+  const rest = omit(props, 'title', 'level', 'lead', 'eyebrow', 'tone', 'class', 'children');
   return (
     <div class={cx('nv-section-header', props.class as string)} {...rest}>
       <div class="nv-section-header__text">
+        {props.eyebrow != null && (
+          <span class="nv-tag">
+            <span class={dotClass(props.tone ?? 'mint')} aria-hidden="true" />
+            {props.eyebrow}
+          </span>
+        )}
         <Dynamic component={props.level === 3 ? 'h3' : 'h2'} class="nv-heading nv-section-header__title">
           {props.title}
         </Dynamic>

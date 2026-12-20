@@ -1,10 +1,22 @@
 # @novalumo/ui-react
 
-## 0.12.0
+## 0.13.0
 
 ### Minor Changes
 
 - Add slide components for Slidev and other decks: `Slide` (content, cover, section and statement layouts, colour tones and the circle-and-dot decoration), `SlideColumns` and `SlideFooter` (deck name and slide number). Type scales with the slide's width. The default spoken slide number (`slide` in core's messages) is in English and Japanese.
+
+### Patch Changes
+
+- Updated dependencies
+  - @novalumo/ui-css@0.13.0
+  - @novalumo/ui-core@0.13.0
+
+## 0.12.0
+
+### Minor Changes
+
+- Add section building blocks for corporate pages: `Band` (a rounded block of colour, with a dark `ink` tone), `Split` (text and media side by side), `Media` (a framed image with a ratio and the dot decoration), `eyebrow` and `tone` on `SectionHeader`, and `divided` on `FeatureGrid`.
 
 ### Patch Changes
 

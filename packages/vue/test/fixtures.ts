@@ -60,6 +60,9 @@ import {
   SlideFooter,
   Feature,
   FeatureGrid,
+  Band,
+  Split,
+  Media,
   Form,
   FormRow,
   FormActions,
@@ -201,6 +204,13 @@ export const fixtures: Record<CaseName, () => VNode> = {
   slideFooterPage: () => h(SlideFooter, { page: 4 }),
   feature: () => h(FeatureGrid, null, () => [h(Feature, { title: '設計', icon: 'home', tone: 'mint' }, () => '説明')]),
   featurePlain: () => h(Feature, { level: 4, title: '既定' }),
+  featureGridDivided: () => h(FeatureGrid, { divided: true }, () => [h(Feature, { level: 4, title: '既定' })]),
+  sectionHeaderEyebrow: () => h(SectionHeader, { eyebrow: 'Service', title: '事業紹介' }),
+  band: () => h(Band, null, () => [h('p', '本文')]),
+  bandInk: () => h(Band, { tone: 'ink' }, () => [h('p', '本文')]),
+  split: () => h(Split, null, () => [h('p', '文'), h(Media, null, () => [h('span', '図')])]),
+  splitReverse: () =>
+    h(Split, { reverse: true }, () => [h('p', '文'), h(Media, { ratio: 'circle', decor: true }, () => [h('span', '図')])]),
   form: () =>
     h(Form, { action: '/send', method: 'post' }, () => [
       h(FormRow, null, () => [h('p', '姓'), h('p', '名')]),

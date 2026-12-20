@@ -34,14 +34,24 @@ export type SectionHeaderProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> &
   level?: 2 | 3;
   /** Lead text under the heading */
   lead?: ReactNode;
+  /** Label above the heading (a dot plus words) */
+  eyebrow?: ReactNode;
+  /** Colour of the label's dot */
+  tone?: DotTone;
 };
 
-/** Section header: heading and lead. children are actions on the right (a “See all” Button and so on) */
-export function SectionHeader({ title, level = 2, lead, className, children, ...rest }: SectionHeaderProps) {
+/** Section header: label, heading and lead. children are actions on the right (a “See all” Button and so on) */
+export function SectionHeader({ title, level = 2, lead, eyebrow, tone = 'mint', className, children, ...rest }: SectionHeaderProps) {
   const H = level === 3 ? 'h3' : 'h2';
   return (
     <div className={cx('nv-section-header', className)} {...rest}>
       <div className="nv-section-header__text">
+        {eyebrow != null && (
+          <span className="nv-tag">
+            <span className={dotClass(tone)} aria-hidden="true" />
+            {eyebrow}
+          </span>
+        )}
         <H className="nv-heading nv-section-header__title">{title}</H>
         {lead != null && <p className="nv-section-header__lead">{lead}</p>}
       </div>

@@ -25,7 +25,7 @@ export const ページの見出し: Story = {
 
 export const セクションの見出し: Story = {
   render: () => `<div class="nv-section-header">
-    <div class="nv-section-header__text"><h2 class="nv-heading nv-section-header__title">お知らせ</h2><p class="nv-section-header__lead">新しい順に 3 件を出しています。</p></div>
+    <div class="nv-section-header__text"><span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>News</span><h2 class="nv-heading nv-section-header__title">お知らせ</h2><p class="nv-section-header__lead">新しい順に 3 件を出しています。</p></div>
     <a class="nv-button nv-button--tint" href="#">すべて見る${arrow()}</a>
   </div>`,
 };

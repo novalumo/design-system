@@ -1,16 +1,22 @@
 import { Dynamic, type JSX } from '@solidjs/web';
 import { omit } from 'solid-js';
 import {
+  bandClass,
   ctaClass,
   cx,
   dotClass,
+  featureGridClass,
   featureIconClass,
   heroClass,
+  mediaClass,
+  splitClass,
+  type BandTone,
   type CtaTone,
   type DotTone,
   type FeatureTone,
   type HeroAlign,
   type IconName,
+  type MediaRatio,
 } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 
@@ -100,9 +106,55 @@ export function Feature(props: FeatureProps) {
 }
 
 /** Lists features. The number of columns follows the container width */
-export function FeatureGrid(props: JSX.HTMLAttributes<HTMLDivElement>) {
-  const rest = omit(props, 'class');
-  return <div class={cx('nv-feature-grid', props.class as string)} {...rest} />;
+export type FeatureGridProps = JSX.HTMLAttributes<HTMLDivElement> & {
+  /** Separate the features with hairlines */
+  divided?: boolean;
+};
+
+export function FeatureGrid(props: FeatureGridProps) {
+  const rest = omit(props, 'divided', 'class');
+  return <div class={cx(featureGridClass(props.divided), props.class as string)} {...rest} />;
+}
+
+export type BandProps = JSX.HTMLAttributes<HTMLElement> & {
+  /** muted (default), brand tint or ink (dark; the components inside switch to their dark look) */
+  tone?: BandTone;
+};
+
+/** Band: a rounded block of colour that sets a section apart */
+export function Band(props: BandProps) {
+  const rest = omit(props, 'tone', 'class');
+  return (
+    <section class={cx(bandClass(props.tone), props.class as string)} data-theme={props.tone === 'ink' ? 'dark' : undefined} {...rest} />
+  );
+}
+
+export type SplitProps = JSX.HTMLAttributes<HTMLDivElement> & {
+  /** Put the second child on the left */
+  reverse?: boolean;
+};
+
+/** Split: two children side by side (text and Media), stacked when narrow */
+export function Split(props: SplitProps) {
+  const rest = omit(props, 'reverse', 'class', 'children');
+  return (
+    <div class={cx(splitClass(props.reverse), props.class as string)} {...rest}>
+      <div class="nv-split__inner">{props.children}</div>
+    </div>
+  );
+}
+
+export type MediaProps = JSX.HTMLAttributes<HTMLDivElement> & {
+  /** Shape: wide 16:9 (default), photo 4:3, square or circle */
+  ratio?: MediaRatio;
+  /** Add the small dot on the edge */
+  decor?: boolean;
+};
+
+/** Media: a frame for an image or video (put the img inside) */
+export function Media(props: MediaProps) {
+  const rest = omit(props, 'ratio', 'decor', 'class');
+  return <div class={cx(mediaClass({ ratio: props.ratio, decor: props.decor }), props.class as string)} {...rest} />;
 }
 
 /** Form: stacks inputs. FormRow puts them side by side; FormActions holds the submit button */

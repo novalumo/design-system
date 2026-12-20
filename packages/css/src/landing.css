@@ -226,4 +226,108 @@
     gap: var(--nv-space-3);
     margin-top: var(--nv-space-2);
   }
+
+  /*
+   * Feature grid with hairlines: the grid gets a top rule and every feature a cell with a left rule,
+   * so a row of features reads as one block (company profiles, service overviews)
+   */
+  .nv-feature-grid--divided {
+    gap: 0;
+    border-top: 1px solid var(--nv-color-border);
+    /* The left rule of the first column falls outside the grid; clip it without making a scroll box */
+    overflow-x: clip;
+  }
+  .nv-feature-grid--divided > * {
+    padding: var(--nv-space-8) var(--nv-space-6);
+    border-bottom: 1px solid var(--nv-color-border);
+    box-shadow: -1px 0 0 var(--nv-color-border);
+  }
+
+  /*
+   * Band: a rounded block of colour that sets a section apart from the page (muted, brand tint or ink).
+   * Put it inside the page's container, like the CTA band and the footer. Ink is a dark band:
+   * the component adds data-theme="dark", so components inside switch to their dark look
+   */
+  .nv-band {
+    /* The ring around Media's dot matches the band, not the page */
+    --nv-media-ring: var(--nv-color-surface-muted);
+    padding: clamp(40px, 6vw, 80px) clamp(24px, 5vw, 64px);
+    border-radius: var(--nv-radius-xl);
+    background: var(--nv-color-surface-muted);
+    color: var(--nv-color-fg);
+  }
+  .nv-band--brand {
+    --nv-media-ring: var(--nv-color-tint-mint);
+    background: var(--nv-color-tint-mint);
+  }
+  .nv-band--ink {
+    --nv-media-ring: var(--nv-color-canvas);
+    background: var(--nv-color-canvas);
+  }
+
+  /*
+   * Split: text and media side by side. Two columns from a 48rem container, otherwise stacked (text first).
+   * --reverse puts the media on the left in two columns
+   */
+  .nv-split {
+    container-type: inline-size;
+  }
+  .nv-split__inner {
+    display: grid;
+    align-items: center;
+    gap: var(--nv-space-10);
+  }
+  @container (min-width: 48rem) {
+    .nv-split__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(40px, 6cqi, 80px);
+    }
+    .nv-split--reverse .nv-split__inner > :first-child {
+      order: 1;
+    }
+  }
+
+  /*
+   * Media: a frame for an image or video with the system's shape. ratio sets the shape
+   * (wide 16:9, photo 4:3, square, circle). --decor adds the small ink dot on the edge (“circles and dots”)
+   */
+  .nv-media {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 16 / 9;
+  }
+  .nv-media > :is(img, video, picture, iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--nv-radius-xl);
+  }
+  .nv-media--photo {
+    aspect-ratio: 4 / 3;
+  }
+  .nv-media--square {
+    aspect-ratio: 1;
+  }
+  .nv-media--circle {
+    aspect-ratio: 1;
+  }
+  .nv-media--circle > :is(img, video, picture, iframe) {
+    border-radius: var(--nv-radius-full);
+  }
+  .nv-media--decor::after {
+    content: '';
+    position: absolute;
+    top: -9px;
+    right: 12%;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--nv-radius-full);
+    background: var(--nv-color-fg);
+    box-shadow: 0 0 0 5px var(--nv-media-ring, var(--nv-color-canvas));
+  }
+  .nv-media--circle.nv-media--decor::after {
+    top: 6%;
+    right: 8%;
+  }
 }

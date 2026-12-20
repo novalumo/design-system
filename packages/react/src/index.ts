@@ -23,6 +23,8 @@ export type {
   CardTone,
   CtaTone,
   FeatureTone,
+  BandTone,
+  MediaRatio,
   HeroAlign,
   SlideColumnsRatio,
   SlideLayout,

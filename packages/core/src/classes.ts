@@ -7,6 +7,7 @@ import type {
   AlertVariant,
   ArrowVariant,
   AvatarTone,
+  BandTone,
   ButtonVariant,
   CardTone,
   CtaTone,
@@ -17,6 +18,7 @@ import type {
   FooterTone,
   FooterVariant,
   HeroAlign,
+  MediaRatio,
   NavbarVariant,
   SlideColumnsRatio,
   SlideLayout,
@@ -75,6 +77,15 @@ export const heroClass = (o: { align?: HeroAlign; decor?: boolean } = {}): strin
 export const ctaClass = (tone: CtaTone = ''): string => cx('nv-cta', tone && `nv-cta--${tone}`);
 
 export const featureIconClass = (tone: FeatureTone = ''): string => cx('nv-feature__icon', tone && `nv-feature__icon--${tone}`);
+
+export const featureGridClass = (divided = false): string => cx('nv-feature-grid', divided && 'nv-feature-grid--divided');
+
+export const bandClass = (tone: BandTone = 'muted'): string => cx('nv-band', tone !== 'muted' && `nv-band--${tone}`);
+
+export const splitClass = (reverse = false): string => cx('nv-split', reverse && 'nv-split--reverse');
+
+export const mediaClass = (o: { ratio?: MediaRatio; decor?: boolean } = {}): string =>
+  cx('nv-media', o.ratio && o.ratio !== 'wide' && `nv-media--${o.ratio}`, o.decor && 'nv-media--decor');
 
 export const slideClass = (o: { layout?: SlideLayout; tone?: SlideTone; decor?: boolean } = {}): string =>
   cx(
