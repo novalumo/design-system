@@ -33,10 +33,11 @@
     outline: 2px solid var(--nv-color-focus);
     outline-offset: 1px;
   }
+  /* Same ink fill as the primary button, so a selected chip reads as part of the same set */
   .nv-chip[aria-pressed='true'] {
-    border-color: var(--nv-color-primary);
-    background: var(--nv-color-primary);
-    color: var(--nv-color-primary-fg);
+    border-color: var(--nv-color-surface-inverse);
+    background: var(--nv-color-surface-inverse);
+    color: var(--nv-color-fg-inverse);
   }
   .nv-chip[aria-pressed='true']::before {
     content: '';
