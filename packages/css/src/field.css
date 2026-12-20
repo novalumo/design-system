@@ -42,9 +42,11 @@
   }
 
   .nv-input {
+    /* The same height as an md button (44px), so an input and its submit button line up in a row */
+    --_h: 44px;
     width: 100%;
-    min-height: var(--nv-control-lg);
-    padding: calc(var(--nv-space-2) + var(--nv-text-shift, 0.08em) * 2) var(--nv-space-5) var(--nv-space-2);
+    min-height: var(--_h);
+    padding: calc(var(--nv-space-1_5) + var(--nv-text-shift, 0.08em) * 2) var(--nv-space-5) var(--nv-space-1_5);
     border: 1.5px solid var(--nv-color-border-strong);
     border-radius: var(--nv-radius-full);
     background: var(--nv-color-surface);
@@ -97,7 +99,7 @@
     cursor: pointer;
   }
   .nv-input[type='file']::file-selector-button {
-    min-height: calc(var(--nv-control-lg) - var(--nv-space-1_5) * 2 - 3px);
+    min-height: calc(var(--_h) - var(--nv-space-1_5) * 2 - 3px);
     margin-inline-end: var(--nv-space-3);
     padding: var(--nv-text-shift, 0.08em) var(--nv-space-4) 0;
     border: 0;
