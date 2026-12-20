@@ -189,8 +189,11 @@
     vertical-align: top;
   }
   :where(.nv-prose) :where(th):not(:where(.nv-not-prose *)) {
-    border-bottom-color: var(--nv-color-border-strong);
     font-weight: var(--nv-font-weight-bold);
+  }
+  /* Only column headers get the strong rule. Row headers (th in tbody) keep the row's rule, or the line breaks in two shades */
+  :where(.nv-prose) :where(thead th):not(:where(.nv-not-prose *)) {
+    border-bottom-color: var(--nv-color-border-strong);
   }
   /* A div holding only a table scrolls its overflow (reusing the table wrapper the CMS outputs) */
   :where(.nv-prose) :where(div:has(> table:only-child)):not(:where(.nv-not-prose, .nv-not-prose *)) {

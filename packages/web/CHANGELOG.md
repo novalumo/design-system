@@ -1,5 +1,13 @@
 # @novalumo/ui-web
 
+## 0.17.3
+
+### Patch Changes
+
+- Updated dependencies
+  - @novalumo/ui-css@0.17.3
+  - @novalumo/ui-core@0.17.3
+
 ## 0.17.2
 
 ### Patch Changes

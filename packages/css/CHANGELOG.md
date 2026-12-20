@@ -1,5 +1,12 @@
 # @novalumo/ui-css
 
+## 0.17.3
+
+### Patch Changes
+
+- Prose tables: only column headers (`thead th`) get the strong bottom rule. Row headers in the body now keep the row's own rule, so a row's line no longer changes shade halfway across.
+- @novalumo/design-tokens@0.17.3
+
 ## 0.17.2
 
 ### Patch Changes
