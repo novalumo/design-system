@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, type IconName } from '@novalumo/ui-core';
+import Icon from './Icon.astro';
+
+/** A sidebar link. current marks the current page (aria-current="page") */
+type Props = HTMLAttributes<'a'> & { href: string; icon?: IconName; current?: boolean };
+const { icon, current, class: className, ...rest } = Astro.props;
+---
+
+<li><a class={cx('nv-sidebar__link', className)} aria-current={current ? 'page' : undefined} {...rest}>{icon && <Icon name={icon} />}<slot /></a></li>

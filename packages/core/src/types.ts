@@ -1,7 +1,9 @@
 export type ButtonVariant = 'primary' | 'tint' | 'outline' | 'ghost' | 'danger';
 export type ControlSize = 'sm' | 'md' | 'lg';
 /** Colour surface. '' is a white surface, plain has none (image and text only) */
-export type CardTone = '' | 'mint' | 'sky' | 'peach' | 'muted' | 'outline' | 'ink' | 'plain';
+export type CardTone = '' | 'mint' | 'sky' | 'peach' | 'muted' | 'outline' | 'ink' | 'plain' | NoteColor;
+/** Colours a person picks for their own notes or labels. Never use them for states (use Alert for those) */
+export type NoteColor = 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink';
 /** Dot colour. '' is sky (the default) */
 export type DotTone = '' | 'mint' | 'success' | 'warning' | 'danger' | 'muted';
 export type AlertVariant = 'info' | 'success' | 'warning' | 'danger';

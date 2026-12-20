@@ -19,6 +19,7 @@ import {
   isBackdropClick,
   type CommandItem,
   type DrawerPlacement,
+  type IconName,
 } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 import { useMessages } from './locale.tsx';
@@ -41,8 +42,26 @@ export function Popover({ id, glass = true, className, ...rest }: PopoverProps) 
   return <div ref={ref} id={id} popover="auto" className={cx('nv-popover', glass && 'nv-glass', className)} {...rest} />;
 }
 
-export function MenuItem({ className, ...rest }: ButtonHTMLAttributes<HTMLButtonElement>) {
-  return <button type="button" role="menuitem" className={cx('nv-menu__item', className)} {...rest} />;
+export type MenuItemProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  /** Leading icon */
+  icon?: IconName;
+  /** Makes it one of a set of choices (role="menuitemradio"); true marks the chosen one */
+  checked?: boolean;
+};
+
+export function MenuItem({ icon, checked, className, children, ...rest }: MenuItemProps) {
+  return (
+    <button
+      type="button"
+      role={checked === undefined ? 'menuitem' : 'menuitemradio'}
+      aria-checked={checked === undefined ? undefined : checked}
+      className={cx('nv-menu__item', className)}
+      {...rest}
+    >
+      {icon && <Icon name={icon} />}
+      {children}
+    </button>
+  );
 }
 
 export function MenuSeparator({ className }: { className?: string }) {

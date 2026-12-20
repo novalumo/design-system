@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx } from '@novalumo/ui-core';
+
+/** The app's logo and name at the top of the sidebar */
+type Props = HTMLAttributes<'a'> & { href: string };
+const { class: className, ...rest } = Astro.props;
+---
+
+<a class={cx('nv-sidebar__brand', className)} {...rest}><slot /></a>

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useState } from 'react';
-import { Switch, Tabs, Tree } from '../src/index.ts';
+import { Switch, TagInput, Tabs, Tree } from '../src/index.ts';
 import { treeItems } from '../../../test/parity/cases.ts';
 
 afterEach(cleanup);
@@ -54,5 +54,24 @@ describe('操作', () => {
     fireEvent.click(screen.getByText('index.ts'));
     expect(screen.getByText('index.ts').closest('[role="treeitem"]')!.getAttribute('aria-selected')).toBe('true');
     expect(docs.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('TagInput calls onValueChange and follows a value set from outside', () => {
+    let set: (v: string[]) => void = () => {};
+    function App() {
+      const [tags, setTags] = useState(['design']);
+      set = setTags;
+      return <TagInput label="Tags" id="tags" value={tags} onValueChange={setTags} suggestions={['react']} />;
+    }
+    const { container } = render(<App />);
+    const input = screen.getByLabelText('Tags');
+    const tags = () => [...container.querySelectorAll('.nv-taginput__tag')].map((li) => li.firstChild!.textContent);
+    fireEvent.change(input, { target: { value: 'later' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(tags()).toEqual(['design', 'later']);
+    fireEvent.click(screen.getByRole('button', { name: 'Add react' }));
+    expect(tags()).toEqual(['design', 'later', 'react']);
+    act(() => set(['solo']));
+    expect(tags()).toEqual(['solo']);
   });
 });

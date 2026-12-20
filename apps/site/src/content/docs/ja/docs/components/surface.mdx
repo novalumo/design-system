@@ -45,6 +45,21 @@ import Example from '../../../../../components/Example.astro';
 
 `tone` は `mint` `sky` `peach` `muted` `outline` `ink` `plain`、なし（白い面）。ダークでは peach は藍になり、寒色だけでそろいます。
 
+### ノートの色
+
+`red` `orange` `yellow` `green` `teal` `blue` `purple` `pink` は、付箋のように利用者が自分のノートやラベルに選ぶ色です。どの色でも文字はライト・ダークとも 4.5:1 以上あります。成功・警告などの状態を表すのには使いません（それは `Alert` の役目）。CSS では `--nv-color-note-<名前>` です。
+
+<Example code={`<Card tone="yellow">…</Card>`}>
+  <div class="grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
+    {['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'pink'].map((tone) => (
+      <Card tone={tone}>
+        <CardTitle>{tone}</CardTitle>
+        <CardText>牛乳、卵</CardText>
+      </Card>
+    ))}
+  </div>
+</Example>
+
 ## 画像
 
 `CardMedia` は面の端から 12px あけて置き、角丸は外の角丸から 12px 引いた値にして、内と外の曲がりをそろえます。中の `img` は枠いっぱいに切り抜きます（16:9）。

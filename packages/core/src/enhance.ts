@@ -8,6 +8,7 @@ import {
   bindTree,
   bindCommand,
   bindToc,
+  bindTagInput,
   bindCarousel,
   bindCombobox,
   bindDropdown,
@@ -47,6 +48,7 @@ const BINDERS: Binder[] = [
   { selector: '.nv-tree', bind: (el) => bindTree(el as HTMLElement) },
   { selector: 'dialog.nv-command', bind: (el) => bindCommand(el as HTMLElement) },
   { selector: '.nv-toc', bind: (el) => bindToc(el as HTMLElement) },
+  { selector: '.nv-taginput', bind: (el) => bindTagInput(el as HTMLElement) },
 ];
 
 const running = new WeakMap<Document, () => void>();

@@ -1,6 +1,18 @@
 import type { JSX } from '@solidjs/web';
-import { createUniqueId, For, omit, onSettled } from 'solid-js';
-import { bindCombobox, bindNumber, bindPassword, cx } from '@novalumo/ui-core';
+import { createEffect, createUniqueId, For, omit, onSettled, untrack } from 'solid-js';
+import {
+  bindCombobox,
+  bindNumber,
+  bindPassword,
+  bindTagInput,
+  cx,
+  joinTags,
+  normalizeTags,
+  setTagInputValue,
+  splitTags,
+  tagListHTML,
+  tagSuggestionsHTML,
+} from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 import { withVars } from './util.ts';
 import { useMessages } from './locale.tsx';
@@ -336,6 +348,82 @@ export function Combobox(props: ComboboxProps) {
             )}
           </For>
         </div>
+      </div>
+    </FieldFrame>
+  );
+}
+
+export type TagInputProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'value' | 'name'> &
+  FieldOwn & {
+    /** The chosen tags */
+    value?: string[];
+    /** When a tag is added or removed */
+    onValueChange?: (value: string[]) => void;
+    /** Tags offered as one-press buttons under the input */
+    suggestions?: string[];
+    /** Sends one form value per tag under this name */
+    name?: string;
+    /** Accessible name of the suggestions */
+    suggestionsLabel?: string;
+    /** Name of a tag's remove button. {tag} is replaced with the tag */
+    removeLabel?: string;
+    /** Name of a suggestion's add button. {tag} is replaced with the tag */
+    addLabel?: string;
+  };
+
+/**
+ * Tag input: Enter or a comma adds what was typed, Backspace in an empty input removes the last tag, × removes and suggestions add.
+ * core draws the tags and suggestions, and a changed value is synced without redrawing the input
+ */
+export function TagInput(props: TagInputProps) {
+  const t = useMessages();
+  const rest = omit(props, ...OWN, 'value', 'onValueChange', 'suggestions', 'name', 'suggestionsLabel', 'removeLabel', 'addLabel');
+  const f = useField(props);
+  const labels = () => ({ remove: props.removeLabel ?? t.removeTag, add: props.addLabel ?? t.addTag });
+  const suggestions = () => props.suggestions ?? [];
+  // The first render draws the lists; later changes are synced by the effect so the input keeps focus
+  const first = untrack(() => normalizeTags(props.value ?? []));
+  const listHTML = untrack(() => tagListHTML(first, labels(), props.name));
+  const sugHTML = untrack(() => tagSuggestionsHTML(first, suggestions(), labels()));
+  let el: HTMLDivElement | undefined;
+  createEffect(
+    () => [props.value, joinTags(suggestions()), props.name, labels().remove, labels().add] as const,
+    ([value]) => {
+      if (el) setTagInputValue(el, value ?? splitTags(el.getAttribute('data-nv-value')));
+    },
+  );
+  onSettled(() => {
+    if (!el) return;
+    const root = el;
+    const off = bindTagInput(root);
+    const onChange = (e: Event) => props.onValueChange?.((e as CustomEvent<{ value: string[] }>).detail.value);
+    root.addEventListener('nv-change', onChange);
+    return () => {
+      off();
+      root.removeEventListener('nv-change', onChange);
+    };
+  });
+  return (
+    <FieldFrame {...props} required={props.required} f={f}>
+      <div
+        ref={(d) => (el = d)}
+        class="nv-taginput"
+        data-nv-value={joinTags(props.value ? normalizeTags(props.value) : first)}
+        data-nv-suggestions={joinTags(suggestions())}
+        data-nv-name={props.name}
+        data-nv-remove={labels().remove}
+        data-nv-add={labels().add}
+      >
+        <ul class="nv-taginput__list" innerHTML={listHTML} />
+        <input
+          id={f.controlId()}
+          class={cx('nv-input', props.class as string)}
+          autocomplete="off"
+          aria-invalid={props.error != null ? 'true' : undefined}
+          aria-describedby={f.describedBy()}
+          {...rest}
+        />
+        <div class="nv-taginput__suggestions" role="group" aria-label={props.suggestionsLabel ?? t.suggestions} innerHTML={sugHTML} />
       </div>
     </FieldFrame>
   );

@@ -10,6 +10,15 @@ export { default as Calendar } from './Calendar.vue';
 export { default as Toolbar } from './Toolbar.vue';
 export { default as ToolbarSeparator } from './ToolbarSeparator.vue';
 export { default as Tree } from './Tree.vue';
+export { default as ItemList } from './ItemList.vue';
+export { default as Item } from './Item.vue';
+export { default as Empty } from './Empty.vue';
+export { default as TagInput } from './TagInput.vue';
+export { default as Sidebar } from './Sidebar.vue';
+export { default as SidebarBrand } from './SidebarBrand.vue';
+export { default as SidebarSection } from './SidebarSection.vue';
+export { default as SidebarLink } from './SidebarLink.vue';
+export { default as SidebarFooter } from './SidebarFooter.vue';
 export { default as Prose } from './Prose.vue';
 export { default as Toc } from './Toc.vue';
 export { default as PageHeader } from './PageHeader.vue';
@@ -107,6 +116,7 @@ export type {
   FeatureTone,
   BandTone,
   MediaRatio,
+  NoteColor,
   HeroAlign,
   ControlSize,
   DotTone,

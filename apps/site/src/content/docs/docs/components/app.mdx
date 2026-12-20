@@ -1,0 +1,204 @@
+---
+title: App screens
+description: Item rows, empty states, the tag input and the app sidebar, for screens people work in rather than read.
+sidebar:
+  order: 16
+---
+
+import {
+  Avatar,
+  Button,
+  Card,
+  Empty,
+  Icon,
+  Item,
+  ItemList,
+  Menu,
+  MenuItem,
+  MenuSeparator,
+  Popover,
+  Sidebar,
+  SidebarBrand,
+  SidebarFooter,
+  SidebarLink,
+  SidebarSection,
+  TagInput,
+} from '@novalumo/ui-astro';
+import Example from '../../../../components/Example.astro';
+
+Components for app screens (a bookmark library, notes, settings). They sit on the same surfaces as everything else: put rows in a `Card`, and let the sidebar and the bottom bar (`IconNav`) share the navigation between wide and narrow screens.
+
+## Item list
+
+Rows of things a person keeps: bookmarks, files, saved places. `List` is for links to other pages; `ItemList` is for things with their own actions. `href` makes the whole row open the link while the action buttons stay pressable. A pressed icon toggle (`aria-pressed="true"`) fills its icon, so favourites do not rest on colour alone.
+
+<Example
+  code={`<Card>
+  <ItemList>
+    <Item title="Ship design tokens to every platform" href="/b/1" meta="example.com · 3 days ago">
+      <Fragment slot="media"><img src="/thumb.png" alt="" /></Fragment>
+      <Meta><Tag>design</Tag></Meta>
+      <Fragment slot="actions">
+        <Button variant="ghost" iconOnly aria-label="Favourite" aria-pressed="true"><Icon name="heart" /></Button>
+        <Button variant="ghost" iconOnly aria-label="Archive"><Icon name="archive" /></Button>
+      </Fragment>
+    </Item>
+    <Item title="Short title" meta="2026/11/01">
+      <Fragment slot="media"><Icon name="file" /></Fragment>
+    </Item>
+  </ItemList>
+</Card>`}
+>
+  <Card class="w-full max-w-lg">
+    <ItemList>
+      <Item title="Ship design tokens to every platform" href="#" meta="example.com · 3 days ago">
+        <Fragment slot="media">
+          <Icon name="bookmark" />
+        </Fragment>
+        <Fragment slot="actions">
+          <Button variant="ghost" iconOnly aria-label="Favourite" aria-pressed="true">
+            <Icon name="heart" />
+          </Button>
+          <Button variant="ghost" iconOnly aria-label="Archive">
+            <Icon name="archive" />
+          </Button>
+        </Fragment>
+      </Item>
+      <Item title="Short title" meta="2026/11/01">
+        <Fragment slot="media">
+          <Icon name="file" />
+        </Fragment>
+        <Fragment slot="actions">
+          <Button variant="ghost" iconOnly aria-label="Favourite" aria-pressed="false">
+            <Icon name="heart" />
+          </Button>
+          <Button variant="ghost" iconOnly aria-label="Reorder">
+            <Icon name="grip" />
+          </Button>
+        </Fragment>
+      </Item>
+    </ItemList>
+  </Card>
+</Example>
+
+The media slot is `media` in Vue and Svelte (a snippet), a `media` prop in React and Solid, and `<span nvItemMedia>` in Angular; the same goes for `actions`. Give images an empty `alt` when the title says the same thing.
+
+## Empty state
+
+One line on why the screen is empty and, when there is one, what to do next. Don't use it for errors (use `Alert`).
+
+<Example
+  code={`<Empty icon="bookmark" title="No bookmarks yet">
+  <p>Save a page and it shows up here.</p>
+  <Button>Add a bookmark</Button>
+</Empty>`}
+>
+  <Card class="w-full max-w-lg">
+    <Empty icon="bookmark" title="No bookmarks yet">
+      <p>Save a page and it shows up here.</p>
+      <Button>Add a bookmark</Button>
+    </Empty>
+  </Card>
+</Example>
+
+## Tag input
+
+Free-form tags with suggestions. Enter or a comma adds what was typed (Enter while an IME is converting does not), Backspace in an empty input removes the last tag, × removes one and a suggestion adds it. Every change fires `nv-change` with `detail.value` (a `string[]`), and `name` sends one form value per tag.
+
+<Example
+  code={`<TagInput label="Tags" name="tags" value={['design']} suggestions={['react', 'read later']} placeholder="Type a tag and press Enter" />`}
+>
+  <div class="w-full max-w-md">
+    <TagInput label="Tags" name="tags" value={['design']} suggestions={['react', 'read later']} placeholder="Type a tag and press Enter" />
+  </div>
+</Example>
+
+React and Solid take `value` and `onValueChange`, Vue `v-model`, Svelte `bind:value`, Angular `[(value)]` on `<div nvTagInput>` (with `inputName` for the form name).
+
+## App sidebar
+
+The main navigation of an app on wide screens. On phones, show the same destinations in `IconNav variant="bottom"`. The current page gets a fill, ink colour and bold text. Put the account menu in `SidebarFooter`.
+
+<Example
+  code={`<Sidebar>
+  <SidebarBrand href="/">Keeploft</SidebarBrand>
+  <SidebarSection label="Library">
+    <SidebarLink href="/" icon="bookmark" current>All</SidebarLink>
+    <SidebarLink href="/notes" icon="file">Notes</SidebarLink>
+  </SidebarSection>
+  <SidebarSection>
+    <SidebarLink href="/import" icon="download">Import</SidebarLink>
+  </SidebarSection>
+  <SidebarFooter>…</SidebarFooter>
+</Sidebar>`}
+>
+  <div class="h-96 w-full">
+    <Sidebar>
+      <SidebarBrand href="#">Keeploft</SidebarBrand>
+      <SidebarSection label="Library">
+        <SidebarLink href="#" icon="bookmark" current>
+          All
+        </SidebarLink>
+        <SidebarLink href="#" icon="file">
+          Notes
+        </SidebarLink>
+        <SidebarLink href="#" icon="search">
+          Search
+        </SidebarLink>
+      </SidebarSection>
+      <SidebarSection>
+        <SidebarLink href="#" icon="download">
+          Import
+        </SidebarLink>
+      </SidebarSection>
+      <SidebarFooter>
+        <Button variant="ghost" block popovertarget="account-menu" aria-haspopup="menu">
+          <Avatar name="Hanako Yamada" size={28} />
+          Hanako Yamada
+        </Button>
+      </SidebarFooter>
+    </Sidebar>
+  </div>
+</Example>
+
+### Account menu
+
+An account menu is a `Popover` holding who is signed in and a `Menu` without its own surface (`glass={false}`). Keep the name and address outside the menu: only menu items belong inside `role="menu"`.
+
+<Example
+  code={`<Popover id="account-menu">
+  <p><strong>Hanako Yamada</strong><br />hanako@example.com</p>
+  <Menu label="Account" glass={false}>
+    <MenuItem icon="sliders">Settings</MenuItem>
+    <MenuSeparator />
+    <MenuItem icon="logout">Sign out</MenuItem>
+  </Menu>
+</Popover>`}
+>
+  <Popover id="account-menu">
+    <p>
+      <strong>Hanako Yamada</strong>
+      <br />
+      hanako@example.com
+    </p>
+    <Menu label="Account" glass={false}>
+      <MenuItem icon="sliders">Settings</MenuItem>
+      <MenuSeparator />
+      <MenuItem icon="logout">Sign out</MenuItem>
+    </Menu>
+  </Popover>
+  <p>Press the account button in the sidebar above.</p>
+</Example>
+
+## Props
+
+| Component        | Prop                                           | Notes                                            |
+| ---------------- | ---------------------------------------------- | ------------------------------------------------ |
+| `Item`           | `title` `href` `meta`, slots `media` `actions` | children go under the title                      |
+| `Empty`          | `title` `icon`                                 | children: a sentence and a button                |
+| `TagInput`       | `label` `value` `suggestions` `name`           | also `suggestionsLabel` `removeLabel` `addLabel` |
+| `Sidebar`        | `label` (defaults to “Main”)                   |                                                  |
+| `SidebarSection` | `label`                                        | holds `SidebarLink`                              |
+| `SidebarLink`    | `href` `icon` `current`                        | `current` sets `aria-current="page"`             |
+
+Classes for CSS-only use: `nv-items` `nv-item` `nv-item__media` `nv-item__body` `nv-item__title` `nv-item__link` `nv-item__actions` `nv-empty` `nv-taginput` `nv-sidebar` `nv-sidebar__brand` `nv-sidebar__section` `nv-sidebar__label` `nv-sidebar__links` `nv-sidebar__link` `nv-sidebar__footer`

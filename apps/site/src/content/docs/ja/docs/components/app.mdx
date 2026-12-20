@@ -1,0 +1,204 @@
+---
+title: アプリの画面
+description: 項目の行・空の状態・タグ入力・アプリのサイドバー。読むより操作する画面のための部品。
+sidebar:
+  order: 16
+---
+
+import {
+  Avatar,
+  Button,
+  Card,
+  Empty,
+  Icon,
+  Item,
+  ItemList,
+  Menu,
+  MenuItem,
+  MenuSeparator,
+  Popover,
+  Sidebar,
+  SidebarBrand,
+  SidebarFooter,
+  SidebarLink,
+  SidebarSection,
+  TagInput,
+} from '@novalumo/ui-astro';
+import Example from '../../../../../components/Example.astro';
+
+ブックマークの一覧・ノート・設定などアプリの画面のための部品です。ほかの部品と同じ面の上に置きます。行は `Card` に入れ、ナビゲーションは広い画面ではサイドバー、狭い画面では下のバー（`IconNav`）で同じ行き先を出します。
+
+## 項目の一覧
+
+利用者が持っているもの（ブックマーク・ファイル・保存した場所）の行です。ほかのページへのリンクの一覧は `List`、それ自体に操作があるものは `ItemList` を使います。`href` を渡すと行全体がリンクを開き、操作のボタンはそのまま押せます。押された状態のアイコンのトグル（`aria-pressed="true"`）はアイコンが塗りつぶされ、お気に入りを色だけで伝えません。
+
+<Example
+  code={`<Card>
+  <ItemList>
+    <Item title="デザイントークンを各プラットフォームへ配る" href="/b/1" meta="example.com · 3日前">
+      <Fragment slot="media"><img src="/thumb.png" alt="" /></Fragment>
+      <Meta><Tag>design</Tag></Meta>
+      <Fragment slot="actions">
+        <Button variant="ghost" iconOnly aria-label="お気に入り" aria-pressed="true"><Icon name="heart" /></Button>
+        <Button variant="ghost" iconOnly aria-label="アーカイブ"><Icon name="archive" /></Button>
+      </Fragment>
+    </Item>
+    <Item title="短い題名" meta="2026/11/01">
+      <Fragment slot="media"><Icon name="file" /></Fragment>
+    </Item>
+  </ItemList>
+</Card>`}
+>
+  <Card class="w-full max-w-lg">
+    <ItemList>
+      <Item title="デザイントークンを各プラットフォームへ配る" href="#" meta="example.com · 3日前">
+        <Fragment slot="media">
+          <Icon name="bookmark" />
+        </Fragment>
+        <Fragment slot="actions">
+          <Button variant="ghost" iconOnly aria-label="お気に入り" aria-pressed="true">
+            <Icon name="heart" />
+          </Button>
+          <Button variant="ghost" iconOnly aria-label="アーカイブ">
+            <Icon name="archive" />
+          </Button>
+        </Fragment>
+      </Item>
+      <Item title="短い題名" meta="2026/11/01">
+        <Fragment slot="media">
+          <Icon name="file" />
+        </Fragment>
+        <Fragment slot="actions">
+          <Button variant="ghost" iconOnly aria-label="お気に入り" aria-pressed="false">
+            <Icon name="heart" />
+          </Button>
+          <Button variant="ghost" iconOnly aria-label="並べ替え">
+            <Icon name="grip" />
+          </Button>
+        </Fragment>
+      </Item>
+    </ItemList>
+  </Card>
+</Example>
+
+左の画像は Vue と Svelte では `media`（Svelte は snippet）、React と Solid では `media` 属性、Angular では `<span nvItemMedia>` です。`actions` も同じです。題名と同じ内容の画像は `alt` を空にします。
+
+## 空の状態
+
+なぜ空なのかを 1 行で、次にできることがあればそれも示します。エラーには使いません（`Alert` を使います）。
+
+<Example
+  code={`<Empty icon="bookmark" title="ブックマークはまだありません">
+  <p>ページを保存するとここに並びます。</p>
+  <Button>ブックマークを追加</Button>
+</Empty>`}
+>
+  <Card class="w-full max-w-lg">
+    <Empty icon="bookmark" title="ブックマークはまだありません">
+      <p>ページを保存するとここに並びます。</p>
+      <Button>ブックマークを追加</Button>
+    </Empty>
+  </Card>
+</Example>
+
+## タグ入力
+
+自由に書けるタグと候補です。Enter か半角のカンマで入力中の文字を足し（IME の変換中の Enter では足しません）、空の入力欄で Backspace を押すと最後のタグを消し、× で 1 つ消し、候補を押すと足します。変わるたびに `nv-change`（`detail.value` は `string[]`）を出し、`name` を渡すとタグごとにフォームの値を送ります。
+
+<Example
+  code={`<TagInput label="タグ" name="tags" value={['design']} suggestions={['react', 'あとで読む']} placeholder="タグを入力して改行" />`}
+>
+  <div class="w-full max-w-md">
+    <TagInput label="タグ" name="tags" value={['design']} suggestions={['react', 'あとで読む']} placeholder="タグを入力して改行" />
+  </div>
+</Example>
+
+React と Solid は `value` と `onValueChange`、Vue は `v-model`、Svelte は `bind:value`、Angular は `<div nvTagInput>` に `[(value)]`（フォームの名前は `inputName`）です。
+
+## アプリのサイドバー
+
+広い画面でのアプリの主なナビゲーションです。スマートフォンでは同じ行き先を `IconNav variant="bottom"` で出します。今のページは塗り・墨色・太字で示します。アカウントのメニューは `SidebarFooter` に置きます。
+
+<Example
+  code={`<Sidebar>
+  <SidebarBrand href="/">Keeploft</SidebarBrand>
+  <SidebarSection label="ライブラリ">
+    <SidebarLink href="/" icon="bookmark" current>すべて</SidebarLink>
+    <SidebarLink href="/notes" icon="file">ノート</SidebarLink>
+  </SidebarSection>
+  <SidebarSection>
+    <SidebarLink href="/import" icon="download">インポート</SidebarLink>
+  </SidebarSection>
+  <SidebarFooter>…</SidebarFooter>
+</Sidebar>`}
+>
+  <div class="h-96 w-full">
+    <Sidebar>
+      <SidebarBrand href="#">Keeploft</SidebarBrand>
+      <SidebarSection label="ライブラリ">
+        <SidebarLink href="#" icon="bookmark" current>
+          すべて
+        </SidebarLink>
+        <SidebarLink href="#" icon="file">
+          ノート
+        </SidebarLink>
+        <SidebarLink href="#" icon="search">
+          検索
+        </SidebarLink>
+      </SidebarSection>
+      <SidebarSection>
+        <SidebarLink href="#" icon="download">
+          インポート
+        </SidebarLink>
+      </SidebarSection>
+      <SidebarFooter>
+        <Button variant="ghost" block popovertarget="account-menu" aria-haspopup="menu">
+          <Avatar name="山田 花子" size={28} />
+          山田 花子
+        </Button>
+      </SidebarFooter>
+    </Sidebar>
+  </div>
+</Example>
+
+### アカウントのメニュー
+
+アカウントのメニューは、サインイン中の人を示す部分と、面を持たない `Menu`（`glass={false}`）を `Popover` に入れて作ります。名前とメールアドレスはメニューの外に置きます。`role="menu"` の中に入れてよいのはメニューの項目だけです。
+
+<Example
+  code={`<Popover id="account-menu">
+  <p><strong>山田 花子</strong><br />hanako@example.com</p>
+  <Menu label="アカウント" glass={false}>
+    <MenuItem icon="sliders">設定</MenuItem>
+    <MenuSeparator />
+    <MenuItem icon="logout">サインアウト</MenuItem>
+  </Menu>
+</Popover>`}
+>
+  <Popover id="account-menu">
+    <p>
+      <strong>山田 花子</strong>
+      <br />
+      hanako@example.com
+    </p>
+    <Menu label="アカウント" glass={false}>
+      <MenuItem icon="sliders">設定</MenuItem>
+      <MenuSeparator />
+      <MenuItem icon="logout">サインアウト</MenuItem>
+    </Menu>
+  </Popover>
+  <p>上のサイドバーのアカウントのボタンを押してください。</p>
+</Example>
+
+## 属性
+
+| 部品             | 属性                                          | 補足                                               |
+| ---------------- | --------------------------------------------- | -------------------------------------------------- |
+| `Item`           | `title` `href` `meta`、slot `media` `actions` | 子は題名の下に入る                                 |
+| `Empty`          | `title` `icon`                                | 子は説明の文とボタン                               |
+| `TagInput`       | `label` `value` `suggestions` `name`          | ほかに `suggestionsLabel` `removeLabel` `addLabel` |
+| `Sidebar`        | `label`（既定は “Main” / 「メイン」）         |                                                    |
+| `SidebarSection` | `label`                                       | `SidebarLink` を入れる                             |
+| `SidebarLink`    | `href` `icon` `current`                       | `current` で `aria-current="page"`                 |
+
+CSS だけで使うときのクラス: `nv-items` `nv-item` `nv-item__media` `nv-item__body` `nv-item__title` `nv-item__link` `nv-item__actions` `nv-empty` `nv-taginput` `nv-sidebar` `nv-sidebar__brand` `nv-sidebar__section` `nv-sidebar__label` `nv-sidebar__links` `nv-sidebar__link` `nv-sidebar__footer`

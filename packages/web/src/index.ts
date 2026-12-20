@@ -5,3 +5,5 @@ export { treeHTML, type TreeNode } from '@novalumo/ui-core';
 export { commandHTML, type CommandItem, type CommandOptions } from '@novalumo/ui-core';
 /** Builds a table of contents from an array of headings (for innerHTML of `nav.nv-toc`) */
 export { tocHTML, type TocItem, type TocOptions } from '@novalumo/ui-core';
+/** Builds a tag input's tag list and suggestions (for innerHTML of `.nv-taginput__list` and `.nv-taginput__suggestions`) */
+export { tagListHTML, tagSuggestionsHTML, type TagInputLabels } from '@novalumo/ui-core';

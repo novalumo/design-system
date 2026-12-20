@@ -2,13 +2,26 @@ import {
   useEffect,
   useId,
   useRef,
+  useState,
   type CSSProperties,
   type InputHTMLAttributes,
   type ReactNode,
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from 'react';
-import { bindCombobox, bindNumber, bindPassword, cx } from '@novalumo/ui-core';
+import {
+  bindCombobox,
+  bindNumber,
+  bindPassword,
+  bindTagInput,
+  cx,
+  joinTags,
+  normalizeTags,
+  setTagInputValue,
+  splitTags,
+  tagListHTML,
+  tagSuggestionsHTML,
+} from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 import { useMessages } from './locale.tsx';
 
@@ -399,6 +412,108 @@ export function Combobox({
             </div>
           ))}
         </div>
+      </div>
+    </FieldFrame>
+  );
+}
+
+export type TagInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue' | 'name'> &
+  FieldOwn & {
+    /** The chosen tags */
+    value?: string[];
+    /** When a tag is added or removed */
+    onValueChange?: (value: string[]) => void;
+    /** Tags offered as one-press buttons under the input */
+    suggestions?: string[];
+    /** Sends one form value per tag under this name */
+    name?: string;
+    /** Accessible name of the suggestions */
+    suggestionsLabel?: string;
+    /** Name of a tag's remove button. {tag} is replaced with the tag */
+    removeLabel?: string;
+    /** Name of a suggestion's add button. {tag} is replaced with the tag */
+    addLabel?: string;
+  };
+
+/**
+ * Tag input: Enter or a comma adds what was typed, Backspace in an empty input removes the last tag, × removes and suggestions add.
+ * core draws the tags and suggestions, and a changed value is synced without redrawing the input
+ */
+export function TagInput({
+  label,
+  hint,
+  error,
+  requiredLabel,
+  fieldClassName,
+  id,
+  className,
+  required,
+  value,
+  onValueChange,
+  suggestions = [],
+  name,
+  suggestionsLabel,
+  removeLabel,
+  addLabel,
+  ...rest
+}: TagInputProps) {
+  const t = useMessages();
+  requiredLabel ??= t.required;
+  suggestionsLabel ??= t.suggestions;
+  const labels = { remove: removeLabel ?? t.removeTag, add: addLabel ?? t.addTag };
+  const f = useField(id, hint, error);
+  const ref = useRef<HTMLDivElement>(null);
+  const handler = useRef(onValueChange);
+  useEffect(() => {
+    handler.current = onValueChange;
+  });
+  // The first render draws the lists; later changes are synced by the effects below so the input keeps focus
+  const [first] = useState(() => normalizeTags(value ?? []));
+  const [html] = useState(() => ({ list: tagListHTML(first, labels, name), sug: tagSuggestionsHTML(first, suggestions, labels) }));
+  const sugKey = joinTags(suggestions);
+  // setTagInputValue reads the suggestions, name and labels from the data attributes React has just written, so they are dependencies
+  useEffect(() => {
+    const el = ref.current;
+    if (el) setTagInputValue(el, value ?? splitTags(el.getAttribute('data-nv-value')));
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies
+  }, [value, sugKey, name, labels.remove, labels.add]);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const off = bindTagInput(el);
+    const onChange = (e: Event) => handler.current?.((e as CustomEvent<{ value: string[] }>).detail.value);
+    el.addEventListener('nv-change', onChange);
+    return () => {
+      off();
+      el.removeEventListener('nv-change', onChange);
+    };
+  }, []);
+  return (
+    <FieldFrame {...f} label={label} required={required} requiredLabel={requiredLabel} hint={hint} error={error} className={fieldClassName}>
+      <div
+        ref={ref}
+        className="nv-taginput"
+        data-nv-value={joinTags(value ? normalizeTags(value) : first)}
+        data-nv-suggestions={sugKey}
+        data-nv-name={name}
+        data-nv-remove={labels.remove}
+        data-nv-add={labels.add}
+      >
+        <ul className="nv-taginput__list" dangerouslySetInnerHTML={{ __html: html.list }} />
+        <input
+          id={f.controlId}
+          className={cx('nv-input', className)}
+          autoComplete="off"
+          aria-invalid={error != null ? true : undefined}
+          aria-describedby={f.describedBy}
+          {...rest}
+        />
+        <div
+          className="nv-taginput__suggestions"
+          role="group"
+          aria-label={suggestionsLabel}
+          dangerouslySetInnerHTML={{ __html: html.sug }}
+        />
       </div>
     </FieldFrame>
   );

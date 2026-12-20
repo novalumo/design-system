@@ -10,13 +10,24 @@ import {
   DestroyRef,
   numberAttribute,
   computed,
+  effect,
+  viewChild,
   inject,
   input,
   model,
   signal,
   type AfterViewInit,
 } from '@angular/core';
-import { bindCombobox, bindNumber, bindPassword } from '@novalumo/ui-core';
+import {
+  bindCombobox,
+  bindNumber,
+  bindPassword,
+  bindTagInput,
+  joinTags,
+  normalizeTags,
+  tagListHTML,
+  tagSuggestionsHTML,
+} from '@novalumo/ui-core';
 import { NvIcon } from './icon.ts';
 import { injectMessages } from './locale.ts';
 
@@ -235,5 +246,61 @@ export class NvCombobox implements AfterViewInit {
     for (const [k, v] of Object.entries(attrs)) this.renderer.setAttribute(control, k, v);
     const selected = this.options().find((o) => o.value === this.value());
     if (selected) this.renderer.setProperty(control, 'value', selected.label);
+  }
+}
+
+/**
+ * Tag input: Enter or a comma adds what was typed, Backspace in an empty input removes the last tag, × removes and suggestions add.
+ * `<div nvField label="Tags"><div nvTagInput [(value)]="tags" [suggestions]="['design']" inputName="tags"><input nvInput></div></div>`.
+ * core draws the tags and suggestions; inputName sends one form value per tag
+ */
+@Component({
+  selector: 'div[nvTagInput]',
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'nv-taginput',
+    '[attr.data-nv-value]': 'joined()',
+    '[attr.data-nv-suggestions]': 'suggestionsJoined()',
+    '[attr.data-nv-name]': 'inputName() ?? null',
+    '[attr.data-nv-remove]': 'removeLabel()',
+    '[attr.data-nv-add]': 'addLabel()',
+    '(nv-change)': 'value.set($any($event).detail.value)',
+  },
+  template: `<ul class="nv-taginput__list" #list></ul><ng-content /><div class="nv-taginput__suggestions" role="group" [attr.aria-label]="suggestionsLabel()" #sug></div>`,
+})
+export class NvTagInput implements AfterViewInit {
+  /** The chosen tags */
+  readonly value = model<string[]>([]);
+  /** Tags offered as one-press buttons under the input */
+  readonly suggestions = input<string[]>([]);
+  /** Sends one form value per tag under this name */
+  readonly inputName = input<string>();
+  readonly suggestionsLabel = input(injectMessages().suggestions);
+  /** Name of a tag's remove button. {tag} is replaced with the tag */
+  readonly removeLabel = input(injectMessages().removeTag);
+  /** Name of a suggestion's add button. {tag} is replaced with the tag */
+  readonly addLabel = input(injectMessages().addTag);
+  private readonly tags = computed(() => normalizeTags(this.value() ?? []));
+  protected readonly joined = computed(() => joinTags(this.tags()));
+  protected readonly suggestionsJoined = computed(() => joinTags(this.suggestions()));
+  private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
+  private readonly sug = viewChild.required<ElementRef<HTMLElement>>('sug');
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly renderer = inject(Renderer2);
+
+  constructor() {
+    // The template's [innerHTML] sanitizer drops attributes, so Renderer sets it. Redrawing the lists leaves the input (and its focus) alone
+    effect(() => {
+      const labels = { remove: this.removeLabel(), add: this.addLabel() };
+      this.renderer.setProperty(this.list().nativeElement, 'innerHTML', tagListHTML(this.tags(), labels, this.inputName()));
+      this.renderer.setProperty(this.sug().nativeElement, 'innerHTML', tagSuggestionsHTML(this.tags(), this.suggestions(), labels));
+    });
+    bindOnRender(bindTagInput);
+  }
+
+  ngAfterViewInit(): void {
+    const control = this.host.nativeElement.querySelector('input:not([type="hidden"])');
+    if (control) this.renderer.setAttribute(control, 'autocomplete', 'off');
   }
 }

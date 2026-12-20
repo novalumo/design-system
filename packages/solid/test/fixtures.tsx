@@ -2,6 +2,16 @@ import type { JSX } from '@solidjs/web';
 import { commandItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
 import {
   Calendar,
+  Empty,
+  Icon,
+  Item,
+  ItemList,
+  Sidebar,
+  SidebarBrand,
+  SidebarFooter,
+  SidebarLink,
+  SidebarSection,
+  TagInput,
   Combobox,
   Segment,
   Segmented,
@@ -253,6 +263,56 @@ export const fixtures: Record<CaseName, () => JSX.Element> = {
       ]}
     />
   ),
+  items: () => (
+    <ItemList>
+      <Item
+        title="デザイントークン"
+        href="/b/1"
+        meta="example.com"
+        media={<Icon name="file" />}
+        actions={
+          <Button variant="ghost" iconOnly aria-label="お気に入り" aria-pressed="true">
+            <Icon name="heart" />
+          </Button>
+        }
+      >
+        <span>design</span>
+      </Item>
+      <Item title="短い題名" />
+    </ItemList>
+  ),
+  empty: () => (
+    <Empty icon="bookmark" title="ブックマークはまだありません">
+      右下の＋から追加できます
+    </Empty>
+  ),
+  emptyPlain: () => <Empty title="一致するものはありません" />,
+  tagInput: () => (
+    <TagInput label="タグ" id="tags" name="tags" value={['design']} suggestions={['design', 'react']} placeholder="タグを入力して改行" />
+  ),
+  sidebar: () => (
+    <Sidebar>
+      <SidebarBrand href="/">Keeploft</SidebarBrand>
+      <SidebarSection label="ライブラリ">
+        <SidebarLink href="/" icon="bookmark" current>
+          すべて
+        </SidebarLink>
+        <SidebarLink href="/notes">ノート</SidebarLink>
+      </SidebarSection>
+      <SidebarSection>
+        <SidebarLink href="/import">インポート</SidebarLink>
+      </SidebarSection>
+      <SidebarFooter>山田</SidebarFooter>
+    </Sidebar>
+  ),
+  menuChoice: () => (
+    <Menu label="並べ替え">
+      <MenuItem checked>新しい順</MenuItem>
+      <MenuItem checked={false}>タイトル順</MenuItem>
+      <MenuItem icon="logout">サインアウト</MenuItem>
+    </Menu>
+  ),
+  cardNote: () => <Card tone="yellow">メモ</Card>,
   calendar: () => <Calendar id="cal" value="2026-12-19" today="2026-12-19" min="2026-12-03" />,
   commandPalette: () => <CommandPalette id="cmd" items={commandItems} placeholder="何をしますか" hotkey="k" />,
   tree: () => <Tree label="ファイル" items={treeItems} value="src/tree.ts" />,
