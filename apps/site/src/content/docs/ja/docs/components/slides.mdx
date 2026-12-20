@@ -25,13 +25,13 @@ import SlideDemo from '../../../../../components/SlideDemo.astro';
 | `section`         | 章の前の扉。ラベル（章の番号）と見出し                       |
 | `statement`       | 伝えたい一言を真ん中に                                       |
 
-地の色は `tone` で `mint`・`sky`・`peach`・`muted`・`brand`（ブランドのグラデーション。[CTA の帯](/ja/docs/components/landing/#cta-の帯)と同じく文字とフォーカスの輪は墨色）にできます。指定しなければ地は `canvas` なので、`data-theme="dark"` を付ければ暗いスライドになります。`decor` で[ヒーロー](/ja/docs/components/landing/#ヒーロー)と同じまるとドットの飾りを付けます。
+地の色は `tone` で `mint`・`sky`・`peach`・`muted`・`brand`（ブランドのグラデーション。[CTA の帯](/ja/docs/components/landing/#cta-の帯)と同じく文字とフォーカスの輪は墨色）にできます。指定しなければ地は `canvas` なので、`data-theme="dark"` を付ければ暗いスライドになります。`decor` で[ヒーロー](/ja/docs/components/landing/#ヒーロー)と同じまるとドットの飾りを付けます。`brand` と `decor` はどちらもブランドのグラデーションを使うので、必要なスライドだけに絞り、ふだんは無地の色を使います。
 
-見出しの一部を強めるときは `title` を渡さず、本文のいちばん初めに見出しを自分で書きます（`<h1 class="nv-heading nv-slide__title">…<span class="nv-gradient-mark">…</span></h1>`）。
+見出しを自分で組みたいとき（改行や強調を入れるなど）は `title` を渡さず、本文のいちばん初めに見出しを書きます（`<h1 class="nv-heading nv-slide__title">…</h1>`）。
 
 <Example
   stack
-  code={`<Slide layout="cover" eyebrow="2026.12 会社説明会" title="技術で、よろこびを。" lead="新しい光で、人を笑顔にするプロダクトをつくる" decor>
+  code={`<Slide layout="cover" eyebrow="2026.12 会社説明会" title="技術で、よろこびを。" lead="新しい光で、人を笑顔にするプロダクトをつくる">
   <p>株式会社ノバルモ</p>
 </Slide>`}
 >
@@ -49,7 +49,7 @@ import SlideDemo from '../../../../../components/SlideDemo.astro';
 
 <Example
   stack
-  code={`<Slide layout="statement" tone="brand" title="小さく始めて、長く続ける。">
+  code={`<Slide layout="statement" tone="mint" title="小さく始めて、長く続ける。">
   <SlideFooter label="Novalumo 会社説明" page={8} total={12} />
 </Slide>`}
 >
@@ -82,7 +82,7 @@ import SlideDemo from '../../../../../components/SlideDemo.astro';
       <li>受託開発<ul><li>業務システム</li><li>Web サイト</li></ul></li>
       <li>技術支援</li>
     </ul>
-    <p>2024 年の創業から<br /><strong class="nv-gradient-mark">30 件以上</strong></p>
+    <p>2024 年の創業から<br /><strong>30 件以上</strong></p>
   </SlideColumns>
   <SlideFooter label="Novalumo 会社説明" page={5} total={12} />
 </Slide>`}
@@ -101,7 +101,7 @@ import SlideDemo from '../../../../../components/SlideDemo.astro';
 フレームワークを使わないときはクラスをそのまま書きます。読み込む動きはありません。
 
 ```html
-<section class="nv-slide nv-slide--cover nv-slide--decor">
+<section class="nv-slide nv-slide--cover">
   <header class="nv-slide__head">
     <span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>2026.12 会社説明会</span>
     <h1 class="nv-heading nv-slide__title">技術で、よろこびを。</h1>

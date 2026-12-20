@@ -11,7 +11,7 @@ const deck = ja ? 'Novalumo 会社説明' : 'Novalumo company overview';
 {ja ? (<>
 
 {which === 'cover' && (
-  <Slide layout="cover" eyebrow="2026.12 会社説明会" title="技術で、よろこびを。" lead="新しい光で、人を笑顔にするプロダクトをつくる" decor>
+  <Slide layout="cover" eyebrow="2026.12 会社説明会" title="技術で、よろこびを。" lead="新しい光で、人を笑顔にするプロダクトをつくる">
     <p>株式会社ノバルモ</p>
   </Slide>
 )}
@@ -28,13 +28,13 @@ const deck = ja ? 'Novalumo 会社説明' : 'Novalumo company overview';
         <li>受託開発<ul><li>業務システム</li><li>Web サイト</li></ul></li>
         <li>技術支援</li>
       </ul>
-      <p>2024 年の創業から<br /><strong class="nv-gradient-mark">30 件以上</strong></p>
+      <p>2024 年の創業から<br /><strong>30 件以上</strong></p>
     </SlideColumns>
     <SlideFooter label={deck} page={5} total={12} />
   </Slide>
 )}
 {which === 'statement' && (
-  <Slide layout="statement" tone="brand" title="小さく始めて、長く続ける。">
+  <Slide layout="statement" tone="mint" title="小さく始めて、長く続ける。">
     <SlideFooter label={deck} page={8} total={12} />
   </Slide>
 )}
@@ -51,7 +51,7 @@ const deck = ja ? 'Novalumo 会社説明' : 'Novalumo company overview';
 </>) : (<>
 
 {which === 'cover' && (
-  <Slide layout="cover" eyebrow="December 2026 briefing" title="Bringing joy through technology." lead="Products that make people smile with a new light" decor>
+  <Slide layout="cover" eyebrow="December 2026 briefing" title="Bringing joy through technology." lead="Products that make people smile with a new light">
     <p>Novalumo Inc.</p>
   </Slide>
 )}
@@ -68,13 +68,13 @@ const deck = ja ? 'Novalumo 会社説明' : 'Novalumo company overview';
         <li>Contract development<ul><li>Business systems</li><li>Websites</li></ul></li>
         <li>Technical support</li>
       </ul>
-      <p><strong class="nv-gradient-mark">Over 30 projects</strong><br />since 2024</p>
+      <p><strong>Over 30 projects</strong><br />since 2024</p>
     </SlideColumns>
     <SlideFooter label={deck} page={5} total={12} />
   </Slide>
 )}
 {which === 'statement' && (
-  <Slide layout="statement" tone="brand" title="Start small, keep going.">
+  <Slide layout="statement" tone="mint" title="Start small, keep going.">
     <SlideFooter label={deck} page={8} total={12} />
   </Slide>
 )}

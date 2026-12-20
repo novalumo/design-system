@@ -19,10 +19,10 @@ const footer = (page: number): string =>
   `<footer class="nv-slide__footer"><span>Novalumo 会社説明</span><span class="nv-slide__page"><span aria-hidden="true">${page} / 12</span><span class="nv-visually-hidden">12 枚中 ${page} 枚目</span></span></footer>`;
 
 export const 表紙: Story = {
-  render: () => `<section class="nv-slide nv-slide--cover nv-slide--decor" style="max-width:960px">
+  render: () => `<section class="nv-slide nv-slide--cover" style="max-width:960px">
     <header class="nv-slide__head">
       <span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>2026.12 会社説明会</span>
-      <h1 class="nv-heading nv-slide__title">技術で、<span class="nv-gradient-mark">よろこび</span>を。</h1>
+      <h1 class="nv-heading nv-slide__title">技術で、よろこびを。</h1>
       <p class="nv-slide__lead">新しい光で、人を笑顔にするプロダクトをつくる</p>
     </header>
     <div class="nv-slide__body"><p>株式会社ノバルモ</p></div>
@@ -49,7 +49,7 @@ export const 本文と2段組み: Story = {
 };
 
 export const 一言: Story = {
-  render: () => `<section class="nv-slide nv-slide--statement nv-slide--brand" style="max-width:960px">
+  render: () => `<section class="nv-slide nv-slide--statement nv-slide--mint" style="max-width:960px">
     <header class="nv-slide__head"><h2 class="nv-heading nv-slide__title">小さく始めて、長く続ける。</h2></header>
     <div class="nv-slide__body"></div>
   </section>`,

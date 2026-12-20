@@ -25,13 +25,13 @@ Components for building presentations with the design system, in [Slidev](/docs/
 | `section`           | The divider before a chapter. Label (a chapter number) and title            |
 | `statement`         | One message in the centre                                                   |
 
-`tone` sets the background: `mint`, `sky`, `peach`, `muted` or `brand` (the brand gradient, with ink text and focus ring as on the [CTA band](/docs/components/landing/#cta-band)). Without it the background is `canvas`, so `data-theme="dark"` makes a dark slide. `decor` adds the circle-and-dot decoration of the [hero](/docs/components/landing/#hero).
+`tone` sets the background: `mint`, `sky`, `peach`, `muted` or `brand` (the brand gradient, with ink text and focus ring as on the [CTA band](/docs/components/landing/#cta-band)). Without it the background is `canvas`, so `data-theme="dark"` makes a dark slide. `decor` adds the circle-and-dot decoration of the [hero](/docs/components/landing/#hero). Both `brand` and `decor` use the brand gradient, so keep them for the rare slide that needs them; use the plain tones by default.
 
-To emphasize part of the title, leave out `title` and write the heading yourself as the body's first element: `<h1 class="nv-heading nv-slide__title">…<span class="nv-gradient-mark">…</span></h1>`.
+To mark up the title yourself (for example, with a line break or emphasis), leave out `title` and write the heading as the body's first element: `<h1 class="nv-heading nv-slide__title">…</h1>`.
 
 <Example
   stack
-  code={`<Slide layout="cover" eyebrow="December 2026 briefing" title="Bringing joy through technology." lead="Products that make people smile with a new light" decor>
+  code={`<Slide layout="cover" eyebrow="December 2026 briefing" title="Bringing joy through technology." lead="Products that make people smile with a new light">
   <p>Novalumo Inc.</p>
 </Slide>`}
 >
@@ -49,7 +49,7 @@ To emphasize part of the title, leave out `title` and write the heading yourself
 
 <Example
   stack
-  code={`<Slide layout="statement" tone="brand" title="Start small, keep going.">
+  code={`<Slide layout="statement" tone="mint" title="Start small, keep going.">
   <SlideFooter label="Novalumo company overview" page={8} total={12} />
 </Slide>`}
 >
@@ -82,7 +82,7 @@ To emphasize part of the title, leave out `title` and write the heading yourself
       <li>Contract development<ul><li>Business systems</li><li>Websites</li></ul></li>
       <li>Technical support</li>
     </ul>
-    <p><strong class="nv-gradient-mark">Over 30 projects</strong><br />since 2024</p>
+    <p><strong>Over 30 projects</strong><br />since 2024</p>
   </SlideColumns>
   <SlideFooter label="Novalumo company overview" page={5} total={12} />
 </Slide>`}
@@ -101,7 +101,7 @@ The number is shown as “5 / 12” and read out as “Slide 5 of 12” (“12 �
 Without a framework, write the classes directly. There is no behaviour to load.
 
 ```html
-<section class="nv-slide nv-slide--cover nv-slide--decor">
+<section class="nv-slide nv-slide--cover">
   <header class="nv-slide__head">
     <span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>December 2026 briefing</span>
     <h1 class="nv-heading nv-slide__title">Bringing joy through technology.</h1>
