@@ -2,9 +2,9 @@
 import type { HTMLAttributes } from 'astro/types';
 import { bandClass, cx, type BandTone } from '@novalumo/ui-core';
 
-/** Band: a rounded block of colour that sets a section apart. tone="ink" is dark and switches the components inside to their dark look */
-type Props = HTMLAttributes<'section'> & { tone?: BandTone };
-const { tone = 'muted', class: className, ...rest } = Astro.props;
+/** Band: a rounded block of colour that sets a section apart. tone="ink" is dark and switches the components inside to their dark look. bleed runs edge to edge with the content aligned to the page width (place it outside the page container) */
+type Props = HTMLAttributes<'section'> & { tone?: BandTone; bleed?: boolean };
+const { tone = 'muted', bleed = false, class: className, ...rest } = Astro.props;
 ---
 
-<section class={cx(bandClass(tone), className)} data-theme={tone === 'ink' ? 'dark' : undefined} {...rest}><slot /></section>
+<section class={cx(bandClass(tone, bleed), className)} data-theme={tone === 'ink' ? 'dark' : undefined} {...rest}><slot /></section>

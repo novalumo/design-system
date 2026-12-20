@@ -2,7 +2,7 @@
 /** Hero, CTA, feature and form samples (kept in Astro because formatting MDX splits lines and adds paragraphs) */
 import { Band, Button, Cta, Feature, FeatureGrid, Form, FormActions, FormRow, Hero, Input, Media, SectionHeader, Split, Textarea } from '@novalumo/ui-astro';
 
-type Props = { which: 'hero' | 'heroCenter' | 'cta' | 'ctaTone' | 'feature' | 'featureDivided' | 'band' | 'split' | 'form' };
+type Props = { which: 'hero' | 'heroCenter' | 'heroCover' | 'bandBleed' | 'cta' | 'ctaTone' | 'feature' | 'featureDivided' | 'band' | 'split' | 'form' };
 const { which } = Astro.props;
 const ja = Astro.locals.starlightRoute?.locale === 'ja';
 ---
@@ -20,6 +20,17 @@ const ja = Astro.locals.starlightRoute?.locale === 'ja';
   <Hero align="center" eyebrow="Service" title="一緒につくる" lead="企画から運用まで、小さなチームで伴走します。" class="w-full px-8" data-theme="dark">
     <Button href="#">お問い合わせ</Button>
   </Hero>
+)}
+{which === 'heroCover' && (
+  <Hero cover eyebrow="Novalumo" title="技術で、よろこびを。" lead="新しい光で、人を笑顔にするプロダクトをつくっています。" class="w-full" style="min-height: 26rem; --nv-page-max: 40rem" data-theme="dark">
+    <div class="nv-hero__media"><img src="/images/sample.svg" alt="" /></div>
+    <Button href="#" arrow>相談する</Button>
+  </Hero>
+)}
+{which === 'bandBleed' && (
+  <Band bleed tone="brand" class="w-full" style="--nv-page-max: 32rem">
+    <SectionHeader eyebrow="News" title="お知らせ" />
+  </Band>
 )}
 {which === 'cta' && (
   <Cta title="まずはお気軽にご相談ください" lead="企画の段階でも大丈夫です。2 営業日以内にお返事します。" class="w-full">
@@ -84,6 +95,17 @@ const ja = Astro.locals.starlightRoute?.locale === 'ja';
   <Hero align="center" eyebrow="Service" title="Build it together" lead="A small team at your side, from planning to operation." class="w-full px-8" data-theme="dark">
     <Button href="#">Contact</Button>
   </Hero>
+)}
+{which === 'heroCover' && (
+  <Hero cover eyebrow="Novalumo" title="Bringing joy through technology." lead="We build products that make people smile with a new light." class="w-full" style="min-height: 26rem; --nv-page-max: 40rem" data-theme="dark">
+    <div class="nv-hero__media"><img src="/images/sample.svg" alt="" /></div>
+    <Button href="#" arrow>Contact us</Button>
+  </Hero>
+)}
+{which === 'bandBleed' && (
+  <Band bleed tone="brand" class="w-full" style="--nv-page-max: 32rem">
+    <SectionHeader eyebrow="News" title="News" />
+  </Band>
 )}
 {which === 'cta' && (
   <Cta title="Feel free to get in touch" lead="Even at the idea stage. We reply within two business days." class="w-full">

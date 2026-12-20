@@ -38,6 +38,23 @@ Components for the large headline at the top of corporate and product pages, the
   <LandingDemo which="heroCenter" />
 </Example>
 
+### Cover image
+
+`cover` lets one image fill the whole hero, edge to edge. Put the hero outside the page container and the image in a `.nv-hero__media` child; the text sits at the bottom left, lined up with the page width (see [Page width](#page-width)).
+
+- A flat ink scrim (`--nv-hero-scrim`, 0.6 by default) keeps the text readable whatever the image, so add `data-theme="dark"`. Lower the scrim only for images that are dark everywhere.
+- The image is decoration behind the h1, so give it `alt=""` unless it says something the text does not.
+
+<Example
+  stack
+  code={`<Hero cover eyebrow="Novalumo" title="Bringing joy through technology." lead="We build products that make people smile with a new light." data-theme="dark">
+  <div class="nv-hero__media"><img src="/images/hero.webp" alt="" /></div>
+  <Button href="/contact" arrow>Contact us</Button>
+</Hero>`}
+>
+  <LandingDemo which="heroCover" />
+</Example>
+
 ## CTA band
 
 `Cta` is a band that invites the next action (contact, requesting materials, applying for a job), at the end of a page and the like. Buttons sit to the right of the heading (h2 by default, h3 with `level={3}`) and lead, and move below when the container is narrow.
@@ -107,6 +124,36 @@ Unlike cards, features have no surface, so do not mix them into the same row as 
 >
   <LandingDemo which="band" />
 </Example>
+
+`bleed` runs the band edge to edge, without corners, and lines its content up with the page width. A rounded band inside the container narrows its content by its own padding, so on a page that alternates plain sections and bands the columns no longer line up; with `bleed`, a section on a band is exactly as wide as one without. Put a `bleed` band outside the page container.
+
+<Example
+  stack
+  code={`<Band bleed>
+  <SectionHeader eyebrow="News" title="News" />
+</Band>`}
+>
+  <LandingDemo which="bandBleed" />
+</Example>
+
+## Page width
+
+`Hero cover`, `Band bleed` and the full-width `Navbar` and `Footer` (`variant="corporate"`) are as wide as the screen but keep their content as wide as the page. Tell them the page's width with two variables, set to match your container:
+
+- `--nv-page-max`: the container's max width, gutters included (76rem by default).
+- `--nv-page-gutter`: the container's side padding (`--nv-space-5` by default).
+
+```css
+:root {
+  --nv-page-max: 72rem;
+  --nv-page-gutter: 1.25rem;
+}
+@media (min-width: 40rem) {
+  :root {
+    --nv-page-gutter: 2rem;
+  }
+}
+```
 
 ## Split and media
 

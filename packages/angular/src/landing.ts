@@ -40,7 +40,9 @@ export class NvHero {
   readonly align = input<HeroAlign>('start');
   /** Adds the circle-and-dot decoration */
   readonly decor = input(false, { transform: booleanAttribute });
-  protected readonly cls = computed(() => heroClass({ align: this.align(), decor: this.decor() }));
+  /** The image (in a .nv-hero__media child) fills the hero edge to edge; add data-theme="dark" */
+  readonly cover = input(false, { transform: booleanAttribute });
+  protected readonly cls = computed(() => heroClass({ align: this.align(), decor: this.decor(), cover: this.cover() }));
   protected readonly dot = computed(() => dotClass(this.tone()));
 }
 
@@ -92,7 +94,9 @@ export class NvFeatureGrid {
 @Directive({ selector: 'section[nvBand]', host: { '[class]': 'cls()', '[attr.data-theme]': "tone() === 'ink' ? 'dark' : null" } })
 export class NvBand {
   readonly tone = input<BandTone>('muted');
-  protected readonly cls = computed(() => bandClass(this.tone()));
+  /** Run edge to edge with the content aligned to the page width (place it outside the page container) */
+  readonly bleed = input(false, { transform: booleanAttribute });
+  protected readonly cls = computed(() => bandClass(this.tone(), this.bleed()));
 }
 
 /** Split: two children side by side (text and media), stacked when narrow. `<div nvSplit reverse>` puts the second child on the left */

@@ -90,6 +90,8 @@ const { name } = Astro.props;
 {name === 'featureGridDivided' && <FeatureGrid divided><Feature level={4} title="既定" /></FeatureGrid>}
 {name === 'sectionHeaderEyebrow' && <SectionHeader eyebrow="Service" title="事業紹介" />}
 {name === 'band' && <Band><p>本文</p></Band>}
+{name === 'bandBleed' && <Band bleed><p>本文</p></Band>}
+{name === 'heroCover' && <Hero cover title="見出し" />}
 {name === 'bandInk' && <Band tone="ink"><p>本文</p></Band>}
 {name === 'split' && <Split><p>文</p><Media><span>図</span></Media></Split>}
 {name === 'splitReverse' && <Split reverse><p>文</p><Media ratio="circle" decor><span>図</span></Media></Split>}

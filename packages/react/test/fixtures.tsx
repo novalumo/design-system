@@ -371,6 +371,12 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
     </FeatureGrid>
   ),
   sectionHeaderEyebrow: () => <SectionHeader eyebrow="Service" title="事業紹介" />,
+  bandBleed: () => (
+    <Band bleed>
+      <p>本文</p>
+    </Band>
+  ),
+  heroCover: () => <Hero cover title="見出し" />,
   band: () => (
     <Band>
       <p>本文</p>

@@ -193,6 +193,10 @@ export const cases = {
   featureGridDivided: `<div class="nv-feature-grid nv-feature-grid--divided"><div class="nv-feature"><span class="nv-feature__icon">${CHECK}</span><h4 class="nv-heading nv-feature__title">既定</h4><div class="nv-feature__text"></div></div></div>`,
   /** <SectionHeader eyebrow="Service" title="事業紹介" /> */
   sectionHeaderEyebrow: `<div class="nv-section-header"><div class="nv-section-header__text"><span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>Service</span><h2 class="nv-heading nv-section-header__title">事業紹介</h2></div></div>`,
+  /** <Band bleed><p>本文</p></Band> */
+  bandBleed: `<section class="nv-band nv-band--bleed"><p>本文</p></section>`,
+  /** <Hero cover title="見出し" /> */
+  heroCover: `<section class="nv-hero nv-hero--cover"><div class="nv-hero__text"><h1 class="nv-heading nv-hero__title">見出し</h1></div></section>`,
   /** <Band><p>本文</p></Band> */
   band: `<section class="nv-band"><p>本文</p></section>`,
   /** <Band tone="ink"><p>本文</p></Band> */
