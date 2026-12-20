@@ -1,5 +1,15 @@
 # @novalumo/ui-css
 
+## 0.15.0
+
+### Minor Changes
+
+- Add `Hero cover` (one image fills the hero edge to edge under a flat scrim, text aligned to the page width) and `Band bleed` (an edge-to-edge band whose content lines up with the page width, so sections on and off bands are equally wide). Both read the new `--nv-page-max` with `--nv-page-gutter`; the full-width navbar and corporate footer fall back to `--nv-page-max` too.
+
+### Patch Changes
+
+- @novalumo/design-tokens@0.15.0
+
 ## 0.14.1
 
 ### Patch Changes

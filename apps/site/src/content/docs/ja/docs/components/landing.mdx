@@ -38,6 +38,23 @@ import LandingDemo from '../../../../../components/LandingDemo.astro';
   <LandingDemo which="heroCenter" />
 </Example>
 
+### 全面の画像
+
+`cover` は 1 枚の画像をヒーロー全体に端から端まで敷きます。ヒーローはページのコンテナの外に置き、画像は子の `.nv-hero__media` に入れます。文字は左下に置かれ、ページの幅にそろいます（[ページの幅](#ページの幅)を参照）。
+
+- どんな画像でも文字が読めるよう、墨色の平らな幕（`--nv-hero-scrim`、既定 0.6）を重ねます。`data-theme="dark"` を付けてください。幕を薄くするのは、全体が暗い画像のときだけにします。
+- 画像は h1 の後ろの飾りなので、本文にない内容を伝えるのでなければ `alt=""` にします。
+
+<Example
+  stack
+  code={`<Hero cover eyebrow="Novalumo" title="技術で、よろこびを。" lead="新しい光で、人を笑顔にするプロダクトをつくっています。" data-theme="dark">
+  <div class="nv-hero__media"><img src="/images/hero.webp" alt="" /></div>
+  <Button href="/contact" arrow>相談する</Button>
+</Hero>`}
+>
+  <LandingDemo which="heroCover" />
+</Example>
+
 ## CTA の帯
 
 `Cta` はページの終わりなどで次の行動（問い合わせ・資料請求・採用への応募）に誘う帯です。見出し（既定は h2、`level={3}` で h3）と補足文の右にボタンを置き、置いた場所が狭いとボタンが下に回ります。
@@ -107,6 +124,36 @@ import LandingDemo from '../../../../../components/LandingDemo.astro';
 >
   <LandingDemo which="band" />
 </Example>
+
+`bleed` は帯を角なしで端から端まで伸ばし、中身をページの幅にそろえます。コンテナの中の角丸の帯は、自分の余白のぶん中身が狭くなるので、地の区切りと帯を交互に置くページでは列の幅がそろいません。`bleed` なら、帯の上の区切りも地の区切りとちょうど同じ幅になります。`bleed` の帯はページのコンテナの外に置きます。
+
+<Example
+  stack
+  code={`<Band bleed>
+  <SectionHeader eyebrow="News" title="お知らせ" />
+</Band>`}
+>
+  <LandingDemo which="bandBleed" />
+</Example>
+
+## ページの幅
+
+`Hero cover`・`Band bleed`・全幅の `Navbar` と `Footer`（`variant="corporate"`）は、画面いっぱいに広がりつつ中身はページの幅に保ちます。ページの幅は 2 つの変数で伝え、コンテナに合わせて設定します。
+
+- `--nv-page-max`: 左右の余白を含むコンテナの最大幅（既定 76rem）
+- `--nv-page-gutter`: コンテナの左右の余白（既定 `--nv-space-5`）
+
+```css
+:root {
+  --nv-page-max: 72rem;
+  --nv-page-gutter: 1.25rem;
+}
+@media (min-width: 40rem) {
+  :root {
+    --nv-page-gutter: 2rem;
+  }
+}
+```
 
 ## 2 列と画像の枠
 

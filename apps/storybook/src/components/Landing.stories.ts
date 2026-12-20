@@ -31,6 +31,18 @@ export const ヒーロー: Story = {
   </section>`,
 };
 
+export const 全面の画像のヒーロー: Story = {
+  render: () => `<section class="nv-hero nv-hero--cover" data-theme="dark" style="min-height:480px">
+    <div class="nv-hero__text">
+      <span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>Novalumo</span>
+      <h1 class="nv-heading nv-hero__title">技術で、よろこびを。</h1>
+      <p class="nv-hero__lead">新しい光で、人を笑顔にするプロダクトをつくっています。</p>
+    </div>
+    <div class="nv-hero__media"><img src="./sample.svg" alt="" /></div>
+    <a class="nv-button" href="#">相談する<span class="nv-arrow">${arrow()}</span></a>
+  </section>`,
+};
+
 export const CTA_の帯: Story = {
   render: () => `<section class="nv-cta">
     <div class="nv-cta__text"><h2 class="nv-heading nv-cta__title">まずはお気軽にご相談ください</h2><p class="nv-cta__lead">企画の段階でも大丈夫です。</p></div>
@@ -59,6 +71,11 @@ export const 帯: Story = {
     <section class="nv-band"><div class="nv-section-header"><div class="nv-section-header__text"><span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>Service</span><h2 class="nv-heading nv-section-header__title">事業紹介</h2></div></div></section>
     <section class="nv-band nv-band--ink" data-theme="dark"><div class="nv-section-header"><div class="nv-section-header__text"><span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>Mission</span><h2 class="nv-heading nv-section-header__title">技術で、毎日に光を</h2><p class="nv-section-header__lead">仕事と暮らしを少し明るくする、小さな道具をつくります。</p></div></div></section>
   </div>`,
+};
+
+export const 端まで伸ばす帯: Story = {
+  render: () =>
+    `<section class="nv-band nv-band--bleed" style="--nv-page-max:40rem"><div class="nv-section-header"><div class="nv-section-header__text"><span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>News</span><h2 class="nv-heading nv-section-header__title">お知らせ</h2></div></div></section>`,
 };
 
 export const 二列と画像の枠: Story = {

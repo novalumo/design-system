@@ -47,6 +47,43 @@
   .nv-hero--center > .nv-hero__text {
     align-items: center;
   }
+  /*
+   * Cover: an image fills the hero edge to edge, with the text at the bottom left. Place it outside the page
+   * container; the text lines up with the page width (--nv-page-max, 76rem by default, with --nv-page-gutter).
+   * Put the image in .nv-hero__media. A flat ink scrim (--nv-hero-scrim, 0.6 by default) keeps text readable
+   * on any image: at 0.6 even a white pixel ends up dark enough for 4.5:1 with light text, so add data-theme="dark"
+   */
+  .nv-hero--cover {
+    align-content: flex-end;
+    min-height: min(88svh, 760px);
+    padding-inline: max(
+      var(--nv-page-gutter, var(--nv-space-5)),
+      (100% - var(--nv-page-max, 76rem)) / 2 + var(--nv-page-gutter, var(--nv-space-5))
+    );
+    background: #0b1220;
+  }
+  .nv-hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .nv-hero__media > :is(img, video, picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .nv-hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(11 18 32 / var(--nv-hero-scrim, 0.6));
+  }
+  /* Muted text can fall below 4.5:1 over a bright part of the image, so the lead uses the full text colour */
+  .nv-hero--cover .nv-hero__lead {
+    color: var(--nv-color-fg);
+  }
+
   /* Circle and dot: a large brand circle and a small ink dot on the right. They sit behind the text, so the circle is pale to keep the text readable */
   .nv-hero--decor::before,
   .nv-hero--decor::after {
@@ -255,6 +292,18 @@
     border-radius: var(--nv-radius-xl);
     background: var(--nv-color-surface-muted);
     color: var(--nv-color-fg);
+  }
+  /*
+   * Bleed: the band runs edge to edge and its content lines up with the page width, so a section on a band is
+   * exactly as wide as one without (a rounded band inside the container would narrow it by its padding).
+   * Place it outside the page container
+   */
+  .nv-band--bleed {
+    padding-inline: max(
+      var(--nv-page-gutter, var(--nv-space-5)),
+      (100% - var(--nv-page-max, 76rem)) / 2 + var(--nv-page-gutter, var(--nv-space-5))
+    );
+    border-radius: 0;
   }
   .nv-band--brand {
     --nv-media-ring: var(--nv-color-tint-mint);
