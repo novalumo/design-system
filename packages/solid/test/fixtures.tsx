@@ -62,6 +62,7 @@ import {
   PageHeader,
   SectionHeader,
   DescriptionList,
+  Table,
   DescriptionItem,
   Hero,
   Cta,
@@ -347,6 +348,22 @@ export const fixtures: Record<CaseName, () => JSX.Element> = {
       <DescriptionItem term="資本金">100 万円</DescriptionItem>
       <DescriptionItem term="設立">2024年</DescriptionItem>
     </DescriptionList>
+  ),
+  table: () => (
+    <Table label="請求書">
+      <thead>
+        <tr>
+          <th>請求日</th>
+          <th class="nv-table__num">金額</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2026-12-01</td>
+          <td class="nv-table__num">11,000 円</td>
+        </tr>
+      </tbody>
+    </Table>
   ),
   hero: () => (
     <Hero eyebrow="Novalumo" title="技術で、よろこびを" lead="説明" decor>

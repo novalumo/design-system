@@ -8,6 +8,18 @@ import { injectMessages } from './locale.ts';
 export class NvItemList {}
 
 /**
+ * Data table: `<div nvTable label="Invoices"><table>…</table></div>`. The div is a named, focusable region that scrolls
+ * a wide table sideways. Put nv-table__num on number cells
+ */
+@Directive({
+  selector: 'div[nvTable]',
+  host: { class: 'nv-table', role: 'region', tabindex: '0', '[attr.aria-label]': 'label()' },
+})
+export class NvTable {
+  readonly label = input.required<string>();
+}
+
+/**
  * One row of an item list. `<li nvItem heading="Title" link="/b/1" meta="example.com"><span nvItemMedia><img …></span><span>tags</span><div nvItemActions>…</div></li>`.
  * nvItemMedia goes on the left, nvItemActions on the right, and other content under the title and meta. link makes the whole row open it
  */

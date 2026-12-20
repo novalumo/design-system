@@ -5045,6 +5045,58 @@
     justify-content: flex-start;
   }
 
+  .nv-table {
+    overscroll-behavior-x: contain;
+    border-radius: var(--nv-radius-xs);
+    overflow-x: auto;
+  }
+
+  .nv-table:focus-visible {
+    outline: 2px solid var(--nv-color-focus);
+    outline-offset: 2px;
+  }
+
+  .nv-table > table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: var(--nv-text-sm);
+    line-height: 1.7;
+  }
+
+  .nv-table :where(th, td) {
+    padding: var(--nv-space-3);
+    border-bottom: 1px solid var(--nv-color-border);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .nv-table :where(th, td):first-child {
+    padding-inline-start: 0;
+  }
+
+  .nv-table :where(th, td):last-child {
+    padding-inline-end: 0;
+  }
+
+  .nv-table :where(thead th) {
+    padding-block: var(--nv-space-2);
+    border-bottom-color: var(--nv-color-border-strong);
+    color: var(--nv-color-fg-muted);
+    font-size: var(--nv-text-xs);
+    font-weight: var(--nv-font-weight-bold);
+    white-space: nowrap;
+  }
+
+  .nv-table :where(tbody th) {
+    font-weight: var(--nv-font-weight-bold);
+  }
+
+  .nv-table :where(.nv-table__num) {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
   @media (forced-colors: active) {
     .nv-sidebar__link[aria-current="page"] {
       outline-offset: -2px;

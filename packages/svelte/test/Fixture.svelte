@@ -10,7 +10,7 @@
     OtpInput,
     PasswordInput,
     Accordion, Alert, Menu, MenuItem, MenuSeparator, Popover, Carousel, CarouselItem, IconNav, IconNavLink, Chip, ChipGroup, Divider, Fab, Progress, SearchField, Slider, Spinner, Tooltip, Avatar, Breadcrumb, Button, Card, CardMedia, CardText, CardTitle, Checkbox, Choice, Footer, FooterBrand, FooterNav, Input,
-    LinkGroup, LinkGroupItem, ListItem, Timeline, TimelineItem, Toolbar, ToolbarSeparator, Tree, Prose, Toc, PageHeader, SectionHeader, DescriptionList, DescriptionItem, Hero, Cta, Slide, SlideColumns, SlideFooter, Feature, FeatureGrid, Band, Split, Media, Form, FormRow, FormActions, CommandPalette, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, LocaleProvider, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
+    LinkGroup, LinkGroupItem, ListItem, Timeline, TimelineItem, Toolbar, ToolbarSeparator, Tree, Prose, Toc, PageHeader, SectionHeader, DescriptionList, DescriptionItem, Table, Hero, Cta, Slide, SlideColumns, SlideFooter, Feature, FeatureGrid, Band, Split, Media, Form, FormRow, FormActions, CommandPalette, Navbar, NavbarActions, NavbarBrand, NavbarDropdown, NavbarLink, NavbarLinks, Notice, SocialLink, SocialLinks, LocaleProvider, Pagination, Ring, Select, Stat, Steps, Switch, Tabs, Tag, Toast,
   } from '../src/lib/index.ts';
 
   /** Built the same way as test/parity/cases.ts */
@@ -80,6 +80,7 @@
 {:else if name === 'pageHeader'}<PageHeader eyebrow="会社情報" title="Company" lead="説明" />
 {:else if name === 'sectionHeader'}<SectionHeader title="新着" lead="説明"><Button href="/all" variant="tint" arrow>すべて</Button></SectionHeader>
 {:else if name === 'sectionHeaderPlain'}<SectionHeader level={3} title="小見出し" />
+{:else if name === 'table'}<Table label="請求書"><thead><tr><th>請求日</th><th class="nv-table__num">金額</th></tr></thead><tbody><tr><td>2026-12-01</td><td class="nv-table__num">11,000 円</td></tr></tbody></Table>
 {:else if name === 'descriptionList'}<DescriptionList><DescriptionItem term="資本金">100 万円</DescriptionItem><DescriptionItem term="設立">2024年</DescriptionItem></DescriptionList>
 {:else if name === 'hero'}<Hero eyebrow="Novalumo" title="技術で、よろこびを" lead="説明" decor><Button href="/contact">相談する</Button></Hero>
 {:else if name === 'heroCenter'}<Hero align="center" title="見出し" />
