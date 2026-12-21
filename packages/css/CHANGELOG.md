@@ -1,5 +1,12 @@
 # @novalumo/ui-css
 
+## 0.17.4
+
+### Patch Changes
+
+- Breadcrumb: keep the trail on one line and cut the current page short with an ellipsis instead of wrapping, use a chevron separator instead of a dot (a dot at the start of a line read as a list bullet), and drop the underline from ancestor links until hover.
+- @novalumo/design-tokens@0.17.4
+
 ## 0.17.3
 
 ### Patch Changes

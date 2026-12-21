@@ -1707,34 +1707,55 @@
   }
 
   .nv-breadcrumb {
-    align-items: center;
-    gap: var(--nv-space-1) var(--nv-space-3);
+    min-width: 0;
     font-size: var(--nv-text-sm);
     color: var(--nv-color-fg-muted);
-    flex-wrap: wrap;
+    align-items: center;
     line-height: 1.6;
     display: flex;
   }
 
+  .nv-breadcrumb li {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .nv-breadcrumb li[aria-current="page"] {
+    text-overflow: ellipsis;
+    min-width: 0;
+    color: var(--nv-color-fg);
+    font-weight: var(--nv-font-weight-semibold);
+    flex-shrink: 1;
+    overflow: hidden;
+  }
+
   .nv-breadcrumb li + li:before {
     content: "";
-    vertical-align: middle;
-    width: 4px;
-    height: 4px;
-    background: currentColor;
-    border-radius: 50%;
-    margin-inline-end: var(--nv-space-3);
+    width: .4em;
+    height: .4em;
+    margin-inline: var(--nv-space-2) .75em;
+    color: var(--nv-color-fg-subtle);
+    vertical-align: .17em;
+    border-block-start: 1.5px solid;
+    border-inline-end: 1.5px solid;
     display: inline-block;
+    rotate: 45deg;
+  }
+
+  .nv-breadcrumb li + li:dir(rtl):before {
+    rotate: -135deg;
   }
 
   .nv-breadcrumb a {
     color: inherit;
     border-radius: var(--nv-radius-xs);
+    text-decoration-line: none;
   }
 
-  .nv-breadcrumb [aria-current="page"] {
+  .nv-breadcrumb a:hover {
     color: var(--nv-color-fg);
-    font-weight: var(--nv-font-weight-bold);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
   }
 
   .nv-pagination {
