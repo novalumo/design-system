@@ -171,6 +171,8 @@ Choose with a click or Left/Right, Home and End. Pass panel ids to `controls` to
   <Pagination label="Pagination" pageLabel={(p) => 'Page ' + p} current={6} total={12} href={(p) => '#' + p} />
 </Example>
 
+The breadcrumb stays on one line: when it runs out of room, the current page is cut short with an ellipsis (the page heading carries the full title).
+
 `prevNext` adds previous and next arrows at both ends. On the first and last pages they are dimmed and cannot be pressed (screen readers skip them). Change their names with `prevLabel` / `nextLabel`.
 
 <Example

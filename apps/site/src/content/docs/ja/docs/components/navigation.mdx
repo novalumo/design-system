@@ -171,6 +171,8 @@ import Example from '../../../../../components/Example.astro';
   <Pagination current={6} total={12} href={(p) => '#' + p} />
 </Example>
 
+パンくずは 1 行に収めます。幅が足りないときは現在のページを省略記号で切ります（全文はページの見出しにあります）。
+
 `prevNext` を付けると、両端に「前へ」「次へ」の矢印が付きます。最初と最後のページでは薄くして押せなくします（読み上げでは飛ばします）。文言は `prevLabel` / `nextLabel` で変えられます。
 
 <Example stack code={`<Pagination current={1} total={12} href={(p) => '/news/page/' + p} prevNext />`}>
