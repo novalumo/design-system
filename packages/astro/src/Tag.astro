@@ -1,12 +1,18 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { cx, type DotTone } from '@novalumo/ui-core';
+import { cx, tagIconClass, type DotTone, type IconName } from '@novalumo/ui-core';
 import Dot from './Dot.astro';
+import Icon from './Icon.astro';
 
-/** Tag: a dot plus words, the only way to show category and state. With href it becomes a link (to a tag listing) */
-type Props = (HTMLAttributes<'span'> & { href?: undefined } | HTMLAttributes<'a'> & { href: string }) & { tone?: DotTone };
-const { tone = '', class: className, ...rest } = Astro.props;
+/** Tag: a dot or an icon plus words, the only way to show category and state. With href it becomes a link (to a tag listing). slot="icon" replaces the icon (an emoji and so on) */
+type Props = (HTMLAttributes<'span'> & { href?: undefined } | HTMLAttributes<'a'> & { href: string }) & {
+  tone?: DotTone;
+  /** Shown in a circle of the tone's colour, in place of the dot */
+  icon?: IconName;
+};
+const { tone = '', icon, class: className, ...rest } = Astro.props;
 const isLink = typeof rest.href === 'string';
+const hasIcon = Boolean(icon) || Astro.slots.has('icon');
 ---
 
-{isLink ? <a class={cx('nv-tag', className)} {...rest as HTMLAttributes<'a'>}><Dot tone={tone} /><slot /></a> : <span class={cx('nv-tag', className)} {...rest as HTMLAttributes<'span'>}><Dot tone={tone} /><slot /></span>}
+{isLink ? <a class={cx('nv-tag', className)} {...rest as HTMLAttributes<'a'>}>{hasIcon ? <span class={tagIconClass(tone)} aria-hidden="true"><slot name="icon">{icon && <Icon name={icon} />}</slot></span> : <Dot tone={tone} />}<slot /></a> : <span class={cx('nv-tag', className)} {...rest as HTMLAttributes<'span'>}>{hasIcon ? <span class={tagIconClass(tone)} aria-hidden="true"><slot name="icon">{icon && <Icon name={icon} />}</slot></span> : <Dot tone={tone} />}<slot /></span>}

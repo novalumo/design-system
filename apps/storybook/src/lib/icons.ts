@@ -33,6 +33,8 @@ export const icon = {
   home: line('M4.5 11 12 4.5l7.5 6.5v8.5h-5v-5h-5v5h-5z'),
   globe: line('M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17ZM3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17'),
   close: line('M6 6l12 12M18 6 6 18'),
+  building: line('M5.5 20V4.5h8V20M13.5 9.5h5V20M3.5 20h17M9.5 8.5v.01M9.5 12.5v.01M9.5 16.5v.01'),
+  bell: line('M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5h-14zM10 21h4'),
 } as const;
 
 export type IconName = keyof typeof icon;

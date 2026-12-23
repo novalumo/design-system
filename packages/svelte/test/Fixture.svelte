@@ -21,6 +21,8 @@
 {:else if name === 'buttonLink'}<Button href="/next" variant="tint" arrow>次へ</Button>
 {:else if name === 'tag'}<Tag tone="mint">公開中</Tag>
 {:else if name === 'tagLink'}<Tag href="/tags/astro">Astro</Tag>
+{:else if name === 'tagIcon'}<Tag tone="success" icon="check">完了</Tag>
+{:else if name === 'tagIconNode'}<Tag href="/tags/hot">{#snippet iconSnippet()}🔥{/snippet}人気</Tag>
 {:else if name === 'card'}<Card tone="sky" arrow><CardTitle href="/a">見出し</CardTitle><CardText>本文</CardText></Card>
 {:else if name === 'cardPlain'}<Card tone="plain"><CardMedia>画像</CardMedia><CardTitle href="/a">見出し</CardTitle></Card>
 {:else if name === 'alert'}<Alert variant="success" title="保存しました">内容</Alert>

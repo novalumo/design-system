@@ -137,7 +137,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Tag: a dot plus a word, with no background (so it looks the same on colour and white surfaces) */
+  /* Tag: a dot or an icon plus a word, with no background (so it looks the same on colour and white surfaces) */
   .nv-tag {
     display: inline-flex;
     align-items: center;
@@ -166,6 +166,43 @@
   /* Align the dot with the visual centre of the text */
   .nv-tag > .nv-dot {
     translate: 0 calc(var(--nv-text-shift, 0.08em) * -1);
+  }
+  /* An icon in place of the dot: the dot grown to hold it, in the same tones. In em so it follows the tag's text (20px at 12px) */
+  .nv-tag__icon {
+    --_c: var(--nv-brand-to);
+    --_fg: var(--nv-brand-ink);
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.667em;
+    height: 1.667em;
+    border-radius: 50%;
+    background: var(--_c);
+    color: var(--_fg);
+    line-height: 1;
+    translate: 0 calc(var(--nv-text-shift, 0.08em) * -1);
+  }
+  .nv-tag__icon > svg {
+    width: 1em;
+    height: 1em;
+  }
+  .nv-tag__icon--mint {
+    --_c: var(--nv-brand-from);
+  }
+  .nv-tag__icon:is(.nv-tag__icon--success, .nv-tag__icon--warning, .nv-tag__icon--danger, .nv-tag__icon--muted) {
+    --_fg: var(--nv-color-fg-inverse);
+  }
+  .nv-tag__icon--success {
+    --_c: var(--nv-color-success);
+  }
+  .nv-tag__icon--warning {
+    --_c: var(--nv-color-warning);
+  }
+  .nv-tag__icon--danger {
+    --_c: var(--nv-color-danger);
+  }
+  .nv-tag__icon--muted {
+    --_c: var(--nv-color-border-strong);
   }
   /* A small fill for a number or short state (“3”, “NEW” and so on). Not for categories */
   .nv-count {

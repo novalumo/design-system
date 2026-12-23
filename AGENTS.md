@@ -19,7 +19,7 @@ The design system shared by Novalumo's sites and products. The look is decided i
 
 ## Rules
 
-- **One component per role.** Don't combine similar components to say the same thing (for example: a tag is a dot plus words, a notice is a one-line band, a result is an alert).
+- **One component per role.** Don't combine similar components to say the same thing (for example: a tag is a dot or an icon plus words, a notice is a one-line band, a result is an alert).
 - **The same shape in every framework.** When adding a component, line up the CSS, core, every framework, the parity samples and the docs. Never ship one framework first.
 - **The look lives in CSS.** Components carry no styles or framework-specific looks. State is expressed with ARIA attributes (`aria-current`, `aria-pressed` and so on), and the CSS reads them.
 - **Never below WCAG 2.2 AA.** Don't rely on colour alone, don't make controls without a name, don't remove the focus ring. When you add a colour, add its pairs to `packages/tokens/test/contrast.test.ts`.

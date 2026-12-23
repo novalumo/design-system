@@ -18,6 +18,7 @@ import {
   dotClass,
   nameInitial,
   statClass,
+  tagIconClass,
   type AvatarTone,
   type DotTone,
   type IconName,
@@ -32,24 +33,39 @@ export function Dot({ tone = '', className }: DotProps) {
   return <span className={cx(dotClass(tone), className)} aria-hidden="true" />;
 }
 
-export type TagProps = { tone?: DotTone } & (
-  | (HTMLAttributes<HTMLSpanElement> & { href?: undefined })
-  | (AnchorHTMLAttributes<HTMLAnchorElement> & { href: string })
-);
+type TagMarkProps = {
+  tone?: DotTone;
+  /** Shown in a circle of the tone's colour, in place of the dot */
+  icon?: IconName;
+  /** Element to use instead of the icon (an emoji and so on) */
+  iconNode?: ReactNode;
+};
 
-/** Tag: a dot plus words, the only way to show category and state. With href it becomes a link (to a tag listing) */
-export function Tag({ tone = '', className, children, ...rest }: TagProps) {
+export type TagProps = TagMarkProps &
+  ((HTMLAttributes<HTMLSpanElement> & { href?: undefined }) | (AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }));
+
+function TagMark({ tone = '', icon, iconNode }: TagMarkProps) {
+  if (iconNode == null && !icon) return <Dot tone={tone} />;
+  return (
+    <span className={tagIconClass(tone)} aria-hidden="true">
+      {iconNode ?? <Icon name={icon!} />}
+    </span>
+  );
+}
+
+/** Tag: a dot or an icon plus words, the only way to show category and state. With href it becomes a link (to a tag listing) */
+export function Tag({ tone = '', icon, iconNode, className, children, ...rest }: TagProps) {
   if (typeof rest.href === 'string') {
     return (
       <a className={cx('nv-tag', className)} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}>
-        <Dot tone={tone} />
+        <TagMark tone={tone} icon={icon} iconNode={iconNode} />
         {children}
       </a>
     );
   }
   return (
     <span className={cx('nv-tag', className)} {...(rest as HTMLAttributes<HTMLSpanElement>)}>
-      <Dot tone={tone} />
+      <TagMark tone={tone} icon={icon} iconNode={iconNode} />
       {children}
     </span>
   );

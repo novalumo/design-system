@@ -42,6 +42,9 @@ export const arrowClass = (variant: ArrowVariant = ''): string => cx('nv-arrow',
 
 export const dotClass = (tone: DotTone = ''): string => cx('nv-dot', tone && `nv-dot--${tone}`);
 
+/** The coloured circle that holds a tag's icon, in place of the dot */
+export const tagIconClass = (tone: DotTone = ''): string => cx('nv-tag__icon', tone && `nv-tag__icon--${tone}`);
+
 export const countClass = (brand = false): string => cx('nv-count', brand && 'nv-count--brand');
 
 export const avatarClass = (tone: AvatarTone = ''): string => cx('nv-avatar', tone && `nv-avatar--${tone}`);

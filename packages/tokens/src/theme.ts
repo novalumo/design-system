@@ -55,6 +55,10 @@ export const contrastPairs: readonly ContrastPair[] = [
   ['primary-fg', 'primary-hover', TEXT],
   ['primary-subtle-fg', 'primary-subtle', TEXT],
   ['fg-inverse', 'danger', TEXT],
+  // The icon in a tag's coloured circle
+  ['fg-inverse', 'success', UI],
+  ['fg-inverse', 'warning', UI],
+  ['fg-inverse', 'border-strong', UI],
   ['fg-inverse', 'danger-hover', TEXT],
   ['success-fg', 'success-subtle', TEXT],
   ['warning-fg', 'warning-subtle', TEXT],

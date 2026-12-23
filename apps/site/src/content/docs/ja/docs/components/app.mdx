@@ -219,9 +219,9 @@ Angular では `<div nvTable label="請求書">` の中に `<table>` を書き�
   </Empty>
 </Example>
 
-`Stat`・`Choice`・`MenuItem`・`SidebarLink`・`Empty` で使えます。React と Solid は `iconNode`、Vue と Astro は `icon` の slot、Svelte は `iconSnippet` です。Angular では `<span nvEmptyIcon>`・`<span nvStatIcon>`・`<span nvChoiceIcon>` を中に置き、メニューの項目とサイドバーのリンクには `<svg>` をそのまま書きます。
+`Tag`・`Stat`・`Choice`・`MenuItem`・`SidebarLink`・`Empty` で使えます。React と Solid は `iconNode`、Vue と Astro は `icon` の slot、Svelte は `iconSnippet` です。Angular では `<span nvTagIcon>`・`<span nvEmptyIcon>`・`<span nvStatIcon>`・`<span nvChoiceIcon>` を中に置き、メニューの項目とサイドバーのリンクには `<svg>` をそのまま書きます。
 
-`Empty`・`Stat`・`Choice` では、アイコンは読み上げから隠れます。`MenuItem` と `SidebarLink` では名前の一部として読まれないように、`<svg>` に `aria-hidden="true"` を付けるか、絵文字を `<span aria-hidden="true">` で包みます。
+`Tag`・`Empty`・`Stat`・`Choice` では、アイコンは読み上げから隠れます。`MenuItem` と `SidebarLink` では名前の一部として読まれないように、`<svg>` に `aria-hidden="true"` を付けるか、絵文字を `<span aria-hidden="true">` で包みます。
 
 ## タグ入力
 

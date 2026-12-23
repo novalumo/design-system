@@ -219,9 +219,9 @@ Wherever a component takes `icon`, you can put an emoji or your own drawing ther
   </Empty>
 </Example>
 
-`Stat`, `Choice`, `MenuItem`, `SidebarLink` and `Empty` all take it: `iconNode` in React and Solid, the `icon` slot in Vue and Astro, `iconSnippet` in Svelte. In Angular, put `<span nvEmptyIcon>`, `<span nvStatIcon>` or `<span nvChoiceIcon>` inside, and an `<svg>` directly in a menu item or a sidebar link.
+`Tag`, `Stat`, `Choice`, `MenuItem`, `SidebarLink` and `Empty` all take it: `iconNode` in React and Solid, the `icon` slot in Vue and Astro, `iconSnippet` in Svelte. In Angular, put `<span nvTagIcon>`, `<span nvEmptyIcon>`, `<span nvStatIcon>` or `<span nvChoiceIcon>` inside, and an `<svg>` directly in a menu item or a sidebar link.
 
-`Empty`, `Stat` and `Choice` hide the icon from screen readers. In `MenuItem` and `SidebarLink`, add `aria-hidden="true"` to your `<svg>`, or wrap an emoji in `<span aria-hidden="true">`, so it is not read as part of the name.
+`Tag`, `Empty`, `Stat` and `Choice` hide the icon from screen readers. In `MenuItem` and `SidebarLink`, add `aria-hidden="true"` to your `<svg>`, or wrap an emoji in `<span aria-hidden="true">`, so it is not read as part of the name.
 
 ## Tag input
 

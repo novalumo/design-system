@@ -1,6 +1,6 @@
 ---
 title: Tags, dots, counts and avatars
-description: Small marks. Categories and states are shown with “dot and word” tags.
+description: Small marks. Categories and states are shown with tags (a dot or an icon, and a word).
 sidebar:
   order: 2
 ---
@@ -10,7 +10,7 @@ import Example from '../../../../components/Example.astro';
 
 ## Tag
 
-Categories and states are shown only with dot-and-word tags. Always use color together with text.
+Categories and states are shown only with tags: a dot and a word. Always use color together with text.
 
 <Example
   code={`<Tag>News</Tag>
@@ -27,6 +27,36 @@ Categories and states are shown only with dot-and-word tags. Always use color to
   <Tag tone="danger">Stopped</Tag>
   <Tag tone="muted">Draft</Tag>
 </Example>
+
+With `icon`, the dot grows into a circle that holds an icon. Use it for one mark that should stand out, such as a role next to a name, or where the icon helps tell states apart. In a long list or a table, keep the dot, and don't mix the two in one set.
+
+<Example
+  code={`<Tag tone="mint" icon="building">Internal</Tag>
+<Tag icon="calendar">Event</Tag>
+<Tag tone="success" icon="check">Done</Tag>
+<Tag tone="warning" icon="bell">In review</Tag>
+<Tag tone="danger" icon="bang">Stopped</Tag>
+<Tag tone="muted" icon="edit">Draft</Tag>`}
+>
+  <Tag tone="mint" icon="building">
+    Internal
+  </Tag>
+  <Tag icon="calendar">Event</Tag>
+  <Tag tone="success" icon="check">
+    Done
+  </Tag>
+  <Tag tone="warning" icon="bell">
+    In review
+  </Tag>
+  <Tag tone="danger" icon="bang">
+    Stopped
+  </Tag>
+  <Tag tone="muted" icon="edit">
+    Draft
+  </Tag>
+</Example>
+
+The icon is decoration and is not read out, so the word must be enough on its own. To use an emoji or your own drawing, see [Replacing an icon](/docs/components/app/#replacing-an-icon).
 
 Passing `href` makes it a link (from a post's tag to the tag's list, for example). An underline shows that it can be pressed.
 
