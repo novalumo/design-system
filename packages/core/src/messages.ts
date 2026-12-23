@@ -18,6 +18,10 @@ export type Messages = {
   page: (page: number) => string;
   percent: (value: number) => string;
   close: string;
+  /** Added to a finished row for screen readers */
+  done: string;
+  /** Name of the area where toasts stack */
+  notifications: string;
   more: string;
   showPassword: string;
   decrement: string;
@@ -58,6 +62,8 @@ const en: Messages = {
   page: (p) => `Page ${p}`,
   percent: (v) => `${v} percent`,
   close: 'Close',
+  done: 'Done',
+  notifications: 'Notifications',
   more: 'Details',
   showPassword: 'Show password',
   decrement: 'Decrease',
@@ -94,6 +100,8 @@ const ja: Messages = {
   page: (p) => `${p} ページ`,
   percent: (v) => `${v} パーセント`,
   close: '閉じる',
+  done: '完了',
+  notifications: '通知',
   more: '詳しく',
   showPassword: 'パスワードを表示',
   decrement: '減らす',

@@ -1,5 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
-import { tagListHTML, tagSuggestionsHTML } from '@novalumo/ui-web';
+import {
+  barChartHTML,
+  gaugeAttrs,
+  gaugeHTML,
+  gaugePercent,
+  heatmapHTML,
+  heatmapLevel,
+  tagListHTML,
+  tagSuggestionsHTML,
+  type GaugeOptions,
+} from '@novalumo/ui-web';
 import { icon as icons, type IconName } from '../lib/icons.ts';
 
 const meta = {
@@ -39,9 +49,62 @@ export const 項目の一覧: Story = {
   </div>`,
 };
 
+export const 押して終える行: Story = {
+  parameters: { docs: { description: { story: 'すること（タスク）の行は `nv-items--cards`。終わった行は印と取り消し線で示します。' } } },
+  render: () => `<ul class="nv-items nv-items--cards" style="max-width:520px">
+    <li class="nv-item"><span class="nv-item__media">${icon('bulb')}</span><div class="nv-item__body"><p class="nv-item__title"><button type="button" class="nv-item__link">首を回す</button></p></div><span class="nv-item__value">+10</span></li>
+    <li class="nv-item nv-item--done"><span class="nv-item__media">${icon('check')}</span><div class="nv-item__body"><p class="nv-item__title"><button type="button" class="nv-item__link">水を飲む<span class="nv-visually-hidden">完了</span></button></p></div><span class="nv-item__value">+5</span></li>
+    <li class="nv-item"><span class="nv-item__media">${icon('lock')}</span><div class="nv-item__body"><p class="nv-item__title"><button type="button" class="nv-item__link" disabled>外を歩く</button></p></div><span class="nv-item__value">+10</span></li>
+  </ul>`,
+};
+
+export const 順位: Story = {
+  render: () => `<div class="nv-card" style="max-width:520px"><ol class="nv-items nv-items--ranked">
+    <li class="nv-item"><div class="nv-item__body"><p class="nv-item__title">営業部</p></div><span class="nv-item__value">86 点</span></li>
+    <li class="nv-item" aria-current="true"><div class="nv-item__body"><p class="nv-item__title">開発部</p></div><span class="nv-item__value">82 点</span></li>
+    <li class="nv-item"><div class="nv-item__body"><p class="nv-item__title">サポート部</p></div><span class="nv-item__value">80 点</span></li>
+  </ol></div>`,
+};
+
+const days = [1, 3, 0, 2, 5, 4, 0, 5, 5, 2, 3, 1, 0, 0, 4, 5, 3, 5, 5, 1, 0].map((n, i) => ({
+  label: `12 月 ${i + 1} 日: 5 個中 ${n} 個`,
+  level: heatmapLevel(n, 5),
+}));
+
+export const ヒートマップ: Story = {
+  render: () =>
+    `<div role="group" aria-label="12 月に終えたこと" class="nv-heatmap" style="--_cols:7;max-width:320px">${heatmapHTML(days, ['月', '火', '水', '木', '金', '土', '日'])}</div>`,
+};
+
+export const 棒グラフ: Story = {
+  render: () =>
+    `<ul aria-label="歩数" class="nv-bars" style="max-width:360px">${barChartHTML([
+      { label: '月', value: 4200, text: '4,200' },
+      { label: '火', value: 7420, text: '7,420' },
+      { label: '水', value: 5100, text: '5,100' },
+      { label: '木', value: 0 },
+    ])}</ul>`,
+};
+
+const gauge = (o: GaugeOptions, tone = '') => {
+  const attrs = Object.entries(gaugeAttrs(o))
+    .map(([k, v]) => `${k}="${v}"`)
+    .join(' ');
+  return `<div ${attrs} class="nv-gauge${tone && ` nv-gauge--${tone}`}" style="--value:${gaugePercent(o.value, o.max)}">${gaugeHTML(o)}</div>`;
+};
+
+export const ゲージ: Story = {
+  parameters: { docs: { description: { story: '上限に向かって満ちる面。状態は色だけでなく、ことばも変えて伝えます。' } } },
+  render: () => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+    ${gauge({ label: '座っている時間', value: 25, max: 50, text: '25:00', note: '/ 50:00' })}
+    ${gauge({ label: 'そろそろ立つ時間', value: 45, max: 50, text: '45:00', note: '/ 50:00' }, 'warning')}
+    ${gauge({ label: '立つ時間です', value: 52, max: 50, text: '52:00', note: '/ 50:00' }, 'danger')}
+  </div>`,
+};
+
 export const 空の状態: Story = {
   render: () => `<div class="nv-card" style="max-width:520px">
-    <div class="nv-empty"><span class="nv-empty__icon">${icon('bookmark')}</span><p class="nv-empty__title">ブックマークはまだありません</p><div class="nv-empty__body"><p>ページを保存するとここに並びます。</p><button type="button" class="nv-button">ブックマークを追加</button></div></div>
+    <div class="nv-empty"><span class="nv-empty__icon" aria-hidden="true">${icon('bookmark')}</span><p class="nv-empty__title">ブックマークはまだありません</p><div class="nv-empty__body"><p>ページを保存するとここに並びます。</p><button type="button" class="nv-button">ブックマークを追加</button></div></div>
   </div>`,
 };
 

@@ -56,7 +56,7 @@ A small filled mark for counts or NEW. Do not use it for categories.
 
 ## Avatar
 
-Without an image, it shows initials. When only initials are shown, `name` is read out.
+Without an image, or when the image fails to load, it shows initials: what you put inside, or else the first letter of `name`. When only initials are shown, `name` is read out. For images from another service that refuses requests with a referrer, pass `referrerPolicy="no-referrer"`.
 
 <Example
   code={`<AvatarGroup>
@@ -91,6 +91,20 @@ Without an image, it shows initials. When only initials are shown, `name` is rea
 </Example>
 
 The ring's value is also shown as text inside it. Without a `label`, it is read out as “72 percent”.
+
+`Stat` takes an `icon`, and its children are a note under the label, such as a comparison. `inline` makes it a pill with the icon and the number for a row of counters; the label is then only for screen readers.
+
+<Example
+  code={`<Stat icon="flame" value={42} unit="min" label="Sitting">8 min less than last week</Stat>
+<Stat inline icon="flame" value={7} label="Days in a row" />`}
+>
+  <Stat icon="flame" value={42} unit="min" label="Sitting">
+    8 min less than last week
+  </Stat>
+  <Stat inline icon="flame" value={7} label="Days in a row" />
+</Example>
+
+To show how several figures compare, use the [small charts](/docs/components/charts/).
 
 ## Dot
 

@@ -33,6 +33,22 @@ export const normalizeTags = (tags: readonly string[]): string[] => {
   return out;
 };
 
+/** Turns the tags so far plus what was just typed into the new list (split on spaces, lower-case, and so on) */
+export type TagNormalizer = (tags: readonly string[]) => readonly string[];
+
+// A function can't go in a data attribute, so components register it here
+const normalizers = new WeakMap<Element, TagNormalizer>();
+export const setTagNormalizer = (root: Element, normalize: TagNormalizer | undefined): void => {
+  if (normalize) normalizers.set(root, normalize);
+  else normalizers.delete(root);
+};
+
+const maxOf = (root: Element): number => Number(root.getAttribute('data-nv-max') || Infinity);
+
+/** The list after the root's own normalizer and its limit (data-nv-max) */
+export const nextTags = (root: Element, tags: readonly string[]): string[] =>
+  normalizeTags(normalizers.get(root)?.(tags) ?? tags).slice(0, maxOf(root));
+
 /** The chosen tags, each with a remove button (and a hidden input when name is given, so a form sends one value per tag) */
 export const tagListHTML = (tags: readonly string[], labels: TagInputLabels, name?: string | null): string =>
   tags
@@ -44,9 +60,14 @@ export const tagListHTML = (tags: readonly string[], labels: TagInputLabels, nam
     )
     .join('');
 
-/** Suggestions not chosen yet */
-export const tagSuggestionsHTML = (tags: readonly string[], suggestions: readonly string[], labels: TagInputLabels): string =>
-  suggestions
+/** Suggestions not chosen yet. None once the limit is reached */
+export const tagSuggestionsHTML = (
+  tags: readonly string[],
+  suggestions: readonly string[],
+  labels: TagInputLabels,
+  max: number = Infinity,
+): string =>
+  (tags.length >= max ? [] : suggestions)
     .filter((s) => !tags.includes(s))
     .map(
       (s) =>
@@ -67,5 +88,5 @@ export const setTagInputValue = (root: HTMLElement, value: readonly string[]): v
   const list = root.querySelector('.nv-taginput__list');
   const sug = root.querySelector('.nv-taginput__suggestions');
   if (list) list.innerHTML = tagListHTML(tags, labels, root.getAttribute('data-nv-name'));
-  if (sug) sug.innerHTML = tagSuggestionsHTML(tags, splitTags(root.getAttribute('data-nv-suggestions')), labels);
+  if (sug) sug.innerHTML = tagSuggestionsHTML(tags, splitTags(root.getAttribute('data-nv-suggestions')), labels, maxOf(root));
 };

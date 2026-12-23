@@ -58,6 +58,19 @@ import Example from '../../../../../components/Example.astro';
   <Spinner />
 </Example>
 
+`tone` は `success`・`warning`・`danger` と、比べる相手（先月・平均）に使う `muted` です。線は色でしか示せないので、ラベルか横の文字でも伝えます。`size` は `sm` か `lg` です。
+
+<Example
+  stack
+  code={`<Progress value={80} label="残り時間（十分）" tone="success" />
+<Progress value={45} label="先月" tone="muted" size="sm" />
+<Progress value={92} label="容量（残りわずか）" tone="danger" size="lg" />`}
+>
+  <Progress value={80} label="残り時間（十分）" tone="success" class="w-full" />
+  <Progress value={45} label="先月" tone="muted" size="sm" class="w-full" />
+  <Progress value={92} label="容量（残りわずか）" tone="danger" size="lg" class="w-full" />
+</Example>
+
 ## スライダー
 
 ネイティブの `<input type="range">` です。キーボード（矢印・Home・End・PageUp/Down）はブラウザが受け持ちます。名前は `aria-label` か外の `<label for>` で付けます。
@@ -173,7 +186,7 @@ import Example from '../../../../../components/Example.astro';
 | ------------- | ----------------------------------------------------------------- |
 | `Chip`        | `selected`                                                        |
 | `ChipGroup`   | `label`                                                           |
-| `Progress`    | `value`・`label`                                                  |
+| `Progress`    | `value`・`label`・`tone`・`size`                                  |
 | `Spinner`     | `label`（既定「読み込み中」）                                     |
 | `Slider`      | `value`・`min`・`max`（Vue は `v-model`、Svelte は `bind:value`） |
 | `Tooltip`     | `id`・`text`                                                      |

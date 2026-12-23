@@ -1,12 +1,12 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { cx } from '@novalumo/ui-core';
+import { cx, sidebarClass } from '@novalumo/ui-core';
 import { messagesFor } from './locale.ts';
 
-/** App sidebar: the main navigation column of an app on wide screens (on phones, use IconNav variant="bottom"). label names the landmark */
-type Props = HTMLAttributes<'nav'> & { label?: string };
+/** App sidebar: the main navigation column of an app on wide screens (on phones, use fixed or IconNav variant="bottom"). label names the landmark; fixed keeps it at the left edge of the screen, and at the top on narrow screens */
+type Props = HTMLAttributes<'nav'> & { label?: string; fixed?: boolean };
 const t = messagesFor(Astro);
-const { label = t.main, class: className, ...rest } = Astro.props;
+const { label = t.main, fixed = false, class: className, ...rest } = Astro.props;
 ---
 
-<nav class={cx('nv-sidebar', className)} aria-label={label} {...rest}><slot /></nav>
+<nav class={cx(sidebarClass(fixed), className)} aria-label={label} {...rest}><slot /></nav>

@@ -161,6 +161,8 @@
     --nv-color-fg-muted: var(--nv-brand-ink);
     --nv-color-surface-inverse: var(--nv-brand-ink);
     --nv-color-fg-inverse: #fff;
+    --nv-color-action: initial;
+    --nv-color-action-fg: initial;
     --nv-color-focus: var(--nv-brand-ink);
 
     background: var(--nv-brand-gradient);

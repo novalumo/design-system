@@ -123,6 +123,9 @@
     --nv-color-fg-muted: var(--nv-brand-ink);
     --nv-color-surface-inverse: var(--nv-brand-ink);
     --nv-color-fg-inverse: #fff;
+    /* A product's action colour isn't checked against the gradient, so buttons on it go back to ink */
+    --nv-color-action: initial;
+    --nv-color-action-fg: initial;
     --nv-color-focus: var(--nv-brand-ink);
 
     display: flex;
@@ -159,6 +162,8 @@
     --nv-color-fg-muted: inherit;
     --nv-color-surface-inverse: inherit;
     --nv-color-fg-inverse: inherit;
+    --nv-color-action: inherit;
+    --nv-color-action-fg: inherit;
     --nv-color-focus: inherit;
   }
   .nv-cta--mint {

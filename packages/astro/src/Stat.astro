@@ -1,10 +1,21 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { cx } from '@novalumo/ui-core';
+import { cx, statClass, type IconName } from '@novalumo/ui-core';
+import Icon from './Icon.astro';
 
-/** A large number and unit, with a label below */
-type Props = HTMLAttributes<'div'> & { value: string | number; unit?: string; label: string };
-const { value, unit, label, class: className, ...rest } = Astro.props;
+/**
+ * A large number and unit, with a label below. The slot is a note under the label (a comparison and so on),
+ * and slot="icon" replaces the icon (an emoji and so on)
+ */
+type Props = HTMLAttributes<'div'> & {
+  value: string | number;
+  unit?: string;
+  label: string;
+  icon?: IconName;
+  /** A pill with the icon and the number. The label is only for screen readers */
+  inline?: boolean;
+};
+const { value, unit, label, icon, inline = false, class: className, ...rest } = Astro.props;
 ---
 
-<div class={cx('nv-stat', className)} {...rest}><span class="nv-stat__value">{value}{unit != null && <small>{unit}</small>}</span><span class="nv-stat__label">{label}</span></div>
+<div class={cx(statClass(inline), className)} {...rest}>{(icon || Astro.slots.has('icon')) && <span class="nv-stat__icon" aria-hidden="true"><slot name="icon">{icon && <Icon name={icon} />}</slot></span>}<span class="nv-stat__value">{value}{unit != null && <small>{unit}</small>}</span><span class={inline ? 'nv-visually-hidden' : 'nv-stat__label'}>{label}</span>{Astro.slots.has('default') && <span class="nv-stat__note"><slot /></span>}</div>

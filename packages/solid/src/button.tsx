@@ -11,6 +11,8 @@ type Common = {
   arrow?: boolean;
   /** Round icon-only button. Always give it an aria-label */
   iconOnly?: boolean;
+  /** A short second line under the text */
+  note?: JSX.Element;
   children?: JSX.Element;
 };
 
@@ -19,13 +21,20 @@ export type ButtonProps = Common &
 
 /** Button. Becomes an <a> when given href */
 export function Button(props: ButtonProps) {
-  const rest = omit(props, 'variant', 'size', 'block', 'arrow', 'iconOnly', 'class', 'children');
+  const rest = omit(props, 'variant', 'size', 'block', 'arrow', 'iconOnly', 'note', 'class', 'children');
   const cls = () =>
     cx(buttonClass({ variant: props.variant, size: props.size, block: props.block, iconOnly: props.iconOnly }), props.class as string);
   if (typeof props.href === 'string') {
     return (
       <a class={cls()} {...(rest as JSX.AnchorHTMLAttributes<HTMLAnchorElement>)}>
-        {props.children}
+        {props.note != null ? (
+          <span class="nv-button__text">
+            {props.children}
+            <small>{props.note}</small>
+          </span>
+        ) : (
+          props.children
+        )}
         {props.arrow && <Arrow />}
       </a>
     );
@@ -33,7 +42,14 @@ export function Button(props: ButtonProps) {
   const buttonRest = omit(rest as JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type');
   return (
     <button type={(props as JSX.ButtonHTMLAttributes<HTMLButtonElement>).type ?? 'button'} class={cls()} {...buttonRest}>
-      {props.children}
+      {props.note != null ? (
+        <span class="nv-button__text">
+          {props.children}
+          <small>{props.note}</small>
+        </span>
+      ) : (
+        props.children
+      )}
       {props.arrow && <Arrow />}
     </button>
   );

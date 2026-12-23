@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, toastGroupClass, type ToastPlacement } from '@novalumo/ui-core';
+import { messagesFor } from './locale.ts';
+
+/** Where Toasts stack, fixed to an edge of the screen. Keep it on the page and add Toasts to it, so they are announced. label names the area */
+type Props = HTMLAttributes<'div'> & { placement?: ToastPlacement; label?: string };
+const t = messagesFor(Astro);
+const { placement, label = t.notifications, class: className, ...rest } = Astro.props;
+---
+
+<div role="region" aria-label={label} aria-live="polite" class={cx(toastGroupClass(placement), className)} {...rest}><slot /></div>

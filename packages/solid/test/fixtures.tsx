@@ -1,8 +1,13 @@
 import type { JSX } from '@solidjs/web';
-import { commandItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
+import { barItems, commandItems, heatmapItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
 import {
   Calendar,
   Empty,
+  ToastGroup,
+  Heatmap,
+  BarChart,
+  Gauge,
+  Dialog,
   Icon,
   Item,
   ItemList,
@@ -478,4 +483,73 @@ export const fixtures: Record<CaseName, () => JSX.Element> = {
       <TimelineItem tone="muted" title="次の版" />
     </Timeline>
   ),
+  buttonNote: () => (
+    <Button size="xl" variant="tint" note="50 分">
+      座り始める
+    </Button>
+  ),
+  alertText: () => <Alert variant="warning">接続が切れています</Alert>,
+  avatarInitial: () => <Avatar name="noba" />,
+  statNote: () => (
+    <Stat icon="flame" value={42} unit="分" label="座っていた時間">
+      先週より 8 分短い
+    </Stat>
+  ),
+  statInline: () => <Stat inline iconNode={'🔥'} value={7} label="連続日数" />,
+  itemsCards: () => (
+    <ItemList variant="cards">
+      <Item title="首を回す" value="+10" onPress={() => {}} />
+      <Item title="水を飲む" done media={<Icon name="file" />} disabled onPress={() => {}} />
+      <Item title="歩く" done href="/walk" />
+    </ItemList>
+  ),
+  itemsRanked: () => (
+    <ItemList ordered>
+      <Item title="開発部" value="82 点" current />
+      <Item title="営業部" value="80 点" />
+    </ItemList>
+  ),
+  emptyIcon: () => <Empty title="今日はお休みです" iconNode={'🌙'} />,
+  sidebarFixed: () => (
+    <Sidebar fixed>
+      <SidebarSection>
+        <SidebarLink href="/" iconNode={'🌙'}>
+          今日
+        </SidebarLink>
+      </SidebarSection>
+    </Sidebar>
+  ),
+  menuLabel: () => (
+    <Menu label="アカウント" showLabel>
+      <MenuItem href="/settings" icon="gear">
+        設定
+      </MenuItem>
+    </Menu>
+  ),
+  dialogClosable: () => (
+    <Dialog open={false} onClose={() => {}} id="nv-d" title="記録する" closable>
+      本文
+    </Dialog>
+  ),
+  dialogFull: () => (
+    <Dialog open={false} onClose={() => {}} id="nv-d" title="記録する" full busy glass={false} actions={<Button>保存</Button>}>
+      本文
+    </Dialog>
+  ),
+  toastTitled: () => (
+    <Toast variant="danger" title="保存できませんでした">
+      もう一度お試しください
+    </Toast>
+  ),
+  toastGroup: () => (
+    <ToastGroup placement="top">
+      <Toast variant="success">保存しました</Toast>
+    </ToastGroup>
+  ),
+  progressTone: () => <Progress value={80} label="残り時間（少ない）" tone="warning" size="lg" />,
+  heatmap: () => <Heatmap label="12 月" columns={['月', '火']} items={heatmapItems} />,
+  barChart: () => <BarChart label="歩数" items={barItems} />,
+  gauge: () => <Gauge label="座っている時間" value={45} max={50} text="45:00" note="/ 50:00" tone="warning" />,
+  choiceIcon: () => <Choice title="在宅" name="place" value="home" icon="home" />,
+  tagInputBare: () => <TagInput id="tags" aria-label="タグ" value={['design']} max={3} addOnBlur />,
 };

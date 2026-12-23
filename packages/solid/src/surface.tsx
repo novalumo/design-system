@@ -95,7 +95,8 @@ export function Notice(props: NoticeProps) {
 
 export type AlertProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, 'title'> & {
   variant?: AlertVariant;
-  title: JSX.Element;
+  /** Leave it out when one sentence (children) says it all */
+  title?: JSX.Element;
 };
 
 /** Alert: the result of an action, or a caution. The variant is conveyed by colour, icon and heading */
@@ -105,7 +106,7 @@ export function Alert(props: AlertProps) {
   return (
     <div class={cx(alertClass(variant()), props.class as string)} role={props.role ?? alertRole(variant())} {...rest}>
       <Icon name={alertIcon[variant()]} />
-      <p class="nv-alert__title">{props.title}</p>
+      {props.title != null && <p class="nv-alert__title">{props.title}</p>}
       {props.children != null && <span>{props.children}</span>}
     </div>
   );

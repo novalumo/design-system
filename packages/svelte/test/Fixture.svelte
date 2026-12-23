@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { commandItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
+  import { barItems, commandItems, heatmapItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
   import {
     Calendar,
-    Empty, Icon, Item, ItemList, Sidebar, SidebarBrand, SidebarFooter, SidebarLink, SidebarSection, TagInput,
+    Empty, ToastGroup, Heatmap, BarChart, Gauge, Dialog, Icon, Item, ItemList, Sidebar, SidebarBrand, SidebarFooter, SidebarLink, SidebarSection, TagInput,
     Combobox,
     Segment,
     Segmented,
@@ -109,4 +109,24 @@
 {:else if name === 'tocCollapsible'}<Toc label="目次" items={tocItems} collapsible />
 {:else if name === 'toolbar'}<Toolbar label="書式"><Button variant="ghost" aria-pressed="true">太字</Button><ToolbarSeparator /><Button variant="ghost">リンク</Button></Toolbar>
 {:else if name === 'timeline'}<Timeline><TimelineItem tone="mint" time="2026.12.19" datetime="2026-12-19" title="0.6.0 を公開">部品を足した</TimelineItem><TimelineItem tone="muted" title="次の版" /></Timeline>
+{:else if name === 'buttonNote'}<Button size="xl" variant="tint" note="50 分">座り始める</Button>
+{:else if name === 'alertText'}<Alert variant="warning">接続が切れています</Alert>
+{:else if name === 'avatarInitial'}<Avatar name="noba" />
+{:else if name === 'statNote'}<Stat icon="flame" value={42} unit="分" label="座っていた時間">先週より 8 分短い</Stat>
+{:else if name === 'statInline'}<Stat inline value={7} label="連続日数">{#snippet iconSnippet()}🔥{/snippet}</Stat>
+{:else if name === 'itemsCards'}<ItemList variant="cards"><Item title="首を回す" value="+10" onPress={() => {}} /><Item title="水を飲む" done disabled onPress={() => {}}>{#snippet media()}<Icon name="file" />{/snippet}</Item><Item title="歩く" done href="/walk" /></ItemList>
+{:else if name === 'itemsRanked'}<ItemList ordered><Item title="開発部" value="82 点" current /><Item title="営業部" value="80 点" /></ItemList>
+{:else if name === 'emptyIcon'}<Empty title="今日はお休みです">{#snippet iconSnippet()}🌙{/snippet}</Empty>
+{:else if name === 'sidebarFixed'}<Sidebar fixed><SidebarSection><SidebarLink href="/">{#snippet iconSnippet()}🌙{/snippet}今日</SidebarLink></SidebarSection></Sidebar>
+{:else if name === 'menuLabel'}<Menu label="アカウント" showLabel><MenuItem href="/settings" icon="gear">設定</MenuItem></Menu>
+{:else if name === 'dialogClosable'}<Dialog id="nv-d" title="記録する" closable>本文</Dialog>
+{:else if name === 'dialogFull'}<Dialog id="nv-d" title="記録する" full busy glass={false}>本文{#snippet actions()}<Button>保存</Button>{/snippet}</Dialog>
+{:else if name === 'toastTitled'}<Toast variant="danger" title="保存できませんでした">もう一度お試しください</Toast>
+{:else if name === 'toastGroup'}<ToastGroup placement="top"><Toast variant="success">保存しました</Toast></ToastGroup>
+{:else if name === 'progressTone'}<Progress value={80} label="残り時間（少ない）" tone="warning" size="lg" />
+{:else if name === 'heatmap'}<Heatmap label="12 月" columns={['月', '火']} items={heatmapItems} />
+{:else if name === 'barChart'}<BarChart label="歩数" items={barItems} />
+{:else if name === 'gauge'}<Gauge label="座っている時間" value={45} max={50} text="45:00" note="/ 50:00" tone="warning" />
+{:else if name === 'choiceIcon'}<Choice title="在宅" name="place" value="home" icon="home" />
+{:else if name === 'tagInputBare'}<TagInput id="tags" aria-label="タグ" value={['design']} max={3} addOnBlur />
 {/if}

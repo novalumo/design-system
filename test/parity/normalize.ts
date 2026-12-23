@@ -23,6 +23,9 @@ const classText = (s: string): string => s.split(/\s+/).filter(Boolean).sort().j
 const escapeText = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escapeAttr = (s: string): string => escapeText(s).replace(/"/g, '&quot;');
 
+// 部品が自分で振る題の id（nv-…-title）はフレームワークごとに違う
+const ownId = (s: string): string => s.replace(/^nv\S*-title$/, 'nv-title');
+
 const VOID = new Set(['br', 'img', 'input', 'hr', 'meta', 'link']);
 
 const serialize = (node: Node): string => {
@@ -32,8 +35,8 @@ const serialize = (node: Node): string => {
   const tag = el.tagName.toLowerCase();
   if (tag === 'script' || tag === 'style') return '';
   const attrs = [...el.attributes]
-    .filter((a) => !IGNORED_ATTR.test(a.name))
-    .map((a) => [a.name, a.name === 'style' ? styleText(a.value) : a.name === 'class' ? classText(a.value) : a.value] as const)
+    .filter((a) => !IGNORED_ATTR.test(a.name) && !(a.name === 'style' && !a.value))
+    .map((a) => [a.name, a.name === 'style' ? styleText(a.value) : a.name === 'class' ? classText(a.value) : ownId(a.value)] as const)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([n, v]) => ` ${n}="${escapeAttr(v)}"`)
     .join('');

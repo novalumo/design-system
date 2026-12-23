@@ -58,6 +58,9 @@ export const nextTabIndex = (key: string, index: number, length: number): number
 /** Clamps progress (%) to 0–100 */
 export const clampPercent = (value: number): number => Math.min(100, Math.max(0, Number.isFinite(value) ? value : 0));
 
+/** The first letter of a name, shown when an avatar has no picture */
+export const nameInitial = (name?: string | null): string => [...(name ?? '').trim()][0]?.toUpperCase() ?? '';
+
 let counter = 0;
 /** An id for places without SSR. Use the framework's own id mechanism when there is one */
 export const uid = (prefix = 'nv'): string => `${prefix}-${(++counter).toString(36)}`;

@@ -1,5 +1,27 @@
 # @novalumo/ui-svelte
 
+## 0.18.0
+
+### Minor Changes
+
+- Fill the gaps that sit:less and Keeploft had to work around.
+  
+  - Theming: `--nv-color-action` / `--nv-color-action-fg` recolour the primary button and selected chips, tabs and pages. Also `--nv-button-radius`, `--nv-chip-*`, `--nv-choice-accent*`, `--nv-fab-*`, `--nv-chart-accent` and `--nv-sidebar-width`, `data-nv-button="raised"`, and `.nv-focus-scope`. Colour tokens now have zero specificity, so a plain `:root` rule of yours wins wherever it is loaded. If you set a colour on `:root` only, it now applies in dark as well: set the dark value on `[data-theme='dark']` too
+  - `checkTheme` in `@novalumo/design-tokens/theme` tests a product's own colours against WCAG AA
+  - New components: `Heatmap`, `BarChart`, `Gauge` and `ToastGroup`
+  - `Button`: size `xl` and `note`. `Alert`: `title` is optional. `Toast`: `variant` and `title`. `Progress`: `tone` and `size`
+  - `Dialog`: `closable`, `busy` and `full`. `Menu`: `showLabel`. `MenuItem`: `href`
+  - `ItemList`: `variant="cards"` and `ordered`. `Item`: press, `value`, `done`, `disabled` and `current`
+  - `Stat`: `icon`, `inline` and a note. `Choice`: `icon`. `Avatar`: initials when the image fails, `referrerPolicy`. `Sidebar`: `fixed`
+  - `TagInput`: `max`, `normalize`, `addOnBlur`, what is still being typed, and no visible label when it is named another way
+  - Emoji or your own drawing in place of `icon` in `Empty`, `Stat`, `Choice`, `MenuItem` and `SidebarLink`
+
+### Patch Changes
+
+- Updated dependencies
+  - @novalumo/ui-css@0.18.0
+  - @novalumo/ui-core@0.18.0
+
 ## 0.17.5
 
 ### Patch Changes

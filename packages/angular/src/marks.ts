@@ -1,5 +1,29 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, input, numberAttribute } from '@angular/core';
-import { avatarClass, clampPercent, countClass, dotClass, type AvatarTone, type DotTone } from '@novalumo/ui-core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Directive,
+  ElementRef,
+  ViewEncapsulation,
+  afterNextRender,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+  numberAttribute,
+  signal,
+} from '@angular/core';
+import {
+  avatarClass,
+  clampPercent,
+  countClass,
+  dotClass,
+  nameInitial,
+  statClass,
+  type AvatarTone,
+  type DotTone,
+  type IconName,
+} from '@novalumo/ui-core';
+import { NvIcon } from './icon.ts';
 import { injectMessages } from './locale.ts';
 
 /** Dot. Colour always goes with adjacent text. `<span nvDot="mint"></span>` */
@@ -41,7 +65,7 @@ export class NvCount {
   protected readonly cls = computed(() => countClass(this.brand()));
 }
 
-/** Round avatar. Without an image (src) it shows the initials inside and announces avatarName */
+/** Round avatar. Without an image (src), or when it can't be read, it shows the content or the first letter of avatarName, and announces avatarName */
 @Component({
   selector: 'span[nvAvatar]',
   encapsulation: ViewEncapsulation.None,
@@ -52,7 +76,7 @@ export class NvCount {
     '[attr.role]': 'labelled() ? "img" : null',
     '[attr.aria-label]': 'labelled() ? avatarName() : null',
   },
-  template: `@if (src()) {<img [src]="src()" [alt]="avatarName() ?? ''" />} @else {<ng-content />}`,
+  template: `@if (shown()) {<img [src]="shown()" [alt]="avatarName() ?? ''" [attr.referrerpolicy]="referrerPolicy() ?? null" (error)="failed.set(src())" />} @else {<ng-content>{{ initial() }}</ng-content>}`,
 })
 export class NvAvatar {
   readonly tone = input<AvatarTone>('');
@@ -63,9 +87,23 @@ export class NvAvatar {
   readonly src = input<string>();
   /** Alt text for the image, or the name when only initials are shown */
   readonly avatarName = input<string>();
+  /** Passed to the image. Google's pictures need no-referrer */
+  readonly referrerPolicy = input<ReferrerPolicy>();
+  protected readonly failed = signal<string | undefined>(undefined);
+  protected readonly shown = computed(() => (this.src() && this.failed() !== this.src() ? this.src() : undefined));
+  protected readonly initial = computed(() => nameInitial(this.avatarName()));
   protected readonly cls = computed(() => avatarClass(this.tone()));
   protected readonly sizePx = computed(() => (this.size() ? `${this.size()}px` : null));
-  protected readonly labelled = computed(() => !this.src() && !!this.avatarName());
+  protected readonly labelled = computed(() => !this.shown() && !!this.avatarName());
+
+  constructor() {
+    const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    // The image may have failed before hydration, when nobody was listening
+    afterNextRender(() => {
+      const img = el.querySelector('img');
+      if (img?.complete && img.naturalWidth === 0) this.failed.set(this.src());
+    });
+  }
 }
 
 /** Overlapping stack of avatars */
@@ -96,16 +134,30 @@ export class NvRing {
   protected readonly ariaLabel = computed(() => this.label() ?? this.t.percent(this.v()));
 }
 
-/** A large number and unit, with a label below */
+/** A large number and unit, with a label below. `<span nvStatIcon>` inside replaces the icon, and `<span nvStatNote>` is a note under the label (a comparison and so on) */
 @Component({
   selector: 'div[nvStat]',
+  imports: [NvIcon],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'nv-stat' },
-  template: `<span class="nv-stat__value" >{{ value() }}@if (unit() != null) {<small>{{ unit() }}</small>}</span ><span class="nv-stat__label">{{ label() }}</span>`,
+  host: { '[class]': 'cls()' },
+  template: `<ng-content select="[nvStatIcon]">@if (icon(); as name) {<span class="nv-stat__icon" aria-hidden="true"><svg [nvIcon]="name"></svg></span>}</ng-content><span class="nv-stat__value" >{{ value() }}@if (unit() != null) {<small>{{ unit() }}</small>}</span ><span [class]="labelClass()">{{ label() }}</span><ng-content select="[nvStatNote]" />`,
 })
 export class NvStat {
   readonly value = input.required<string | number>();
   readonly unit = input<string>();
   readonly label = input.required<string>();
+  readonly icon = input<IconName>();
+  /** A pill with the icon and the number. The label is only for screen readers */
+  readonly inline = input(false, { transform: booleanAttribute });
+  protected readonly cls = computed(() => statClass(this.inline()));
+  protected readonly labelClass = computed(() => (this.inline() ? 'nv-visually-hidden' : 'nv-stat__label'));
 }
+
+/** In place of an NvStat's icon (an emoji and so on) */
+@Directive({ selector: 'span[nvStatIcon]', host: { class: 'nv-stat__icon', 'aria-hidden': 'true' } })
+export class NvStatIcon {}
+
+/** A note under an NvStat's label (a comparison and so on) */
+@Directive({ selector: 'span[nvStatNote]', host: { class: 'nv-stat__note' } })
+export class NvStatNote {}

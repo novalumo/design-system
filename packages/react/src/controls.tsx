@@ -20,8 +20,21 @@ import {
   treeHTML,
   type TreeNode,
   bindTooltip,
+  barChartHTML,
   clampPercent,
   cx,
+  gaugeAttrs,
+  gaugeClass,
+  gaugeHTML,
+  gaugePercent,
+  heatmapHTML,
+  progressClass,
+  type BarItem,
+  type GaugeOptions,
+  type GaugeTone,
+  type HeatmapItem,
+  type ProgressSize,
+  type ProgressTone,
   sliderPercent,
   syncSlider,
   type IconName,
@@ -43,16 +56,22 @@ export function ChipGroup({ label, className, ...rest }: ChipGroupProps) {
   return <div role="group" aria-label={label} className={cx('nv-chips', className)} {...rest} />;
 }
 
-export type ProgressProps = HTMLAttributes<HTMLDivElement> & { value?: number; label: string };
+export type ProgressProps = HTMLAttributes<HTMLDivElement> & {
+  value?: number;
+  label: string;
+  /** State colour. Say the state in label or in text next to the bar too */
+  tone?: ProgressTone;
+  size?: ProgressSize;
+};
 
 /** Progress bar. Without value (0–100), a moving band */
-export function Progress({ value, label, className, style, ...rest }: ProgressProps) {
+export function Progress({ value, label, tone, size, className, style, ...rest }: ProgressProps) {
   if (value === undefined) {
     return (
       <div
         role="progressbar"
         aria-label={label}
-        className={cx('nv-progress nv-progress--indeterminate', className)}
+        className={cx(progressClass({ tone, size, indeterminate: true }), className)}
         style={style}
         {...rest}
       />
@@ -66,9 +85,61 @@ export function Progress({ value, label, className, style, ...rest }: ProgressPr
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={v}
-      className={cx('nv-progress', className)}
+      className={cx(progressClass({ tone, size }), className)}
       style={{ '--value': v, ...style } as CSSProperties}
       {...rest}
+    />
+  );
+}
+
+export type HeatmapProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
+  /** One square each, in reading order. level is 0–4 (heatmapLevel works it out from a goal) */
+  items: HeatmapItem[];
+  label: string;
+  /** Headings above the squares (weekdays). Their number sets the number of columns, 7 by default */
+  columns?: string[];
+};
+
+/** Heatmap: how much there was on each day, darker with more. core draws the contents */
+export function Heatmap({ items, label, columns = [], className, style, ...rest }: HeatmapProps) {
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className={cx('nv-heatmap', className)}
+      style={{ '--_cols': columns.length || 7, ...style } as CSSProperties}
+      {...rest}
+      dangerouslySetInnerHTML={{ __html: heatmapHTML(items, columns) }}
+    />
+  );
+}
+
+export type BarChartProps = Omit<HTMLAttributes<HTMLUListElement>, 'children'> & {
+  items: BarItem[];
+  label: string;
+  /** The value of a full bar. Without it, the largest value is */
+  max?: number;
+};
+
+/** Bar chart for a few figures side by side, with every figure written above its bar. core draws the contents */
+export function BarChart({ items, label, max, className, ...rest }: BarChartProps) {
+  return (
+    <ul aria-label={label} className={cx('nv-bars', className)} {...rest} dangerouslySetInnerHTML={{ __html: barChartHTML(items, max) }} />
+  );
+}
+
+export type GaugeProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & GaugeOptions & { tone?: GaugeTone };
+
+/** Gauge: a surface that fills up towards a limit (time spent, storage used). core draws the contents */
+export function Gauge({ value, max, label, text, note, tone, className, style, ...rest }: GaugeProps) {
+  const o = { value, max, label, text, note };
+  return (
+    <div
+      {...gaugeAttrs(o)}
+      className={cx(gaugeClass(tone), className)}
+      style={{ '--value': gaugePercent(value, max), ...style } as CSSProperties}
+      {...rest}
+      dangerouslySetInnerHTML={{ __html: gaugeHTML(o) }}
     />
   );
 }

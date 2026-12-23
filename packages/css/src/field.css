@@ -334,8 +334,10 @@
     }
   }
 
-  /* Choice card: <label class="nv-choice"><input type="radio" class="nv-visually-hidden">…</label> */
+  /* Choice card: <label class="nv-choice"><input type="radio" class="nv-visually-hidden">…</label>.
+     The chosen colour is primary, or --nv-choice-accent / --nv-choice-accent-fg / --nv-choice-accent-bg */
   .nv-choice {
+    --_accent: var(--nv-choice-accent, var(--nv-color-primary));
     display: grid;
     gap: var(--nv-space-1);
     padding: var(--nv-space-4) var(--nv-space-5);
@@ -345,6 +347,32 @@
     font-size: var(--nv-text-sm);
     line-height: 1.5;
     cursor: pointer;
+  }
+  /* An icon or emoji before the text */
+  .nv-choice:has(> .nv-choice__icon) {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--nv-space-3);
+  }
+  .nv-choice > .nv-choice__icon {
+    display: grid;
+    grid-row: span 2;
+    align-self: center;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--nv-color-fg);
+  }
+  .nv-choice__icon > svg {
+    width: 24px;
+    height: 24px;
+  }
+  .nv-choice__icon ~ :is(strong, span) {
+    grid-column: 2;
+  }
+  .nv-choice__icon + strong:last-child {
+    grid-row: span 2;
   }
   .nv-choice strong {
     display: flex;
@@ -366,13 +394,13 @@
     color: var(--nv-color-fg-muted);
   }
   .nv-choice:has(input:checked) {
-    border-color: var(--nv-color-primary);
-    box-shadow: inset 0 0 0 1px var(--nv-color-primary);
-    background: var(--nv-color-primary-subtle);
+    border-color: var(--_accent);
+    box-shadow: inset 0 0 0 1px var(--_accent);
+    background: var(--nv-choice-accent-bg, var(--nv-color-primary-subtle));
   }
   .nv-choice:has(input:checked) strong::after {
-    border: 6px solid var(--nv-color-primary);
-    background: var(--nv-color-primary-fg);
+    border: 6px solid var(--_accent);
+    background: var(--nv-choice-accent-fg, var(--nv-color-primary-fg));
   }
   .nv-choice:has(input:focus-visible) {
     outline: 2px solid var(--nv-color-focus);

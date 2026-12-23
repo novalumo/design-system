@@ -100,12 +100,17 @@ export { default as Tabs } from './Tabs.vue';
 export { default as Tag } from './Tag.vue';
 export { default as Textarea } from './Textarea.vue';
 export { default as Toast } from './Toast.vue';
+export { default as ToastGroup } from './ToastGroup.vue';
+export { default as Heatmap } from './Heatmap.vue';
+export { default as BarChart } from './BarChart.vue';
+export { default as Gauge } from './Gauge.vue';
 export { default as Tooltip } from './Tooltip.vue';
 export { default as Carousel } from './Carousel.vue';
 export { default as CarouselItem } from './CarouselItem.vue';
 export { default as IconNav } from './IconNav.vue';
 export { default as IconNavLink } from './IconNavLink.vue';
 export { LocaleProvider, provideLocale, useMessages, NV_LOCALE } from './locale.ts';
+export { heatmapLevel } from '@novalumo/ui-core';
 export type { SelectOption } from './Select.vue';
 export type { TabItem } from './Tabs.vue';
 export type { BreadcrumbItem } from './Breadcrumb.vue';
@@ -131,6 +136,15 @@ export type {
   FooterTone,
   FooterVariant,
   IconName,
+  BarItem,
+  GaugeTone,
+  HeatmapItem,
+  HeatmapLevel,
+  ItemListVariant,
+  ProgressSize,
+  ProgressTone,
+  TagNormalizer,
+  ToastPlacement,
   IconNavVariant,
   NavbarVariant,
   SocialNetwork,

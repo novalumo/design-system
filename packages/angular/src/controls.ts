@@ -18,6 +18,7 @@ import {
   numberAttribute,
 } from '@angular/core';
 import {
+  barChartHTML,
   bindCalendar,
   bindToolbar,
   bindTree,
@@ -27,6 +28,17 @@ import {
   type TreeNode,
   bindTooltip,
   clampPercent,
+  gaugeAttrs,
+  gaugeClass,
+  gaugeHTML,
+  gaugePercent,
+  heatmapHTML,
+  progressClass,
+  type BarItem,
+  type GaugeTone,
+  type HeatmapItem,
+  type ProgressSize,
+  type ProgressTone,
   sliderPercent,
   syncSlider,
   type IconName,
@@ -106,8 +118,7 @@ export class NvChipGroup {
   selector: 'div[nvProgress]',
   host: {
     role: 'progressbar',
-    class: 'nv-progress',
-    '[class.nv-progress--indeterminate]': 'v() === null',
+    '[class]': 'cls()',
     '[attr.aria-label]': 'label()',
     '[attr.aria-valuemin]': 'v() === null ? null : 0',
     '[attr.aria-valuemax]': 'v() === null ? null : 100',
@@ -124,6 +135,87 @@ export class NvProgress {
     const value = this.value();
     return value === undefined ? null : clampPercent(value);
   });
+  /** State colour. Say the state in label or in text next to the bar too */
+  readonly tone = input<ProgressTone>();
+  readonly size = input<ProgressSize>();
+  protected readonly cls = computed(() => progressClass({ tone: this.tone(), size: this.size(), indeterminate: this.v() === null }));
+}
+
+/** Draws HTML built by core into the element. The template's [innerHTML] sanitizer drops style and data- attributes, so Renderer sets it */
+const drawHTML = (html: () => string) => {
+  const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  const renderer = inject(Renderer2);
+  effect(() => renderer.setProperty(el, 'innerHTML', html()));
+};
+
+/** Heatmap: how much there was on each day, darker with more. `<div nvHeatmap label="December" [items]="days" [columns]="weekdays"></div>`. core draws the contents */
+@Directive({
+  selector: 'div[nvHeatmap]',
+  host: { role: 'group', class: 'nv-heatmap', '[attr.aria-label]': 'label()', '[style.--_cols]': 'columns()?.length || 7' },
+})
+export class NvHeatmap {
+  /** One square each, in reading order. level is 0–4 (heatmapLevel works it out from a goal) */
+  readonly items = input.required<HeatmapItem[]>();
+  readonly label = input.required<string>();
+  /** Headings above the squares (weekdays). Their number sets the number of columns, 7 by default */
+  readonly columns = input<string[]>();
+
+  constructor() {
+    drawHTML(() => heatmapHTML(this.items(), this.columns()));
+  }
+}
+
+/** Bar chart for a few figures side by side, with every figure written above its bar. `<ul nvBarChart label="Sales" [items]="months"></ul>`. core draws the contents */
+@Directive({ selector: 'ul[nvBarChart]', host: { class: 'nv-bars', '[attr.aria-label]': 'label()' } })
+export class NvBarChart {
+  readonly items = input.required<BarItem[]>();
+  readonly label = input.required<string>();
+  /** The value of a full bar. Without it, the largest value is */
+  readonly max = input<number>();
+
+  constructor() {
+    drawHTML(() => barChartHTML(this.items(), this.max()));
+  }
+}
+
+/** Gauge: a surface that fills up towards a limit (time spent, storage used). `<div nvGauge label="Sitting" [value]="42" [max]="60" text="42 min"></div>`. core draws the contents */
+@Directive({
+  selector: 'div[nvGauge]',
+  host: {
+    '[class]': 'cls()',
+    '[style.--value]': 'percent()',
+    '[attr.role]': 'attrs().role',
+    '[attr.aria-label]': 'attrs()["aria-label"]',
+    '[attr.aria-valuemin]': 'attrs()["aria-valuemin"]',
+    '[attr.aria-valuemax]': 'attrs()["aria-valuemax"]',
+    '[attr.aria-valuenow]': 'attrs()["aria-valuenow"]',
+    '[attr.aria-valuetext]': 'attrs()["aria-valuetext"]',
+  },
+})
+export class NvGauge {
+  readonly value = input.required({ transform: numberAttribute });
+  /** The limit. Defaults to 100 */
+  readonly max = input(100, { transform: numberAttribute });
+  readonly label = input.required<string>();
+  /** The large figure. Defaults to the value */
+  readonly text = input<string>();
+  /** A small note after the figure (“/ 50:00”) */
+  readonly note = input<string>();
+  readonly tone = input<GaugeTone>();
+  private readonly options = computed(() => ({
+    value: this.value(),
+    max: this.max(),
+    label: this.label(),
+    text: this.text(),
+    note: this.note(),
+  }));
+  protected readonly attrs = computed(() => gaugeAttrs(this.options()));
+  protected readonly percent = computed(() => gaugePercent(this.value(), this.max()));
+  protected readonly cls = computed(() => gaugeClass(this.tone()));
+
+  constructor() {
+    drawHTML(() => gaugeHTML(this.options()));
+  }
 }
 
 /** Spinner (loading) */

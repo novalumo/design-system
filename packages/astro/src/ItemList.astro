@@ -1,10 +1,16 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { cx } from '@novalumo/ui-core';
+import { cx, itemListClass, type ItemListVariant } from '@novalumo/ui-core';
 
-/** Item list: rows of things a person keeps (bookmarks, files). For links to pages, use List */
-type Props = HTMLAttributes<'ul'>;
-const { class: className, ...rest } = Astro.props;
+/** Item list: rows of things a person keeps (bookmarks, files), does (tasks) or ranks. For links to pages, use List */
+type Props = HTMLAttributes<'ul'> & {
+  /** rows (the default) or cards, each row on its own surface */
+  variant?: ItemListVariant;
+  /** Numbers the rows (<ol>), for a ranking */
+  ordered?: boolean;
+};
+const { variant, ordered = false, class: className, ...rest } = Astro.props;
+const Tag = ordered ? 'ol' : 'ul';
 ---
 
-<ul class={cx('nv-items', className)} {...rest}><slot /></ul>
+<Tag class={cx(itemListClass({ variant, ordered }), className)} {...rest}><slot /></Tag>

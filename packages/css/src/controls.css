@@ -14,10 +14,10 @@
     gap: var(--nv-space-1_5);
     min-height: var(--nv-control-sm);
     padding: calc(var(--nv-text-shift, 0.08em) * 2) var(--nv-space-4) 0;
-    border: 1.5px solid var(--nv-color-border-strong);
+    border: 1.5px solid var(--nv-chip-border, var(--nv-color-border-strong));
     border-radius: var(--nv-radius-full);
-    background: transparent;
-    color: var(--nv-color-fg);
+    background: var(--nv-chip-bg, transparent);
+    color: var(--nv-chip-fg, var(--nv-color-fg));
     font-size: var(--nv-text-sm);
     line-height: 1.2;
     font-weight: var(--nv-font-weight-semibold);
@@ -27,7 +27,7 @@
       border-color var(--nv-duration-fast) var(--nv-ease);
   }
   .nv-chip:hover {
-    background: color-mix(in srgb, var(--nv-color-fg) 6%, transparent);
+    background: color-mix(in srgb, var(--nv-color-fg) 6%, var(--nv-chip-bg, transparent));
   }
   .nv-chip:focus-visible {
     outline: 2px solid var(--nv-color-focus);
@@ -35,9 +35,9 @@
   }
   /* Same ink fill as the primary button, so a selected chip reads as part of the same set */
   .nv-chip[aria-pressed='true'] {
-    border-color: var(--nv-color-surface-inverse);
-    background: var(--nv-color-surface-inverse);
-    color: var(--nv-color-fg-inverse);
+    border-color: var(--nv-chip-selected-bg, var(--nv-color-action, var(--nv-color-surface-inverse)));
+    background: var(--nv-chip-selected-bg, var(--nv-color-action, var(--nv-color-surface-inverse)));
+    color: var(--nv-chip-selected-fg, var(--nv-color-action-fg, var(--nv-color-fg-inverse)));
   }
   .nv-chip[aria-pressed='true']::before {
     content: '';
@@ -68,8 +68,28 @@
     inset: 0 auto 0 0;
     width: calc(var(--value, 0) * 1%);
     border-radius: inherit;
-    background: linear-gradient(90deg, var(--nv-brand-from), var(--nv-brand-to));
+    background: var(--_fill, linear-gradient(90deg, var(--nv-brand-from), var(--nv-brand-to)));
     transition: width var(--nv-duration-slow) var(--nv-ease);
+  }
+  /* The state must also be in the label or the text next to the bar, since the bar shows it by colour only */
+  .nv-progress--success {
+    --_fill: var(--nv-color-success);
+  }
+  .nv-progress--warning {
+    --_fill: var(--nv-color-warning);
+  }
+  .nv-progress--danger {
+    --_fill: var(--nv-color-danger);
+  }
+  /* Something to compare with (last month, the average) */
+  .nv-progress--muted {
+    --_fill: var(--nv-color-border-strong);
+  }
+  .nv-progress--sm {
+    height: 4px;
+  }
+  .nv-progress--lg {
+    height: 14px;
   }
   .nv-progress--indeterminate::after {
     width: 40%;
@@ -244,7 +264,7 @@
     box-shadow: 0 0 0 2px var(--nv-color-canvas);
   }
 
-  /* FAB: the single most important action on the screen. A rounded square in the brand fill */
+  /* FAB: the single most important action on the screen. A rounded square in the brand fill, or --nv-fab-bg / --nv-fab-fg */
   .nv-fab {
     display: inline-flex;
     align-items: center;
@@ -254,8 +274,8 @@
     height: 56px;
     padding: 0 var(--nv-space-4);
     border-radius: var(--nv-radius-md);
-    background: linear-gradient(135deg, var(--nv-brand-from), var(--nv-brand-to));
-    color: #0b1220;
+    background: var(--nv-fab-bg, linear-gradient(135deg, var(--nv-brand-from), var(--nv-brand-to)));
+    color: var(--nv-fab-fg, var(--nv-brand-ink));
     font-size: var(--nv-text-md);
     font-weight: var(--nv-font-weight-bold);
     box-shadow: var(--nv-shadow-overlay);

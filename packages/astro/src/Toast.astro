@@ -1,11 +1,18 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { cx } from '@novalumo/ui-core';
+import { alertIcon, cx, toastClass, type AlertVariant } from '@novalumo/ui-core';
 import Icon from './Icon.astro';
 
-/** Toast. Put role="status" on its container (role="alert" when urgent) */
-type Props = HTMLAttributes<'div'> & { glass?: boolean; icon?: boolean };
-const { glass = true, icon = true, role = 'status', class: className, ...rest } = Astro.props;
+/** Toast: a result that needs no answer. role is status, or alert for danger. Stack several in a ToastGroup */
+type Props = Omit<HTMLAttributes<'div'>, 'title'> & {
+  glass?: boolean;
+  icon?: boolean;
+  /** Colour and icon by result. Without it, the ink check */
+  variant?: AlertVariant;
+  /** Heading above the text */
+  title?: string;
+};
+const { glass = true, icon = true, variant, title, role, class: className, ...rest } = Astro.props;
 ---
 
-<div role={role} class={cx('nv-toast', glass && 'nv-glass', className)} {...rest}>{icon && <Icon name="check" />}<slot /></div>
+<div role={role ?? (variant === 'danger' ? 'alert' : 'status')} class={cx(toastClass({ variant, titled: title != null, glass }), className)} {...rest}>{icon && <Icon name={variant ? alertIcon[variant] : 'check'} />}{title != null ? <div class="nv-toast__text"><p class="nv-toast__title">{title}</p>{Astro.slots.has('default') && <span><slot /></span>}</div> : <slot />}</div>

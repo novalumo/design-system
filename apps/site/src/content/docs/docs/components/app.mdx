@@ -84,6 +84,65 @@ Rows of things a person keeps: bookmarks, files, saved places. `List` is for lin
 
 The media slot is `media` in Vue and Svelte (a snippet), a `media` prop in React and Solid, and `<span nvItemMedia>` in Angular; the same goes for `actions`. Give images an empty `alt` when the title says the same thing.
 
+### Rows to press and finish
+
+`variant="cards"` puts each row on its own surface, for things to do rather than things to keep; it goes straight on the page, without a `Card`. When a press does something in place, the whole row becomes a button. `value` is the figure on the right. `done` replaces the media with a check, strikes the title through and tells screen readers “Done” (`doneLabel`); `disabled` stops the row from being pressed.
+
+<Example
+  code={`<ItemList variant="cards">
+  <Item title="Turn your neck" value="+10" pressable>
+    <Fragment slot="media"><Icon name="bulb" /></Fragment>
+  </Item>
+  <Item title="Drink water" value="+5" pressable done />
+  <Item title="Walk outside" value="+10" pressable disabled>
+    <Fragment slot="media"><Icon name="lock" /></Fragment>
+  </Item>
+</ItemList>`}
+>
+  <div class="w-full max-w-lg">
+    <ItemList variant="cards">
+      <Item title="Turn your neck" value="+10" pressable>
+        <Fragment slot="media">
+          <Icon name="bulb" />
+        </Fragment>
+      </Item>
+      <Item title="Drink water" value="+5" pressable done />
+      <Item title="Walk outside" value="+10" pressable disabled>
+        <Fragment slot="media">
+          <Icon name="lock" />
+        </Fragment>
+      </Item>
+    </ItemList>
+  </div>
+</Example>
+
+| Framework            | Make the row a button                                             |
+| -------------------- | ----------------------------------------------------------------- |
+| React, Solid, Svelte | `onPress={…}`                                                     |
+| Vue                  | `@press="…"`                                                      |
+| Angular              | `<li nvItem pressable (press)="…">`                               |
+| Astro, HTML          | `pressable`, and listen for `click` on the row's `.nv-item__link` |
+
+### Ranking
+
+`ordered` numbers the rows (`<ol>`). `current` marks the reader's own row, or the one being shown, with a pale fill and a thick edge (`aria-current="true"`).
+
+<Example
+  code={`<ItemList ordered>
+  <Item title="Sales" value="86 pt" />
+  <Item title="Engineering" value="82 pt" current />
+  <Item title="Support" value="80 pt" />
+</ItemList>`}
+>
+  <Card class="w-full max-w-lg">
+    <ItemList ordered>
+      <Item title="Sales" value="86 pt" />
+      <Item title="Engineering" value="82 pt" current />
+      <Item title="Support" value="80 pt" />
+    </ItemList>
+  </Card>
+</Example>
+
 ## Data table
 
 Rows that are compared column by column (invoices, a ticket queue, an audit log). For rows of things a person keeps, use `ItemList`; for a term and its value, use `DescriptionList`. `label` names the table's region, which scrolls sideways when the table is wider than the screen and can be focused so the keyboard can scroll it too. Write the `thead` and `tbody` yourself, and put `nv-table__num` on cells that hold amounts so they line up on the right.
@@ -144,6 +203,26 @@ One line on why the screen is empty and, when there is one, what to do next. Don
   </Card>
 </Example>
 
+### Replacing an icon
+
+Wherever a component takes `icon`, you can put an emoji or your own drawing there instead. It is decoration, so the text beside it must be enough on its own. Your own `<svg>` gets the same size as the built-in icons.
+
+<Example
+  code={`<Empty title="Rest day">
+  <Fragment slot="icon">🌙</Fragment>
+  <p>Nothing to do today.</p>
+</Empty>`}
+>
+  <Empty title="Rest day">
+    <Fragment slot="icon">🌙</Fragment>
+    <p>Nothing to do today.</p>
+  </Empty>
+</Example>
+
+`Stat`, `Choice`, `MenuItem`, `SidebarLink` and `Empty` all take it: `iconNode` in React and Solid, the `icon` slot in Vue and Astro, `iconSnippet` in Svelte. In Angular, put `<span nvEmptyIcon>`, `<span nvStatIcon>` or `<span nvChoiceIcon>` inside, and an `<svg>` directly in a menu item or a sidebar link.
+
+`Empty`, `Stat` and `Choice` hide the icon from screen readers. In `MenuItem` and `SidebarLink`, add `aria-hidden="true"` to your `<svg>`, or wrap an emoji in `<span aria-hidden="true">`, so it is not read as part of the name.
+
 ## Tag input
 
 Free-form tags with suggestions. Enter or a comma adds what was typed (Enter while an IME is converting does not), Backspace in an empty input removes the last tag, × removes one and a suggestion adds it. Every change fires `nv-change` with `detail.value` (a `string[]`), and `name` sends one form value per tag.
@@ -157,6 +236,24 @@ Free-form tags with suggestions. Enter or a comma adds what was typed (Enter whi
 </Example>
 
 React and Solid take `value` and `onValueChange`, Vue `v-model`, Svelte `bind:value`, Angular `[(value)]` on `<div nvTagInput>` (with `inputName` for the form name).
+
+### Rules of your own
+
+`max` is the most tags it takes. `addOnBlur` also adds what was typed when focus leaves the field, so a tag is not lost when someone goes straight to the save button. `normalize` takes the list after every change and returns the one to keep:
+
+```tsx
+<TagInput
+  aria-label="Tags"
+  value={tags}
+  onValueChange={setTags}
+  max={10}
+  addOnBlur
+  normalize={(tags) => tags.flatMap((t) => t.toLowerCase().split(/\s+/))}
+  onPendingChange={setTyping}
+/>
+```
+
+`onPendingChange` tells you what is typed but not added yet, to look up suggestions or to warn before leaving. It is `@pending` in Vue, `(pending)` in Angular, and the `nv-pending` event in Astro and HTML, where `setTagNormalizer(element, fn)` sets the rules. Leave `label` out when the field is named another way (`aria-label`, or a heading with `aria-labelledby`).
 
 ## App sidebar
 
@@ -204,6 +301,13 @@ The main navigation of an app on wide screens. On phones, show the same destinat
   </div>
 </Example>
 
+`fixed` keeps the sidebar at the left edge at full height, and moves the element right after it over by the same width, so nothing else is needed for the layout. On screens narrower than 48rem it becomes a band at the top with the links scrolling sideways. Change the width with `--nv-sidebar-width`.
+
+```html
+<Sidebar fixed>…</Sidebar>
+<main>…</main>
+```
+
 ### Account menu
 
 An account menu is a `Popover` holding who is signed in and a `Menu` without its own surface (`glass={false}`). Keep the name and address outside the menu: only menu items belong inside `role="menu"`.
@@ -235,14 +339,15 @@ An account menu is a `Popover` holding who is signed in and a `Menu` without its
 
 ## Props
 
-| Component        | Prop                                           | Notes                                            |
-| ---------------- | ---------------------------------------------- | ------------------------------------------------ |
-| `Item`           | `title` `href` `meta`, slots `media` `actions` | children go under the title                      |
-| `Empty`          | `title` `icon`                                 | children: a sentence and a button                |
-| `Table`          | `label`                                        | children: `thead` and `tbody`                    |
-| `TagInput`       | `label` `value` `suggestions` `name`           | also `suggestionsLabel` `removeLabel` `addLabel` |
-| `Sidebar`        | `label` (defaults to “Main”)                   |                                                  |
-| `SidebarSection` | `label`                                        | holds `SidebarLink`                              |
-| `SidebarLink`    | `href` `icon` `current`                        | `current` sets `aria-current="page"`             |
+| Component        | Prop                                                                                           | Notes                                            |
+| ---------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `ItemList`       | `variant` (`rows` `cards`) `ordered`                                                           |                                                  |
+| `Item`           | `title` `href` `meta` `value` `done` `doneLabel` `current` `disabled`, slots `media` `actions` | children go under the title                      |
+| `Empty`          | `title` `icon`                                                                                 | children: a sentence and a button                |
+| `Table`          | `label`                                                                                        | children: `thead` and `tbody`                    |
+| `TagInput`       | `label` `value` `suggestions` `name` `max` `addOnBlur` `normalize`                             | also `suggestionsLabel` `removeLabel` `addLabel` |
+| `Sidebar`        | `label` (defaults to “Main”) `fixed`                                                           |                                                  |
+| `SidebarSection` | `label`                                                                                        | holds `SidebarLink`                              |
+| `SidebarLink`    | `href` `icon` `current`                                                                        | `current` sets `aria-current="page"`             |
 
-Classes for CSS-only use: `nv-items` `nv-item` `nv-item__media` `nv-item__body` `nv-item__title` `nv-item__link` `nv-item__actions` `nv-table` `nv-table__num` `nv-empty` `nv-taginput` `nv-sidebar` `nv-sidebar__brand` `nv-sidebar__section` `nv-sidebar__label` `nv-sidebar__links` `nv-sidebar__link` `nv-sidebar__footer`
+Classes for CSS-only use: `nv-items` `nv-items--cards` `nv-items--ranked` `nv-item` `nv-item--done` `nv-item__media` `nv-item__body` `nv-item__title` `nv-item__link` `nv-item__value` `nv-item__actions` `nv-table` `nv-table__num` `nv-empty` `nv-taginput` `nv-sidebar` `nv-sidebar--fixed` `nv-sidebar__brand` `nv-sidebar__section` `nv-sidebar__label` `nv-sidebar__links` `nv-sidebar__link` `nv-sidebar__footer`

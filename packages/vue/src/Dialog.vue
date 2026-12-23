@@ -1,9 +1,13 @@
 <script setup lang="ts">
-import { onMounted, ref, useId, watch } from 'vue';
+import { onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
+import { bindDialog, buttonClass, dialogClass } from '@novalumo/ui-core';
+import Icon from './Icon.vue';
+import { useMessages } from './locale.ts';
 
 /**
  * Dialog, opened and closed with v-model:open. Opens a native <dialog> with showModal()
- * (the browser handles focus trapping and Esc). The actions slot holds the buttons along the bottom
+ * (the browser handles focus trapping and Esc). The actions slot holds the buttons along the bottom.
+ * To start afresh each time, render the slot only while open
  */
 withDefaults(
   defineProps<{
@@ -11,8 +15,16 @@ withDefaults(
     glass?: boolean;
     /** Confirmation of an action that can't be undone (role="alertdialog") */
     alert?: boolean;
+    /** Adds a close button next to the title, and a click on the backdrop closes it */
+    closable?: boolean;
+    /** Accessible name of the close button */
+    closeLabel?: string;
+    /** While true nothing closes it (Esc, the close button, the backdrop) */
+    busy?: boolean;
+    /** Fills the screen, for doing one thing at a time */
+    full?: boolean;
   }>(),
-  { glass: true, alert: false },
+  { glass: true, alert: false, closeLabel: () => useMessages().close },
 );
 const open = defineModel<boolean>('open', { default: false });
 const el = ref<HTMLDialogElement>();
@@ -23,7 +35,12 @@ const sync = () => {
   if (open.value && !d.open) d.showModal();
   if (!open.value && d.open) d.close();
 };
-onMounted(sync);
+let unbind: (() => void) | undefined;
+onMounted(() => {
+  sync();
+  if (el.value) unbind = bindDialog(el.value);
+});
+onBeforeUnmount(() => unbind?.());
 watch(open, sync);
 </script>
 
@@ -31,12 +48,26 @@ watch(open, sync);
   <dialog
     ref="el"
     :role="alert ? 'alertdialog' : undefined"
-    :class="['nv-dialog', glass && 'nv-glass']"
+    :class="dialogClass({ glass, full })"
     :aria-labelledby="titleId"
+    :aria-busy="busy ? 'true' : undefined"
+    :data-nv-closable="closable ? '' : undefined"
     @close="open = false"
   >
-    <h2 :id="titleId" class="nv-dialog__title">{{ title }}</h2>
-    <slot />
+    <div v-if="closable" class="nv-dialog__head">
+      <h2 :id="titleId" class="nv-dialog__title">{{ title }}</h2>
+      <button
+        type="button"
+        :class="[buttonClass({ variant: 'ghost', iconOnly: true }), 'nv-dialog__close']"
+        :aria-label="closeLabel"
+        :disabled="busy"
+      >
+        <Icon name="close" />
+      </button>
+    </div>
+    <h2 v-else :id="titleId" class="nv-dialog__title">{{ title }}</h2>
+    <div v-if="full" class="nv-dialog__body"><slot /></div>
+    <slot v-else />
     <div v-if="$slots.actions" class="nv-dialog__actions"><slot name="actions" /></div>
   </dialog>
 </template>

@@ -1,14 +1,20 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { clampPercent, cx } from '@novalumo/ui-core';
+import { clampPercent, cx, progressClass, type ProgressSize, type ProgressTone } from '@novalumo/ui-core';
 
 /** Progress bar. Without value (0–100), indeterminate loading (a moving band). label is the accessible name */
-type Props = HTMLAttributes<'div'> & { value?: number; label: string };
-const { value, label, class: className, style, ...rest } = Astro.props;
+type Props = HTMLAttributes<'div'> & {
+  value?: number;
+  label: string;
+  /** State colour. Say the state in label or in text next to the bar too */
+  tone?: ProgressTone;
+  size?: ProgressSize;
+};
+const { value, label, tone, size, class: className, style, ...rest } = Astro.props;
 const v = value === undefined ? undefined : clampPercent(value);
 const s = [v !== undefined && `--value: ${v}`, typeof style === 'string' ? style : ''].filter(Boolean).join('; ') || undefined;
 ---
 
 {v === undefined
-  ? <div role="progressbar" aria-label={label} class={cx('nv-progress nv-progress--indeterminate', className)} style={s} {...rest}></div>
-  : <div role="progressbar" aria-label={label} aria-valuemin="0" aria-valuemax="100" aria-valuenow={v} class={cx('nv-progress', className)} style={s} {...rest}></div>}
+  ? <div role="progressbar" aria-label={label} class={cx(progressClass({ tone, size, indeterminate: true }), className)} style={s} {...rest}></div>
+  : <div role="progressbar" aria-label={label} aria-valuemin="0" aria-valuemax="100" aria-valuenow={v} class={cx(progressClass({ tone, size }), className)} style={s} {...rest}></div>}

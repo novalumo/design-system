@@ -104,7 +104,12 @@ export { default as Tabs } from './Tabs.astro';
 export { default as Tag } from './Tag.astro';
 export { default as Textarea } from './Textarea.astro';
 export { default as Toast } from './Toast.astro';
+export { default as ToastGroup } from './ToastGroup.astro';
+export { default as Heatmap } from './Heatmap.astro';
+export { default as BarChart } from './BarChart.astro';
+export { default as Gauge } from './Gauge.astro';
 export { default as Tooltip } from './Tooltip.astro';
+export { heatmapLevel } from '@novalumo/ui-core';
 export type { SelectOption } from './Select.astro';
 export type { TabItem } from './Tabs.astro';
 export type { BreadcrumbItem } from './Breadcrumb.astro';
@@ -130,6 +135,15 @@ export type {
   FooterTone,
   FooterVariant,
   IconName,
+  BarItem,
+  GaugeTone,
+  HeatmapItem,
+  HeatmapLevel,
+  ItemListVariant,
+  ProgressSize,
+  ProgressTone,
+  TagNormalizer,
+  ToastPlacement,
   IconNavVariant,
   NavbarVariant,
   SocialNetwork,

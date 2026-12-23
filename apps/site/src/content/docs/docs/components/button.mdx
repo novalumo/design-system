@@ -40,7 +40,19 @@ import Example from '../../../../components/Example.astro';
   </Button>
 </Example>
 
-Heights are 32, 44 and 52px. An md button is as tall as an input (44px), so put an md button beside an input in a row. Icon-only buttons must always have an `aria-label`.
+Heights are 32, 44, 52 and 72px. An md button is as tall as an input (44px), so put an md button beside an input in a row. Icon-only buttons must always have an `aria-label`.
+
+### The one big action
+
+`xl` is for a screen with a single action that is pressed without aiming, such as starting a timer. `note` adds a short second line, and works with every size from `md` up.
+
+<Example code={`<Button size="xl" note="50 minutes" block>Start sitting</Button>`}>
+  <div class="w-full max-w-sm">
+    <Button size="xl" note="50 minutes" block>
+      Start sitting
+    </Button>
+  </div>
+</Example>
 
 ## When to use which
 
@@ -48,6 +60,7 @@ Heights are 32, 44 and 52px. An md button is as tall as an input (44px), so put 
 - Add the round arrow (`arrow`) only to actions that move forward, such as going to the next screen or submitting
 - Passing `href` renders an `<a>`. Use a link to go to another page, a button to do something in place
 - Make actions that cannot be undone `danger`, and confirm them with a dialog
+- To change the color or the corners for a whole product, or to make buttons raised, see [theming](/docs/foundations/theming/)
 - For an on/off icon button (favourite, pin), pass `aria-pressed`. When pressed, the icon fills and takes the primary color, so the state does not rest on color alone
 
 ## Props
@@ -55,10 +68,11 @@ Heights are 32, 44 and 52px. An md button is as tall as an input (44px), so put 
 | Prop       | Values                                      | Default   |
 | ---------- | ------------------------------------------- | --------- |
 | `variant`  | `primary` `tint` `outline` `ghost` `danger` | `primary` |
-| `size`     | `sm` `md` `lg`                              | `md`      |
+| `size`     | `sm` `md` `lg` `xl`                         | `md`      |
+| `note`     | A short second line                         | —         |
 | `arrow`    | Round arrow at the end                      | `false`   |
 | `iconOnly` | Round, icon-only button                     | `false`   |
 | `block`    | Full width                                  | `false`   |
 | `href`     | Renders an `<a>` when given                 | —         |
 
-Classes for CSS-only use: `nv-button` `nv-button--tint` `nv-button--sm` `nv-button--icon` `nv-button--block`
+Classes for CSS-only use: `nv-button` `nv-button--tint` `nv-button--sm` `nv-button--xl` `nv-button__text` `nv-button--icon` `nv-button--block`

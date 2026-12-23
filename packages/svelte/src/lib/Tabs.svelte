@@ -13,7 +13,7 @@
   };
   /** Tabs (segment). Chosen by click and the left, right, Home and End keys */
   let { items, label, value = $bindable(), onValueChange, class: className, ...rest }: Props = $props();
-  const buttons: HTMLButtonElement[] = [];
+  const buttons: HTMLButtonElement[] = $state([]);
   const current = $derived(value ?? items[0]?.value);
 
   const select = (i: number) => {

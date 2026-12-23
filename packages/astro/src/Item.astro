@@ -1,14 +1,38 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { cx } from '@novalumo/ui-core';
+import { cx, itemClass } from '@novalumo/ui-core';
+import Icon from './Icon.astro';
+import { messagesFor } from './locale.ts';
 
 /**
  * One row of an ItemList. slot="media" is a thumbnail or icon on the left, slot="actions" buttons on the right,
- * and the default slot goes under the title and meta (tags and so on). href makes the whole row open the link
+ * and the default slot goes under the title and meta (tags and so on)
  */
-type Props = Omit<HTMLAttributes<'li'>, 'title'> & { title: string; href?: string; meta?: string };
-const { title, href, meta, class: className, ...rest } = Astro.props;
+type Props = Omit<HTMLAttributes<'li'>, 'title' | 'value'> & {
+  title: string;
+  /** Makes the whole row open this link (the actions stay pressable) */
+  href?: string;
+  /** Makes the whole row a button. Listen for click on the row's .nv-item__link */
+  pressable?: boolean;
+  /** With pressable, the row can't be pressed */
+  disabled?: boolean;
+  /** Finished: a check takes the place of media */
+  done?: boolean;
+  /** Text after the title that tells screen readers it is finished */
+  doneLabel?: string;
+  /** The reader's own row, or the one being shown (aria-current) */
+  current?: boolean;
+  /** The figure on the right (points, a count). Or slot="value" */
+  value?: string | number;
+  /** Source, date and so on, under the title. Or slot="meta" */
+  meta?: string;
+};
+const t = messagesFor(Astro);
+const { title, href, pressable, disabled, done = false, doneLabel = t.done, current, value, meta, class: className, ...rest } = Astro.props;
 const hasMeta = meta != null || Astro.slots.has('meta');
+const hasValue = value != null || Astro.slots.has('value');
+const Text = href != null ? 'a' : pressable ? 'button' : Fragment;
+const text = href != null ? { class: 'nv-item__link', href } : pressable ? { type: 'button', class: 'nv-item__link', disabled } : {};
 ---
 
-<li class={cx('nv-item', className)} {...rest}>{Astro.slots.has('media') && <span class="nv-item__media"><slot name="media" /></span>}<div class="nv-item__body"><p class="nv-item__title">{href != null ? <a class="nv-item__link" href={href}>{title}</a> : title}</p>{hasMeta && <p class="nv-meta">{meta ?? <slot name="meta" />}</p>}<slot /></div>{Astro.slots.has('actions') && <div class="nv-item__actions"><slot name="actions" /></div>}</li>
+<li class={cx(itemClass(done), className)} aria-current={current ? 'true' : undefined} {...rest}>{done ? <span class="nv-item__media"><Icon name="check" /></span> : Astro.slots.has('media') && <span class="nv-item__media"><slot name="media" /></span>}<div class="nv-item__body"><p class="nv-item__title"><Text {...text}>{title}{done && <span class="nv-visually-hidden">{doneLabel}</span>}</Text></p>{hasMeta && <p class="nv-meta">{meta ?? <slot name="meta" />}</p>}<slot /></div>{hasValue && <span class="nv-item__value">{value ?? <slot name="value" />}</span>}{Astro.slots.has('actions') && <div class="nv-item__actions"><slot name="actions" /></div>}</li>

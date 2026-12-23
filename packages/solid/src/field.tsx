@@ -9,9 +9,12 @@ import {
   joinTags,
   normalizeTags,
   setTagInputValue,
+  setTagNormalizer,
   splitTags,
   tagListHTML,
   tagSuggestionsHTML,
+  type IconName,
+  type TagNormalizer,
 } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 import { withVars } from './util.ts';
@@ -33,7 +36,7 @@ type FieldOwn = {
 const OWN = ['label', 'hint', 'error', 'requiredLabel', 'fieldClass', 'id', 'class', 'required'] as const;
 
 /** The ids and aria attributes linking the label, hint and error to the input */
-function useField(props: FieldOwn & { id?: unknown }) {
+function useField(props: Partial<FieldOwn> & { id?: unknown }) {
   const auto = `nv${createUniqueId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const controlId = () => (typeof props.id === 'string' ? props.id : auto);
   const hintId = () => (props.hint != null ? `${controlId()}-hint` : undefined);
@@ -42,14 +45,16 @@ function useField(props: FieldOwn & { id?: unknown }) {
   return { controlId, hintId, errorId, describedBy };
 }
 
-function FieldFrame(props: FieldOwn & { f: ReturnType<typeof useField>; required?: unknown; children: JSX.Element }) {
+function FieldFrame(props: Partial<FieldOwn> & { f: ReturnType<typeof useField>; required?: unknown; children: JSX.Element }) {
   const t = useMessages();
   return (
     <div class={cx('nv-field', props.fieldClass)}>
-      <label class="nv-field__label" for={props.f.controlId()}>
-        {props.label}
-        {props.required && <span class="nv-field__required">{props.requiredLabel ?? t.required}</span>}
-      </label>
+      {props.label != null && (
+        <label class="nv-field__label" for={props.f.controlId()}>
+          {props.label}
+          {props.required && <span class="nv-field__required">{props.requiredLabel ?? t.required}</span>}
+        </label>
+      )}
       {props.children}
       {props.error != null && (
         <span class="nv-field__error" id={props.f.errorId()}>
@@ -165,14 +170,22 @@ export type ChoiceProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'type'
   description?: JSX.Element;
   /** Defaults to radio */
   type?: 'radio' | 'checkbox';
+  icon?: IconName;
+  /** Element to use instead of the icon (an emoji and so on). Decorative */
+  iconNode?: JSX.Element;
 };
 
 /** Choice card: a radio (or checkbox) with a description */
 export function Choice(props: ChoiceProps) {
-  const rest = omit(props, 'title', 'description', 'type', 'class');
+  const rest = omit(props, 'title', 'description', 'type', 'icon', 'iconNode', 'class');
   return (
     <label class={cx('nv-choice', props.class as string)}>
       <input class="nv-visually-hidden" type={props.type ?? 'radio'} {...rest} />
+      {(props.iconNode != null || props.icon) && (
+        <span class="nv-choice__icon" aria-hidden="true">
+          {props.iconNode ?? <Icon name={props.icon!} />}
+        </span>
+      )}
       <strong>{props.title}</strong>
       {props.description != null && <span>{props.description}</span>}
     </label>
@@ -353,8 +366,10 @@ export function Combobox(props: ComboboxProps) {
   );
 }
 
-export type TagInputProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'value' | 'name'> &
-  FieldOwn & {
+export type TagInputProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'value' | 'name' | 'max'> &
+  Omit<FieldOwn, 'label'> & {
+    /** Label. Without it, pass aria-label or aria-labelledby */
+    label?: JSX.Element;
     /** The chosen tags */
     value?: string[];
     /** When a tag is added or removed */
@@ -369,6 +384,14 @@ export type TagInputProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'val
     removeLabel?: string;
     /** Name of a suggestion's add button. {tag} is replaced with the tag */
     addLabel?: string;
+    /** The most tags it takes */
+    max?: number;
+    /** Turns the tags so far plus what was typed into the new list, for rules of your own (split on spaces, lower-case) */
+    normalize?: TagNormalizer;
+    /** Also adds what was typed when focus leaves the field */
+    addOnBlur?: boolean;
+    /** The text typed but not added yet, on every change */
+    onPendingChange?: (text: string) => void;
   };
 
 /**
@@ -377,17 +400,31 @@ export type TagInputProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'val
  */
 export function TagInput(props: TagInputProps) {
   const t = useMessages();
-  const rest = omit(props, ...OWN, 'value', 'onValueChange', 'suggestions', 'name', 'suggestionsLabel', 'removeLabel', 'addLabel');
+  const rest = omit(
+    props,
+    ...OWN,
+    'value',
+    'onValueChange',
+    'suggestions',
+    'name',
+    'suggestionsLabel',
+    'removeLabel',
+    'addLabel',
+    'max',
+    'normalize',
+    'addOnBlur',
+    'onPendingChange',
+  );
   const f = useField(props);
   const labels = () => ({ remove: props.removeLabel ?? t.removeTag, add: props.addLabel ?? t.addTag });
   const suggestions = () => props.suggestions ?? [];
   // The first render draws the lists; later changes are synced by the effect so the input keeps focus
   const first = untrack(() => normalizeTags(props.value ?? []));
   const listHTML = untrack(() => tagListHTML(first, labels(), props.name));
-  const sugHTML = untrack(() => tagSuggestionsHTML(first, suggestions(), labels()));
+  const sugHTML = untrack(() => tagSuggestionsHTML(first, suggestions(), labels(), props.max));
   let el: HTMLDivElement | undefined;
   createEffect(
-    () => [props.value, joinTags(suggestions()), props.name, labels().remove, labels().add] as const,
+    () => [props.value, joinTags(suggestions()), props.name, labels().remove, labels().add, props.max] as const,
     ([value]) => {
       if (el) setTagInputValue(el, value ?? splitTags(el.getAttribute('data-nv-value')));
     },
@@ -396,11 +433,15 @@ export function TagInput(props: TagInputProps) {
     if (!el) return;
     const root = el;
     const off = bindTagInput(root);
+    setTagNormalizer(root, (tags) => props.normalize?.(tags) ?? tags);
     const onChange = (e: Event) => props.onValueChange?.((e as CustomEvent<{ value: string[] }>).detail.value);
+    const onPending = (e: Event) => props.onPendingChange?.((e as CustomEvent<{ value: string }>).detail.value);
     root.addEventListener('nv-change', onChange);
+    root.addEventListener('nv-pending', onPending);
     return () => {
       off();
       root.removeEventListener('nv-change', onChange);
+      root.removeEventListener('nv-pending', onPending);
     };
   });
   return (
@@ -413,6 +454,8 @@ export function TagInput(props: TagInputProps) {
         data-nv-name={props.name}
         data-nv-remove={labels().remove}
         data-nv-add={labels().add}
+        data-nv-max={props.max}
+        data-nv-blur={props.addOnBlur ? '' : undefined}
       >
         <ul class="nv-taginput__list" innerHTML={listHTML} />
         <input

@@ -1,7 +1,28 @@
 'use client';
 
-import type { AnchorHTMLAttributes, CSSProperties, HTMLAttributes, ReactNode } from 'react';
-import { avatarClass, clampPercent, countClass, cx, dotClass, type AvatarTone, type DotTone } from '@novalumo/ui-core';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type AnchorHTMLAttributes,
+  type CSSProperties,
+  type HTMLAttributes,
+  type ImgHTMLAttributes,
+  type ReactNode,
+} from 'react';
+import {
+  avatarClass,
+  clampPercent,
+  countClass,
+  cx,
+  dotClass,
+  nameInitial,
+  statClass,
+  type AvatarTone,
+  type DotTone,
+  type IconName,
+} from '@novalumo/ui-core';
+import { Icon } from './icon.tsx';
 import { useMessages } from './locale.tsx';
 
 export type DotProps = { tone?: DotTone; className?: string };
@@ -48,14 +69,27 @@ export type AvatarProps = HTMLAttributes<HTMLSpanElement> & {
   src?: string;
   /** Alt text for the image, or the name when only initials are shown */
   name?: string;
+  /** Passed to the image. Google's pictures need no-referrer */
+  referrerPolicy?: ImgHTMLAttributes<HTMLImageElement>['referrerPolicy'];
 };
 
-/** Round avatar. Shows initials without an image */
-export function Avatar({ tone = '', size, src, name, className, style, children, ...rest }: AvatarProps) {
+/** Round avatar. Without an image, or when it can't be read, shows children or the first letter of name */
+export function Avatar({ tone = '', size, src, name, referrerPolicy, className, style, children, ...rest }: AvatarProps) {
   const s = size ? ({ '--_size': `${size}px`, ...style } as CSSProperties) : style;
+  const [failed, setFailed] = useState<string>();
+  const img = useRef<HTMLImageElement>(null);
+  // The image may have failed before hydration, when nobody was listening
+  useEffect(() => {
+    if (src && img.current?.complete && img.current.naturalWidth === 0) setFailed(src);
+  }, [src]);
+  const shown = src && failed !== src ? src : undefined;
   return (
-    <span className={cx(avatarClass(tone), className)} style={s} {...(!src && name ? { role: 'img', 'aria-label': name } : {})} {...rest}>
-      {src ? <img src={src} alt={name ?? ''} /> : children}
+    <span className={cx(avatarClass(tone), className)} style={s} {...(!shown && name ? { role: 'img', 'aria-label': name } : {})} {...rest}>
+      {shown ? (
+        <img ref={img} src={shown} alt={name ?? ''} referrerPolicy={referrerPolicy} onError={() => setFailed(shown)} />
+      ) : (
+        (children ?? nameInitial(name))
+      )}
     </span>
   );
 }
@@ -91,17 +125,32 @@ export function Ring({ value, label, className, style, children, ...rest }: Ring
   );
 }
 
-export type StatProps = HTMLAttributes<HTMLDivElement> & { value: ReactNode; unit?: ReactNode; label: ReactNode };
+export type StatProps = HTMLAttributes<HTMLDivElement> & {
+  value: ReactNode;
+  unit?: ReactNode;
+  label: ReactNode;
+  icon?: IconName;
+  /** Element to use instead of the icon (an emoji and so on) */
+  iconNode?: ReactNode;
+  /** A pill with the icon and the number. The label is only for screen readers */
+  inline?: boolean;
+};
 
-/** A large number and unit, with a label below */
-export function Stat({ value, unit, label, className, ...rest }: StatProps) {
+/** A large number and unit, with a label below. children are a note under the label (a comparison and so on) */
+export function Stat({ value, unit, label, icon, iconNode, inline = false, className, children, ...rest }: StatProps) {
   return (
-    <div className={cx('nv-stat', className)} {...rest}>
+    <div className={cx(statClass(inline), className)} {...rest}>
+      {(iconNode != null || icon) && (
+        <span className="nv-stat__icon" aria-hidden="true">
+          {iconNode ?? <Icon name={icon!} />}
+        </span>
+      )}
       <span className="nv-stat__value">
         {value}
         {unit != null && <small>{unit}</small>}
       </span>
-      <span className="nv-stat__label">{label}</span>
+      <span className={inline ? 'nv-visually-hidden' : 'nv-stat__label'}>{label}</span>
+      {children != null && <span className="nv-stat__note">{children}</span>}
     </div>
   );
 }

@@ -3,7 +3,7 @@ import Icon from './Icon.vue';
 
 defineProps<{
   controlId: string;
-  label: string;
+  label?: string;
   required?: boolean;
   requiredLabel: string;
   hint?: string;
@@ -15,7 +15,7 @@ defineProps<{
 
 <template>
   <div class="nv-field">
-    <label class="nv-field__label" :for="controlId"
+    <label v-if="label != null" class="nv-field__label" :for="controlId"
       >{{ label }}<span v-if="required" class="nv-field__required">{{ requiredLabel }}</span></label
     >
     <slot />

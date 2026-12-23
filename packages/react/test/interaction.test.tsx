@@ -2,10 +2,19 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useState } from 'react';
-import { Switch, TagInput, Tabs, Tree } from '../src/index.ts';
+import { Avatar, Dialog, Item, ItemList, Switch, TagInput, Tabs, Tree } from '../src/index.ts';
 import { treeItems } from '../../../test/parity/cases.ts';
 
 afterEach(cleanup);
+
+// jsdom has no showModal or close
+HTMLDialogElement.prototype.showModal = function () {
+  this.setAttribute('open', '');
+};
+HTMLDialogElement.prototype.close = function () {
+  this.removeAttribute('open');
+  this.dispatchEvent(new Event('close'));
+};
 
 describe('操作', () => {
   it('Switch は押すと aria-checked が切り替わる', () => {
@@ -73,5 +82,71 @@ describe('操作', () => {
     expect(tags()).toEqual(['design', 'later', 'react']);
     act(() => set(['solo']));
     expect(tags()).toEqual(['solo']);
+  });
+
+  it('Dialog closes with its close button, and stays open while busy', () => {
+    function App() {
+      const [open, setOpen] = useState(true);
+      const [busy, setBusy] = useState(true);
+      return (
+        <>
+          <button type="button" onClick={() => setBusy(false)}>
+            done
+          </button>
+          <Dialog open={open} onClose={() => setOpen(false)} title="Log" closable busy={busy}>
+            text
+          </Dialog>
+        </>
+      );
+    }
+    const { container } = render(<App />);
+    const dialog = container.querySelector('dialog')!;
+    const close = container.querySelector<HTMLButtonElement>('.nv-dialog__close')!;
+    expect(dialog.open).toBe(true);
+    expect(close.disabled).toBe(true);
+    fireEvent.click(screen.getByText('done'));
+    fireEvent.click(close);
+    expect(dialog.open).toBe(false);
+  });
+
+  it('Item with onPress is a button, and disabled stops it', () => {
+    const onPress = vi.fn<() => void>();
+    render(
+      <ItemList>
+        <Item title="Stretch" onPress={onPress} />
+        <Item title="Walk" onPress={onPress} disabled />
+      </ItemList>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Stretch' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Walk' }));
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('Avatar shows the first letter when the picture fails, and tries again with a new src', () => {
+    const { container, rerender } = render(<Avatar src="/gone.png" name="noba" />);
+    const img = container.querySelector('img');
+    if (img) fireEvent.error(img);
+    expect(screen.getByRole('img', { name: 'noba' }).textContent).toBe('N');
+    rerender(<Avatar src="/new.png" name="noba" />);
+    expect(container.querySelector('img')?.getAttribute('src')).toBe('/new.png');
+  });
+
+  it('TagInput without a label takes aria-label, reports the pending text and follows normalize', () => {
+    const onPendingChange = vi.fn<(text: string) => void>();
+    const onValueChange = vi.fn<(value: string[]) => void>();
+    render(
+      <TagInput
+        aria-label="Tags"
+        normalize={(tags) => tags.map((t) => t.toLowerCase())}
+        onPendingChange={onPendingChange}
+        onValueChange={onValueChange}
+      />,
+    );
+    const input = screen.getByLabelText('Tags');
+    fireEvent.input(input, { target: { value: 'React' } });
+    expect(onPendingChange).toHaveBeenLastCalledWith('React');
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(onValueChange).toHaveBeenLastCalledWith(['react']);
+    expect(onPendingChange).toHaveBeenLastCalledWith('');
   });
 });

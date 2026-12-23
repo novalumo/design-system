@@ -14,6 +14,7 @@ export * from './landing.tsx';
 export * from './slide.tsx';
 export * from './app.tsx';
 export { LocaleProvider, useMessages, type LocaleProviderProps } from './locale.tsx';
+export { heatmapLevel } from '@novalumo/ui-core';
 export type {
   Locale,
   Messages,
@@ -37,6 +38,15 @@ export type {
   FooterTone,
   FooterVariant,
   IconName,
+  BarItem,
+  GaugeTone,
+  HeatmapItem,
+  HeatmapLevel,
+  ItemListVariant,
+  ProgressSize,
+  ProgressTone,
+  TagNormalizer,
+  ToastPlacement,
   IconNavVariant,
   NavbarVariant,
   SocialNetwork,

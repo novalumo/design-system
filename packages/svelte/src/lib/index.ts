@@ -101,11 +101,16 @@ export { default as Tabs } from './Tabs.svelte';
 export { default as Tag } from './Tag.svelte';
 export { default as Textarea } from './Textarea.svelte';
 export { default as Toast } from './Toast.svelte';
+export { default as ToastGroup } from './ToastGroup.svelte';
+export { default as Heatmap } from './Heatmap.svelte';
+export { default as BarChart } from './BarChart.svelte';
+export { default as Gauge } from './Gauge.svelte';
 export { default as Tooltip } from './Tooltip.svelte';
 export { default as Carousel } from './Carousel.svelte';
 export { default as CarouselItem } from './CarouselItem.svelte';
 export { default as IconNav } from './IconNav.svelte';
 export { default as IconNavLink } from './IconNavLink.svelte';
+export { heatmapLevel } from '@novalumo/ui-core';
 export type { ButtonProps } from './Button.svelte';
 export type { SelectOption } from './Select.svelte';
 export type { TabItem } from './Tabs.svelte';
@@ -132,6 +137,15 @@ export type {
   FooterTone,
   FooterVariant,
   IconName,
+  BarItem,
+  GaugeTone,
+  HeatmapItem,
+  HeatmapLevel,
+  ItemListVariant,
+  ProgressSize,
+  ProgressTone,
+  TagNormalizer,
+  ToastPlacement,
   IconNavVariant,
   NavbarVariant,
   SocialNetwork,

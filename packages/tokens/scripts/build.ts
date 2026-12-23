@@ -78,6 +78,10 @@ const staticVars: [string, string][] = [
 
 const header = '/* Generated file. Edit packages/tokens/src/tokens.ts and run `pnpm build` */\n';
 
+/*
+ * :where() keeps the theme blocks at zero specificity, so a product's own `:root` and `[data-theme='dark']` win whatever the load order
+ * and whichever of data-theme or the OS setting chose the theme
+ */
 const tokensCss = `${header}
 :root {
 ${decl(paletteVars)}
@@ -85,19 +89,18 @@ ${decl(staticVars)}
 }
 
 /* Light (default) */
-:root,
-[data-theme='light'] {
+:where(:root, [data-theme='light']) {
 ${decl(themeVars('light'))}
 }
 
 /* Dark: when data-theme="dark" is set */
-[data-theme='dark'] {
+:where([data-theme='dark']) {
 ${decl(themeVars('dark'))}
 }
 
 /* Dark: when data-theme is not set and the OS is dark */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :where(:root:not([data-theme='light'])) {
 ${decl(themeVars('dark'), '    ')}
   }
 }

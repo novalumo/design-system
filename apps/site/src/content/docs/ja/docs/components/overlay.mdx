@@ -56,6 +56,24 @@ import Example from '../../../../../components/Example.astro';
   </Menu>
 </Example>
 
+### リンクと見出し
+
+`href` を渡すと項目がリンクになります（ほかのページへ移る項目に使います）。`showLabel` で、メニューの `label` を小さな見出しとしても表示します。`icon` の代わりに絵文字や自分の絵を使うときは[アイコンの差し替え](/ja/docs/components/app/#アイコンの差し替え)を見てください。
+
+<Example
+  code={`<Menu label="アカウント" showLabel>
+  <MenuItem icon="gear" href="/settings">設定</MenuItem>
+  <MenuItem icon="logout">サインアウト</MenuItem>
+</Menu>`}
+>
+  <Menu label="アカウント" showLabel class="w-56">
+    <MenuItem icon="gear" href="#">
+      設定
+    </MenuItem>
+    <MenuItem icon="logout">サインアウト</MenuItem>
+  </Menu>
+</Example>
+
 ### ボタンで開くメニュー
 
 メニューに `id` と `popover="auto"` を付け、開くボタンに `popovertarget="その id"` を付けます。ブラウザの Popover API で開閉し、外を押す・Esc・項目を選ぶと閉じます。開くと最初の項目にフォーカスし、ボタンの下に置きます。
@@ -138,6 +156,34 @@ React では `popoverTarget="post-menu"` と書きます。
 
 取り消せない操作の確認には `alert` を付けます（`role="alertdialog"` になり、読み上げで確認だと伝わります）。
 
+### 閉じ方と保存中
+
+`closable` を付けると、題名の横に閉じるボタンが付き、背景を押しても閉じます。選んでもらうことがあるときは付けず、ボタンだけで答えてもらいます。`busy` の間は、Esc・閉じるボタン・背景のどれでも閉じません。保存している間に付けます。
+
+<Example
+  code={`<Button data-nv-dialog-open="record" variant="outline">記録する</Button>
+<Dialog id="record" title="散歩を記録する" closable>
+  <p>× か背景を押すと閉じます。</p>
+</Dialog>`}
+>
+  <Button data-nv-dialog-open="record" variant="outline">
+    記録する
+  </Button>
+  <Dialog id="record" title="散歩を記録する" closable>
+    <p>× か背景を押すと閉じます。</p>
+  </Dialog>
+</Example>
+
+`full` は画面いっぱいに広がります。タイマーを見ながらの運動など、ひとつのことに集中する画面に使います。題名は上、操作のボタンは下に置き、残りはその間の中央に置きます。
+
+ダイアログは閉じている間もページに残ります。中身が重いときや、開くたびに最初からにしたいときは、開いている間だけ中身を出します。
+
+```tsx
+<Dialog open={open} onClose={() => setOpen(false)} title="散歩を記録する" closable busy={saving}>
+  {open && <RecordForm />}
+</Dialog>
+```
+
 Astro では、開くボタンに `data-nv-dialog-open="ダイアログの id"`、閉じるボタンに `data-nv-dialog-close` を付けます。React は `open` / `onClose`、Vue は `v-model:open`、Svelte は `bind:open` です。
 
 ## コマンドパレット
@@ -168,3 +214,12 @@ Astro では、開くボタンに `data-nv-dialog-open="ダイアログの id"`�
 このページの見本は、サイトの検索が Ctrl・⌘＋K を使うので、ボタンだけで開きます。
 
 中身は core の `commandHTML` が作ります。React・Solid は `open` / `onClose` / `onValueChange`、Vue は `v-model:open` と `@select`、Svelte は `bind:open` と `onValueChange`、Angular は `[(open)]` と `(valueChange)` です。
+
+## 属性
+
+| 部品       | 属性                                                                              |
+| ---------- | --------------------------------------------------------------------------------- |
+| `Menu`     | `label` `showLabel` `glass`                                                       |
+| `MenuItem` | `icon` `checked` `href`                                                           |
+| `Popover`  | `id` `glass`                                                                      |
+| `Dialog`   | `title` `alert` `closable` `closeLabel`（既定は「閉じる」） `busy` `full` `glass` |

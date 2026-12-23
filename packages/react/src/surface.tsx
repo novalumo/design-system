@@ -92,7 +92,8 @@ export function Notice({ tone = '', more, className, children, ...rest }: Notice
 
 export type AlertProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   variant?: AlertVariant;
-  title: ReactNode;
+  /** Leave it out when one sentence (children) says it all */
+  title?: ReactNode;
 };
 
 /** Alert: the result of an action, or a caution. The variant is conveyed by colour, icon and heading */
@@ -100,7 +101,7 @@ export function Alert({ variant = 'info', title, role, className, children, ...r
   return (
     <div className={cx(alertClass(variant), className)} role={role ?? alertRole(variant)} {...rest}>
       <Icon name={alertIcon[variant]} />
-      <p className="nv-alert__title">{title}</p>
+      {title != null && <p className="nv-alert__title">{title}</p>}
       {children != null && <span>{children}</span>}
     </div>
   );

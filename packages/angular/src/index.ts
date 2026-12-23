@@ -14,6 +14,7 @@ export * from './slide.ts';
 export * from './app.ts';
 export * from './all.ts';
 export { NV_LOCALE, provideNvLocale, injectMessages } from './locale.ts';
+export { heatmapLevel } from '@novalumo/ui-core';
 export type {
   AlertVariant,
   ArrowVariant,
@@ -35,6 +36,15 @@ export type {
   FooterTone,
   FooterVariant,
   IconName,
+  BarItem,
+  GaugeTone,
+  HeatmapItem,
+  HeatmapLevel,
+  ItemListVariant,
+  ProgressSize,
+  ProgressTone,
+  TagNormalizer,
+  ToastPlacement,
   IconNavVariant,
   NavbarVariant,
   SocialNetwork,

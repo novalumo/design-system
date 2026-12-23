@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 
 type Props = {
   controlId: string;
-  label: string;
+  label?: string;
   required?: boolean | string | null;
   requiredLabel: string;
   hint?: string;
@@ -16,4 +16,4 @@ type Props = {
 const { controlId, label, required, requiredLabel, hint, hintId, error, errorId, class: className } = Astro.props;
 ---
 
-<div class={cx('nv-field', className)}><label class="nv-field__label" for={controlId}>{label}{required && <span class="nv-field__required">{requiredLabel}</span>}</label><slot />{error && <span class="nv-field__error" id={errorId}><Icon name="bang" />{error}</span>}{hint && <span class="nv-field__hint" id={hintId}>{hint}</span>}</div>
+<div class={cx('nv-field', className)}>{label != null && <label class="nv-field__label" for={controlId}>{label}{required && <span class="nv-field__required">{requiredLabel}</span>}</label>}<slot />{error && <span class="nv-field__error" id={errorId}><Icon name="bang" />{error}</span>}{hint && <span class="nv-field__hint" id={hintId}>{hint}</span>}</div>

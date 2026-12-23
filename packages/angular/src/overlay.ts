@@ -16,16 +16,24 @@ import {
   model,
   output,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import {
+  alertIcon,
   bindCommand,
+  bindDialog,
   bindMenu,
   bindPopover,
   buttonClass,
   commandHTML,
+  dialogClass,
   drawerClass,
   isBackdropClick,
+  toastClass,
+  toastGroupClass,
+  type AlertVariant,
   type CommandItem,
   type DrawerPlacement,
+  type ToastPlacement,
 } from '@novalumo/ui-core';
 import { NvIcon } from './icon.ts';
 import { injectMessages } from './locale.ts';
@@ -43,12 +51,17 @@ const bindOnRender = (bind: (el: HTMLElement) => () => void) => {
  * Menu (a floating surface) holding NvMenuItem and NvMenuSeparator. Up and Down move between items.
  * With an id and popover="auto", a popovertarget button opens it
  */
-@Directive({
+@Component({
   selector: 'div[nvMenu]',
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { role: 'menu', '[attr.aria-label]': 'label()', '[class.nv-menu]': 'true', '[class.nv-glass]': 'glass()' },
+  template: `@if (showLabel()) {<p class="nv-menu__label" aria-hidden="true">{{ label() }}</p>}<ng-content />`,
 })
 export class NvMenu {
   readonly label = input.required<string>();
+  /** Also shows the label as a small heading */
+  readonly showLabel = input(false, { transform: booleanAttribute });
   readonly glass = input(true, { transform: booleanAttribute });
 
   constructor() {
@@ -69,17 +82,18 @@ export class NvPopover {
   }
 }
 
-/** A menu item. Put an <svg nvIcon> first for an icon. checked makes it one of a set of choices (role="menuitemradio") and true marks the chosen one */
+/** A menu item. Put an <svg nvIcon> first for an icon. checked makes it one of a set of choices (role="menuitemradio") and true marks the chosen one. `<a nvMenuItem href>` is a choice that leads to another page */
 @Directive({
-  selector: 'button[nvMenuItem]',
+  selector: 'button[nvMenuItem], a[nvMenuItem]',
   host: {
-    type: 'button',
+    '[attr.type]': 'isButton ? "button" : null',
     class: 'nv-menu__item',
     '[attr.role]': 'checked() === undefined ? "menuitem" : "menuitemradio"',
     '[attr.aria-checked]': 'checked() === undefined ? null : checked() ? "true" : "false"',
   },
 })
 export class NvMenuItem {
+  protected readonly isButton = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.tagName.toLowerCase() === 'button';
   readonly checked = input<boolean | undefined, unknown>(undefined, {
     transform: (v: unknown) => (v == null ? undefined : booleanAttribute(v)),
   });
@@ -99,20 +113,22 @@ const syncDialog = (el: HTMLDialogElement, open: () => boolean) =>
 
 /**
  * Dialog. `<dialog nvDialog [(open)]="open" heading="Confirm">`. The browser handles focus trapping and Esc.
- * Buttons along the bottom go in `<div nvDialogActions>`
+ * Buttons along the bottom go in `<div nvDialogActions>`. To start afresh each time, render the content only while open
  */
 @Component({
   selector: 'dialog[nvDialog]',
+  imports: [NvIcon, NgTemplateOutlet],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '[class.nv-dialog]': 'true',
-    '[class.nv-glass]': 'glass()',
+    '[class]': 'cls()',
+    '[attr.aria-busy]': 'busy() ? "true" : null',
+    '[attr.data-nv-closable]': 'closable() ? "" : null',
     '[attr.role]': 'alert() ? "alertdialog" : null',
     '[attr.aria-labelledby]': 'titleId',
     '(close)': 'open.set(false)',
   },
-  template: `<h2 class="nv-dialog__title" [id]="titleId">{{ heading() }}</h2><ng-content />`,
+  template: `<ng-template #content><ng-content /></ng-template>@if (closable()) {<div class="nv-dialog__head"><h2 class="nv-dialog__title" [id]="titleId">{{ heading() }}</h2><button type="button" [class]="closeClass" [attr.aria-label]="closeLabel()" [disabled]="busy()"><svg nvIcon="close"></svg></button></div>} @else {<h2 class="nv-dialog__title" [id]="titleId">{{ heading() }}</h2>}@if (full()) {<div class="nv-dialog__body"><ng-container [ngTemplateOutlet]="content" /></div><ng-content select="[nvDialogActions]" />} @else {<ng-container [ngTemplateOutlet]="content" />}`,
 })
 export class NvDialog {
   readonly open = model(false);
@@ -120,10 +136,21 @@ export class NvDialog {
   readonly glass = input(true, { transform: booleanAttribute });
   /** Confirmation of an action that can't be undone (role="alertdialog") */
   readonly alert = input(false, { transform: booleanAttribute });
+  /** Adds a close button next to the title, and a click on the backdrop closes it */
+  readonly closable = input(false, { transform: booleanAttribute });
+  /** Accessible name of the close button */
+  readonly closeLabel = input(injectMessages().close);
+  /** While true nothing closes it (Esc, the close button, the backdrop) */
+  readonly busy = input(false, { transform: booleanAttribute });
+  /** Fills the screen, for doing one thing at a time */
+  readonly full = input(false, { transform: booleanAttribute });
+  protected readonly cls = computed(() => dialogClass({ glass: this.glass(), full: this.full() }));
+  protected readonly closeClass = `${buttonClass({ variant: 'ghost', iconOnly: true })} nv-dialog__close`;
   protected readonly titleId = `nv-dialog-${++nextId}-title`;
 
   constructor() {
     syncDialog(inject<ElementRef<HTMLDialogElement>>(ElementRef).nativeElement, this.open);
+    bindOnRender((el) => bindDialog(el as HTMLDialogElement));
   }
 }
 
@@ -131,19 +158,40 @@ export class NvDialog {
 @Directive({ selector: 'div[nvDialogActions]', host: { class: 'nv-dialog__actions' } })
 export class NvDialogActions {}
 
-/** Toast. Put role="status" on its container (role="alert" when urgent) */
+/** Toast: a result that needs no answer. role is status, or alert for danger. Stack several in an NvToastGroup */
 @Component({
   selector: 'div[nvToast]',
-  imports: [NvIcon],
+  imports: [NvIcon, NgTemplateOutlet],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[attr.role]': 'role()', '[class.nv-toast]': 'true', '[class.nv-glass]': 'glass()' },
-  template: `@if (icon()) {<svg nvIcon="check"></svg>}<ng-content />`,
+  host: { '[attr.role]': 'role() ?? (variant() === "danger" ? "alert" : "status")', '[class]': 'cls()' },
+  template: `<ng-template #content><ng-content /></ng-template>@if (icon()) {<svg [nvIcon]="iconName()"></svg>}@if (heading() != null) {<div class="nv-toast__text"><p class="nv-toast__title">{{ heading() }}</p><span><ng-container [ngTemplateOutlet]="content" /></span></div>} @else {<ng-container [ngTemplateOutlet]="content" />}`,
 })
 export class NvToast {
   readonly glass = input(true, { transform: booleanAttribute });
   readonly icon = input(true, { transform: booleanAttribute });
-  readonly role = input<'status' | 'alert'>('status');
+  /** Colour and icon by result. Without it, the ink check */
+  readonly variant = input<AlertVariant>();
+  /** Heading above the text */
+  readonly heading = input<string>();
+  readonly role = input<'status' | 'alert'>();
+  protected readonly cls = computed(() => toastClass({ variant: this.variant(), titled: this.heading() != null, glass: this.glass() }));
+  protected readonly iconName = computed(() => {
+    const variant = this.variant();
+    return variant ? alertIcon[variant] : 'check';
+  });
+}
+
+/** Where NvToasts stack, fixed to an edge of the screen. Keep it on the page and add toasts to it, so they are announced */
+@Directive({
+  selector: 'div[nvToastGroup]',
+  host: { role: 'region', 'aria-live': 'polite', '[attr.aria-label]': 'label()', '[class]': 'cls()' },
+})
+export class NvToastGroup {
+  readonly placement = input<ToastPlacement>();
+  /** Name of the area */
+  readonly label = input(injectMessages().notifications);
+  protected readonly cls = computed(() => toastGroupClass(this.placement()));
 }
 
 /**
