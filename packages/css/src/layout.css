@@ -43,8 +43,8 @@
     font-weight: var(--nv-font-weight-extrabold);
   }
   .nv-iconnav__link[aria-current='page'] > svg {
-    background: var(--nv-color-surface-inverse);
-    color: var(--nv-color-fg-inverse);
+    background: var(--nv-color-action, var(--nv-color-surface-inverse));
+    color: var(--nv-color-action-fg, var(--nv-color-fg-inverse));
   }
   .nv-iconnav__link:focus-visible {
     outline: 2px solid var(--nv-color-focus);

@@ -18,11 +18,15 @@ import type {
   FooterTone,
   FooterVariant,
   HeroAlign,
+  ItemListVariant,
   MediaRatio,
   NavbarVariant,
+  ProgressSize,
+  ProgressTone,
   SlideColumnsRatio,
   SlideLayout,
   SlideTone,
+  ToastPlacement,
 } from './types.ts';
 
 export const buttonClass = (o: { variant?: ButtonVariant; size?: ControlSize; block?: boolean; iconOnly?: boolean } = {}): string =>
@@ -49,6 +53,33 @@ export const alertClass = (variant: AlertVariant = 'info'): string => cx('nv-ale
 /** Default role per alert variant: status for results, alert for failures (announced right away), note for warnings and info */
 export const alertRole = (variant: AlertVariant = 'info'): 'status' | 'alert' | 'note' =>
   variant === 'danger' ? 'alert' : variant === 'success' ? 'status' : 'note';
+
+export const progressClass = (o: { tone?: ProgressTone; size?: ProgressSize; indeterminate?: boolean } = {}): string =>
+  cx(
+    'nv-progress',
+    o.tone && `nv-progress--${o.tone}`,
+    o.size && o.size !== 'md' && `nv-progress--${o.size}`,
+    o.indeterminate && 'nv-progress--indeterminate',
+  );
+
+export const toastClass = (o: { variant?: AlertVariant; titled?: boolean; glass?: boolean } = {}): string =>
+  cx('nv-toast', o.variant && `nv-toast--${o.variant}`, o.titled && 'nv-toast--titled', (o.glass ?? true) && 'nv-glass');
+
+export const toastGroupClass = (placement: ToastPlacement = 'bottom'): string =>
+  cx('nv-toasts', placement !== 'bottom' && `nv-toasts--${placement}`);
+
+/** Dialog. Full screen is an opaque surface, so no frosted glass */
+export const dialogClass = (o: { glass?: boolean; full?: boolean } = {}): string =>
+  cx('nv-dialog', o.full && 'nv-dialog--full', (o.glass ?? true) && !o.full && 'nv-glass');
+
+export const statClass = (inline = false): string => cx('nv-stat', inline && 'nv-stat--inline');
+
+export const itemListClass = (o: { variant?: ItemListVariant; ordered?: boolean } = {}): string =>
+  cx('nv-items', o.variant === 'cards' && 'nv-items--cards', o.ordered && 'nv-items--ranked');
+
+export const itemClass = (done = false): string => cx('nv-item', done && 'nv-item--done');
+
+export const sidebarClass = (fixed = false): string => cx('nv-sidebar', fixed && 'nv-sidebar--fixed');
 
 /** Navbar. Without glass, floating and bar are frosted and plain has no surface */
 export const navbarClass = (o: { variant?: NavbarVariant; center?: boolean; glass?: boolean } = {}): string => {

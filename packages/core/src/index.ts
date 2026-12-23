@@ -9,6 +9,7 @@ export * from './calendar.ts';
 export * from './tree.ts';
 export * from './taginput.ts';
 export * from './command.ts';
+export * from './chart.ts';
 export * from './toc.ts';
 export * from './behavior.ts';
 export * from './enhance.ts';

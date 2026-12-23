@@ -1,5 +1,6 @@
 export type ButtonVariant = 'primary' | 'tint' | 'outline' | 'ghost' | 'danger';
-export type ControlSize = 'sm' | 'md' | 'lg';
+/** xl is for the single action of a screen */
+export type ControlSize = 'sm' | 'md' | 'lg' | 'xl';
 /** Colour surface. '' is a white surface, plain has none (image and text only) */
 export type CardTone = '' | 'mint' | 'sky' | 'peach' | 'muted' | 'outline' | 'ink' | 'plain' | NoteColor;
 /** Colours a person picks for their own notes or labels. Never use them for states (use Alert for those) */
@@ -7,6 +8,16 @@ export type NoteColor = 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' 
 /** Dot colour. '' is sky (the default) */
 export type DotTone = '' | 'mint' | 'success' | 'warning' | 'danger' | 'muted';
 export type AlertVariant = 'info' | 'success' | 'warning' | 'danger';
+/** Colour of a progress bar. '' is the brand gradient, muted something to compare with */
+export type ProgressTone = '' | 'success' | 'warning' | 'danger' | 'muted';
+/** Thickness of a progress bar */
+export type ProgressSize = 'sm' | 'md' | 'lg';
+/** Colour of a gauge as it nears (warning) or passes (danger) its limit */
+export type GaugeTone = '' | 'warning' | 'danger';
+/** Where toasts stack. -end is the right-hand side */
+export type ToastPlacement = 'top' | 'top-end' | 'bottom' | 'bottom-end';
+/** rows is a list with lines between, cards gives each row its own surface */
+export type ItemListVariant = 'rows' | 'cards';
 export type ArrowVariant = '' | 'ink' | 'plain';
 export type AvatarTone = '' | 'ink' | 'peach';
 export type StepState = 'done' | 'current' | 'upcoming';

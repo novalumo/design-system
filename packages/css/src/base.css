@@ -23,9 +23,11 @@
 
   /*
    * Focus indicator (per WCAG 2.4.7 / 2.4.13): a 2px line with a 2px gap.
-   * It uses outline, so it survives Windows forced colours
+   * It uses outline, so it survives Windows forced colours.
+   * .nv-focus-scope gives only this to everything inside, for sites that keep their own typesetting instead of .nv-root
    */
   .nv-focusable:focus-visible,
+  .nv-focus-scope :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
   .nv-root :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: 2px solid var(--nv-color-focus);
     outline-offset: 2px;

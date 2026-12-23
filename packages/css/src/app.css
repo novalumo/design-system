@@ -13,6 +13,40 @@
   .nv-items > .nv-item + .nv-item {
     border-top: 1px solid var(--nv-color-border);
   }
+  /* Each row on its own surface, for rows that are pressed (tasks, a leaderboard) */
+  .nv-items--cards {
+    gap: var(--nv-space-2);
+  }
+  .nv-items--cards > .nv-item {
+    align-items: center;
+    padding: var(--nv-space-3) var(--nv-space-4);
+    border: 1px solid var(--nv-color-border);
+    border-radius: var(--nv-radius-md);
+    background: var(--nv-color-surface);
+  }
+  .nv-items--cards > .nv-item:has(> .nv-item__body .nv-item__link:not(:disabled):hover) {
+    border-color: var(--nv-color-border-strong);
+  }
+  /* <ol>: the rank before each row, counted by the browser */
+  .nv-items--ranked {
+    counter-reset: nv-rank;
+  }
+  .nv-items--ranked > .nv-item {
+    align-items: center;
+    counter-increment: nv-rank;
+  }
+  .nv-items--ranked > .nv-item::before {
+    content: counter(nv-rank);
+    flex: none;
+    min-width: 1.5em;
+    padding-top: calc(var(--nv-text-shift, 0.08em) * 2);
+    color: var(--nv-color-fg-muted);
+    font-size: var(--nv-text-lg);
+    font-weight: var(--nv-font-weight-extrabold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    text-align: center;
+  }
   .nv-item {
     position: relative;
     display: flex;
@@ -40,6 +74,57 @@
     width: 24px;
     height: 24px;
   }
+  /* An avatar is already a shape of its own */
+  .nv-item__media:has(> .nv-avatar) {
+    overflow: visible;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: none;
+  }
+  /* The figure a row is read for: points, a count, an amount */
+  .nv-item__value {
+    display: grid;
+    flex: none;
+    align-self: center;
+    justify-items: end;
+    font-weight: var(--nv-font-weight-extrabold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+  }
+  /* The reader's own row, or the one being shown: a pale fill and a thick edge, so it does not rest on colour alone */
+  .nv-item[aria-current='true'] {
+    border-radius: var(--nv-radius-md);
+    background: var(--nv-color-primary-subtle);
+    box-shadow: inset 0 0 0 2px var(--nv-color-primary);
+  }
+  /* Every row moves in with the marked one, so the figures stay in line */
+  .nv-items:not(.nv-items--cards):has(> .nv-item[aria-current='true']) > .nv-item {
+    padding-inline: var(--nv-space-3);
+  }
+  /* Done: a check in a filled circle replaces the media, and the title is struck through */
+  .nv-item--done > .nv-item__media {
+    border-radius: 50%;
+    background: var(--nv-color-success);
+    color: var(--nv-color-surface);
+  }
+  /* The text of a <button> doesn't get its parent's line */
+  .nv-item--done .nv-item__title,
+  .nv-item--done button.nv-item__link {
+    color: var(--nv-color-fg-muted);
+    text-decoration: line-through;
+  }
+  .nv-item--done:not(:has(.nv-meta)) {
+    align-items: center;
+  }
+  .nv-items--cards .nv-item__media:not(:has(> .nv-avatar)) {
+    width: 40px;
+    height: 40px;
+  }
+  .nv-items--cards .nv-item__media:not(:has(> .nv-avatar, > img)) {
+    font-size: var(--nv-text-sm);
+    font-weight: var(--nv-font-weight-extrabold);
+  }
   .nv-item__body {
     display: grid;
     flex: 1;
@@ -56,7 +141,16 @@
   .nv-item__link {
     border-radius: var(--nv-radius-xs);
     color: inherit;
+    text-align: start;
     text-decoration: none;
+  }
+  button.nv-item__link {
+    font-weight: inherit;
+    line-height: inherit;
+    cursor: pointer;
+  }
+  button.nv-item__link:disabled {
+    cursor: default;
   }
   /* The whole row opens the link; the action buttons sit above it */
   .nv-item__link::after {
@@ -64,7 +158,7 @@
     position: absolute;
     inset: 0;
   }
-  .nv-item__link:hover {
+  .nv-item__link:not(:disabled):hover {
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
@@ -92,6 +186,10 @@
     padding: var(--nv-space-10) var(--nv-space-6);
     text-align: center;
     color: var(--nv-color-fg-muted);
+  }
+  /* A card already has its own padding */
+  .nv-card > .nv-empty {
+    padding: var(--nv-space-4) 0;
   }
   .nv-empty__icon {
     display: grid;
@@ -196,12 +294,89 @@
     display: flex;
     flex-direction: column;
     gap: var(--nv-space-5);
-    width: 240px;
+    width: var(--nv-sidebar-width, 240px);
     min-height: 100%;
     padding: var(--nv-space-4) var(--nv-space-3);
     border-inline-end: 1px solid var(--nv-color-border);
     background: var(--nv-color-surface);
     color: var(--nv-color-fg);
+  }
+  /*
+   * Fixed: stays at the left edge at full height, and the element right after it moves over by the same width.
+   * Under 48rem it becomes a band at the top that keeps the brand, the links (scrolling sideways) and the footer on one row
+   */
+  .nv-sidebar--fixed {
+    position: sticky;
+    z-index: 30;
+    top: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--nv-space-3);
+    width: 100%;
+    min-height: 0;
+    padding: var(--nv-space-2) var(--nv-space-3);
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--nv-color-border);
+    overflow-x: auto;
+  }
+  .nv-sidebar--fixed :is(.nv-sidebar__brand, .nv-sidebar__section, .nv-sidebar__footer) {
+    flex: none;
+    align-self: center;
+  }
+  .nv-sidebar--fixed .nv-sidebar__links {
+    display: flex;
+  }
+  .nv-sidebar--fixed .nv-sidebar__link {
+    white-space: nowrap;
+  }
+  .nv-sidebar--fixed .nv-sidebar__footer {
+    margin-block-start: 0;
+    margin-inline-start: auto;
+    padding-block-start: 0;
+    border-top: 0;
+  }
+  @media (width < 48rem) {
+    .nv-sidebar--fixed .nv-sidebar__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  @media (width >= 48rem) {
+    .nv-sidebar--fixed {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--nv-space-5);
+      width: var(--nv-sidebar-width, 240px);
+      height: 100dvh;
+      padding: var(--nv-space-4) var(--nv-space-3);
+      border-inline-end: 1px solid var(--nv-color-border);
+      border-bottom: 0;
+      overflow: hidden auto;
+    }
+    .nv-sidebar--fixed :is(.nv-sidebar__section, .nv-sidebar__footer) {
+      align-self: stretch;
+    }
+    .nv-sidebar--fixed .nv-sidebar__brand {
+      align-self: flex-start;
+    }
+    .nv-sidebar--fixed .nv-sidebar__links {
+      display: grid;
+    }
+    .nv-sidebar--fixed .nv-sidebar__footer {
+      margin-block-start: auto;
+      margin-inline-start: 0;
+      padding-block-start: var(--nv-space-3);
+      border-top: 1px solid var(--nv-color-border);
+    }
+    :where(.nv-sidebar--fixed + *) {
+      margin-inline-start: var(--nv-sidebar-width, 240px);
+    }
   }
   .nv-sidebar__brand {
     display: inline-flex;

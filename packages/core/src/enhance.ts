@@ -3,7 +3,9 @@
  * React, Vue and the other components bring their own behaviour, so don't use both on the same element
  */
 import {
+  bindAvatar,
   bindCalendar,
+  bindDialog,
   bindToolbar,
   bindTree,
   bindCommand,
@@ -49,6 +51,8 @@ const BINDERS: Binder[] = [
   { selector: 'dialog.nv-command', bind: (el) => bindCommand(el as HTMLElement) },
   { selector: '.nv-toc', bind: (el) => bindToc(el as HTMLElement) },
   { selector: '.nv-taginput', bind: (el) => bindTagInput(el as HTMLElement) },
+  { selector: 'dialog.nv-dialog', bind: (el) => bindDialog(el as HTMLElement) },
+  { selector: '.nv-avatar[data-nv-fallback]', bind: (el) => bindAvatar(el as HTMLElement) },
 ];
 
 const running = new WeakMap<Document, () => void>();

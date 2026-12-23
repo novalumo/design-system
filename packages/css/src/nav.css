@@ -202,8 +202,8 @@
     color: var(--nv-color-fg);
   }
   .nv-tab:is([aria-selected='true'], [aria-pressed='true']) {
-    background: var(--nv-color-surface-inverse);
-    color: var(--nv-color-fg-inverse);
+    background: var(--nv-color-action, var(--nv-color-surface-inverse));
+    color: var(--nv-color-action-fg, var(--nv-color-fg-inverse));
   }
   .nv-tab:focus-visible {
     outline: 2px solid var(--nv-color-focus);
@@ -289,8 +289,8 @@
     background: var(--nv-color-surface-muted);
   }
   .nv-pagination [aria-current='page'] {
-    background: var(--nv-color-surface-inverse);
-    color: var(--nv-color-fg-inverse);
+    background: var(--nv-color-action, var(--nv-color-surface-inverse));
+    color: var(--nv-color-action-fg, var(--nv-color-fg-inverse));
   }
   /* Previous and next at the ends. Arrows aren't text, so they don't get the top offset for text */
   .nv-pagination .nv-pagination__prev,
@@ -364,9 +364,9 @@
   }
   /* Done steps are filled with ink, the current one with the gradient (also conveyed by the number and aria-current) */
   .nv-steps > li[data-done]::before {
-    border-color: var(--nv-color-surface-inverse);
-    background: var(--nv-color-surface-inverse);
-    color: var(--nv-color-fg-inverse);
+    border-color: var(--nv-color-action, var(--nv-color-surface-inverse));
+    background: var(--nv-color-action, var(--nv-color-surface-inverse));
+    color: var(--nv-color-action-fg, var(--nv-color-fg-inverse));
   }
   .nv-steps > li[aria-current='step']::before {
     border-color: transparent;

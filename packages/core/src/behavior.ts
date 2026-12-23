@@ -3,7 +3,7 @@
  */
 import { nextTabIndex } from './logic.ts';
 import { focusTreeItem, setTreeValue, visibleTreeItems } from './tree.ts';
-import { joinTags, normalizeTags, setTagInputValue, splitTags } from './taginput.ts';
+import { joinTags, nextTags, setTagInputValue, splitTags } from './taginput.ts';
 import { addMonths, calendarHTML, calendarKeyTarget, calendarOptionsFrom, calendarState } from './calendar.ts';
 
 /**
@@ -700,12 +700,21 @@ const bindTocRaw = (root: HTMLElement): (() => void) => {
 const bindTagInputRaw = (root: HTMLElement): (() => void) => {
   const input = () => root.querySelector<HTMLInputElement>('input:not([type="hidden"])');
   const commit = (next: string[]) => {
-    const tags = normalizeTags(next);
+    const tags = nextTags(root, next);
     if (joinTags(tags) === root.getAttribute('data-nv-value')) return;
     setTagInputValue(root, tags);
     root.dispatchEvent(new CustomEvent('nv-change', { detail: { value: tags }, bubbles: true }));
   };
   const current = () => splitTags(root.getAttribute('data-nv-value'));
+  const full = () => current().length >= Number(root.getAttribute('data-nv-max') || Infinity);
+  const pending = () => root.dispatchEvent(new CustomEvent('nv-pending', { detail: { value: input()?.value ?? '' }, bubbles: true }));
+  // At the limit the text stays, so nothing typed is lost without a word
+  const add = (el: HTMLInputElement) => {
+    if (full()) return;
+    commit([...current(), el.value]);
+    el.value = '';
+    pending();
+  };
   const onKeyDown = (e: KeyboardEvent) => {
     const el = input();
     // Enter while an IME is composing (Japanese and so on) confirms the conversion; it must not add a tag
@@ -716,8 +725,7 @@ const bindTagInputRaw = (root: HTMLElement): (() => void) => {
         return;
       }
       e.preventDefault();
-      commit([...current(), el.value]);
-      el.value = '';
+      add(el);
     } else if (e.key === 'Backspace' && el.value === '' && current().length > 0) {
       commit(current().slice(0, -1));
     }
@@ -731,12 +739,82 @@ const bindTagInputRaw = (root: HTMLElement): (() => void) => {
     // The pressed button is gone after the redraw, so focus moves to the input
     input()?.focus();
   };
+  const onInput = (e: Event) => {
+    if (e.target === input()) pending();
+  };
+  // Moving to a suggestion or a remove button stays inside, so half-typed text is only added on really leaving
+  const onFocusOut = (e: FocusEvent) => {
+    const el = input();
+    if (!root.hasAttribute('data-nv-blur') || !el?.value.trim()) return;
+    if (e.relatedTarget instanceof Node && root.contains(e.relatedTarget)) return;
+    add(el);
+  };
   root.addEventListener('keydown', onKeyDown);
   root.addEventListener('click', onClick);
+  root.addEventListener('input', onInput);
+  root.addEventListener('focusout', onFocusOut);
   return () => {
     root.removeEventListener('keydown', onKeyDown);
     root.removeEventListener('click', onClick);
+    root.removeEventListener('input', onInput);
+    root.removeEventListener('focusout', onFocusOut);
   };
+};
+
+/**
+ * Dialog (<dialog class="nv-dialog">). .nv-dialog__close closes it, and with data-nv-closable so does a click on the backdrop.
+ * While aria-busy="true" nothing closes it, Esc included. Attributes are read each time, so they can change while it is open
+ */
+const bindDialogRaw = (root: HTMLElement): (() => void) => {
+  const dialog = root as HTMLDialogElement;
+  const busy = () => dialog.getAttribute('aria-busy') === 'true';
+  // Selecting text and letting go outside also ends in a click on the backdrop, so the press has to start there too
+  let pressed = false;
+  const onPointerDown = (e: MouseEvent) => {
+    pressed = isBackdropClick(dialog, e);
+  };
+  const onClick = (e: MouseEvent) => {
+    if (busy()) return;
+    const button = (e.target as Element | null)?.closest('.nv-dialog__close');
+    if (button && button.closest('dialog') === dialog) dialog.close();
+    else if (dialog.hasAttribute('data-nv-closable') && pressed && isBackdropClick(dialog, e)) dialog.close();
+  };
+  const onCancel = (e: Event) => {
+    if (e.target === dialog && busy()) e.preventDefault();
+  };
+  // Chrome lets a second Esc through even when cancel is prevented, so the key itself is stopped too
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape' && busy()) e.preventDefault();
+  };
+  dialog.addEventListener('pointerdown', onPointerDown);
+  dialog.addEventListener('click', onClick);
+  dialog.addEventListener('cancel', onCancel);
+  dialog.addEventListener('keydown', onKeyDown);
+  return () => {
+    dialog.removeEventListener('pointerdown', onPointerDown);
+    dialog.removeEventListener('click', onClick);
+    dialog.removeEventListener('cancel', onCancel);
+    dialog.removeEventListener('keydown', onKeyDown);
+  };
+};
+
+/** Avatar with a picture (<span class="nv-avatar" data-nv-fallback="K"><img></span>). When the picture can't be read, the letters take its place */
+const bindAvatarRaw = (root: HTMLElement): (() => void) => {
+  const img = root.querySelector('img');
+  if (!img) return () => {};
+  const fail = () => {
+    const name = img.alt;
+    img.remove();
+    root.textContent = root.getAttribute('data-nv-fallback') ?? '';
+    if (name) {
+      root.setAttribute('role', 'img');
+      root.setAttribute('aria-label', name);
+    }
+  };
+  // It may have failed before the script ran
+  if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) fail();
+  else img.addEventListener('error', fail, { once: true });
+  return () => img.removeEventListener('error', fail);
 };
 
 /**
@@ -769,3 +847,5 @@ export const bindTree = once(bindTreeRaw);
 export const bindCommand = once(bindCommandRaw);
 export const bindToc = once(bindTocRaw);
 export const bindTagInput = once(bindTagInputRaw);
+export const bindDialog = once(bindDialogRaw);
+export const bindAvatar = once(bindAvatarRaw);

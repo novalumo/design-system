@@ -4,6 +4,18 @@ import {
   calendarState,
   calendarWeeks,
   alertClass,
+  barChartHTML,
+  dialogClass,
+  gaugeAttrs,
+  gaugeHTML,
+  gaugePercent,
+  heatmapHTML,
+  heatmapLevel,
+  itemListClass,
+  nameInitial,
+  progressClass,
+  toastClass,
+  toastGroupClass,
   alertRole,
   buttonClass,
   cardClass,
@@ -143,5 +155,59 @@ describe('ツリーの HTML', () => {
     const none = treeHTML(items);
     expect(none).toMatch(/^<div role="treeitem" class="nv-tree__item" tabindex="0" aria-expanded="false">/);
     expect(none.match(/tabindex="0"/g)).toHaveLength(1);
+  });
+});
+
+describe('Classes for apps', () => {
+  it('adds no class for the defaults', () => {
+    expect(itemListClass()).toBe('nv-items');
+    expect(progressClass()).toBe('nv-progress');
+    expect(dialogClass()).toBe('nv-dialog nv-glass');
+    expect(toastClass()).toBe('nv-toast nv-glass');
+    expect(toastGroupClass()).toBe('nv-toasts');
+  });
+  it('names variants, tones and sizes', () => {
+    expect(itemListClass({ variant: 'cards', ordered: true })).toBe('nv-items nv-items--cards nv-items--ranked');
+    expect(progressClass({ tone: 'danger', size: 'lg', indeterminate: true })).toBe(
+      'nv-progress nv-progress--danger nv-progress--lg nv-progress--indeterminate',
+    );
+    expect(dialogClass({ glass: false, full: true })).toBe('nv-dialog nv-dialog--full');
+    expect(toastGroupClass('top-end')).toBe('nv-toasts nv-toasts--top-end');
+  });
+});
+
+describe('Letters for an avatar', () => {
+  it('takes the first letter, counting surrogate pairs as one', () => {
+    expect(nameInitial(' noba')).toBe('N');
+    expect(nameInitial('山田 花子')).toBe('山');
+    expect(nameInitial('𠮷野')).toBe('𠮷');
+    expect(nameInitial()).toBe('');
+  });
+});
+
+describe('Charts', () => {
+  it('gives 0 only to nothing and 4 only once the goal is reached', () => {
+    expect([0, 1, 2, 3, 4, 5, 9].map((v) => heatmapLevel(v, 5))).toEqual([0, 1, 2, 2, 3, 4, 4]);
+    expect(heatmapLevel(0, 0)).toBe(0);
+  });
+  it('escapes text', () => {
+    expect(heatmapHTML([{ label: '"<b>', level: 1 }])).toContain('title="&quot;&lt;b&gt;"');
+    expect(barChartHTML([{ label: '<b>', value: 1 }])).toContain('&lt;b&gt;');
+    expect(gaugeHTML({ label: '<b>', value: 1 })).toContain('&lt;b&gt;');
+  });
+  it('scales bars to the largest value, or to max', () => {
+    const items = [
+      { label: 'a', value: 50 },
+      { label: 'b', value: 200 },
+    ];
+    expect(barChartHTML(items)).toContain('--value: 25"');
+    expect(barChartHTML(items, 100)).toContain('--value: 100"');
+    expect(barChartHTML([{ label: 'a', value: 0 }])).toContain('--value: 0"');
+  });
+  it('keeps the gauge within its limits but says the real figure', () => {
+    expect(gaugePercent(30, 40)).toBe(75);
+    expect(gaugePercent(60, 40)).toBe(100);
+    expect(gaugePercent(1, 0)).toBe(0);
+    expect(gaugeAttrs({ label: 'Sitting', value: 60, max: 40 })).toMatchObject({ 'aria-valuenow': 40, 'aria-valuetext': '60' });
   });
 });

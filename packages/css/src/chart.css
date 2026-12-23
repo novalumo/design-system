@@ -1,0 +1,172 @@
+/*
+ * Small figures: the heatmap, the bar chart and the gauge. Every value is also there as text, so none of them rests on colour or length alone
+ */
+@layer components {
+  /* Heatmap: one square per day (or slot), darker with more. <div class="nv-heatmap" style="--_cols: 7"> */
+  .nv-heatmap {
+    --_accent: var(--nv-chart-accent, var(--nv-color-primary));
+    --_empty: var(--nv-color-surface-strong);
+    display: grid;
+    gap: var(--nv-space-1);
+  }
+  .nv-heatmap__head,
+  .nv-heatmap__cells {
+    display: grid;
+    grid-template-columns: repeat(var(--_cols, 7), minmax(0, 1fr));
+    gap: var(--nv-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nv-heatmap__head {
+    color: var(--nv-color-fg-muted);
+    font-size: var(--nv-text-xs);
+    font-weight: var(--nv-font-weight-bold);
+    line-height: 1.6;
+    text-align: center;
+  }
+  .nv-heatmap__cell {
+    position: relative;
+    height: 28px;
+    border-radius: var(--nv-radius-xs);
+    background: var(--_empty);
+  }
+  .nv-heatmap__cell[data-level='1'] {
+    background: color-mix(in srgb, var(--_accent) 30%, var(--_empty));
+  }
+  .nv-heatmap__cell[data-level='2'] {
+    background: color-mix(in srgb, var(--_accent) 55%, var(--_empty));
+  }
+  .nv-heatmap__cell[data-level='3'] {
+    background: color-mix(in srgb, var(--_accent) 78%, var(--_empty));
+  }
+  .nv-heatmap__cell[data-level='4'] {
+    background: var(--_accent);
+  }
+
+  /* Bar chart: a list whose items carry --value (0–100). The figure sits on top and the name below */
+  .nv-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--nv-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nv-bars__item {
+    display: grid;
+    flex: 1;
+    gap: var(--nv-space-1_5);
+    min-width: 0;
+    color: var(--nv-color-fg-muted);
+    font-size: var(--nv-text-xs);
+    line-height: 1.6;
+    text-align: center;
+  }
+  /* The name comes first in the HTML, so it is read before its figure */
+  .nv-bars__label {
+    order: 3;
+    overflow-wrap: anywhere;
+  }
+  .nv-bars__value {
+    color: var(--nv-color-fg);
+    font-weight: var(--nv-font-weight-bold);
+    font-variant-numeric: tabular-nums;
+  }
+  .nv-bars__track {
+    position: relative;
+    overflow: hidden;
+    height: var(--nv-bars-height, 128px);
+    border-radius: var(--nv-radius-xs) var(--nv-radius-xs) 0 0;
+    background: var(--nv-color-surface-strong);
+  }
+  .nv-bars__track::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(var(--value, 0) * 1%);
+    border-radius: inherit;
+    background: var(--nv-chart-accent, var(--nv-color-primary));
+    transition: height var(--nv-duration-slow) var(--nv-ease);
+  }
+
+  /* Gauge: a surface that fills from the bottom towards a limit. role="meter", with --value (0–100) for the height */
+  .nv-gauge {
+    --_fill: var(--nv-color-primary-subtle);
+    --_line: var(--nv-chart-accent, var(--nv-color-primary));
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    gap: var(--nv-space-2);
+    overflow: hidden;
+    padding: var(--nv-space-8) var(--nv-space-3);
+    border-radius: var(--nv-radius-xl);
+    background: var(--nv-color-surface);
+    box-shadow: inset 0 0 0 1.5px var(--nv-color-border);
+    color: var(--nv-color-fg);
+    text-align: center;
+  }
+  /* The line at the top of the fill keeps it from reading as a background */
+  .nv-gauge::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: calc(var(--value, 0) * 1%);
+    border-top: 3px solid var(--_line);
+    background: var(--_fill);
+    transition: height var(--nv-duration-slow) linear;
+  }
+  .nv-gauge[aria-valuenow='0']::before {
+    display: none;
+  }
+  .nv-gauge--warning {
+    --_fill: var(--nv-color-warning-subtle);
+    --_line: var(--nv-color-warning);
+  }
+  .nv-gauge--danger {
+    --_fill: var(--nv-color-danger-subtle);
+    --_line: var(--nv-color-danger);
+    box-shadow: inset 0 0 0 2px var(--nv-color-danger);
+  }
+  .nv-gauge__label {
+    font-size: var(--nv-text-sm);
+    font-weight: var(--nv-font-weight-bold);
+    line-height: 1.5;
+  }
+  .nv-gauge__value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: var(--nv-space-1) 0.12em;
+    font-size: var(--nv-text-5xl);
+    font-weight: var(--nv-font-weight-extrabold);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .nv-gauge__value > small {
+    font-size: 0.35em;
+    white-space: nowrap;
+    font-weight: var(--nv-font-weight-bold);
+    letter-spacing: 0;
+  }
+
+  /* Forced colours drop backgrounds, so the shapes are drawn with system colours */
+  @media (forced-colors: active) {
+    .nv-heatmap__cell {
+      border: 1px solid CanvasText;
+    }
+    .nv-heatmap__cell:not([data-level='0']),
+    .nv-bars__track::after {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+    .nv-bars__track,
+    .nv-gauge {
+      border: 1px solid CanvasText;
+    }
+  }
+}
