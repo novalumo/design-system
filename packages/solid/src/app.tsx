@@ -130,7 +130,11 @@ export function Empty(props: EmptyProps) {
   const rest = omit(props, 'title', 'icon', 'iconNode', 'class', 'children');
   return (
     <div class={cx('nv-empty', props.class as string)} {...rest}>
-      {(props.iconNode != null || props.icon) && <span class="nv-empty__icon">{props.iconNode ?? <Icon name={props.icon!} />}</span>}
+      {(props.iconNode != null || props.icon) && (
+        <span class="nv-empty__icon" aria-hidden="true">
+          {props.iconNode ?? <Icon name={props.icon!} />}
+        </span>
+      )}
       <p class="nv-empty__title">{props.title}</p>
       <div class="nv-empty__body">{props.children}</div>
     </div>

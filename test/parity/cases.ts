@@ -247,7 +247,7 @@ export const cases = {
   /** <ItemList><Item title="デザイントークン" href="/b/1" meta="example.com" media={<Icon name="file" />} actions={<Button variant="ghost" iconOnly aria-label="お気に入り" aria-pressed="true"><Icon name="heart" /></Button>}><span>design</span></Item><Item title="短い題名" /></ItemList> */
   items: `<ul class="nv-items"><li class="nv-item"><span class="nv-item__media">${FILE}</span><div class="nv-item__body"><p class="nv-item__title"><a class="nv-item__link" href="/b/1">デザイントークン</a></p><p class="nv-meta">example.com</p><span>design</span></div><div class="nv-item__actions"><button type="button" class="nv-button nv-button--ghost nv-button--icon" aria-label="お気に入り" aria-pressed="true">${HEART}</button></div></li><li class="nv-item"><div class="nv-item__body"><p class="nv-item__title">短い題名</p></div></li></ul>`,
   /** <Empty icon="bookmark" title="ブックマークはまだありません">右下の＋から追加できます</Empty> */
-  empty: `<div class="nv-empty"><span class="nv-empty__icon">${BOOKMARK}</span><p class="nv-empty__title">ブックマークはまだありません</p><div class="nv-empty__body">右下の＋から追加できます</div></div>`,
+  empty: `<div class="nv-empty"><span class="nv-empty__icon" aria-hidden="true">${BOOKMARK}</span><p class="nv-empty__title">ブックマークはまだありません</p><div class="nv-empty__body">右下の＋から追加できます</div></div>`,
   /** <Empty title="一致するものはありません" /> */
   emptyPlain: `<div class="nv-empty"><p class="nv-empty__title">一致するものはありません</p><div class="nv-empty__body"></div></div>`,
   /** <TagInput label="タグ" id="tags" name="tags" value={['design']} suggestions={['design', 'react']} placeholder="タグを入力して改行" /> */
@@ -274,7 +274,7 @@ export const cases = {
   /** <ItemList ordered><Item title="開発部" value="82 点" current /><Item title="営業部" value="80 点" /></ItemList> */
   itemsRanked: `<ol class="nv-items nv-items--ranked"><li class="nv-item" aria-current="true"><div class="nv-item__body"><p class="nv-item__title">開発部</p></div><span class="nv-item__value">82 点</span></li><li class="nv-item"><div class="nv-item__body"><p class="nv-item__title">営業部</p></div><span class="nv-item__value">80 点</span></li></ol>`,
   /** <Empty title="今日はお休みです" iconNode={'🌙'} /> */
-  emptyIcon: `<div class="nv-empty"><span class="nv-empty__icon">🌙</span><p class="nv-empty__title">今日はお休みです</p><div class="nv-empty__body"></div></div>`,
+  emptyIcon: `<div class="nv-empty"><span class="nv-empty__icon" aria-hidden="true">🌙</span><p class="nv-empty__title">今日はお休みです</p><div class="nv-empty__body"></div></div>`,
   /** <Sidebar fixed><SidebarSection><SidebarLink href="/" iconNode={'🌙'}>今日</SidebarLink></SidebarSection></Sidebar> */
   sidebarFixed: `<nav class="nv-sidebar nv-sidebar--fixed" aria-label="Main"><div class="nv-sidebar__section"><ul class="nv-sidebar__links"><li><a class="nv-sidebar__link" href="/">🌙今日</a></li></ul></div></nav>`,
   /** <Menu label="アカウント" showLabel><MenuItem href="/settings" icon="gear">設定</MenuItem></Menu> */

@@ -7,3 +7,18 @@ export { commandHTML, type CommandItem, type CommandOptions } from '@novalumo/ui
 export { tocHTML, type TocItem, type TocOptions } from '@novalumo/ui-core';
 /** Builds a tag input's tag list and suggestions (for innerHTML of `.nv-taginput__list` and `.nv-taginput__suggestions`) */
 export { tagListHTML, tagSuggestionsHTML, type TagInputLabels } from '@novalumo/ui-core';
+/** Builds the contents of the small charts (for innerHTML of `.nv-heatmap`, `.nv-bars` and `.nv-gauge`) */
+export {
+  barChartHTML,
+  gaugeAttrs,
+  gaugeHTML,
+  gaugePercent,
+  heatmapHTML,
+  heatmapLevel,
+  type BarItem,
+  type GaugeOptions,
+  type HeatmapItem,
+  type HeatmapLevel,
+} from '@novalumo/ui-core';
+/** Sets a tag input's own splitting and clean-up rules */
+export { setTagNormalizer, type TagNormalizer } from '@novalumo/ui-core';

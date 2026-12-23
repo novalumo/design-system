@@ -85,7 +85,7 @@ export class NvItemActions {}
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'nv-empty' },
-  template: `<ng-content select="[nvEmptyIcon]">@if (icon(); as name) {<span class="nv-empty__icon"><svg [nvIcon]="name"></svg></span>}</ng-content><p class="nv-empty__title">{{ heading() }}</p><div class="nv-empty__body"><ng-content /></div>`,
+  template: `<ng-content select="[nvEmptyIcon]">@if (icon(); as name) {<span class="nv-empty__icon" aria-hidden="true"><svg [nvIcon]="name"></svg></span>}</ng-content><p class="nv-empty__title">{{ heading() }}</p><div class="nv-empty__body"><ng-content /></div>`,
 })
 export class NvEmpty {
   readonly heading = input.required<string>();
@@ -93,7 +93,7 @@ export class NvEmpty {
 }
 
 /** In place of an NvEmpty's icon */
-@Directive({ selector: 'span[nvEmptyIcon]', host: { class: 'nv-empty__icon' } })
+@Directive({ selector: 'span[nvEmptyIcon]', host: { class: 'nv-empty__icon', 'aria-hidden': 'true' } })
 export class NvEmptyIcon {}
 
 /**

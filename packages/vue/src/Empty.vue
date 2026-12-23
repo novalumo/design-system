@@ -8,7 +8,7 @@ defineProps<{ title: string; icon?: IconName }>();
 
 <template>
   <div class="nv-empty">
-    <span v-if="icon || $slots.icon" class="nv-empty__icon"
+    <span v-if="icon || $slots.icon" class="nv-empty__icon" aria-hidden="true"
       ><slot name="icon"><Icon v-if="icon" :name="icon" /></slot
     ></span>
     <p class="nv-empty__title">{{ title }}</p>

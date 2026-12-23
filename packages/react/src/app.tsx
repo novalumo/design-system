@@ -118,7 +118,11 @@ export type EmptyProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
 export function Empty({ title, icon, iconNode, className, children, ...rest }: EmptyProps) {
   return (
     <div className={cx('nv-empty', className)} {...rest}>
-      {(iconNode != null || icon) && <span className="nv-empty__icon">{iconNode ?? <Icon name={icon!} />}</span>}
+      {(iconNode != null || icon) && (
+        <span className="nv-empty__icon" aria-hidden="true">
+          {iconNode ?? <Icon name={icon!} />}
+        </span>
+      )}
       <p className="nv-empty__title">{title}</p>
       <div className="nv-empty__body">{children}</div>
     </div>

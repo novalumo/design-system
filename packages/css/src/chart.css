@@ -103,9 +103,17 @@
     padding: var(--nv-space-8) var(--nv-space-3);
     border-radius: var(--nv-radius-xl);
     background: var(--nv-color-surface);
-    box-shadow: inset 0 0 0 1.5px var(--nv-color-border);
     color: var(--nv-color-fg);
     text-align: center;
+  }
+  /* The edge sits on top of the fill, which would cover it as the surface's own shadow */
+  .nv-gauge::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1.5px var(--_edge, var(--nv-color-border));
+    pointer-events: none;
   }
   /* The line at the top of the fill keeps it from reading as a background */
   .nv-gauge::before {
@@ -128,7 +136,7 @@
   .nv-gauge--danger {
     --_fill: var(--nv-color-danger-subtle);
     --_line: var(--nv-color-danger);
-    box-shadow: inset 0 0 0 2px var(--nv-color-danger);
+    --_edge: var(--nv-color-danger);
   }
   .nv-gauge__label {
     font-size: var(--nv-text-sm);

@@ -8,4 +8,4 @@
   let { title, icon, iconSnippet, class: className, children, ...rest }: Omit<HTMLAttributes<HTMLDivElement>, 'title'> & { title: string; icon?: IconName; iconSnippet?: Snippet } = $props();
 </script>
 
-<div class={cx('nv-empty', className as string)} {...rest}>{#if iconSnippet || icon}<span class="nv-empty__icon">{#if iconSnippet}{@render iconSnippet()}{:else if icon}<Icon name={icon} />{/if}</span>{/if}<p class="nv-empty__title">{title}</p><div class="nv-empty__body">{@render children?.()}</div></div>
+<div class={cx('nv-empty', className as string)} {...rest}>{#if iconSnippet || icon}<span class="nv-empty__icon" aria-hidden="true">{#if iconSnippet}{@render iconSnippet()}{:else if icon}<Icon name={icon} />{/if}</span>{/if}<p class="nv-empty__title">{title}</p><div class="nv-empty__body">{@render children?.()}</div></div>
