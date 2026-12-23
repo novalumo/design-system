@@ -1,5 +1,12 @@
 # @novalumo/ui-css
 
+## 0.17.5
+
+### Patch Changes
+
+- 7c9a503: Keep the check of a chosen menu item at its full size when the label is long
+- @novalumo/design-tokens@0.17.5
+
 ## 0.17.4
 
 ### Patch Changes
