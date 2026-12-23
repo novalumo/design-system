@@ -78,6 +78,10 @@ export const cases = {
   tag: `<span class="nv-tag"><span class="nv-dot nv-dot--mint" aria-hidden="true"></span>公開中</span>`,
   /** <Tag href="/tags/astro">Astro</Tag> */
   tagLink: `<a class="nv-tag" href="/tags/astro"><span class="nv-dot" aria-hidden="true"></span>Astro</a>`,
+  /** <Tag tone="success" icon="check">完了</Tag> */
+  tagIcon: `<span class="nv-tag"><span class="nv-tag__icon nv-tag__icon--success" aria-hidden="true">${CHECK}</span>完了</span>`,
+  /** <Tag href="/tags/hot" iconNode={'🔥'}>人気</Tag> */
+  tagIconNode: `<a class="nv-tag" href="/tags/hot"><span class="nv-tag__icon" aria-hidden="true">🔥</span>人気</a>`,
   /** <Card tone="sky" arrow><CardTitle href="/a">見出し</CardTitle><CardText>本文</CardText></Card> */
   card: `<article class="nv-card nv-card--sky"><h3 class="nv-card__title"><a class="nv-card__link" href="/a">見出し</a></h3><p class="nv-card__text">本文</p><span class="nv-arrow nv-arrow--ink">${ARROW}</span></article>`,
   /** <Card tone="plain"><CardMedia>画像</CardMedia><CardTitle href="/a">見出し</CardTitle></Card> */

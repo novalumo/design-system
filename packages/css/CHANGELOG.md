@@ -1,5 +1,16 @@
 # @novalumo/ui-css
 
+## 0.19.0
+
+### Minor Changes
+
+- `Tag`: `icon` shows an icon in a circle of the tone's colour in place of the dot, for a mark that should stand out. An emoji or your own drawing goes in `iconNode` (React, Solid), the `icon` slot (Vue, Astro), `iconSnippet` (Svelte) or `<span nvTagIcon>` (Angular). New icon: `building`
+
+### Patch Changes
+
+- Updated dependencies
+  - @novalumo/design-tokens@0.19.0
+
 ## 0.18.0
 
 ### Minor Changes

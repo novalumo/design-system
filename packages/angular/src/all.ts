@@ -1,6 +1,6 @@
 import { NvIcon, NvArrow } from './icon.ts';
 import { NvButton } from './button.ts';
-import { NvDot, NvTag, NvCount, NvAvatar, NvAvatarGroup, NvRing, NvStat, NvStatIcon, NvStatNote } from './marks.ts';
+import { NvDot, NvTag, NvTagIcon, NvCount, NvAvatar, NvAvatarGroup, NvRing, NvStat, NvStatIcon, NvStatNote } from './marks.ts';
 import { NvCard, NvCardTitle, NvCardText, NvCardMedia, NvMeta, NvNotice, NvAlert } from './surface.ts';
 import {
   NvField,
@@ -132,6 +132,7 @@ export const NV_COMPONENTS = [
   NvButton,
   NvDot,
   NvTag,
+  NvTagIcon,
   NvCount,
   NvAvatar,
   NvAvatarGroup,

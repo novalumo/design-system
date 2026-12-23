@@ -25,6 +25,12 @@ export const CASE = new InjectionToken<CaseName>('case');
       @case ('tagLink') {
         <a nvTag href="/tags/astro">Astro</a>
       }
+      @case ('tagIcon') {
+        <span nvTag [tone]="'success'" [icon]="'check'">完了</span>
+      }
+      @case ('tagIconNode') {
+        <a nvTag href="/tags/hot"><span nvTagIcon>🔥</span>人気</a>
+      }
       @case ('card') {
         <article nvCard [tone]="'sky'" [arrow]="true">
           <h3 nvCardTitle [href]="'/a'">見出し</h3>

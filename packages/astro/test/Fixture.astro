@@ -22,6 +22,8 @@ const { name } = Astro.props;
 {name === 'buttonLink' && <Button href="/next" variant="tint" arrow>次へ</Button>}
 {name === 'tag' && <Tag tone="mint">公開中</Tag>}
 {name === 'tagLink' && <Tag href="/tags/astro">Astro</Tag>}
+{name === 'tagIcon' && <Tag tone="success" icon="check">完了</Tag>}
+{name === 'tagIconNode' && <Tag href="/tags/hot"><Fragment slot="icon">🔥</Fragment>人気</Tag>}
 {name === 'card' && <Card tone="sky" arrow><CardTitle href="/a">見出し</CardTitle><CardText>本文</CardText></Card>}
 {name === 'cardPlain' && <Card tone="plain"><CardMedia>画像</CardMedia><CardTitle href="/a">見出し</CardTitle></Card>}
 {name === 'alert' && <Alert variant="success" title="保存しました">内容</Alert>}

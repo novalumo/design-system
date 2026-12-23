@@ -1,6 +1,6 @@
 ---
 title: タグ・点・件数・アバター
-description: 小さなしるし。分類と状態は「点とことば」のタグで示す。
+description: 小さなしるし。分類と状態は点かアイコンにことばを添えたタグで示す。
 sidebar:
   order: 2
 ---
@@ -27,6 +27,36 @@ import Example from '../../../../../components/Example.astro';
   <Tag tone="danger">停止中</Tag>
   <Tag tone="muted">下書き</Tag>
 </Example>
+
+`icon` を渡すと、点がアイコンの入る丸に変わります。名前の横の役割のように 1 つだけ目立たせたい印や、アイコンがあると状態を見分けやすいところで使います。長い一覧や表では点のままにし、同じ並びの中で点とアイコンを混ぜません。
+
+<Example
+  code={`<Tag tone="mint" icon="building">社内</Tag>
+<Tag icon="calendar">イベント</Tag>
+<Tag tone="success" icon="check">完了</Tag>
+<Tag tone="warning" icon="bell">確認待ち</Tag>
+<Tag tone="danger" icon="bang">停止中</Tag>
+<Tag tone="muted" icon="edit">下書き</Tag>`}
+>
+  <Tag tone="mint" icon="building">
+    社内
+  </Tag>
+  <Tag icon="calendar">イベント</Tag>
+  <Tag tone="success" icon="check">
+    完了
+  </Tag>
+  <Tag tone="warning" icon="bell">
+    確認待ち
+  </Tag>
+  <Tag tone="danger" icon="bang">
+    停止中
+  </Tag>
+  <Tag tone="muted" icon="edit">
+    下書き
+  </Tag>
+</Example>
+
+アイコンは飾りで、読み上げられません。ことばだけで意味が伝わるようにします。絵文字や自前の絵を使うときは「[アイコンの差し替え](/ja/docs/components/app/#アイコンの差し替え)」を見てください。
 
 `href` を渡すとリンクになります（記事のタグからタグの一覧へ、など）。押せることは下線で示します。
 

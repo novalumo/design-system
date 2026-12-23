@@ -115,6 +115,16 @@ export const fixtures: Record<CaseName, () => ReactElement> = {
   ),
   tag: () => <Tag tone="mint">公開中</Tag>,
   tagLink: () => <Tag href="/tags/astro">Astro</Tag>,
+  tagIcon: () => (
+    <Tag tone="success" icon="check">
+      完了
+    </Tag>
+  ),
+  tagIconNode: () => (
+    <Tag href="/tags/hot" iconNode={'🔥'}>
+      人気
+    </Tag>
+  ),
   card: () => (
     <Card tone="sky" arrow>
       <CardTitle href="/a">見出し</CardTitle>

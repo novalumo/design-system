@@ -111,6 +111,8 @@ export const fixtures: Record<CaseName, () => VNode> = {
   buttonLink: () => h(Button, { href: '/next', variant: 'tint', arrow: true }, () => '次へ'),
   tag: () => h(Tag, { tone: 'mint' }, () => '公開中'),
   tagLink: () => h(Tag, { href: '/tags/astro' }, () => 'Astro'),
+  tagIcon: () => h(Tag, { tone: 'success', icon: 'check' }, () => '完了'),
+  tagIconNode: () => h(Tag, { href: '/tags/hot' }, { default: () => '人気', icon: () => '🔥' }),
   card: () => h(Card, { tone: 'sky', arrow: true }, () => [h(CardTitle, { href: '/a' }, () => '見出し'), h(CardText, null, () => '本文')]),
   cardPlain: () => h(Card, { tone: 'plain' }, () => [h(CardMedia, null, () => '画像'), h(CardTitle, { href: '/a' }, () => '見出し')]),
   alert: () => h(Alert, { variant: 'success', title: '保存しました' }, () => '内容'),

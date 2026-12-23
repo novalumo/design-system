@@ -46,6 +46,7 @@ export const iconPaths = {
   'list-check': 'm4 6.5 1.5 1.5L8.5 5M4 16.5 5.5 18l3-3M12.5 7H20M12.5 17H20',
   globe: 'M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17ZM3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17',
   puzzle: 'M4.5 8H9V7a2.5 2.5 0 0 1 5 0v1h4.5v4h-1a2.5 2.5 0 0 0 0 5h1v3h-14z',
+  building: 'M5.5 20V4.5h8V20M13.5 9.5h5V20M3.5 20h17M9.5 8.5v.01M9.5 12.5v.01M9.5 16.5v.01',
 } as const;
 
 export type IconName = keyof typeof iconPaths;

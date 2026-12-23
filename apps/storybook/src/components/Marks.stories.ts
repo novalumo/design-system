@@ -6,7 +6,8 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: '分類と状態は「点とことば」のタグだけで示します（塗りのピルや箱は使わない）。塗りの小さな丸は件数と NEW の専用です。',
+        component:
+          '分類と状態は、点かアイコンにことばを添えたタグだけで示します（塗りのピルや箱は使わない）。塗りの小さな丸は件数と NEW の専用です。',
       },
     },
   },
@@ -41,6 +42,18 @@ export const タグの一覧: Story = {
     <span class="nv-tag"><span class="nv-dot nv-dot--danger" aria-hidden="true"></span>停止中</span>
     <span class="nv-tag"><span class="nv-dot nv-dot--muted" aria-hidden="true"></span>下書き</span>
   </div>`,
+};
+
+export const アイコンつきのタグ: Story = {
+  render: () => `<div style="display:flex;flex-wrap:wrap;gap:8px 18px">
+    <span class="nv-tag"><span class="nv-tag__icon nv-tag__icon--mint" aria-hidden="true">${icon.building}</span>社内</span>
+    <span class="nv-tag"><span class="nv-tag__icon" aria-hidden="true">${icon.info}</span>お知らせ</span>
+    <span class="nv-tag"><span class="nv-tag__icon nv-tag__icon--success" aria-hidden="true">${icon.check}</span>完了</span>
+    <span class="nv-tag"><span class="nv-tag__icon nv-tag__icon--warning" aria-hidden="true">${icon.bell}</span>確認待ち</span>
+    <span class="nv-tag"><span class="nv-tag__icon nv-tag__icon--danger" aria-hidden="true">${icon.bang}</span>停止中</span>
+    <span class="nv-tag"><span class="nv-tag__icon nv-tag__icon--muted" aria-hidden="true">${icon.file}</span>下書き</span>
+  </div>`,
+  parameters: { docs: { description: { story: '1 つだけ目立たせたい印に使います。同じ並びの中で点とアイコンは混ぜません。' } } },
 };
 
 type CountArgs = { value: string; brand: boolean };

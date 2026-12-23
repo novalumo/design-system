@@ -19,6 +19,7 @@ import {
   dotClass,
   nameInitial,
   statClass,
+  tagIconClass,
   type AvatarTone,
   type DotTone,
   type IconName,
@@ -39,17 +40,26 @@ export class NvDot {
   protected readonly cls = computed(() => dotClass(this.nvDot() || ''));
 }
 
-/** Tag: a dot plus words. `<span nvTag tone="mint">`, or `<a nvTag href>` for a link */
+/** Tag: a dot or an icon plus words. `<span nvTag tone="mint" icon="check">`, or `<a nvTag href>` for a link. `<span nvTagIcon>` inside replaces the icon */
 @Component({
   selector: 'span[nvTag], a[nvTag]',
-  imports: [NvDot],
+  imports: [NvDot, NvIcon],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'nv-tag' },
-  template: `<span [nvDot]="tone()"></span><ng-content />`,
+  template: `<ng-content select="[nvTagIcon]">@if (icon(); as name) {<span [class]="iconCls()" aria-hidden="true"><svg [nvIcon]="name"></svg></span>} @else {<span [nvDot]="tone()"></span>}</ng-content><ng-content />`,
 })
 export class NvTag {
   readonly tone = input<DotTone>('');
+  /** Shown in a circle of the tone's colour, in place of the dot */
+  readonly icon = input<IconName>();
+  readonly iconCls = computed(() => tagIconClass(this.tone()));
+}
+
+/** In place of an NvTag's icon (an emoji and so on) */
+@Directive({ selector: 'span[nvTagIcon]', host: { '[class]': 'tag.iconCls()', 'aria-hidden': 'true' } })
+export class NvTagIcon {
+  protected readonly tag = inject(NvTag);
 }
 
 /** A small fill for a count or NEW. Not for categories */
