@@ -5,7 +5,7 @@ sidebar:
   order: 7
 ---
 
-import { Alert, Notice, Toast } from '@novalumo/ui-astro';
+import { Alert, Notice, Toast, ToastGroup } from '@novalumo/ui-astro';
 import Example from '../../../../components/Example.astro';
 
 One component per role. Do not repeat the same information in a banner and an alert.
@@ -43,12 +43,50 @@ The result of an action, or a caution. The kind is conveyed by color, icon and t
   </Alert>
 </Example>
 
-The role for screen readers follows the kind (`status` for success, `alert` for failure, `note` otherwise).
+The role for screen readers follows the kind (`status` for success, `alert` for failure, `note` otherwise). When one sentence says it all, leave out `title`.
+
+<Example stack code={`<Alert variant="warning">You are offline. Changes are saved when you reconnect.</Alert>`}>
+  <Alert variant="warning">You are offline. Changes are saved when you reconnect.</Alert>
+</Example>
 
 ## Toast
 
-A passing message. It floats, so it has frosted glass and a shadow. Give its container `role="status"`.
+A passing message. It floats, so it has frosted glass and a shadow. `variant` changes the color and the icon by result, and `title` adds a heading.
 
-<Example code={`<Toast>Link copied</Toast>`}>
+<Example
+  stack
+  code={`<Toast>Link copied</Toast>
+<Toast variant="success">Saved</Toast>
+<Toast variant="danger" title="Could not save">Please try again.</Toast>`}
+>
   <Toast>Link copied</Toast>
+  <Toast variant="success">Saved</Toast>
+  <Toast variant="danger" title="Could not save">
+    Please try again.
+  </Toast>
 </Example>
+
+The role is `status`, or `alert` for `danger`, so failures are read right away. Do not put an answer or a button that must be pressed in a toast: use a `Dialog`.
+
+### Where toasts stack
+
+`ToastGroup` fixes them to an edge of the screen. `placement` is `bottom` (the default), `top`, `top-end` or `bottom-end`. Keep the group on the page from the start and add toasts to it: screen readers announce only what is added to an area they already know. Removing a toast after a few seconds is up to your code; leave failures until they are closed or fixed.
+
+```tsx
+<ToastGroup placement="top">
+  {toasts.map((t) => (
+    <Toast key={t.id} variant={t.variant}>
+      {t.text}
+    </Toast>
+  ))}
+</ToastGroup>
+```
+
+## Props
+
+| Component    | Props                                             |
+| ------------ | ------------------------------------------------- |
+| `Notice`     | `href` `tone` `more`                              |
+| `Alert`      | `variant` `title`                                 |
+| `Toast`      | `variant` `title` `icon` `glass`                  |
+| `ToastGroup` | `placement` `label` (defaults to “Notifications”) |

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
+import { icon } from '../lib/icons.ts';
 import { treeHTML } from '@novalumo/ui-web';
 import { el, wireSwitches } from '../lib/dom.ts';
 
@@ -75,6 +76,16 @@ export const 選択カード: Story = {
       description: { story: '説明を添えて選ばせたいときのラジオ。`input` は見えないだけで、キーボードと読み上げでそのまま使えます。' },
     },
   },
+};
+
+export const アイコンの選択カード: Story = {
+  render: () => `<fieldset style="border:0;margin:0;padding:0;max-width:520px">
+    <legend class="nv-field__label" style="padding:0;margin-bottom:6px">今いる場所</legend>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+      <label class="nv-choice"><input class="nv-visually-hidden" type="radio" name="place" checked><span class="nv-choice__icon" aria-hidden="true">${icon.home}</span><strong>家にいる</strong></label>
+      <label class="nv-choice"><input class="nv-visually-hidden" type="radio" name="place"><span class="nv-choice__icon" aria-hidden="true">${icon.globe}</span><strong>外にいる</strong><span>カフェ・移動中など</span></label>
+    </div>
+  </fieldset>`,
 };
 
 export const セグメント: Story = {

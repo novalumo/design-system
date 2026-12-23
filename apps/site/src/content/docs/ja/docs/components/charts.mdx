@@ -1,0 +1,86 @@
+---
+title: 小さなグラフ
+description: 日ごとのヒートマップ、いくつかの数を比べる棒グラフ、上限に向かって満ちるゲージ。
+sidebar:
+  order: 17
+---
+
+import { BarChart, Gauge, Heatmap, heatmapLevel } from '@novalumo/ui-astro';
+import Example from '../../../../../components/Example.astro';
+
+export const done = [1, 3, 0, 2, 5, 4, 0, 5, 5, 2, 3, 1, 0, 0, 4, 5, 3, 5, 5, 1, 0];
+export const days = done.map((n, i) => ({ label: `12 月 ${i + 1} 日: 5 個中 ${n} 個`, level: heatmapLevel(n, 5) }));
+
+アプリの画面に置く数字のための部品で、HTML と CSS だけで描きます。軸・凡例・拡大はありません。データを調べてもらう画面にはグラフのライブラリを使います。値はどれも文字でも書かれるので、色や長さだけには頼りません。
+
+## ヒートマップ
+
+日ごとの量を示します。マスごとに、日付と値を書いた `label` と、0〜4 の `level` を渡します。`level` は `heatmapLevel(値, 目標)` で求められます。0 は何もなかった日だけ、4 は目標に届いた日だけです。`columns` は見出しで、その数が列の数になります（省くと 7 列）。
+
+<Example
+  code={`import { Heatmap, heatmapLevel } from '@novalumo/ui-astro'; // どのフレームワークのパッケージにもあります
+
+<Heatmap
+  label="12 月に終えたこと"
+  columns={['月', '火', '水', '木', '金', '土', '日']}
+  items={days.map((d) => ({ label: \`\${d.name}: 5 個中 \${d.done} 個\`, level: heatmapLevel(d.done, 5) }))}
+/>`}
+>
+  <Heatmap label="12 月に終えたこと" columns={['月', '火', '水', '木', '金', '土', '日']} items={days} class="w-full max-w-xs" />
+</Example>
+
+マスは最初の列から並びます。月が週の途中から始まるときは、前の月の終わりの日から始めます。
+
+## 棒グラフ
+
+いくつかの数を並べ、棒の上に数を書きます。`text` で数の書き方を変えられます（「7,420 歩」）。いちばん大きい値が高さいっぱいになります。目標と比べるときや、2 つのグラフの目盛りをそろえるときは `max` を渡します。
+
+<Example
+  code={`<BarChart label="歩数" items={[
+  { label: '月', value: 4200 },
+  { label: '火', value: 7420, text: '7,420' },
+  { label: '水', value: 5100 },
+]} />`}
+>
+  <BarChart
+    label="歩数"
+    class="w-full max-w-sm"
+    items={[
+      { label: '月', value: 4200, text: '4,200' },
+      { label: '火', value: 7420, text: '7,420' },
+      { label: '水', value: 5100, text: '5,100' },
+      { label: '木', value: 0 },
+      { label: '金', value: 6300, text: '6,300' },
+    ]}
+  />
+</Example>
+
+## ゲージ
+
+上限に向かって面が満ちていく、ひとつの数字です（使った時間・容量）。`text` は大きい数字、`note` はその後ろの小さい文字です。`tone` は `warning` か `danger` です。状態を色だけで伝えないように、`label` のことばも一緒に変えます。
+
+<Example
+  code={`<Gauge label="座っている時間" value={25} max={50} text="25:00" note="/ 50:00" />
+<Gauge label="そろそろ立つ時間" value={45} max={50} text="45:00" note="/ 50:00" tone="warning" />
+<Gauge label="立つ時間です" value={52} max={50} text="52:00" note="/ 50:00" tone="danger" />`}
+>
+  <div class="grid w-full gap-3 sm:grid-cols-3">
+    <Gauge label="座っている時間" value={25} max={50} text="25:00" note="/ 50:00" />
+    <Gauge label="そろそろ立つ時間" value={45} max={50} text="45:00" note="/ 50:00" tone="warning" />
+    <Gauge label="立つ時間です" value={52} max={50} text="52:00" note="/ 50:00" tone="danger" />
+  </div>
+</Example>
+
+`role="meter"` なので、読み上げは利用者が移動したときだけ読みます。上限に達したことは、毎秒読み上げるのではなく `Toast` で一度だけ知らせます。作業の進み具合には `Progress` を使います。
+
+## 属性
+
+| 部品       | 属性                                                     |
+| ---------- | -------------------------------------------------------- |
+| `Heatmap`  | `label` `items`（`label`・`level`） `columns`            |
+| `BarChart` | `label` `items`（`label`・`value`・`text`） `max`        |
+| `Gauge`    | `label` `value` `max`（既定は 100） `text` `note` `tone` |
+
+色は `--nv-chart-accent`、棒の高さは `--nv-bars-height` で変えられます。Angular では `<div nvHeatmap>`・`<ul nvBarChart>`・`<div nvGauge>` と書きます。素の HTML では ui-web の `heatmapHTML`・`barChartHTML`・`gaugeHTML` で中身を作ります。
+
+CSS だけで使うときのクラス: `nv-heatmap` `nv-heatmap__head` `nv-heatmap__cells` `nv-heatmap__cell` `nv-bars` `nv-bars__item` `nv-bars__label` `nv-bars__value` `nv-bars__track` `nv-gauge` `nv-gauge--warning` `nv-gauge--danger` `nv-gauge__label` `nv-gauge__value`

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
+import { icon } from '../lib/icons.ts';
 
 const meta = {
   title: '部品/しるし',
@@ -90,6 +91,13 @@ export const 数字: StoryObj<StatArgs> = {
     `<div class="nv-stat"><span class="nv-stat__value">${a.value}<small>${a.unit}</small></span><span class="nv-stat__label">${a.label}</span></div>`,
   args: { value: '99.9', unit: '%', label: '稼働率' },
   argTypes: { value: { name: '数' }, unit: { name: '単位' }, label: { name: 'ラベル' } },
+};
+
+export const 数字の補足とアイコン: Story = {
+  render: () => `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:32px">
+    <div class="nv-stat"><span class="nv-stat__icon" aria-hidden="true">${icon.flame}</span><span class="nv-stat__value">42<small>分</small></span><span class="nv-stat__label">座っていた時間</span><span class="nv-stat__note">先週より 8 分短い</span></div>
+    <div class="nv-stat nv-stat--inline"><span class="nv-stat__icon" aria-hidden="true">${icon.flame}</span><span class="nv-stat__value">7</span><span class="nv-visually-hidden">連続日数</span></div>
+  </div>`,
 };
 
 export const まる: Story = {

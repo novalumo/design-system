@@ -1,0 +1,97 @@
+---
+title: プロダクトの色に合わせる
+description: プロダクトが自分の色や形にするために上書きする変数と、読みやすさが保てているかのテスト。
+sidebar:
+  order: 4
+---
+
+import { Button, Chip, ChipGroup } from '@novalumo/ui-astro';
+import Example from '../../../../../components/Example.astro';
+
+部品はそのまま使い、変数だけを変えます。`nv-` のクラスは上書きしません。クラスの中身は更新で変わることがありますが、このページの変数は変わりません。
+
+## 書く場所
+
+色のトークンは詳細度が 0 なので、自分の CSS に `:root` で書けば、読み込む順番に関係なく勝ちます。ダークの値にも勝つので、ダークの値も一緒に書きます。
+
+```css
+:root {
+  --nv-color-action: #0f766e;
+  --nv-color-action-fg: #ffffff;
+}
+[data-theme='dark'] {
+  --nv-color-action: #2dd4bf;
+  --nv-color-action-fg: #06201d;
+}
+/* data-theme を付けず、OS の設定に従うプロダクトだけ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --nv-color-action: #2dd4bf;
+    --nv-color-action-fg: #06201d;
+  }
+}
+```
+
+## 変数
+
+[色](/ja/docs/foundations/color/)はどれも役割の名前（`--nv-color-primary`・`--nv-color-canvas` など）で置き換えられます。次の変数は、ひとつの役割より細かく、または広く効きます。
+
+| 変数                                                                 | 変わるもの                                                                 | 書かないとき                    |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------- |
+| `--nv-color-action` `--nv-color-action-fg`                           | 主ボタンと、選んだチップ・タブ・ページ番号。墨色の面そのものは変わりません | `surface-inverse` `fg-inverse`  |
+| `--nv-button-radius`                                                 | ボタンの角丸                                                               | `--nv-radius-full`              |
+| `--nv-chip-bg` `--nv-chip-fg` `--nv-chip-border`                     | 選んでいないチップ                                                         | 塗りなし・`fg`・`border-strong` |
+| `--nv-chip-selected-bg` `--nv-chip-selected-fg`                      | 選んだチップ                                                               | `action` `action-fg`            |
+| `--nv-choice-accent` `--nv-choice-accent-fg` `--nv-choice-accent-bg` | 選んだ選択カードの枠と印・印の中・面                                       | `primary` とその淡い面          |
+| `--nv-fab-bg` `--nv-fab-fg`                                          | FAB                                                                        | ブランドのグラデーション        |
+| `--nv-chart-accent`                                                  | ヒートマップ・棒グラフ・ゲージの線                                         | `primary`                       |
+| `--nv-sidebar-width`                                                 | サイドバーの幅                                                             | `240px`                         |
+| `--nv-bars-height`                                                   | 棒グラフの棒の高さ                                                         | `128px`                         |
+| `--nv-text-shift`                                                    | 1 行のラベルを、Figtree で中央に見えるように下げる量                       | `0.08em`                        |
+
+ラベルを Noto Sans JP だけで表示するプロダクトでは `--nv-text-shift: 0em` にします。上下の余白が均等な書体なので、下げると中央からずれます。
+
+<Example code={`<div style="--nv-color-action: #0f766e; --nv-color-action-fg: #fff; --nv-button-radius: 12px">…</div>`}>
+  <div class="flex flex-wrap items-center gap-3" style="--nv-color-action:#0f766e;--nv-color-action-fg:#fff;--nv-button-radius:12px">
+    <Button>はじめる</Button>
+    <ChipGroup label="絞り込み">
+      <Chip selected>今日</Chip>
+      <Chip>今週</Chip>
+    </ChipGroup>
+  </div>
+</Example>
+
+## 立体的なボタン
+
+`<html>` か、ボタンを囲む要素に `data-nv-button="raised"` を付けると、下に縁があり、押すと沈むボタンになります。文字だけのボタンとアイコンのボタンは平らなままです。縁はボタンより暗い色なので、既定の墨色ではほとんど見えません。色を付けた `--nv-color-action` と一緒に使います。
+
+<Example code={`<html data-nv-button="raised">…</html>`}>
+  <div
+    class="flex flex-wrap gap-3"
+    data-nv-button="raised"
+    style="--nv-color-action:#0f766e;--nv-color-action-fg:#fff;--nv-button-radius:12px"
+  >
+    <Button>はじめる</Button>
+    <Button variant="outline">あとで</Button>
+  </div>
+</Example>
+
+## 組版は変えずにフォーカスの輪だけ付ける
+
+`nv-root` は、中のすべてに書体・改行・フォーカスの輪を付けます。組版をプロダクト側で決めているときは、代わりに `nv-focus-scope` を付けます。フォーカスの輪だけが付きます。
+
+## コントラストを確かめる
+
+`checkTheme` は、テーマに自分の色を重ね、部品が実際に使う組み合わせのうち WCAG 2.2 AA に届かないものを返します。プロダクトのテストで、ライトとダークの両方を確かめます。
+
+```ts
+import { checkTheme } from '@novalumo/design-tokens/theme';
+
+const light = { primary: '#0f766e', action: '#0f766e', 'action-fg': '#ffffff' };
+
+test('ライトの色が読める', () => {
+  expect(checkTheme('light', light)).toEqual([]);
+});
+```
+
+キーは `--nv-color-` の後ろの部分、値は 16 進数です。届かないときは、どの色の組か、今の比、必要な比が返ります（`{ theme: 'light', fg: 'action-fg', bg: 'action', ratio: 2.15, min: 4.5 }`）。ブランドの色が明るく白い文字が読めないときは、色を濃くするか、`action-fg` を暗くします。

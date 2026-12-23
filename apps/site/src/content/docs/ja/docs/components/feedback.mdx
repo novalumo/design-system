@@ -5,7 +5,7 @@ sidebar:
   order: 7
 ---
 
-import { Alert, Notice, Toast } from '@novalumo/ui-astro';
+import { Alert, Notice, Toast, ToastGroup } from '@novalumo/ui-astro';
 import Example from '../../../../../components/Example.astro';
 
 ひとつの役割にひとつの部品。同じ情報を帯とアラートで重ねて出しません。
@@ -43,12 +43,50 @@ import Example from '../../../../../components/Example.astro';
   </Alert>
 </Example>
 
-読み上げの役割は種類に合わせて付きます（成功は `status`、失敗は `alert`、それ以外は `note`）。
+読み上げの役割は種類に合わせて付きます（成功は `status`、失敗は `alert`、それ以外は `note`）。1 文で足りるときは `title` を省きます。
+
+<Example stack code={`<Alert variant="warning">オフラインです。つながったら保存します。</Alert>`}>
+  <Alert variant="warning">オフラインです。つながったら保存します。</Alert>
+</Example>
 
 ## トースト
 
-一時的な知らせ。浮く面なのですりガラスと影を持ちます。置き場所には `role="status"` を付けます。
+一時的な知らせ。浮く面なのですりガラスと影を持ちます。`variant` で結果に合わせて色とアイコンが変わり、`title` で見出しが付きます。
 
-<Example code={`<Toast>リンクをコピーしました</Toast>`}>
+<Example
+  stack
+  code={`<Toast>リンクをコピーしました</Toast>
+<Toast variant="success">保存しました</Toast>
+<Toast variant="danger" title="保存できませんでした">もう一度お試しください。</Toast>`}
+>
   <Toast>リンクをコピーしました</Toast>
+  <Toast variant="success">保存しました</Toast>
+  <Toast variant="danger" title="保存できませんでした">
+    もう一度お試しください。
+  </Toast>
 </Example>
+
+役割は `status` で、`danger` のときだけ `alert` になり、失敗はすぐに読み上げられます。答えや、必ず押してほしいボタンはトーストに入れず、`Dialog` を使います。
+
+### トーストを重ねる場所
+
+`ToastGroup` は画面の端に固定します。`placement` は `bottom`（既定）・`top`・`top-end`・`bottom-end` です。最初からページに置いておき、そこにトーストを足します。読み上げは、すでにある場所に足されたものだけを読むためです。数秒後に消すのは利用側で行います。失敗は、閉じるか直るまで残します。
+
+```tsx
+<ToastGroup placement="top">
+  {toasts.map((t) => (
+    <Toast key={t.id} variant={t.variant}>
+      {t.text}
+    </Toast>
+  ))}
+</ToastGroup>
+```
+
+## 属性
+
+| 部品         | 属性                                      |
+| ------------ | ----------------------------------------- |
+| `Notice`     | `href` `tone` `more`                      |
+| `Alert`      | `variant` `title`                         |
+| `Toast`      | `variant` `title` `icon` `glass`          |
+| `ToastGroup` | `placement` `label`（既定は「お知らせ」） |

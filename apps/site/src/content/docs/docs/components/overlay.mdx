@@ -56,6 +56,24 @@ Up/Down, Home and End move between items.
   </Menu>
 </Example>
 
+### Links and a heading
+
+`href` makes an item a link, for a choice that leads to another page. `showLabel` also shows the menu's `label` as a small heading. To use an emoji or your own drawing in place of `icon`, see [replacing an icon](/docs/components/app/#replacing-an-icon).
+
+<Example
+  code={`<Menu label="Account" showLabel>
+  <MenuItem icon="gear" href="/settings">Settings</MenuItem>
+  <MenuItem icon="logout">Sign out</MenuItem>
+</Menu>`}
+>
+  <Menu label="Account" showLabel class="w-56">
+    <MenuItem icon="gear" href="#">
+      Settings
+    </MenuItem>
+    <MenuItem icon="logout">Sign out</MenuItem>
+  </Menu>
+</Example>
+
 ### Menu opened by a button
 
 Give the menu an `id` and `popover="auto"`, and give the opening button `popovertarget="that id"`. The browser's Popover API opens and closes it; an outside press, Esc or choosing an item closes it. When it opens, the first item gets focus, and it is placed below the button.
@@ -138,6 +156,34 @@ Opens a native `<dialog>` with `showModal()`. The browser handles focus trapping
 
 Add `alert` to confirmations of actions that cannot be undone (it becomes `role="alertdialog"`, so screen readers announce it as a confirmation).
 
+### Closing and saving
+
+`closable` adds a close button beside the title, and a click on the backdrop closes the dialog too. Leave it out when there is a choice to make, so that the buttons are the only way out. While `busy` is set, nothing closes it (Esc, the close button, the backdrop): set it while saving.
+
+<Example
+  code={`<Button data-nv-dialog-open="record" variant="outline">Record</Button>
+<Dialog id="record" title="Record a walk" closable>
+  <p>Press × or the backdrop to close.</p>
+</Dialog>`}
+>
+  <Button data-nv-dialog-open="record" variant="outline">
+    Record
+  </Button>
+  <Dialog id="record" title="Record a walk" closable>
+    <p>Press × or the backdrop to close.</p>
+  </Dialog>
+</Example>
+
+`full` fills the screen, for doing one thing at a time such as an exercise with a timer. The title stays at the top, the actions at the bottom, and the rest is centered between them.
+
+The dialog stays in the page while it is closed. When its contents are heavy or must start fresh each time, render them only while it is open:
+
+```tsx
+<Dialog open={open} onClose={() => setOpen(false)} title="Record a walk" closable busy={saving}>
+  {open && <RecordForm />}
+</Dialog>
+```
+
 In Astro, put `data-nv-dialog-open="the dialog's id"` on the opening button and `data-nv-dialog-close` on closing buttons. React uses `open` / `onClose`, Vue `v-model:open` and Svelte `bind:open`.
 
 ## Command palette
@@ -178,3 +224,12 @@ A dialog where you type to filter, move with Up/Down and choose an action with E
 The site search uses Ctrl or ⌘ + K, so the example on this page opens only with the button.
 
 The contents are built by `commandHTML` in core. React and Solid use `open` / `onClose` / `onValueChange`, Vue `v-model:open` and `@select`, Svelte `bind:open` and `onValueChange`, and Angular `[(open)]` and `(valueChange)`.
+
+## Props
+
+| Component  | Props                                                                              |
+| ---------- | ---------------------------------------------------------------------------------- |
+| `Menu`     | `label` `showLabel` `glass`                                                        |
+| `MenuItem` | `icon` `checked` `href`                                                            |
+| `Popover`  | `id` `glass`                                                                       |
+| `Dialog`   | `title` `alert` `closable` `closeLabel` (“Close” by default) `busy` `full` `glass` |

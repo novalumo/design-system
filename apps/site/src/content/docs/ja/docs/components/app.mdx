@@ -84,6 +84,65 @@ import Example from '../../../../../components/Example.astro';
 
 左の画像は Vue と Svelte では `media`（Svelte は snippet）、React と Solid では `media` 属性、Angular では `<span nvItemMedia>` です。`actions` も同じです。題名と同じ内容の画像は `alt` を空にします。
 
+### 押して終える行
+
+`variant="cards"` では、行のひとつひとつが面になります。持っているものではなく、これからすることの一覧に使い、`Card` には入れずページに直接置きます。押すとその場で何かするときは、行全体がボタンになります。`value` は右に出す数です。`done` を付けると左が印に変わり、題名に取り消し線が付き、読み上げに「完了」（`doneLabel`）が足されます。`disabled` の行は押せません。
+
+<Example
+  code={`<ItemList variant="cards">
+  <Item title="首を回す" value="+10" pressable>
+    <Fragment slot="media"><Icon name="bulb" /></Fragment>
+  </Item>
+  <Item title="水を飲む" value="+5" pressable done />
+  <Item title="外を歩く" value="+10" pressable disabled>
+    <Fragment slot="media"><Icon name="lock" /></Fragment>
+  </Item>
+</ItemList>`}
+>
+  <div class="w-full max-w-lg">
+    <ItemList variant="cards">
+      <Item title="首を回す" value="+10" pressable>
+        <Fragment slot="media">
+          <Icon name="bulb" />
+        </Fragment>
+      </Item>
+      <Item title="水を飲む" value="+5" pressable done />
+      <Item title="外を歩く" value="+10" pressable disabled>
+        <Fragment slot="media">
+          <Icon name="lock" />
+        </Fragment>
+      </Item>
+    </ItemList>
+  </div>
+</Example>
+
+| フレームワーク       | 行をボタンにする書き方                                        |
+| -------------------- | ------------------------------------------------------------- |
+| React・Solid・Svelte | `onPress={…}`                                                 |
+| Vue                  | `@press="…"`                                                  |
+| Angular              | `<li nvItem pressable (press)="…">`                           |
+| Astro・HTML          | `pressable` を付け、行の `.nv-item__link` の `click` を受ける |
+
+### 順位
+
+`ordered` で行に番号が付きます（`<ol>`）。`current` は、自分の行や表示中の行を、淡い塗りと太い縁で示します（`aria-current="true"`）。
+
+<Example
+  code={`<ItemList ordered>
+  <Item title="営業部" value="86 点" />
+  <Item title="開発部" value="82 点" current />
+  <Item title="サポート部" value="80 点" />
+</ItemList>`}
+>
+  <Card class="w-full max-w-lg">
+    <ItemList ordered>
+      <Item title="営業部" value="86 点" />
+      <Item title="開発部" value="82 点" current />
+      <Item title="サポート部" value="80 点" />
+    </ItemList>
+  </Card>
+</Example>
+
 ## データの表
 
 列ごとに見比べる行に使います（請求書、問い合わせの一覧、監査ログ）。人が手元に置くものの行は `ItemList`、項目と値の組は `DescriptionList` を使います。`label` は表を囲む領域の名前です。表が画面より広いときは横にスクロールし、フォーカスできるのでキーボードでもスクロールできます。`thead` と `tbody` は自分で書き、金額のセルには `nv-table__num` を付けて右にそろえます。
@@ -144,6 +203,26 @@ Angular では `<div nvTable label="請求書">` の中に `<table>` を書き�
   </Card>
 </Example>
 
+### アイコンの差し替え
+
+`icon` を受け取る部品では、代わりに絵文字や自分の絵を置けます。飾りなので、横の文字だけで伝わるようにします。自分の `<svg>` は、用意したアイコンと同じ大きさになります。
+
+<Example
+  code={`<Empty title="今日はお休みです">
+  <Fragment slot="icon">🌙</Fragment>
+  <p>することはありません。</p>
+</Empty>`}
+>
+  <Empty title="今日はお休みです">
+    <Fragment slot="icon">🌙</Fragment>
+    <p>することはありません。</p>
+  </Empty>
+</Example>
+
+`Stat`・`Choice`・`MenuItem`・`SidebarLink`・`Empty` で使えます。React と Solid は `iconNode`、Vue と Astro は `icon` の slot、Svelte は `iconSnippet` です。Angular では `<span nvEmptyIcon>`・`<span nvStatIcon>`・`<span nvChoiceIcon>` を中に置き、メニューの項目とサイドバーのリンクには `<svg>` をそのまま書きます。
+
+`Empty`・`Stat`・`Choice` では、アイコンは読み上げから隠れます。`MenuItem` と `SidebarLink` では名前の一部として読まれないように、`<svg>` に `aria-hidden="true"` を付けるか、絵文字を `<span aria-hidden="true">` で包みます。
+
 ## タグ入力
 
 自由に書けるタグと候補です。Enter か半角のカンマで入力中の文字を足し（IME の変換中の Enter では足しません）、空の入力欄で Backspace を押すと最後のタグを消し、× で 1 つ消し、候補を押すと足します。変わるたびに `nv-change`（`detail.value` は `string[]`）を出し、`name` を渡すとタグごとにフォームの値を送ります。
@@ -157,6 +236,24 @@ Angular では `<div nvTable label="請求書">` の中に `<table>` を書き�
 </Example>
 
 React と Solid は `value` と `onValueChange`、Vue は `v-model`、Svelte は `bind:value`、Angular は `<div nvTagInput>` に `[(value)]`（フォームの名前は `inputName`）です。
+
+### 決まりを足す
+
+`max` は入れられるタグの数です。`addOnBlur` を付けると、欄を離れたときにも入力中の文字を足すので、そのまま保存のボタンを押してもタグが失われません。`normalize` は、変わるたびに一覧を受け取り、残す一覧を返します。
+
+```tsx
+<TagInput
+  aria-label="タグ"
+  value={tags}
+  onValueChange={setTags}
+  max={10}
+  addOnBlur
+  normalize={(tags) => tags.flatMap((t) => t.toLowerCase().split(/\s+/))}
+  onPendingChange={setTyping}
+/>
+```
+
+`onPendingChange` は、入力中でまだ足していない文字を知らせます。候補を探すときや、離れる前に知らせるときに使います。Vue では `@pending`、Angular では `(pending)`、Astro と HTML では `nv-pending` のイベントで、決まりは `setTagNormalizer(要素, 関数)` で足します。欄の名前をほかで付けるとき（`aria-label` や、見出しへの `aria-labelledby`）は `label` を省けます。
 
 ## アプリのサイドバー
 
@@ -204,6 +301,13 @@ React と Solid は `value` と `onValueChange`、Vue は `v-model`、Svelte は
   </div>
 </Example>
 
+`fixed` を付けると左端に画面の高さいっぱいで固定され、すぐ後ろの要素が同じ幅だけ右に寄るので、ほかの指定は要りません。48rem より狭い画面では上の帯になり、リンクは横にスクロールします。幅は `--nv-sidebar-width` で変えられます。
+
+```html
+<Sidebar fixed>…</Sidebar>
+<main>…</main>
+```
+
 ### アカウントのメニュー
 
 アカウントのメニューは、サインイン中の人を示す部分と、面を持たない `Menu`（`glass={false}`）を `Popover` に入れて作ります。名前とメールアドレスはメニューの外に置きます。`role="menu"` の中に入れてよいのはメニューの項目だけです。
@@ -235,14 +339,15 @@ React と Solid は `value` と `onValueChange`、Vue は `v-model`、Svelte は
 
 ## 属性
 
-| 部品             | 属性                                          | 補足                                               |
-| ---------------- | --------------------------------------------- | -------------------------------------------------- |
-| `Item`           | `title` `href` `meta`、slot `media` `actions` | 子は題名の下に入る                                 |
-| `Empty`          | `title` `icon`                                | 子は説明の文とボタン                               |
-| `Table`          | `label`                                       | 子は `thead` と `tbody`                            |
-| `TagInput`       | `label` `value` `suggestions` `name`          | ほかに `suggestionsLabel` `removeLabel` `addLabel` |
-| `Sidebar`        | `label`（既定は “Main” / 「メイン」）         |                                                    |
-| `SidebarSection` | `label`                                       | `SidebarLink` を入れる                             |
-| `SidebarLink`    | `href` `icon` `current`                       | `current` で `aria-current="page"`                 |
+| 部品             | 属性                                                                                          | 補足                                               |
+| ---------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `ItemList`       | `variant`（`rows` `cards`） `ordered`                                                         |                                                    |
+| `Item`           | `title` `href` `meta` `value` `done` `doneLabel` `current` `disabled`、slot `media` `actions` | 子は題名の下に入る                                 |
+| `Empty`          | `title` `icon`                                                                                | 子は説明の文とボタン                               |
+| `Table`          | `label`                                                                                       | 子は `thead` と `tbody`                            |
+| `TagInput`       | `label` `value` `suggestions` `name` `max` `addOnBlur` `normalize`                            | ほかに `suggestionsLabel` `removeLabel` `addLabel` |
+| `Sidebar`        | `label`（既定は “Main” / 「メイン」） `fixed`                                                 |                                                    |
+| `SidebarSection` | `label`                                                                                       | `SidebarLink` を入れる                             |
+| `SidebarLink`    | `href` `icon` `current`                                                                       | `current` で `aria-current="page"`                 |
 
-CSS だけで使うときのクラス: `nv-items` `nv-item` `nv-item__media` `nv-item__body` `nv-item__title` `nv-item__link` `nv-item__actions` `nv-table` `nv-table__num` `nv-empty` `nv-taginput` `nv-sidebar` `nv-sidebar__brand` `nv-sidebar__section` `nv-sidebar__label` `nv-sidebar__links` `nv-sidebar__link` `nv-sidebar__footer`
+CSS だけで使うときのクラス: `nv-items` `nv-items--cards` `nv-items--ranked` `nv-item` `nv-item--done` `nv-item__media` `nv-item__body` `nv-item__title` `nv-item__link` `nv-item__value` `nv-item__actions` `nv-table` `nv-table__num` `nv-empty` `nv-taginput` `nv-sidebar` `nv-sidebar--fixed` `nv-sidebar__brand` `nv-sidebar__section` `nv-sidebar__label` `nv-sidebar__links` `nv-sidebar__link` `nv-sidebar__footer`

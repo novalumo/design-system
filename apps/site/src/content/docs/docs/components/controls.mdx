@@ -58,6 +58,19 @@ Use chips to toggle filters. Passing `selected` shows the selected state with `a
   <Spinner label="Loading" />
 </Example>
 
+`tone` is `success`, `warning`, `danger`, or `muted` for something to compare with (last month, the average). The bar shows it by color only, so say it in the label or the text beside it as well. `size` is `sm` or `lg`.
+
+<Example
+  stack
+  code={`<Progress value={80} label="Storage (plenty left)" tone="success" />
+<Progress value={45} label="Last month" tone="muted" size="sm" />
+<Progress value={92} label="Storage (almost full)" tone="danger" size="lg" />`}
+>
+  <Progress value={80} label="Storage (plenty left)" tone="success" class="w-full" />
+  <Progress value={45} label="Last month" tone="muted" size="sm" class="w-full" />
+  <Progress value={92} label="Storage (almost full)" tone="danger" size="lg" class="w-full" />
+</Example>
+
 ## Slider
 
 A native `<input type="range">`. The browser handles the keyboard (arrows, Home, End, PageUp/Down). Name it with `aria-label` or an outer `<label for>`.
@@ -173,7 +186,7 @@ An input with a magnifying glass. Put it inside `<form role="search">`.
 | ------------- | ---------------------------------------------------------------- |
 | `Chip`        | `selected`                                                       |
 | `ChipGroup`   | `label`                                                          |
-| `Progress`    | `value`, `label`                                                 |
+| `Progress`    | `value`, `label`, `tone`, `size`                                 |
 | `Spinner`     | `label` (default “Loading”)                                      |
 | `Slider`      | `value`, `min`, `max` (`v-model` in Vue, `bind:value` in Svelte) |
 | `Tooltip`     | `id`, `text`                                                     |

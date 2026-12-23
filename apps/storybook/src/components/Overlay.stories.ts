@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/html-vite';
+import { icon } from '../lib/icons.ts';
 import { commandHTML } from '@novalumo/ui-web';
 import { el } from '../lib/dom.ts';
 
@@ -98,6 +99,30 @@ export const ダイアログ: StoryObj<DialogArgs> = {
       },
     },
   },
+};
+
+export const 閉じるボタンのあるダイアログ: Story = {
+  render: () => `<div>
+    <button class="nv-button nv-button--outline" type="button" data-nv-dialog-open="dlg-record">記録する</button>
+    <dialog id="dlg-record" class="nv-dialog nv-glass" aria-labelledby="dlg-record-title" data-nv-closable>
+      <div class="nv-dialog__head"><h2 class="nv-dialog__title" id="dlg-record-title">散歩を記録する</h2><button type="button" class="nv-button nv-button--ghost nv-button--icon nv-dialog__close" aria-label="閉じる" data-nv-dialog-close>${icon.close}</button></div>
+      <p style="margin:0">× か背景を押すと閉じます。</p>
+    </dialog>
+  </div>`,
+  parameters: {
+    docs: { description: { story: '`data-nv-closable` で背景を押しても閉じます。`aria-busy="true"` の間は、どの方法でも閉じません。' } },
+  },
+};
+
+export const 全画面のダイアログ: Story = {
+  render: () => `<div>
+    <button class="nv-button nv-button--outline" type="button" data-nv-dialog-open="dlg-full">運動を始める</button>
+    <dialog id="dlg-full" class="nv-dialog nv-dialog--full" aria-labelledby="dlg-full-title">
+      <h2 class="nv-dialog__title" id="dlg-full-title">肩を回す</h2>
+      <div class="nv-dialog__body"><p style="margin:0;font-size:64px;font-weight:800">0:30</p></div>
+      <div class="nv-dialog__actions"><button type="button" class="nv-button" data-nv-dialog-close>終わる</button></div>
+    </dialog>
+  </div>`,
 };
 
 export const コマンドパレット: Story = {

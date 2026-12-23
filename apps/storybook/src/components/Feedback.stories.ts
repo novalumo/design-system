@@ -68,3 +68,24 @@ export const トースト: StoryObj<ToastArgs> = {
   argTypes: { text: { name: '文言' } },
   parameters: { docs: { description: { story: 'すりガラスの面。置き場所に `role="status"`（急ぎのものは `role="alert"`）を付けます。' } } },
 };
+
+export const トーストを重ねる: StoryObj = {
+  render: () => `<div style="height:320px">
+    <div class="nv-toasts nv-toasts--top-end" role="region" aria-label="お知らせ" aria-live="polite">
+      <div class="nv-toast nv-toast--success nv-glass" role="status">${icon.check}保存しました</div>
+      <div class="nv-toast nv-toast--danger nv-toast--titled nv-glass" role="alert">${icon.bang}<div class="nv-toast__text"><p class="nv-toast__title">保存できませんでした</p><span>もう一度お試しください。</span></div></div>
+    </div>
+  </div>`,
+  parameters: {
+    docs: {
+      description: {
+        story: '`nv-toasts` は画面の端に固定します（下・上・上の右・下の右）。最初からページに置いておき、そこにトーストを足します。',
+      },
+    },
+  },
+};
+
+export const アラートの1文: StoryObj = {
+  render: () =>
+    `<div class="nv-alert nv-alert--warning" role="note" style="max-width:480px">${icon.info}<span>オフラインです。つながったら保存します。</span></div>`,
+};

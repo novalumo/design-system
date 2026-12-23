@@ -5,7 +5,7 @@ import { cx } from '../lib/dom.ts';
 type Args = {
   label: string;
   variant: 'primary' | 'tint' | 'outline' | 'ghost' | 'danger';
-  size: 'sm' | 'md' | 'lg';
+  size: 'sm' | 'md' | 'lg' | 'xl';
   arrow: boolean;
   block: boolean;
   disabled: boolean;
@@ -31,7 +31,7 @@ const meta = {
       options: ['primary', 'tint', 'outline', 'ghost', 'danger'],
       description: 'primary（墨）は 1 画面に 1 つ。並べるときは outline / ghost を添える',
     },
-    size: { name: '大きさ', control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'sm 32 / md 44 / lg 52px' },
+    size: { name: '大きさ', control: 'inline-radio', options: ['sm', 'md', 'lg', 'xl'], description: 'sm 32 / md 44 / lg 52 / xl 72px' },
     arrow: { name: '丸い矢印', description: '「進む」操作（次の画面へ・送信へ）にだけ付ける' },
     block: { name: '幅いっぱい' },
     disabled: { name: '使えない' },
@@ -66,6 +66,35 @@ export const 並べる: Story = {
     <button class="nv-button" type="button">保存する</button>
   </div>`,
   parameters: { controls: { disable: true } },
+};
+
+export const 大きなひとつの操作: Story = {
+  render: () =>
+    `<div style="max-width:360px"><button class="nv-button nv-button--xl nv-button--block" type="button"><span class="nv-button__text">座り始める<small>50 分</small></span></button></div>`,
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: { story: 'ねらわずに押すひとつの操作は xl（72px）。短い 2 行目は `nv-button__text` の中の `small` に書きます。' },
+    },
+  },
+};
+
+export const 立体的なボタン: Story = {
+  render:
+    () => `<div data-nv-button="raised" style="display:flex;flex-wrap:wrap;gap:10px;--nv-color-action:#0f766e;--nv-color-action-fg:#fff;--nv-button-radius:12px">
+    <button class="nv-button" type="button">はじめる</button>
+    <button class="nv-button nv-button--outline" type="button">あとで</button>
+    <button class="nv-button nv-button--danger" type="button">削除する</button>
+  </div>`,
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story:
+          '`<html>` などに `data-nv-button="raised"` を付けると、下に縁が付き、押すと沈みます。色は `--nv-color-action`、角丸は `--nv-button-radius` で変えられます。',
+      },
+    },
+  },
 };
 
 export const アイコンだけ: Story = {

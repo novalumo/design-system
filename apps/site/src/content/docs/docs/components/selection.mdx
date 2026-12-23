@@ -59,6 +59,24 @@ Use it when each option needs a description. Inside is a radio (`type="checkbox"
   </fieldset>
 </Example>
 
+### Icons
+
+`icon` adds an icon before the text, and [can be replaced](/docs/components/app/#replacing-an-icon) with an emoji. It is decorative, so the title must say the same thing. `--nv-choice-accent` changes the color of the chosen one.
+
+<Example
+  stack
+  code={`<Choice name="place" value="home" title="At home" icon="home" checked />
+<Choice name="place" value="out" title="Out" icon="globe" />`}
+>
+  <fieldset class="grid gap-2.5 sm:grid-cols-2">
+    <legend class="sr-only">Place</legend>
+    <Choice name="place" value="home" title="At home" icon="home" checked />
+    <Choice name="place" value="out" title="Out" icon="globe" />
+  </fieldset>
+</Example>
+
+In Svelte, `bind:group` collects the chosen value (an array for checkboxes).
+
 ## Segmented control
 
 Use it to pick exactly one of a few short options, such as a view (list, grid) or a period (day, week, month). Inside are radios sharing a `name`, so the arrow keys choose and forms submit them as they are. To show and hide panels, use tabs; for filters where any number can be chosen, use chips.

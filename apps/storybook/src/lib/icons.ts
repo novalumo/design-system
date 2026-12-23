@@ -24,6 +24,15 @@ export const icon = {
   download: line('M12 4.5v10M7.5 10l4.5 4.5 4.5-4.5M5 19.5h14'),
   sliders: line('M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5'),
   logout: line('M10 4.5H5v15h5M14 8l4 4-4 4M18 12H9.5'),
+  gear: line(
+    'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM12 3.8V7M12 17v3.2M3.8 12H7M17 12h3.2M6.2 6.2l2.3 2.3M15.5 15.5l2.3 2.3M6.2 17.8l2.3-2.3M15.5 8.5l2.3-2.3',
+  ),
+  flame: line('M12 3.5c.5 3.5 6 5.5 6 11a6 6 0 0 1-12 0c0-2.5 1.2-4 2.5-5 .2 1.5.8 2.5 2 3 .8-2.5.2-5.5 1.5-9Z'),
+  bulb: line('M9 17v-1.5a6 6 0 1 1 6 0V17zM10 20.5h4'),
+  lock: line('M5.5 11h13v8.5h-13zM8.5 11V8a3.5 3.5 0 0 1 7 0v3'),
+  home: line('M4.5 11 12 4.5l7.5 6.5v8.5h-5v-5h-5v5h-5z'),
+  globe: line('M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17ZM3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17'),
+  close: line('M6 6l12 12M18 6 6 18'),
 } as const;
 
 export type IconName = keyof typeof icon;

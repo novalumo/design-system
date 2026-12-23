@@ -56,7 +56,7 @@ import Example from '../../../../../components/Example.astro';
 
 ## アバター
 
-画像がなければ頭文字を出します。頭文字だけのときは `name` が読み上げられます。
+画像がないときや、画像を読み込めなかったときは頭文字を出します。中に書いた文字か、なければ `name` の最初の文字です。頭文字だけのときは `name` が読み上げられます。参照元（referrer）の付いた要求を断るサービスの画像には `referrerPolicy="no-referrer"` を渡します。
 
 <Example
   code={`<AvatarGroup>
@@ -91,6 +91,20 @@ import Example from '../../../../../components/Example.astro';
 </Example>
 
 輪の数値は中の文字でも示し、`label` を渡さなければ「72 パーセント」と読み上げます。
+
+`Stat` には `icon` を付けられ、中に書いた文字は、前回との比較などの補足としてラベルの下に出ます。`inline` を付けると、数を並べる帯のための、アイコンと数だけの丸い形になります。このときラベルは読み上げにだけ使います。
+
+<Example
+  code={`<Stat icon="flame" value={42} unit="分" label="座っていた時間">先週より 8 分短い</Stat>
+<Stat inline icon="flame" value={7} label="連続日数" />`}
+>
+  <Stat icon="flame" value={42} unit="分" label="座っていた時間">
+    先週より 8 分短い
+  </Stat>
+  <Stat inline icon="flame" value={7} label="連続日数" />
+</Example>
+
+いくつかの数を比べて見せるときは[小さなグラフ](/ja/docs/components/charts/)を使います。
 
 ## 点
 

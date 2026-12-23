@@ -59,6 +59,24 @@ import Example from '../../../../../components/Example.astro';
   </fieldset>
 </Example>
 
+### アイコン
+
+`icon` で文字の前にアイコンを付けます。絵文字に[差し替える](/ja/docs/components/app/#アイコンの差し替え)こともできます。飾りなので、同じことを題名でも書きます。選んだときの色は `--nv-choice-accent` で変えられます。
+
+<Example
+  stack
+  code={`<Choice name="place" value="home" title="家にいる" icon="home" checked />
+<Choice name="place" value="out" title="外にいる" icon="globe" />`}
+>
+  <fieldset class="grid gap-2.5 sm:grid-cols-2">
+    <legend class="sr-only">場所</legend>
+    <Choice name="place" value="home" title="家にいる" icon="home" checked />
+    <Choice name="place" value="out" title="外にいる" icon="globe" />
+  </fieldset>
+</Example>
+
+Svelte では `bind:group` で選んだ値を受け取れます（チェックボックスのときは配列）。
+
 ## セグメント
 
 表示の切り替え（一覧・格子）や期間（日・週・月）のように、短い選択肢から 1 つだけ選ぶときに使います。中身は同じ `name` のラジオなので、矢印キーで選べ、フォームでもそのまま送れます。パネルを出し入れするならタブ、いくつでも選べる絞り込みならチップにします。

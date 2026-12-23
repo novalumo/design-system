@@ -1,0 +1,86 @@
+---
+title: Small charts
+description: A heatmap of days, a bar chart for a few figures and a gauge that fills towards a limit.
+sidebar:
+  order: 17
+---
+
+import { BarChart, Gauge, Heatmap, heatmapLevel } from '@novalumo/ui-astro';
+import Example from '../../../../components/Example.astro';
+
+export const done = [1, 3, 0, 2, 5, 4, 0, 5, 5, 2, 3, 1, 0, 0, 4, 5, 3, 5, 5, 1, 0];
+export const days = done.map((n, i) => ({ label: `December ${i + 1}: ${n} of 5 tasks`, level: heatmapLevel(n, 5) }));
+
+Figures for an app screen, drawn with HTML and CSS alone. They have no axes, legends or zoom; use a charting library when a reader has to explore data. Every value is also written out as text, so nothing rests on color or length alone.
+
+## Heatmap
+
+How much there was on each day. Give every square a `label` with the day and its value, and a `level` from 0 to 4. `heatmapLevel(value, goal)` works the level out: 0 only for nothing at all, 4 only once the goal is reached. `columns` are the headings, and their number sets the columns (7 without them).
+
+<Example
+  code={`import { Heatmap, heatmapLevel } from '@novalumo/ui-astro'; // exported by every framework package
+
+<Heatmap
+  label="Tasks done in December"
+  columns={['M', 'T', 'W', 'T', 'F', 'S', 'S']}
+  items={days.map((d) => ({ label: \`\${d.name}: \${d.done} of 5 tasks\`, level: heatmapLevel(d.done, 5) }))}
+/>`}
+>
+  <Heatmap label="Tasks done in December" columns={['M', 'T', 'W', 'T', 'F', 'S', 'S']} items={days} class="w-full max-w-xs" />
+</Example>
+
+The squares start in the first column. When a month starts midweek, begin with the last days of the month before.
+
+## Bar chart
+
+A few figures side by side, each written above its bar. `text` replaces the figure (“7,420 steps”). The largest value fills the height; pass `max` to compare against a goal or to keep two charts on one scale.
+
+<Example
+  code={`<BarChart label="Steps" items={[
+  { label: 'Mon', value: 4200 },
+  { label: 'Tue', value: 7420, text: '7,420' },
+  { label: 'Wed', value: 5100 },
+]} />`}
+>
+  <BarChart
+    label="Steps"
+    class="w-full max-w-sm"
+    items={[
+      { label: 'Mon', value: 4200, text: '4,200' },
+      { label: 'Tue', value: 7420, text: '7,420' },
+      { label: 'Wed', value: 5100, text: '5,100' },
+      { label: 'Thu', value: 0 },
+      { label: 'Fri', value: 6300, text: '6,300' },
+    ]}
+  />
+</Example>
+
+## Gauge
+
+One figure on a surface that fills up towards a limit: time spent, storage used. `text` is the large figure and `note` the small one after it. `tone` is `warning` or `danger`; change the label along with it, so the state does not rest on color.
+
+<Example
+  code={`<Gauge label="Sitting" value={25} max={50} text="25:00" note="/ 50:00" />
+<Gauge label="Almost time to stand" value={45} max={50} text="45:00" note="/ 50:00" tone="warning" />
+<Gauge label="Time to stand" value={52} max={50} text="52:00" note="/ 50:00" tone="danger" />`}
+>
+  <div class="grid w-full gap-3 sm:grid-cols-3">
+    <Gauge label="Sitting" value={25} max={50} text="25:00" note="/ 50:00" />
+    <Gauge label="Almost time to stand" value={45} max={50} text="45:00" note="/ 50:00" tone="warning" />
+    <Gauge label="Time to stand" value={52} max={50} text="52:00" note="/ 50:00" tone="danger" />
+  </div>
+</Example>
+
+It is a `role="meter"`, which screen readers read on request. When a limit is reached, say so once with a `Toast` rather than announcing every second. For the progress of a task, use `Progress`.
+
+## Props
+
+| Component  | Props                                                       |
+| ---------- | ----------------------------------------------------------- |
+| `Heatmap`  | `label` `items` (`label`, `level`) `columns`                |
+| `BarChart` | `label` `items` (`label`, `value`, `text`) `max`            |
+| `Gauge`    | `label` `value` `max` (100 by default) `text` `note` `tone` |
+
+Colors follow `--nv-chart-accent`, and the height of the bars `--nv-bars-height`. In Angular, write `<div nvHeatmap>`, `<ul nvBarChart>` and `<div nvGauge>`. In plain HTML, build the contents with `heatmapHTML`, `barChartHTML` and `gaugeHTML` from ui-web.
+
+Classes for CSS-only use: `nv-heatmap` `nv-heatmap__head` `nv-heatmap__cells` `nv-heatmap__cell` `nv-bars` `nv-bars__item` `nv-bars__label` `nv-bars__value` `nv-bars__track` `nv-gauge` `nv-gauge--warning` `nv-gauge--danger` `nv-gauge__label` `nv-gauge__value`
