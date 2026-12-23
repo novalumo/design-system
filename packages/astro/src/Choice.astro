@@ -1,15 +1,17 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { cx } from '@novalumo/ui-core';
+import { cx, type IconName } from '@novalumo/ui-core';
+import Icon from './Icon.astro';
 
 type Props = Omit<HTMLAttributes<'input'>, 'type' | 'title'> & {
   title: string;
   description?: string;
   /** Defaults to radio */
   type?: 'radio' | 'checkbox';
+  icon?: IconName;
 };
-/** Choice card: a radio (or checkbox) with a description */
-const { title, description, type = 'radio', class: className, ...rest } = Astro.props;
+/** Choice card: a radio (or checkbox) with a description. slot="icon" replaces the icon (an emoji and so on), and is decorative */
+const { title, description, type = 'radio', icon, class: className, ...rest } = Astro.props;
 ---
 
-<label class={cx('nv-choice', className)}><input class="nv-visually-hidden" type={type} {...rest} /><strong>{title}</strong>{description && <span>{description}</span>}</label>
+<label class={cx('nv-choice', className)}><input class="nv-visually-hidden" type={type} {...rest} />{(icon || Astro.slots.has('icon')) && <span class="nv-choice__icon" aria-hidden="true"><slot name="icon">{icon && <Icon name={icon} />}</slot></span>}<strong>{title}</strong>{description && <span>{description}</span>}</label>

@@ -4,7 +4,7 @@ import '@angular/compiler';
 import { Component, provideZonelessChangeDetection, signal, type ApplicationRef } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { afterEach, describe, expect, it } from 'vitest';
-import { NvDialog, NvField, NvInput, NvSwitch, NvTabs } from '../src/index.ts';
+import { NvAvatar, NvDialog, NvField, NvInput, NvItem, NvSwitch, NvTabs, NvTagInput } from '../src/index.ts';
 
 let app: ApplicationRef | undefined;
 const mount = async (component: Parameters<typeof bootstrapApplication>[0]) => {
@@ -58,6 +58,23 @@ class FieldPage {
 })
 class DialogPage {
   readonly open = signal(false);
+}
+
+@Component({
+  selector: 'test-root',
+  imports: [NvAvatar, NvDialog, NvInput, NvItem, NvTagInput],
+  template: `<dialog nvDialog heading="Log" [(open)]="open" closable [busy]="busy()">text</dialog>
+    <li nvItem heading="Stretch" pressable (press)="pressed.set(pressed() + 1)"></li>
+    <span nvAvatar src="/gone.png" avatarName="noba"></span>
+    <div nvTagInput [(value)]="tags" [normalize]="lower" (pending)="pending.set($event)"><input nvInput aria-label="Tags" /></div>`,
+})
+class AppPage {
+  readonly open = signal(true);
+  readonly busy = signal(true);
+  readonly pressed = signal(0);
+  readonly tags = signal<string[]>([]);
+  readonly pending = signal('');
+  readonly lower = (tags: readonly string[]) => tags.map((t) => t.toLowerCase());
 }
 
 describe('Angular の部品の操作', () => {
@@ -117,5 +134,33 @@ describe('Angular の部品の操作', () => {
     dialog.close();
     await a.whenStable();
     expect(page.open()).toBe(false);
+  });
+
+  it('Closable dialog, pressable item, avatar fallback and tag input options', async () => {
+    HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
+      this.setAttribute('open', '');
+    };
+    const a = await mount(AppPage);
+    const page = a.components[0]!.instance as AppPage;
+    const close = document.querySelector<HTMLButtonElement>('.nv-dialog__close')!;
+    expect(close.disabled).toBe(true);
+    page.busy.set(false);
+    await a.whenStable();
+    close.click();
+    expect(page.open()).toBe(false);
+
+    document.querySelector<HTMLButtonElement>('button.nv-item__link')!.click();
+    expect(page.pressed()).toBe(1);
+
+    document.querySelector('.nv-avatar img')?.dispatchEvent(new Event('error'));
+    await a.whenStable();
+    expect(document.querySelector('.nv-avatar')!.textContent).toBe('N');
+
+    const input = document.querySelector<HTMLInputElement>('.nv-taginput input')!;
+    input.value = 'React';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(page.pending()).toBe('React');
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    expect(page.tags()).toEqual(['react']);
   });
 });

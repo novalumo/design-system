@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { avatarClass, cx, type AvatarTone } from '@novalumo/ui-core';
+import { avatarClass, cx, nameInitial, type AvatarTone } from '@novalumo/ui-core';
 
 type Props = HTMLAttributes<'span'> & {
   tone?: AvatarTone;
@@ -9,11 +9,20 @@ type Props = HTMLAttributes<'span'> & {
   src?: string;
   /** Alt text for the image, or the name when only initials are shown */
   name?: string;
+  /** Passed to the image. Google's pictures need no-referrer */
+  referrerpolicy?: HTMLAttributes<'img'>['referrerpolicy'];
 };
-/** Round avatar. Shows initials without an image */
-const { tone = '', size, src, name, class: className, style, ...rest } = Astro.props;
+/** Round avatar. Without an image, or when it can't be read, shows the slot (as text) or the first letter of name */
+const { tone = '', size, src, name, referrerpolicy, class: className, style, ...rest } = Astro.props;
 const s = [size ? `--_size: ${size}px` : '', typeof style === 'string' ? style : ''].filter(Boolean).join('; ') || undefined;
 const labelled = !src && name ? { role: 'img' as const, 'aria-label': name } : {};
+const slot = Astro.slots.has('default') ? await Astro.slots.render('default') : undefined;
+// client.ts puts this in place of an image that can't be read
+const fallback = src ? slot?.replace(/<[^>]*>/g, '').trim() || nameInitial(name) : undefined;
 ---
 
-<span class={cx(avatarClass(tone), className)} style={s} {...labelled} {...rest}>{src ? <img src={src} alt={name ?? ''} /> : <slot />}</span>
+<span class={cx(avatarClass(tone), className)} style={s} data-nv-fallback={fallback} {...labelled} {...rest}>{src ? <img src={src} alt={name ?? ''} referrerpolicy={referrerpolicy} /> : slot != null ? <Fragment set:html={slot} /> : nameInitial(name)}</span>
+
+<script>
+  import './client.ts';
+</script>

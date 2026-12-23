@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, gaugeAttrs, gaugeClass, gaugeHTML, gaugePercent, type GaugeOptions, type GaugeTone } from '@novalumo/ui-core';
+
+/** Gauge: a surface that fills up towards a limit (time spent, storage used). core draws the contents */
+type Props = Omit<HTMLAttributes<'div'>, 'children'> & GaugeOptions & { tone?: GaugeTone };
+const { value, max, label, text, note, tone, class: className, style, ...rest } = Astro.props;
+const o = { value, max, label, text, note };
+const s = [`--value: ${gaugePercent(value, max)}`, typeof style === 'string' ? style : ''].filter(Boolean).join('; ');
+---
+
+<div {...gaugeAttrs(o)} class={cx(gaugeClass(tone), className)} style={s} {...rest} set:html={gaugeHTML(o)} />

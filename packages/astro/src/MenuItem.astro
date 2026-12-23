@@ -3,9 +3,14 @@ import type { HTMLAttributes } from 'astro/types';
 import { cx, type IconName } from '@novalumo/ui-core';
 import Icon from './Icon.astro';
 
-/** A menu item. icon adds a leading icon; checked makes it one of a set of choices (role="menuitemradio") and true marks the chosen one */
-type Props = HTMLAttributes<'button'> & { icon?: IconName; checked?: boolean };
+/**
+ * A menu item. icon adds a leading icon; checked makes it one of a set of choices (role="menuitemradio") and true marks the chosen one.
+ * With href it becomes an <a>, for a choice that leads to another page. slot="icon" replaces the icon
+ */
+type Props = { icon?: IconName; checked?: boolean } & ((HTMLAttributes<'button'> & { href?: undefined }) | (HTMLAttributes<'a'> & { href: string }));
 const { icon, checked, class: className, ...rest } = Astro.props;
+const Tag = typeof rest.href === 'string' ? 'a' : 'button';
+const attrs: Record<string, unknown> = Tag === 'button' ? { type: 'button', ...rest } : rest;
 ---
 
-<button type="button" role={checked === undefined ? 'menuitem' : 'menuitemradio'} aria-checked={checked === undefined ? undefined : checked ? 'true' : 'false'} class={cx('nv-menu__item', className)} {...rest}>{icon && <Icon name={icon} />}<slot /></button>
+<Tag role={checked === undefined ? 'menuitem' : 'menuitemradio'} aria-checked={checked === undefined ? undefined : checked ? 'true' : 'false'} class={cx('nv-menu__item', className)} {...attrs}><slot name="icon">{icon && <Icon name={icon} />}</slot><slot /></Tag>

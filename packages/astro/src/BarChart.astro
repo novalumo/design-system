@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { barChartHTML, cx, type BarItem } from '@novalumo/ui-core';
+
+/** Bar chart for a few figures side by side, with every figure written above its bar. core draws the contents */
+type Props = Omit<HTMLAttributes<'ul'>, 'children'> & {
+  items: BarItem[];
+  label: string;
+  /** The value of a full bar. Without it, the largest value is */
+  max?: number;
+};
+const { items, label, max, class: className, ...rest } = Astro.props;
+---
+
+<ul aria-label={label} class={cx('nv-bars', className)} {...rest} set:html={barChartHTML(items, max)} />

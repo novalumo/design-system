@@ -1,13 +1,25 @@
 import type { JSX } from '@solidjs/web';
 import { omit } from 'solid-js';
-import { cx, type IconName } from '@novalumo/ui-core';
+import { cx, itemClass, itemListClass, sidebarClass, type IconName, type ItemListVariant } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 import { useMessages } from './locale.tsx';
 
-/** Item list: rows of things a person keeps (bookmarks, files). For links to pages, use List */
-export function ItemList(props: JSX.HTMLAttributes<HTMLUListElement>) {
-  const rest = omit(props, 'class');
-  return <ul class={cx('nv-items', props.class as string)} {...rest} />;
+export type ItemListProps = JSX.HTMLAttributes<HTMLElement> & {
+  /** rows (the default) or cards, each row on its own surface */
+  variant?: ItemListVariant;
+  /** Numbers the rows (<ol>), for a ranking */
+  ordered?: boolean;
+};
+
+/** Item list: rows of things a person keeps (bookmarks, files), does (tasks) or ranks. For links to pages, use List */
+export function ItemList(props: ItemListProps) {
+  const rest = omit(props, 'variant', 'ordered', 'class');
+  const cls = () => cx(itemListClass({ variant: props.variant, ordered: props.ordered }), props.class as string);
+  return props.ordered ? (
+    <ol class={cls()} {...(rest as JSX.HTMLAttributes<HTMLOListElement>)} />
+  ) : (
+    <ul class={cls()} {...(rest as JSX.HTMLAttributes<HTMLUListElement>)} />
+  );
 }
 
 export type TableProps = JSX.HTMLAttributes<HTMLDivElement> & { label: string };
@@ -28,6 +40,18 @@ export type ItemProps = Omit<JSX.HTMLAttributes<HTMLLIElement>, 'title'> & {
   title: string;
   /** Makes the whole row open this link (the actions stay pressable) */
   href?: string;
+  /** Makes the whole row a button */
+  onPress?: () => void;
+  /** With onPress, the row can't be pressed */
+  disabled?: boolean;
+  /** Finished: a check takes the place of media */
+  done?: boolean;
+  /** Text after the title that tells screen readers it is finished */
+  doneLabel?: string;
+  /** The reader's own row, or the one being shown (aria-current) */
+  current?: boolean;
+  /** The figure on the right (points, a count) */
+  value?: JSX.Element;
   /** Source, date and so on, under the title */
   meta?: JSX.Element;
   /** A thumbnail or icon on the left (an <img> or <Icon>) */
@@ -38,23 +62,56 @@ export type ItemProps = Omit<JSX.HTMLAttributes<HTMLLIElement>, 'title'> & {
 
 /** One row of an ItemList. children go under the title and meta (tags and so on) */
 export function Item(props: ItemProps) {
-  const rest = omit(props, 'title', 'href', 'meta', 'media', 'actions', 'class', 'children');
+  const t = useMessages();
+  const rest = omit(
+    props,
+    'title',
+    'href',
+    'onPress',
+    'disabled',
+    'done',
+    'doneLabel',
+    'current',
+    'value',
+    'meta',
+    'media',
+    'actions',
+    'class',
+    'children',
+  );
+  const text = () => (
+    <>
+      {props.title}
+      {props.done && <span class="nv-visually-hidden">{props.doneLabel ?? t.done}</span>}
+    </>
+  );
   return (
-    <li class={cx('nv-item', props.class as string)} {...rest}>
-      {props.media != null && <span class="nv-item__media">{props.media}</span>}
+    <li class={cx(itemClass(props.done ?? false), props.class as string)} aria-current={props.current ? 'true' : undefined} {...rest}>
+      {props.done ? (
+        <span class="nv-item__media">
+          <Icon name="check" />
+        </span>
+      ) : (
+        props.media != null && <span class="nv-item__media">{props.media}</span>
+      )}
       <div class="nv-item__body">
         <p class="nv-item__title">
           {props.href != null ? (
             <a class="nv-item__link" href={props.href}>
-              {props.title}
+              {text()}
             </a>
+          ) : props.onPress ? (
+            <button type="button" class="nv-item__link" disabled={props.disabled} onClick={() => props.onPress?.()}>
+              {text()}
+            </button>
           ) : (
-            props.title
+            text()
           )}
         </p>
         {props.meta != null && <p class="nv-meta">{props.meta}</p>}
         {props.children}
       </div>
+      {props.value != null && <span class="nv-item__value">{props.value}</span>}
       {props.actions != null && <div class="nv-item__actions">{props.actions}</div>}
     </li>
   );
@@ -64,18 +121,16 @@ export type EmptyProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, 'title'> & {
   /** One line on why it is empty */
   title: string;
   icon?: IconName;
+  /** Element to use instead of the icon */
+  iconNode?: JSX.Element;
 };
 
 /** Empty state: an icon, why it is empty, and what to do next (children: a sentence and a Button) */
 export function Empty(props: EmptyProps) {
-  const rest = omit(props, 'title', 'icon', 'class', 'children');
+  const rest = omit(props, 'title', 'icon', 'iconNode', 'class', 'children');
   return (
     <div class={cx('nv-empty', props.class as string)} {...rest}>
-      {props.icon && (
-        <span class="nv-empty__icon">
-          <Icon name={props.icon} />
-        </span>
-      )}
+      {(props.iconNode != null || props.icon) && <span class="nv-empty__icon">{props.iconNode ?? <Icon name={props.icon!} />}</span>}
       <p class="nv-empty__title">{props.title}</p>
       <div class="nv-empty__body">{props.children}</div>
     </div>
@@ -85,13 +140,15 @@ export function Empty(props: EmptyProps) {
 export type SidebarProps = JSX.HTMLAttributes<HTMLElement> & {
   /** Name of the navigation landmark */
   label?: string;
+  /** Stays at the left edge of the screen; on narrow screens it becomes a band at the top */
+  fixed?: boolean;
 };
 
-/** App sidebar: the main navigation column of an app on wide screens (on phones, use IconNav variant="bottom") */
+/** App sidebar: the main navigation column of an app on wide screens (on phones, use fixed or IconNav variant="bottom") */
 export function Sidebar(props: SidebarProps) {
   const t = useMessages();
-  const rest = omit(props, 'label', 'class');
-  return <nav class={cx('nv-sidebar', props.class as string)} aria-label={props.label ?? t.main} {...rest} />;
+  const rest = omit(props, 'label', 'fixed', 'class');
+  return <nav class={cx(sidebarClass(props.fixed ?? false), props.class as string)} aria-label={props.label ?? t.main} {...rest} />;
 }
 
 /** The app's logo and name at the top of the sidebar */
@@ -119,16 +176,18 @@ export function SidebarSection(props: SidebarSectionProps) {
 export type SidebarLinkProps = JSX.AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
   icon?: IconName;
+  /** Element to use instead of the icon */
+  iconNode?: JSX.Element;
   /** The current page (aria-current="page") */
   current?: boolean;
 };
 
 export function SidebarLink(props: SidebarLinkProps) {
-  const rest = omit(props, 'icon', 'current', 'class', 'children');
+  const rest = omit(props, 'icon', 'iconNode', 'current', 'class', 'children');
   return (
     <li>
       <a class={cx('nv-sidebar__link', props.class as string)} aria-current={props.current ? 'page' : undefined} {...rest}>
-        {props.icon && <Icon name={props.icon} />}
+        {props.iconNode ?? (props.icon && <Icon name={props.icon} />)}
         {props.children}
       </a>
     </li>

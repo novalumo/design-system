@@ -1,8 +1,13 @@
 import { h, type VNode } from 'vue';
-import { commandItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
+import { barItems, commandItems, heatmapItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
 import {
   Calendar,
   Empty,
+  ToastGroup,
+  Heatmap,
+  BarChart,
+  Gauge,
+  Dialog,
   Icon,
   Item,
   ItemList,
@@ -295,4 +300,41 @@ export const fixtures: Record<CaseName, () => VNode> = {
       h(TimelineItem, { tone: 'mint', time: '2026.12.19', datetime: '2026-12-19', title: '0.6.0 を公開' }, () => '部品を足した'),
       h(TimelineItem, { tone: 'muted', title: '次の版' }),
     ]),
+  buttonNote: () => h(Button, { size: 'xl', variant: 'tint', note: '50 分' }, () => '座り始める'),
+  alertText: () => h(Alert, { variant: 'warning' }, () => '接続が切れています'),
+  avatarInitial: () => h(Avatar, { name: 'noba' }),
+  statNote: () => h(Stat, { icon: 'flame', value: 42, unit: '分', label: '座っていた時間' }, () => '先週より 8 分短い'),
+  statInline: () => h(Stat, { inline: true, value: 7, label: '連続日数' }, { icon: () => '🔥' }),
+  itemsCards: () =>
+    h(ItemList, { variant: 'cards' }, () => [
+      h(Item, { title: '首を回す', value: '+10', onPress: () => {} }),
+      h(Item, { title: '水を飲む', done: true, disabled: true, onPress: () => {} }, { media: () => h(Icon, { name: 'file' }) }),
+      h(Item, { title: '歩く', done: true, href: '/walk' }),
+    ]),
+  itemsRanked: () =>
+    h(ItemList, { ordered: true }, () => [
+      h(Item, { title: '開発部', value: '82 点', current: true }),
+      h(Item, { title: '営業部', value: '80 点' }),
+    ]),
+  emptyIcon: () => h(Empty, { title: '今日はお休みです' }, { icon: () => '🌙' }),
+  sidebarFixed: () =>
+    h(Sidebar, { fixed: true }, () =>
+      h(SidebarSection, null, () => h(SidebarLink, { href: '/' }, { icon: () => '🌙', default: () => '今日' })),
+    ),
+  menuLabel: () => h(Menu, { label: 'アカウント', showLabel: true }, () => h(MenuItem, { href: '/settings', icon: 'gear' }, () => '設定')),
+  dialogClosable: () => h(Dialog, { id: 'nv-d', title: '記録する', closable: true }, () => '本文'),
+  dialogFull: () =>
+    h(
+      Dialog,
+      { id: 'nv-d', title: '記録する', full: true, busy: true, glass: false },
+      { default: () => '本文', actions: () => h(Button, null, () => '保存') },
+    ),
+  toastTitled: () => h(Toast, { variant: 'danger', title: '保存できませんでした' }, () => 'もう一度お試しください'),
+  toastGroup: () => h(ToastGroup, { placement: 'top' }, () => h(Toast, { variant: 'success' }, () => '保存しました')),
+  progressTone: () => h(Progress, { value: 80, label: '残り時間（少ない）', tone: 'warning', size: 'lg' }),
+  heatmap: () => h(Heatmap, { label: '12 月', columns: ['月', '火'], items: heatmapItems }),
+  barChart: () => h(BarChart, { label: '歩数', items: barItems }),
+  gauge: () => h(Gauge, { label: '座っている時間', value: 45, max: 50, text: '45:00', note: '/ 50:00', tone: 'warning' }),
+  choiceIcon: () => h(Choice, { title: '在宅', name: 'place', value: 'home', icon: 'home' }),
+  tagInputBare: () => h(TagInput, { id: 'tags', 'aria-label': 'タグ', modelValue: ['design'], max: 3, addOnBlur: true }),
 };

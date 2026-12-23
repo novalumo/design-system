@@ -1,13 +1,21 @@
 'use client';
 
 import type { HTMLAttributes, ReactNode } from 'react';
-import { cx, type IconName } from '@novalumo/ui-core';
+import { cx, itemClass, itemListClass, sidebarClass, type IconName, type ItemListVariant } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 import { useMessages } from './locale.tsx';
 
-/** Item list: rows of things a person keeps (bookmarks, files). For links to pages, use List */
-export function ItemList({ className, ...rest }: HTMLAttributes<HTMLUListElement>) {
-  return <ul className={cx('nv-items', className)} {...rest} />;
+export type ItemListProps = HTMLAttributes<HTMLElement> & {
+  /** rows (the default) or cards, each row on its own surface */
+  variant?: ItemListVariant;
+  /** Numbers the rows (<ol>), for a ranking */
+  ordered?: boolean;
+};
+
+/** Item list: rows of things a person keeps (bookmarks, files), does (tasks) or ranks. For links to pages, use List */
+export function ItemList({ variant, ordered = false, className, ...rest }: ItemListProps) {
+  const Tag = ordered ? 'ol' : 'ul';
+  return <Tag className={cx(itemListClass({ variant, ordered }), className)} {...rest} />;
 }
 
 export type TableProps = HTMLAttributes<HTMLDivElement> & { label: string };
@@ -27,6 +35,18 @@ export type ItemProps = Omit<HTMLAttributes<HTMLLIElement>, 'title'> & {
   title: string;
   /** Makes the whole row open this link (the actions stay pressable) */
   href?: string;
+  /** Makes the whole row a button */
+  onPress?: () => void;
+  /** With onPress, the row can't be pressed */
+  disabled?: boolean;
+  /** Finished: a check takes the place of media */
+  done?: boolean;
+  /** Text after the title that tells screen readers it is finished */
+  doneLabel?: string;
+  /** The reader's own row, or the one being shown (aria-current) */
+  current?: boolean;
+  /** The figure on the right (points, a count) */
+  value?: ReactNode;
   /** Source, date and so on, under the title */
   meta?: ReactNode;
   /** A thumbnail or icon on the left (an <img> or <Icon>) */
@@ -36,23 +56,51 @@ export type ItemProps = Omit<HTMLAttributes<HTMLLIElement>, 'title'> & {
 };
 
 /** One row of an ItemList. children go under the title and meta (tags and so on) */
-export function Item({ title, href, meta, media, actions, className, children, ...rest }: ItemProps) {
+export function Item({
+  title,
+  href,
+  onPress,
+  disabled,
+  done = false,
+  doneLabel,
+  current = false,
+  value,
+  meta,
+  media,
+  actions,
+  className,
+  children,
+  ...rest
+}: ItemProps) {
+  const t = useMessages();
+  const text = (
+    <>
+      {title}
+      {done && <span className="nv-visually-hidden">{doneLabel ?? t.done}</span>}
+    </>
+  );
+  const mark = done ? <Icon name="check" /> : media;
   return (
-    <li className={cx('nv-item', className)} {...rest}>
-      {media != null && <span className="nv-item__media">{media}</span>}
+    <li className={cx(itemClass(done), className)} aria-current={current ? 'true' : undefined} {...rest}>
+      {mark != null && <span className="nv-item__media">{mark}</span>}
       <div className="nv-item__body">
         <p className="nv-item__title">
           {href != null ? (
             <a className="nv-item__link" href={href}>
-              {title}
+              {text}
             </a>
+          ) : onPress ? (
+            <button type="button" className="nv-item__link" disabled={disabled} onClick={onPress}>
+              {text}
+            </button>
           ) : (
-            title
+            text
           )}
         </p>
         {meta != null && <p className="nv-meta">{meta}</p>}
         {children}
       </div>
+      {value != null && <span className="nv-item__value">{value}</span>}
       {actions != null && <div className="nv-item__actions">{actions}</div>}
     </li>
   );
@@ -62,17 +110,15 @@ export type EmptyProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   /** One line on why it is empty */
   title: string;
   icon?: IconName;
+  /** Element to use instead of the icon */
+  iconNode?: ReactNode;
 };
 
 /** Empty state: an icon, why it is empty, and what to do next (children: a sentence and a Button) */
-export function Empty({ title, icon, className, children, ...rest }: EmptyProps) {
+export function Empty({ title, icon, iconNode, className, children, ...rest }: EmptyProps) {
   return (
     <div className={cx('nv-empty', className)} {...rest}>
-      {icon && (
-        <span className="nv-empty__icon">
-          <Icon name={icon} />
-        </span>
-      )}
+      {(iconNode != null || icon) && <span className="nv-empty__icon">{iconNode ?? <Icon name={icon!} />}</span>}
       <p className="nv-empty__title">{title}</p>
       <div className="nv-empty__body">{children}</div>
     </div>
@@ -82,12 +128,14 @@ export function Empty({ title, icon, className, children, ...rest }: EmptyProps)
 export type SidebarProps = HTMLAttributes<HTMLElement> & {
   /** Name of the navigation landmark */
   label?: string;
+  /** Stays at the left edge of the screen; on narrow screens it becomes a band at the top */
+  fixed?: boolean;
 };
 
-/** App sidebar: the main navigation column of an app on wide screens (on phones, use IconNav variant="bottom") */
-export function Sidebar({ label, className, ...rest }: SidebarProps) {
+/** App sidebar: the main navigation column of an app on wide screens (on phones, use fixed or IconNav variant="bottom") */
+export function Sidebar({ label, fixed = false, className, ...rest }: SidebarProps) {
   const t = useMessages();
-  return <nav className={cx('nv-sidebar', className)} aria-label={label ?? t.main} {...rest} />;
+  return <nav className={cx(sidebarClass(fixed), className)} aria-label={label ?? t.main} {...rest} />;
 }
 
 /** The app's logo and name at the top of the sidebar */
@@ -113,15 +161,17 @@ export function SidebarSection({ label, className, children, ...rest }: SidebarS
 export type SidebarLinkProps = HTMLAttributes<HTMLAnchorElement> & {
   href: string;
   icon?: IconName;
+  /** Element to use instead of the icon */
+  iconNode?: ReactNode;
   /** The current page (aria-current="page") */
   current?: boolean;
 };
 
-export function SidebarLink({ icon, current, className, children, ...rest }: SidebarLinkProps) {
+export function SidebarLink({ icon, iconNode, current, className, children, ...rest }: SidebarLinkProps) {
   return (
     <li>
       <a className={cx('nv-sidebar__link', className)} aria-current={current ? 'page' : undefined} {...rest}>
-        {icon && <Icon name={icon} />}
+        {iconNode ?? (icon && <Icon name={icon} />)}
         {children}
       </a>
     </li>

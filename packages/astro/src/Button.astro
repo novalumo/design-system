@@ -11,12 +11,14 @@ type Common = {
   arrow?: boolean;
   /** Round icon-only button. Always give it an aria-label */
   iconOnly?: boolean;
+  /** A short second line under the text */
+  note?: string;
 };
 /** Button. Becomes an <a> when given href */
 type Props = Common & ((HTMLAttributes<'button'> & { href?: undefined }) | (HTMLAttributes<'a'> & { href: string }));
-const { variant, size, block, arrow, iconOnly, class: className, ...rest } = Astro.props;
+const { variant, size, block, arrow, iconOnly, note, class: className, ...rest } = Astro.props;
 const cls = cx(buttonClass({ variant, size, block, iconOnly }), className);
 const isLink = typeof rest.href === 'string';
 ---
 
-{isLink ? <a class={cls} {...rest as HTMLAttributes<'a'>}><slot />{arrow && <Arrow />}</a> : <button class={cls} {...rest as HTMLAttributes<'button'>} type={(rest as HTMLAttributes<'button'>).type ?? 'button'}><slot />{arrow && <Arrow />}</button>}
+{isLink ? <a class={cls} {...rest as HTMLAttributes<'a'>}>{note != null ? <span class="nv-button__text"><slot /><small>{note}</small></span> : <slot />}{arrow && <Arrow />}</a> : <button class={cls} {...rest as HTMLAttributes<'button'>} type={(rest as HTMLAttributes<'button'>).type ?? 'button'}>{note != null ? <span class="nv-button__text"><slot /><small>{note}</small></span> : <slot />}{arrow && <Arrow />}</button>}

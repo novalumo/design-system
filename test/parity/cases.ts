@@ -8,6 +8,7 @@ import { treeHTML, type TreeNode } from '../../packages/core/src/tree.ts';
 import { commandHTML, type CommandItem } from '../../packages/core/src/command.ts';
 import { tocHTML, type TocItem } from '../../packages/core/src/toc.ts';
 import { iconPaths } from '../../packages/core/src/icons.ts';
+import { barChartHTML, heatmapHTML, type BarItem, type HeatmapItem } from '../../packages/core/src/chart.ts';
 import { tagListHTML, tagSuggestionsHTML } from '../../packages/core/src/taginput.ts';
 
 /** Items for the TOC sample (also used by every framework's fixture) */
@@ -23,6 +24,16 @@ export const commandItems: CommandItem[] = [
   { value: 'home', label: 'ホーム', group: '移動', keywords: ['top'] },
   { value: 'settings', label: '設定', group: '移動' },
   { value: 'delete', label: '削除する', group: '操作', disabled: true },
+];
+
+/** Items for the chart samples (also used by every framework's fixture) */
+export const heatmapItems: HeatmapItem[] = [
+  { label: '12/1: 0 回', level: 0 },
+  { label: '12/2: 3 回', level: 4 },
+];
+export const barItems: BarItem[] = [
+  { label: '月', value: 4000, text: '4,000' },
+  { label: '火', value: 8000, text: '8,000' },
 ];
 
 /** Items for the tree sample (also used by every framework's fixture) */
@@ -248,6 +259,46 @@ export const cases = {
   /** <Card tone="yellow">メモ</Card> */
   cardNote: `<article class="nv-card nv-card--yellow">メモ</article>`,
   calendar: `<div id="cal" class="nv-calendar" role="group" aria-label="Date" data-nv-value="2026-12-19" data-nv-today="2026-12-19" data-nv-min="2026-12-03">${calendarHTML({ id: 'cal', value: '2026-12-19', today: '2026-12-19', min: '2026-12-03' })}</div>`,
+  /** <Button size="xl" variant="tint" note="50 分">座り始める</Button> */
+  buttonNote: `<button type="button" class="nv-button nv-button--tint nv-button--xl"><span class="nv-button__text">座り始める<small>50 分</small></span></button>`,
+  /** <Alert variant="warning">接続が切れています</Alert> */
+  alertText: `<div class="nv-alert nv-alert--warning" role="note">${svg(iconPaths.info)}<span>接続が切れています</span></div>`,
+  /** <Avatar name="noba" /> */
+  avatarInitial: `<span class="nv-avatar" role="img" aria-label="noba">N</span>`,
+  /** <Stat icon="flame" value={42} unit="分" label="座っていた時間">先週より 8 分短い</Stat> */
+  statNote: `<div class="nv-stat"><span class="nv-stat__icon" aria-hidden="true">${svg(iconPaths.flame)}</span><span class="nv-stat__value">42<small>分</small></span><span class="nv-stat__label">座っていた時間</span><span class="nv-stat__note">先週より 8 分短い</span></div>`,
+  /** <Stat inline iconNode={'🔥'} value={7} label="連続日数" /> */
+  statInline: `<div class="nv-stat nv-stat--inline"><span class="nv-stat__icon" aria-hidden="true">🔥</span><span class="nv-stat__value">7</span><span class="nv-visually-hidden">連続日数</span></div>`,
+  /** <ItemList variant="cards"><Item title="首を回す" value="+10" onPress={() => {}} /><Item title="水を飲む" done media={<Icon name="file" />} disabled onPress={() => {}} /><Item title="歩く" done href="/walk" /></ItemList> */
+  itemsCards: `<ul class="nv-items nv-items--cards"><li class="nv-item"><div class="nv-item__body"><p class="nv-item__title"><button type="button" class="nv-item__link">首を回す</button></p></div><span class="nv-item__value">+10</span></li><li class="nv-item nv-item--done"><span class="nv-item__media">${CHECK}</span><div class="nv-item__body"><p class="nv-item__title"><button type="button" class="nv-item__link" disabled>水を飲む<span class="nv-visually-hidden">Done</span></button></p></div></li><li class="nv-item nv-item--done"><span class="nv-item__media">${CHECK}</span><div class="nv-item__body"><p class="nv-item__title"><a class="nv-item__link" href="/walk">歩く<span class="nv-visually-hidden">Done</span></a></p></div></li></ul>`,
+  /** <ItemList ordered><Item title="開発部" value="82 点" current /><Item title="営業部" value="80 点" /></ItemList> */
+  itemsRanked: `<ol class="nv-items nv-items--ranked"><li class="nv-item" aria-current="true"><div class="nv-item__body"><p class="nv-item__title">開発部</p></div><span class="nv-item__value">82 点</span></li><li class="nv-item"><div class="nv-item__body"><p class="nv-item__title">営業部</p></div><span class="nv-item__value">80 点</span></li></ol>`,
+  /** <Empty title="今日はお休みです" iconNode={'🌙'} /> */
+  emptyIcon: `<div class="nv-empty"><span class="nv-empty__icon">🌙</span><p class="nv-empty__title">今日はお休みです</p><div class="nv-empty__body"></div></div>`,
+  /** <Sidebar fixed><SidebarSection><SidebarLink href="/" iconNode={'🌙'}>今日</SidebarLink></SidebarSection></Sidebar> */
+  sidebarFixed: `<nav class="nv-sidebar nv-sidebar--fixed" aria-label="Main"><div class="nv-sidebar__section"><ul class="nv-sidebar__links"><li><a class="nv-sidebar__link" href="/">🌙今日</a></li></ul></div></nav>`,
+  /** <Menu label="アカウント" showLabel><MenuItem href="/settings" icon="gear">設定</MenuItem></Menu> */
+  menuLabel: `<div role="menu" aria-label="アカウント" class="nv-menu nv-glass"><p class="nv-menu__label" aria-hidden="true">アカウント</p><a role="menuitem" class="nv-menu__item" href="/settings">${svg(iconPaths.gear)}設定</a></div>`,
+  /** <Dialog id="nv-d" title="記録する" closable>本文</Dialog> */
+  dialogClosable: `<dialog id="nv-d" class="nv-dialog nv-glass" aria-labelledby="nv-d-title"><div class="nv-dialog__head"><h2 class="nv-dialog__title" id="nv-d-title">記録する</h2><button type="button" class="nv-button nv-button--ghost nv-button--icon nv-dialog__close" aria-label="Close">${svg(iconPaths.close)}</button></div>本文</dialog>`,
+  /** <Dialog id="nv-d" title="記録する" full busy glass={false} actions={<Button>保存</Button>}>本文</Dialog> */
+  dialogFull: `<dialog id="nv-d" class="nv-dialog nv-dialog--full" aria-labelledby="nv-d-title" aria-busy="true"><h2 class="nv-dialog__title" id="nv-d-title">記録する</h2><div class="nv-dialog__body">本文</div><div class="nv-dialog__actions"><button type="button" class="nv-button">保存</button></div></dialog>`,
+  /** <Toast variant="danger" title="保存できませんでした">もう一度お試しください</Toast> */
+  toastTitled: `<div role="alert" class="nv-toast nv-toast--danger nv-toast--titled nv-glass">${BANG}<div class="nv-toast__text"><p class="nv-toast__title">保存できませんでした</p><span>もう一度お試しください</span></div></div>`,
+  /** <ToastGroup placement="top"><Toast variant="success">保存しました</Toast></ToastGroup> */
+  toastGroup: `<div role="region" aria-label="Notifications" aria-live="polite" class="nv-toasts nv-toasts--top"><div role="status" class="nv-toast nv-toast--success nv-glass">${CHECK}保存しました</div></div>`,
+  /** <Progress value={80} label="残り時間（少ない）" tone="warning" size="lg" /> */
+  progressTone: `<div role="progressbar" aria-label="残り時間（少ない）" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" class="nv-progress nv-progress--warning nv-progress--lg" style="--value: 80"></div>`,
+  /** <Heatmap label="12 月" columns={['月', '火']} items={heatmapItems} /> */
+  heatmap: `<div role="group" aria-label="12 月" class="nv-heatmap" style="--_cols: 2">${heatmapHTML(heatmapItems, ['月', '火'])}</div>`,
+  /** <BarChart label="歩数" items={barItems} /> */
+  barChart: `<ul aria-label="歩数" class="nv-bars">${barChartHTML(barItems)}</ul>`,
+  /** <Gauge label="座っている時間" value={45} max={50} text="45:00" note="/ 50:00" tone="warning" /> */
+  gauge: `<div role="meter" aria-label="座っている時間" aria-valuemin="0" aria-valuemax="50" aria-valuenow="45" aria-valuetext="45:00 / 50:00" class="nv-gauge nv-gauge--warning" style="--value: 90"><span class="nv-gauge__label">座っている時間</span><span class="nv-gauge__value">45:00<small>/ 50:00</small></span></div>`,
+  /** <Choice title="在宅" name="place" value="home" icon="home" /> */
+  choiceIcon: `<label class="nv-choice"><input class="nv-visually-hidden" type="radio" name="place" value="home"><span class="nv-choice__icon" aria-hidden="true">${HOME}</span><strong>在宅</strong></label>`,
+  /** <TagInput id="tags" aria-label="タグ" value={['design']} max={3} addOnBlur /> */
+  tagInputBare: `<div class="nv-field"><div class="nv-taginput" data-nv-value="design" data-nv-remove="Remove {tag}" data-nv-add="Add {tag}" data-nv-max="3" data-nv-blur=""><ul class="nv-taginput__list">${tagListHTML(['design'], TAG_LABELS)}</ul><input id="tags" class="nv-input" aria-label="タグ" autocomplete="off"><div class="nv-taginput__suggestions" role="group" aria-label="Suggestions"></div></div></div>`,
 } as const;
 
 export type CaseName = keyof typeof cases;

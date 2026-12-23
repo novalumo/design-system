@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cx, heatmapHTML, type HeatmapItem } from '@novalumo/ui-core';
+
+/** Heatmap: how much there was on each day, darker with more. core draws the contents */
+type Props = Omit<HTMLAttributes<'div'>, 'children'> & {
+  /** One square each, in reading order. level is 0–4 (heatmapLevel works it out from a goal) */
+  items: HeatmapItem[];
+  label: string;
+  /** Headings above the squares (weekdays). Their number sets the number of columns, 7 by default */
+  columns?: string[];
+};
+const { items, label, columns, class: className, style, ...rest } = Astro.props;
+const s = [`--_cols: ${columns?.length || 7}`, typeof style === 'string' ? style : ''].filter(Boolean).join('; ');
+---
+
+<div role="group" aria-label={label} class={cx('nv-heatmap', className)} style={s} {...rest} set:html={heatmapHTML(items, columns)} />

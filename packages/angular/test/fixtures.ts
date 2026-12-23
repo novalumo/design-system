@@ -1,5 +1,5 @@
 import { Component, InjectionToken, inject } from '@angular/core';
-import { commandItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
+import { barItems, commandItems, heatmapItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
 import { NV_COMPONENTS } from '../src/index.ts';
 
 export const CASE = new InjectionToken<CaseName>('case');
@@ -292,6 +292,66 @@ export const CASE = new InjectionToken<CaseName>('case');
       @case ('carousel') {
         <section nvCarousel [label]="'特集'" [per]="2"><div nvCarouselItem>A</div></section>
       }
+      @case ('buttonNote') {
+        <button nvButton [size]="'xl'" [variant]="'tint'" [note]="'50 分'">座り始める</button>
+      }
+      @case ('alertText') {
+        <div nvAlert [variant]="'warning'">接続が切れています</div>
+      }
+      @case ('avatarInitial') {
+        <span nvAvatar [avatarName]="'noba'"></span>
+      }
+      @case ('statNote') {
+        <div nvStat [icon]="'flame'" [value]="42" [unit]="'分'" [label]="'座っていた時間'"><span nvStatNote>先週より 8 分短い</span></div>
+      }
+      @case ('statInline') {
+        <div nvStat [inline]="true" [value]="7" [label]="'連続日数'"><span nvStatIcon>🔥</span></div>
+      }
+      @case ('itemsCards') {
+        <ul nvItemList [variant]="'cards'"><li nvItem [heading]="'首を回す'" [value]="'+10'" [pressable]="true"></li><li nvItem [heading]="'水を飲む'" [done]="true" [disabled]="true" [pressable]="true"><span nvItemMedia><svg nvIcon="file"></svg></span></li><li nvItem [heading]="'歩く'" [done]="true" [link]="'/walk'"></li></ul>
+      }
+      @case ('itemsRanked') {
+        <ol nvItemList><li nvItem [heading]="'開発部'" [value]="'82 点'" [current]="true"></li><li nvItem [heading]="'営業部'" [value]="'80 点'"></li></ol>
+      }
+      @case ('emptyIcon') {
+        <div nvEmpty [heading]="'今日はお休みです'"><span nvEmptyIcon>🌙</span></div>
+      }
+      @case ('sidebarFixed') {
+        <nav nvSidebar [fixed]="true"><div nvSidebarSection><li><a nvSidebarLink href="/">🌙今日</a></li></div></nav>
+      }
+      @case ('menuLabel') {
+        <div nvMenu [label]="'アカウント'" [showLabel]="true"><a nvMenuItem href="/settings"><svg nvIcon="gear"></svg>設定</a></div>
+      }
+      @case ('dialogClosable') {
+        <dialog nvDialog id="nv-d" [heading]="'記録する'" [closable]="true">本文</dialog>
+      }
+      @case ('dialogFull') {
+        <dialog nvDialog id="nv-d" [heading]="'記録する'" [full]="true" [busy]="true" [glass]="false">本文<div nvDialogActions><button nvButton>保存</button></div></dialog>
+      }
+      @case ('toastTitled') {
+        <div nvToast [variant]="'danger'" [heading]="'保存できませんでした'">もう一度お試しください</div>
+      }
+      @case ('toastGroup') {
+        <div nvToastGroup [placement]="'top'"><div nvToast [variant]="'success'">保存しました</div></div>
+      }
+      @case ('progressTone') {
+        <div nvProgress [value]="80" [label]="'残り時間（少ない）'" [tone]="'warning'" [size]="'lg'"></div>
+      }
+      @case ('heatmap') {
+        <div nvHeatmap [label]="'12 月'" [columns]="['月', '火']" [items]="heatmapItems"></div>
+      }
+      @case ('barChart') {
+        <ul nvBarChart [label]="'歩数'" [items]="barItems"></ul>
+      }
+      @case ('gauge') {
+        <div nvGauge [label]="'座っている時間'" [value]="45" [max]="50" [text]="'45:00'" [note]="'/ 50:00'" [tone]="'warning'"></div>
+      }
+      @case ('choiceIcon') {
+        <label nvChoice [heading]="'在宅'" [icon]="'home'"><input type="radio" name="place" value="home" /></label>
+      }
+      @case ('tagInputBare') {
+        <div nvField><div nvTagInput [value]="['design']" [max]="3" [addOnBlur]="true"><input nvInput id="tags" aria-label="タグ" /></div></div>
+      }
     }
   `,
 })
@@ -305,4 +365,6 @@ export class Fixture {
   protected readonly treeItems = treeItems;
   protected readonly tocItems = tocItems;
   protected readonly commandItems = commandItems;
+  protected readonly heatmapItems = heatmapItems;
+  protected readonly barItems = barItems;
 }

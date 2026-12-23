@@ -20,9 +20,12 @@ import {
   joinTags,
   normalizeTags,
   setTagInputValue,
+  setTagNormalizer,
   splitTags,
   tagListHTML,
   tagSuggestionsHTML,
+  type IconName,
+  type TagNormalizer,
 } from '@novalumo/ui-core';
 import { Icon } from './icon.tsx';
 import { useMessages } from './locale.tsx';
@@ -52,7 +55,7 @@ function useField(id: string | undefined, hint: ReactNode, error: ReactNode) {
 
 function FieldFrame(props: {
   controlId: string;
-  label: ReactNode;
+  label?: ReactNode;
   required?: boolean;
   requiredLabel: ReactNode;
   hint?: ReactNode;
@@ -64,10 +67,12 @@ function FieldFrame(props: {
 }) {
   return (
     <div className={cx('nv-field', props.className)}>
-      <label className="nv-field__label" htmlFor={props.controlId}>
-        {props.label}
-        {props.required && <span className="nv-field__required">{props.requiredLabel}</span>}
-      </label>
+      {props.label != null && (
+        <label className="nv-field__label" htmlFor={props.controlId}>
+          {props.label}
+          {props.required && <span className="nv-field__required">{props.requiredLabel}</span>}
+        </label>
+      )}
       {props.children}
       {props.error != null && (
         <span className="nv-field__error" id={props.errorId}>
@@ -194,13 +199,21 @@ export type ChoiceProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | '
   description?: ReactNode;
   /** Defaults to radio */
   type?: 'radio' | 'checkbox';
+  icon?: IconName;
+  /** Element to use instead of the icon (an emoji and so on). Decorative */
+  iconNode?: ReactNode;
 };
 
 /** Choice card: a radio (or checkbox) with a description */
-export function Choice({ title, description, type = 'radio', className, ...rest }: ChoiceProps) {
+export function Choice({ title, description, type = 'radio', icon, iconNode, className, ...rest }: ChoiceProps) {
   return (
     <label className={cx('nv-choice', className)}>
       <input className="nv-visually-hidden" type={type} {...rest} />
+      {(iconNode != null || icon) && (
+        <span className="nv-choice__icon" aria-hidden="true">
+          {iconNode ?? <Icon name={icon!} />}
+        </span>
+      )}
       <strong>{title}</strong>
       {description != null && <span>{description}</span>}
     </label>
@@ -419,8 +432,10 @@ export function Combobox({
   );
 }
 
-export type TagInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue' | 'name'> &
-  FieldOwn & {
+export type TagInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue' | 'name' | 'max'> &
+  Omit<FieldOwn, 'label'> & {
+    /** Label. Without it, pass aria-label or aria-labelledby */
+    label?: ReactNode;
     /** The chosen tags */
     value?: string[];
     /** When a tag is added or removed */
@@ -435,6 +450,14 @@ export type TagInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' 
     removeLabel?: string;
     /** Name of a suggestion's add button. {tag} is replaced with the tag */
     addLabel?: string;
+    /** The most tags it takes */
+    max?: number;
+    /** Turns the tags so far plus what was typed into the new list, for rules of your own (split on spaces, lower-case) */
+    normalize?: TagNormalizer;
+    /** Also adds what was typed when focus leaves the field */
+    addOnBlur?: boolean;
+    /** The text typed but not added yet, on every change */
+    onPendingChange?: (text: string) => void;
   };
 
 /**
@@ -457,6 +480,10 @@ export function TagInput({
   suggestionsLabel,
   removeLabel,
   addLabel,
+  max,
+  normalize,
+  addOnBlur = false,
+  onPendingChange,
   ...rest
 }: TagInputProps) {
   const t = useMessages();
@@ -465,29 +492,33 @@ export function TagInput({
   const labels = { remove: removeLabel ?? t.removeTag, add: addLabel ?? t.addTag };
   const f = useField(id, hint, error);
   const ref = useRef<HTMLDivElement>(null);
-  const handler = useRef(onValueChange);
+  const handler = useRef({ onValueChange, onPendingChange });
   useEffect(() => {
-    handler.current = onValueChange;
+    handler.current = { onValueChange, onPendingChange };
+    if (ref.current) setTagNormalizer(ref.current, normalize);
   });
   // The first render draws the lists; later changes are synced by the effects below so the input keeps focus
   const [first] = useState(() => normalizeTags(value ?? []));
-  const [html] = useState(() => ({ list: tagListHTML(first, labels, name), sug: tagSuggestionsHTML(first, suggestions, labels) }));
+  const [html] = useState(() => ({ list: tagListHTML(first, labels, name), sug: tagSuggestionsHTML(first, suggestions, labels, max) }));
   const sugKey = joinTags(suggestions);
   // setTagInputValue reads the suggestions, name and labels from the data attributes React has just written, so they are dependencies
   useEffect(() => {
     const el = ref.current;
     if (el) setTagInputValue(el, value ?? splitTags(el.getAttribute('data-nv-value')));
     // oxlint-disable-next-line react/exhaustive-effect-dependencies
-  }, [value, sugKey, name, labels.remove, labels.add]);
+  }, [value, sugKey, name, max, labels.remove, labels.add]);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const off = bindTagInput(el);
-    const onChange = (e: Event) => handler.current?.((e as CustomEvent<{ value: string[] }>).detail.value);
+    const onChange = (e: Event) => handler.current.onValueChange?.((e as CustomEvent<{ value: string[] }>).detail.value);
+    const onPending = (e: Event) => handler.current.onPendingChange?.((e as CustomEvent<{ value: string }>).detail.value);
     el.addEventListener('nv-change', onChange);
+    el.addEventListener('nv-pending', onPending);
     return () => {
       off();
       el.removeEventListener('nv-change', onChange);
+      el.removeEventListener('nv-pending', onPending);
     };
   }, []);
   return (
@@ -500,6 +531,8 @@ export function TagInput({
         data-nv-name={name}
         data-nv-remove={labels.remove}
         data-nv-add={labels.add}
+        data-nv-max={max}
+        data-nv-blur={addOnBlur ? '' : undefined}
       >
         <ul className="nv-taginput__list" dangerouslySetInnerHTML={{ __html: html.list }} />
         <input

@@ -12,17 +12,19 @@
     arrow?: boolean;
     /** Round icon-only button. Always give it an aria-label */
     iconOnly?: boolean;
+    /** A short second line under the text */
+    note?: string;
     children?: Snippet;
   };
   export type ButtonProps = Common & ((HTMLButtonAttributes & { href?: undefined }) | (HTMLAnchorAttributes & { href: string }));
 
   /** Button. Becomes an <a> when given href */
-  let { variant, size, block, arrow, iconOnly, class: className, children, ...rest }: ButtonProps = $props();
+  let { variant, size, block, arrow, iconOnly, note, class: className, children, ...rest }: ButtonProps = $props();
   const cls = $derived(cx(buttonClass({ variant, size, block, iconOnly }), className as string | undefined));
 </script>
 
 {#if typeof rest.href === 'string'}
-  <a class={cls} {...rest as HTMLAnchorAttributes}>{@render children?.()}{#if arrow}<Arrow />{/if}</a>
+  <a class={cls} {...rest as HTMLAnchorAttributes}>{#if note != null}<span class="nv-button__text">{@render children?.()}<small>{note}</small></span>{:else}{@render children?.()}{/if}{#if arrow}<Arrow />{/if}</a>
 {:else}
-  <button type="button" class={cls} {...rest as HTMLButtonAttributes}>{@render children?.()}{#if arrow}<Arrow />{/if}</button>
+  <button type="button" class={cls} {...rest as HTMLButtonAttributes}>{#if note != null}<span class="nv-button__text">{@render children?.()}<small>{note}</small></span>{:else}{@render children?.()}{/if}{#if arrow}<Arrow />{/if}</button>
 {/if}

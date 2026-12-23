@@ -3,9 +3,9 @@ import type { HTMLAttributes } from 'astro/types';
 import { alertClass, alertIcon, alertRole, cx, type AlertVariant } from '@novalumo/ui-core';
 import Icon from './Icon.astro';
 
-/** Alert: the result of an action, or a caution. The variant is conveyed by colour, icon and heading */
-type Props = Omit<HTMLAttributes<'div'>, 'title'> & { variant?: AlertVariant; title: string };
+/** Alert: the result of an action, or a caution. The variant is conveyed by colour, icon and heading. Leave title out when one sentence (slot) says it all */
+type Props = Omit<HTMLAttributes<'div'>, 'title'> & { variant?: AlertVariant; title?: string };
 const { variant = 'info', title, role, class: className, ...rest } = Astro.props;
 ---
 
-<div class={cx(alertClass(variant), className)} role={role ?? alertRole(variant)} {...rest}><Icon name={alertIcon[variant]} /><p class="nv-alert__title">{title}</p>{Astro.slots.has('default') && <span><slot /></span>}</div>
+<div class={cx(alertClass(variant), className)} role={role ?? alertRole(variant)} {...rest}><Icon name={alertIcon[variant]} />{title != null && <p class="nv-alert__title">{title}</p>}{Astro.slots.has('default') && <span><slot /></span>}</div>

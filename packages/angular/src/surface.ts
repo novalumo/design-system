@@ -81,12 +81,12 @@ export class NvNotice {
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class]': 'cls()', '[attr.role]': 'role() ?? defaultRole()' },
-  template: `<svg [nvIcon]="icon()"></svg><p class="nv-alert__title">{{ heading() }}</p><span><ng-content /></span>`,
+  template: `<svg [nvIcon]="icon()"></svg>@if (heading() != null) {<p class="nv-alert__title">{{ heading() }}</p>}<span><ng-content /></span>`,
 })
 export class NvAlert {
   readonly variant = input<AlertVariant>('info');
-  /** Heading */
-  readonly heading = input.required<string>();
+  /** Heading. Leave it out when one sentence (content) says it all */
+  readonly heading = input<string>();
   /** Defaults by variant (status for success, alert for errors, note otherwise) */
   readonly role = input<string>();
   protected readonly cls = computed(() => alertClass(this.variant()));

@@ -1,14 +1,20 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { clampPercent } from '@novalumo/ui-core';
+import { clampPercent, progressClass, type ProgressSize, type ProgressTone } from '@novalumo/ui-core';
 
 /** Progress bar. Without value (0–100), a moving band */
-const props = defineProps<{ value?: number; label: string }>();
+const props = defineProps<{
+  value?: number;
+  label: string;
+  /** State colour. Say the state in label or in text next to the bar too */
+  tone?: ProgressTone;
+  size?: ProgressSize;
+}>();
 const v = computed(() => (props.value === undefined ? undefined : clampPercent(props.value)));
 </script>
 
 <template>
-  <div v-if="v === undefined" role="progressbar" :aria-label="label" class="nv-progress nv-progress--indeterminate"></div>
+  <div v-if="v === undefined" role="progressbar" :aria-label="label" :class="progressClass({ tone, size, indeterminate: true })"></div>
   <div
     v-else
     role="progressbar"
@@ -16,7 +22,7 @@ const v = computed(() => (props.value === undefined ? undefined : clampPercent(p
     aria-valuemin="0"
     aria-valuemax="100"
     :aria-valuenow="v"
-    class="nv-progress"
+    :class="progressClass({ tone, size })"
     :style="{ '--value': v }"
   ></div>
 </template>

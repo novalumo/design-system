@@ -15,6 +15,7 @@ import {
   inject,
   input,
   model,
+  output,
   signal,
   type AfterViewInit,
 } from '@angular/core';
@@ -25,8 +26,11 @@ import {
   bindTagInput,
   joinTags,
   normalizeTags,
+  setTagNormalizer,
   tagListHTML,
   tagSuggestionsHTML,
+  type IconName,
+  type TagNormalizer,
 } from '@novalumo/ui-core';
 import { NvIcon } from './icon.ts';
 import { injectMessages } from './locale.ts';
@@ -43,11 +47,11 @@ let nextId = 0;
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'nv-field' },
-  template: `<label class="nv-field__label" [attr.for]="controlId()" >{{ label() }}@if (control()?.required()) {<span class="nv-field__required">{{ requiredLabel() }}</span>}</label ><ng-content />@if (error() != null) {<span class="nv-field__error" [id]="errorId()"><svg nvIcon="bang"></svg>{{ error() }}</span>}@if ( hint() != null ) {<span class="nv-field__hint" [id]="hintId()">{{ hint() }}</span>}`,
+  template: `@if (label() != null) {<label class="nv-field__label" [attr.for]="controlId()" >{{ label() }}@if (control()?.required()) {<span class="nv-field__required">{{ requiredLabel() }}</span>}</label >}<ng-content />@if (error() != null) {<span class="nv-field__error" [id]="errorId()"><svg nvIcon="bang"></svg>{{ error() }}</span>}@if ( hint() != null ) {<span class="nv-field__hint" [id]="hintId()">{{ hint() }}</span>}`,
 })
 export class NvField {
-  /** Label. Never use a placeholder in place of a label */
-  readonly label = input.required<string>();
+  /** Label. Without it, give the input an aria-label or aria-labelledby. Never use a placeholder in place of a label */
+  readonly label = input<string>();
   /** Hint */
   readonly hint = input<string>();
   /** Error text. Passing it sets aria-invalid on the input */
@@ -93,17 +97,19 @@ export class NvInput {
 })
 export class NvCheck {}
 
-/** Choice card: a radio (or checkbox) with a description. `<label nvChoice heading="Monthly"><input type="radio"></label>` */
+/** Choice card: a radio (or checkbox) with a description. `<label nvChoice heading="Monthly"><input type="radio"></label>`. `<span nvChoiceIcon>` inside replaces the icon */
 @Component({
   selector: 'label[nvChoice]',
+  imports: [NvIcon],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'nv-choice' },
-  template: `<ng-content select="input" /><strong>{{ heading() }}</strong>@if (description() != null) {<span>{{ description() }}</span>}`,
+  template: `<ng-content select="input" /><ng-content select="[nvChoiceIcon]">@if (icon(); as name) {<span class="nv-choice__icon" aria-hidden="true"><svg [nvIcon]="name"></svg></span>}</ng-content><strong>{{ heading() }}</strong>@if (description() != null) {<span>{{ description() }}</span>}`,
 })
 export class NvChoice implements AfterViewInit {
   readonly heading = input.required<string>();
   readonly description = input<string>();
+  readonly icon = input<IconName>();
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly renderer = inject(Renderer2);
 
@@ -113,6 +119,10 @@ export class NvChoice implements AfterViewInit {
     if (control) this.renderer.addClass(control, 'nv-visually-hidden');
   }
 }
+
+/** In place of an NvChoice's icon (an emoji and so on). Decorative */
+@Directive({ selector: 'span[nvChoiceIcon]', host: { class: 'nv-choice__icon', 'aria-hidden': 'true' } })
+export class NvChoiceIcon {}
 
 /** Segmented: a row of short single-choice options. `<div nvSegmented label="View"><label nvSegment><input type="radio" name="view" value="list">List</label></div>` */
 @Directive({
@@ -252,7 +262,7 @@ export class NvCombobox implements AfterViewInit {
 /**
  * Tag input: Enter or a comma adds what was typed, Backspace in an empty input removes the last tag, × removes and suggestions add.
  * `<div nvField label="Tags"><div nvTagInput [(value)]="tags" [suggestions]="['design']" inputName="tags"><input nvInput></div></div>`.
- * core draws the tags and suggestions; inputName sends one form value per tag
+ * core draws the tags and suggestions; inputName sends one form value per tag. Without a label on nvField, give the input an aria-label
  */
 @Component({
   selector: 'div[nvTagInput]',
@@ -265,7 +275,10 @@ export class NvCombobox implements AfterViewInit {
     '[attr.data-nv-name]': 'inputName() ?? null',
     '[attr.data-nv-remove]': 'removeLabel()',
     '[attr.data-nv-add]': 'addLabel()',
+    '[attr.data-nv-max]': 'max() ?? null',
+    '[attr.data-nv-blur]': 'addOnBlur() ? "" : null',
     '(nv-change)': 'value.set($any($event).detail.value)',
+    '(nv-pending)': 'pending.emit($any($event).detail.value)',
   },
   template: `<ul class="nv-taginput__list" #list></ul><ng-content /><div class="nv-taginput__suggestions" role="group" [attr.aria-label]="suggestionsLabel()" #sug></div>`,
 })
@@ -281,6 +294,14 @@ export class NvTagInput implements AfterViewInit {
   readonly removeLabel = input(injectMessages().removeTag);
   /** Name of a suggestion's add button. {tag} is replaced with the tag */
   readonly addLabel = input(injectMessages().addTag);
+  /** The most tags it takes */
+  readonly max = input<number>();
+  /** Turns the tags so far plus what was typed into the new list, for rules of your own (split on spaces, lower-case) */
+  readonly normalize = input<TagNormalizer>();
+  /** Also adds what was typed when focus leaves the field */
+  readonly addOnBlur = input(false, { transform: booleanAttribute });
+  /** The text typed but not added yet, on every change */
+  readonly pending = output<string>();
   private readonly tags = computed(() => normalizeTags(this.value() ?? []));
   protected readonly joined = computed(() => joinTags(this.tags()));
   protected readonly suggestionsJoined = computed(() => joinTags(this.suggestions()));
@@ -294,8 +315,13 @@ export class NvTagInput implements AfterViewInit {
     effect(() => {
       const labels = { remove: this.removeLabel(), add: this.addLabel() };
       this.renderer.setProperty(this.list().nativeElement, 'innerHTML', tagListHTML(this.tags(), labels, this.inputName()));
-      this.renderer.setProperty(this.sug().nativeElement, 'innerHTML', tagSuggestionsHTML(this.tags(), this.suggestions(), labels));
+      this.renderer.setProperty(
+        this.sug().nativeElement,
+        'innerHTML',
+        tagSuggestionsHTML(this.tags(), this.suggestions(), labels, this.max()),
+      );
     });
+    setTagNormalizer(this.host.nativeElement, (tags) => this.normalize()?.(tags) ?? tags);
     bindOnRender(bindTagInput);
   }
 

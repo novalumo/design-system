@@ -1,5 +1,6 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cases } from '../../../test/parity/cases.ts';
+import { setTagNormalizer } from '@novalumo/ui-core';
 import { enhance } from '../src/index.ts';
 
 let stop: (() => void) | undefined;
@@ -508,5 +509,118 @@ describe('目次', () => {
     expect(document.activeElement).toBe(items[1]);
     items[1]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
     expect(document.activeElement).toBe(items[2]);
+  });
+});
+
+describe('Dialog', () => {
+  const html = cases.dialogClosable.replace('<dialog', '<dialog data-nv-closable=""');
+  const open = () => {
+    const dialog = document.querySelector<HTMLDialogElement>('dialog')!;
+    vi.spyOn(dialog, 'getBoundingClientRect').mockReturnValue({ left: 100, right: 300, top: 100, bottom: 300 } as DOMRect);
+    dialog.showModal();
+    return dialog;
+  };
+  const at = (el: Element, type: string, x: number) => el.dispatchEvent(new MouseEvent(type, { bubbles: true, clientX: x, clientY: 200 }));
+
+  it('closes with its close button and with a press on the backdrop', () => {
+    mount(html);
+    const dialog = open();
+    dialog.querySelector<HTMLButtonElement>('.nv-dialog__close')!.click();
+    expect(dialog.open).toBe(false);
+    dialog.showModal();
+    at(dialog, 'pointerdown', 20);
+    at(dialog, 'click', 20);
+    expect(dialog.open).toBe(false);
+  });
+
+  it('stays open when a drag that began inside ends on the backdrop', () => {
+    mount(html);
+    const dialog = open();
+    at(dialog, 'pointerdown', 200);
+    at(dialog, 'click', 20);
+    expect(dialog.open).toBe(true);
+  });
+
+  it('stays open on the backdrop without data-nv-closable', () => {
+    mount(cases.dialogClosable);
+    const dialog = open();
+    at(dialog, 'pointerdown', 20);
+    at(dialog, 'click', 20);
+    expect(dialog.open).toBe(true);
+  });
+
+  it('nothing closes it while aria-busy', () => {
+    mount(html);
+    const dialog = open();
+    dialog.setAttribute('aria-busy', 'true');
+    dialog.querySelector<HTMLButtonElement>('.nv-dialog__close')!.click();
+    at(dialog, 'pointerdown', 20);
+    at(dialog, 'click', 20);
+    const cancel = new Event('cancel', { cancelable: true });
+    dialog.dispatchEvent(cancel);
+    expect(cancel.defaultPrevented).toBe(true);
+    expect(dialog.open).toBe(true);
+  });
+});
+
+it('Avatar puts the letters in place of a picture that fails to load, and keeps the name', () => {
+  document.body.innerHTML = '<span class="nv-avatar" data-nv-fallback="N"><img src="/gone.png" alt="noba"></span>';
+  Object.defineProperty(document.querySelector('img')!, 'complete', { value: false });
+  stop = enhance();
+  const avatar = document.querySelector('.nv-avatar')!;
+  expect(avatar.querySelector('img')).not.toBeNull();
+  avatar.querySelector('img')!.dispatchEvent(new Event('error'));
+  expect(avatar.textContent).toBe('N');
+  expect(avatar.getAttribute('role')).toBe('img');
+  expect(avatar.getAttribute('aria-label')).toBe('noba');
+});
+
+describe('Tag input options', () => {
+  const setup = (attrs: string) => {
+    mount(`<button type="button" id="other"></button>${cases.tagInput.replace('class="nv-taginput"', `class="nv-taginput" ${attrs}`)}`);
+    const root = document.querySelector<HTMLElement>('.nv-taginput')!;
+    const input = root.querySelector<HTMLInputElement>('#tags')!;
+    const enter = (text: string) => {
+      input.value = text;
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    };
+    const tags = () => [...root.querySelectorAll('.nv-taginput__tag')].map((li) => li.firstChild!.textContent);
+    return { root, input, enter, tags };
+  };
+
+  it('stops at data-nv-max, keeps what was typed and hides the suggestions', () => {
+    const { root, input, enter, tags } = setup('data-nv-max="2"');
+    enter('b');
+    enter('c');
+    expect(tags()).toEqual(['design', 'b']);
+    expect(input.value).toBe('c');
+    expect(root.querySelector('.nv-taginput__add')).toBeNull();
+  });
+
+  it('adds on leaving the field with data-nv-blur, but not on moving to a suggestion', () => {
+    const { root, input, tags } = setup('data-nv-blur=""');
+    const leave = (to: Element) => input.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: to }));
+    input.value = 'half';
+    leave(root.querySelector('.nv-taginput__add')!);
+    expect(tags()).toEqual(['design']);
+    leave(document.querySelector('#other')!);
+    expect(tags()).toEqual(['design', 'half']);
+  });
+
+  it('fires nv-pending while typing and once the text is added', () => {
+    const { root, input, enter } = setup('');
+    const seen: string[] = [];
+    root.addEventListener('nv-pending', (e) => seen.push((e as CustomEvent<{ value: string }>).detail.value));
+    input.value = 're';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    enter('react');
+    expect(seen).toEqual(['re', '']);
+  });
+
+  it('follows a normalizer', () => {
+    const { root, enter, tags } = setup('');
+    setTagNormalizer(root, (all) => all.flatMap((t) => t.toLowerCase().split(/\s+/)));
+    enter('Foo BAR');
+    expect(tags()).toEqual(['design', 'foo', 'bar']);
   });
 });

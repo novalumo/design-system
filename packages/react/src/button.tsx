@@ -12,6 +12,8 @@ type Common = {
   arrow?: boolean;
   /** Round icon-only button. Always give it an aria-label */
   iconOnly?: boolean;
+  /** A short second line under the text */
+  note?: ReactNode;
   children?: ReactNode;
 };
 
@@ -19,11 +21,18 @@ export type ButtonProps = Common &
   (({ href?: undefined } & ButtonHTMLAttributes<HTMLButtonElement>) | ({ href: string } & AnchorHTMLAttributes<HTMLAnchorElement>));
 
 /** Button. Becomes an <a> when given href */
-export function Button({ variant, size, block, arrow, iconOnly, className, children, ...rest }: ButtonProps) {
+export function Button({ variant, size, block, arrow, iconOnly, note, className, children, ...rest }: ButtonProps) {
   const cls = cx(buttonClass({ variant, size, block, iconOnly }), className);
   const content = (
     <>
-      {children}
+      {note != null ? (
+        <span className="nv-button__text">
+          {children}
+          <small>{note}</small>
+        </span>
+      ) : (
+        children
+      )}
       {arrow && <Arrow />}
     </>
   );

@@ -1,8 +1,8 @@
 ---
-import { commandItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
+import { barItems, commandItems, heatmapItems, tocItems, treeItems, type CaseName } from '../../../test/parity/cases.ts';
 import {
   Calendar,
-  Empty, Icon, Item, ItemList, Sidebar, SidebarBrand, SidebarFooter, SidebarLink, SidebarSection, TagInput,
+  Empty, ToastGroup, Heatmap, BarChart, Gauge, Dialog, Icon, Item, ItemList, Sidebar, SidebarBrand, SidebarFooter, SidebarLink, SidebarSection, TagInput,
   Combobox,
   Segment,
   Segmented,
@@ -110,3 +110,23 @@ const { name } = Astro.props;
 {name === 'toolbar' && <Toolbar label="書式"><Button variant="ghost" aria-pressed="true">太字</Button><ToolbarSeparator /><Button variant="ghost">リンク</Button></Toolbar>}
 {name === 'timeline' && <Timeline><TimelineItem tone="mint" time="2026.12.19" datetime="2026-12-19" title="0.6.0 を公開">部品を足した</TimelineItem><TimelineItem tone="muted" title="次の版" /></Timeline>}
 {name === 'menuPopover' && <Menu label="記事の操作" id="m" popover="auto"><MenuItem>編集する</MenuItem><MenuSeparator /></Menu>}
+{name === 'buttonNote' && <Button size="xl" variant="tint" note="50 分">座り始める</Button>}
+{name === 'alertText' && <Alert variant="warning">接続が切れています</Alert>}
+{name === 'avatarInitial' && <Avatar name="noba" />}
+{name === 'statNote' && <Stat icon="flame" value={42} unit="分" label="座っていた時間">先週より 8 分短い</Stat>}
+{name === 'statInline' && <Stat inline value={7} label="連続日数"><Fragment slot="icon">🔥</Fragment></Stat>}
+{name === 'itemsCards' && <ItemList variant="cards"><Item title="首を回す" value="+10" pressable /><Item title="水を飲む" done disabled pressable><Fragment slot="media"><Icon name="file" /></Fragment></Item><Item title="歩く" done href="/walk" /></ItemList>}
+{name === 'itemsRanked' && <ItemList ordered><Item title="開発部" value="82 点" current /><Item title="営業部" value="80 点" /></ItemList>}
+{name === 'emptyIcon' && <Empty title="今日はお休みです"><Fragment slot="icon">🌙</Fragment></Empty>}
+{name === 'sidebarFixed' && <Sidebar fixed><SidebarSection><SidebarLink href="/"><Fragment slot="icon">🌙</Fragment>今日</SidebarLink></SidebarSection></Sidebar>}
+{name === 'menuLabel' && <Menu label="アカウント" showLabel><MenuItem href="/settings" icon="gear">設定</MenuItem></Menu>}
+{name === 'dialogClosable' && <Dialog id="nv-d" title="記録する" closable>本文</Dialog>}
+{name === 'dialogFull' && <Dialog id="nv-d" title="記録する" full busy glass={false}>本文<Fragment slot="actions"><Button>保存</Button></Fragment></Dialog>}
+{name === 'toastTitled' && <Toast variant="danger" title="保存できませんでした">もう一度お試しください</Toast>}
+{name === 'toastGroup' && <ToastGroup placement="top"><Toast variant="success">保存しました</Toast></ToastGroup>}
+{name === 'progressTone' && <Progress value={80} label="残り時間（少ない）" tone="warning" size="lg" />}
+{name === 'heatmap' && <Heatmap label="12 月" columns={['月', '火']} items={heatmapItems} />}
+{name === 'barChart' && <BarChart label="歩数" items={barItems} />}
+{name === 'gauge' && <Gauge label="座っている時間" value={45} max={50} text="45:00" note="/ 50:00" tone="warning" />}
+{name === 'choiceIcon' && <Choice title="在宅" name="place" value="home" icon="home" />}
+{name === 'tagInputBare' && <TagInput id="tags" aria-label="タグ" value={['design']} max={3} addOnBlur />}

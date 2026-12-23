@@ -1,12 +1,13 @@
 import { NvIcon, NvArrow } from './icon.ts';
 import { NvButton } from './button.ts';
-import { NvDot, NvTag, NvCount, NvAvatar, NvAvatarGroup, NvRing, NvStat } from './marks.ts';
+import { NvDot, NvTag, NvCount, NvAvatar, NvAvatarGroup, NvRing, NvStat, NvStatIcon, NvStatNote } from './marks.ts';
 import { NvCard, NvCardTitle, NvCardText, NvCardMedia, NvMeta, NvNotice, NvAlert } from './surface.ts';
 import {
   NvField,
   NvInput,
   NvCheck,
   NvChoice,
+  NvChoiceIcon,
   NvPassword,
   NvNumber,
   NvOtp,
@@ -50,10 +51,24 @@ import {
   NvDialog,
   NvDialogActions,
   NvToast,
+  NvToastGroup,
   NvDrawer,
   NvCommandPalette,
 } from './overlay.ts';
-import { NvChip, NvChipGroup, NvProgress, NvSpinner, NvSlider, NvTooltip, NvDivider, NvFab, NvSearch } from './controls.ts';
+import {
+  NvChip,
+  NvChipGroup,
+  NvProgress,
+  NvHeatmap,
+  NvBarChart,
+  NvGauge,
+  NvSpinner,
+  NvSlider,
+  NvTooltip,
+  NvDivider,
+  NvFab,
+  NvSearch,
+} from './controls.ts';
 import { NvIconNav, NvIconNavLink, NvCarousel, NvCarouselItem } from './layout.ts';
 import { NvProse, NvToc, NvPageHeader, NvSectionHeader, NvDescriptionList, NvDescriptionItem } from './prose.ts';
 import {
@@ -63,6 +78,7 @@ import {
   NvItemMedia,
   NvItemActions,
   NvEmpty,
+  NvEmptyIcon,
   NvSidebar,
   NvSidebarBrand,
   NvSidebarSection,
@@ -80,6 +96,7 @@ export const NV_COMPONENTS = [
   NvItemMedia,
   NvItemActions,
   NvEmpty,
+  NvEmptyIcon,
   NvSidebar,
   NvSidebarBrand,
   NvSidebarSection,
@@ -120,6 +137,8 @@ export const NV_COMPONENTS = [
   NvAvatarGroup,
   NvRing,
   NvStat,
+  NvStatIcon,
+  NvStatNote,
   NvCard,
   NvCardTitle,
   NvCardText,
@@ -131,6 +150,7 @@ export const NV_COMPONENTS = [
   NvInput,
   NvCheck,
   NvChoice,
+  NvChoiceIcon,
   NvPassword,
   NvNumber,
   NvOtp,
@@ -168,10 +188,14 @@ export const NV_COMPONENTS = [
   NvDialog,
   NvDialogActions,
   NvToast,
+  NvToastGroup,
   NvDrawer,
   NvChip,
   NvChipGroup,
   NvProgress,
+  NvHeatmap,
+  NvBarChart,
+  NvGauge,
   NvSpinner,
   NvSlider,
   NvTooltip,
