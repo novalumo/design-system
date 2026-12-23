@@ -52,14 +52,13 @@ jobs:
           ASTRO_TELEMETRY_DISABLED: '1'
         run: pnpm build:site
 
-      # Deploys as a static-assets-only Worker (account ID and other settings in apps/site/wrangler.jsonc)
+      # Deploys as a static-assets-only Worker (account ID and other settings in apps/site/cloudflare.config.ts)
       - name: Deploy to Cloudflare Workers
         working-directory: apps/site
-        run: pnpm exec wrangler deploy
+        run: pnpm exec cf deploy ./dist
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          WRANGLER_HIDE_BANNER: 'true'
-          WRANGLER_SEND_METRICS: 'false'
+          CF_SEND_TELEMETRY: 'false'
 
       - name: Smoke test
         run: |

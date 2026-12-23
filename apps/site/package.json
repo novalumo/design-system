@@ -9,7 +9,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "typecheck": "astro check",
-    "deploy": "wrangler deploy"
+    "deploy": "cf deploy ./dist"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.3",
@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "catalog:",
-    "typescript": "catalog:",
-    "wrangler": "catalog:"
+    "cf": "catalog:",
+    "typescript": "catalog:"
   }
 }

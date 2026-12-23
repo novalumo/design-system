@@ -25,9 +25,9 @@ Once it is published, register the Trusted Publisher (this repository's `release
 
 When changes land on main, these two are deployed as static assets on Cloudflare Workers.
 
-|                     | Workflow               | URL                                         | Config                          |
-| ------------------- | ---------------------- | ------------------------------------------- | ------------------------------- |
-| Brand page and docs | `deploy-site.yml`      | https://designsystem.novalumo.com           | `apps/site/wrangler.jsonc`      |
-| Storybook           | `deploy-storybook.yml` | https://designsystem.storybook.novalumo.dev | `apps/storybook/wrangler.jsonc` |
+|                     | Workflow               | URL                                         | Config                           |
+| ------------------- | ---------------------- | ------------------------------------------- | -------------------------------- |
+| Brand page and docs | `deploy-site.yml`      | https://designsystem.novalumo.com           | `apps/site/cloudflare.config.ts` |
+| Storybook           | `deploy-storybook.yml` | https://designsystem.storybook.novalumo.dev | `apps/storybook/wrangler.jsonc`  |
 
 Both use the `CLOUDFLARE_API_TOKEN` secret: an API token that can edit the Workers scripts, and the Workers routes and DNS of the `novalumo.dev` and `novalumo.com` zones. They can also be run by hand from the Actions page.
